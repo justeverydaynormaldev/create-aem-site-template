@@ -1,6 +1,6 @@
 # Checklist — Repository Foundation (v0.0.1)
 
-Source de suivi : ce document et l'Issue de fondation. Le Project opérationnel est [AEM Site Template Archetype #1](https://github.com/users/justeverydaynormaldev/projects/1).
+Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/1). Le Project opérationnel est [AEM Site Template Archetype #1](https://github.com/users/justeverydaynormaldev/projects/1).
 
 ## Phase 1 — Initialisation
 
@@ -14,7 +14,7 @@ Source de suivi : ce document et l'Issue de fondation. Le Project opérationnel 
 - [x] Vision produit, ADR et roadmap définis.
 - [x] Configuration CI, Dependabot (Actions), Issue Forms, PR template, release notes, Copilot, labels et milestones déclaratifs préparés.
 - [ ] Vérifier le premier run Foundation CI sur main.
-- [ ] Créer/contrôler les 11 Issues natives et leurs références.
+- [x] 11 Issues natives créées : [#1 — Foundation](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/1), [#2 — Projet généré idéal](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/2), [backlog complet](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues).
 - [ ] Appliquer les labels, milestones et settings du repository via CLI ou UI.
 - [ ] Ajouter les Issues existantes au Project #1 et activer les workflows natifs.
 
