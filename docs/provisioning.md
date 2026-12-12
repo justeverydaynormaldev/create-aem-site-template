@@ -13,7 +13,7 @@ Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/ju
 
 - [x] Vision produit, ADR et roadmap définis.
 - [x] Configuration CI, Dependabot (Actions), Issue Forms, PR template, release notes, Copilot, labels et milestones déclaratifs préparés.
-- [ ] Vérifier le premier run Foundation CI sur main.
+- [x] Premier run [Foundation CI #1](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49031030990) terminé avec succès sur le commit de fondation. Les prochains changements restent soumis à CI.
 - [x] 11 Issues natives créées : [#1 — Foundation](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/1), [#2 — Projet généré idéal](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/2), [backlog complet](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues).
 - [ ] Appliquer les labels, milestones et settings du repository via CLI ou UI.
 - [ ] Ajouter les Issues existantes au Project #1 et activer les workflows natifs.
