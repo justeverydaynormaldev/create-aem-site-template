@@ -1,0 +1,12 @@
+changelog:
+  exclude:
+    labels: [skip-changelog]
+  categories:
+    - title: Fonctionnalités
+      labels: [enhancement]
+    - title: Correctifs
+      labels: [bug]
+    - title: Dépendances
+      labels: [dependencies]
+    - title: Autres changements
+      labels: ['*']

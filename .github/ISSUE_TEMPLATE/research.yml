@@ -1,0 +1,21 @@
+name: Research / Spike
+description: Valider une hypothèse technique
+labels: ["research"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexte et besoin
+      description: Décrire le problème et le résultat attendu.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critères d'acceptation / preuves
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Contraintes, risques et références

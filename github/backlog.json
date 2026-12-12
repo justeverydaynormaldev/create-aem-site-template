@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Finaliser la Repository Foundation",
+    "body": "## Objectif / critères d’acceptation\n\nVérifier settings, CI, labels, milestones, Project, Ruleset et sécurité selon le plan. Documenter les limitations.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "labels": [
+      "governance"
+    ],
+    "milestone": "v0.0.1 — Repository Foundation"
+  },
+  {
+    "title": "Concevoir le projet généré idéal",
+    "body": "## Objectif / critères d’acceptation\n\nDéfinir la structure native originale, conventions, contrats Adobe et décisions de tooling. Aucun générateur avant cette revue.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "labels": [
+      "research"
+    ],
+    "milestone": "v0.1.0 — MVP"
+  },
+  {
+    "title": "Implémenter la Site Foundation",
+    "body": "## Objectif / critères d’acceptation\n\nCréer une définition FileVault originale, proxies Core, templates, policies et contenu neutre minimal; vérifier scopes et références.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "labels": [
+      "enhancement"
+    ],
+    "milestone": "v0.1.0 — MVP"
+  },
+  {
+    "title": "Implémenter la Theme Foundation",
+    "body": "## Objectif / critères d’acceptation\n\nDéfinir foundations, tokens primitifs/sémantiques/composants, skinning Core et light/dark sans identité de marque.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "labels": [
+      "enhancement"
+    ],
+    "milestone": "v0.1.0 — MVP"
+  },
+  {
+    "title": "Valider le build et packaging Adobe",
+    "body": "## Objectif / critères d’acceptation\n\nProjet de référence compilable; ZIP Adobe et sources du thème autonomes, lockfiles et vérification de structure.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "labels": [
+      "enhancement"
+    ],
+    "milestone": "v0.1.0 — MVP"
+  },
+  {
+    "title": "Valider le runtime AEM",
+    "body": "## Objectif / critères d’acceptation\n\nImporter et créer un site en sandbox; authoring, Publish, CSS/JS, accessibilité et workflow de thème natif. Documenter les preuves.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "labels": [
+      "research"
+    ],
+    "milestone": "v0.1.0 — MVP"
+  },
+  {
+    "title": "Provisionner GitHub et Copilot dans le projet généré",
+    "body": "## Objectif / critères d’acceptation\n\nCI, Dependabot, forms, PR, release notes, instructions et skills autonomes; aucun workflow central obligatoire.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "labels": [
+      "enhancement"
+    ],
+    "milestone": "v0.1.0 — MVP"
+  },
+  {
+    "title": "Implémenter le générateur déterministe",
+    "body": "## Objectif / critères d’acceptation\n\nAprès revue du projet de référence, paramétrer son identité et générer sans IA, sans dépendance au Standard Site Template; refuser écrasement.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "labels": [
+      "enhancement"
+    ],
+    "milestone": "v0.1.0 — MVP"
+  },
+  {
+    "title": "Automatiser les quality gates end-to-end",
+    "body": "## Objectif / critères d’acceptation\n\nCI teste le générateur, le projet généré, build et ZIP; aucune publication AEM. Vérifier reproductibilité et chemins.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "labels": [
+      "enhancement"
+    ],
+    "milestone": "v0.1.0 — MVP"
+  },
+  {
+    "title": "Préparer la release MVP",
+    "body": "## Objectif / critères d’acceptation\n\nValider critères MVP, licence et canal de distribution; créer une release uniquement après décision explicite.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "labels": [
+      "governance"
+    ],
+    "milestone": "v0.1.0 — MVP"
+  },
+  {
+    "title": "Étudier les Theme Variants et Shared Site Themes",
+    "body": "## Objectif / critères d’acceptation\n\nReprendre les apprentissages du POC séparé; confirmer le lifecycle multi-site avant ajout. Hors MVP.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "labels": [
+      "research"
+    ],
+    "milestone": null
+  }
+]

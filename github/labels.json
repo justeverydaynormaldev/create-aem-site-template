@@ -1,0 +1,42 @@
+[
+  {
+    "name": "enhancement",
+    "color": "84b6eb",
+    "description": "Fonctionnalité"
+  },
+  {
+    "name": "bug",
+    "color": "d73a4a",
+    "description": "Anomalie"
+  },
+  {
+    "name": "research",
+    "color": "a2eeef",
+    "description": "Recherche ou POC"
+  },
+  {
+    "name": "technical-debt",
+    "color": "fbca04",
+    "description": "Dette technique"
+  },
+  {
+    "name": "documentation",
+    "color": "0075ca",
+    "description": "Documentation"
+  },
+  {
+    "name": "dependencies",
+    "color": "0366d6",
+    "description": "Dépendances"
+  },
+  {
+    "name": "governance",
+    "color": "7057ff",
+    "description": "Gouvernance et automatisation"
+  },
+  {
+    "name": "skip-changelog",
+    "color": "ededed",
+    "description": "Exclure des notes de release"
+  }
+]

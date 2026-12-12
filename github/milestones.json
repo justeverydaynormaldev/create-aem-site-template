@@ -1,0 +1,10 @@
+[
+  {
+    "title": "v0.0.1 — Repository Foundation",
+    "description": "Gouvernance, backlog, CI de fondation; aucun générateur."
+  },
+  {
+    "title": "v0.1.0 — MVP",
+    "description": "Projet autonome de référence, build, générateur et validation AEM."
+  }
+]

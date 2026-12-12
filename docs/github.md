@@ -1,0 +1,50 @@
+# Gouvernance GitHub
+
+Trunk-based : branches courtes, Issues et PR liées (Closes #n), squash merge, suppression des branches, pas de develop permanent. Le mainteneur conserve la décision de merge. Aucune approbation externe obligatoire pour un mainteneur solo. Les dépendances passent par le même CI.
+
+## Repository existant
+
+Le repository privé est créé. Ne pas relancer de création. Depuis un clone dédié, exécuter explicitement :
+
+```bash
+gh auth status
+python3 scripts/bootstrap_github.py --configure
+```
+
+Le script vérifie compte, visibilité et remote, configure les settings, crée les labels/milestones manquants et complète les Issues existantes correspondant au backlog (ajout de labels sans retrait, milestone uniquement si absent). Les titres et contenus existants ne sont pas écrasés. Il ne modifie pas les Projects ni les Rulesets.
+
+## Project natif
+
+[Project #1](https://github.com/users/justeverydaynormaldev/projects/1) est fourni par le mainteneur. Vérifier visibilité privée et association au repository; le connecteur ne permet pas de confirmer ces settings.
+
+Dans le Project : Workflows → Auto-add to project (si disponible), repository cible, filtre `is:issue is:open`; activer le workflow. Ajouter aussi les Issues déjà créées, car l'auto-add n'est pas nécessairement rétroactif. Utiliser les workflows natifs pour passer les Issues fermées et PR mergées à Done, et rouvertes à Todo. Vues Table (Backlog), Board (Status), Roadmap au besoin.
+
+Alternative CLI explicite, avec scope project :
+
+```bash
+gh auth refresh -s project
+gh project link 1 --owner justeverydaynormaldev --repo aem-site-template-archetype
+gh issue list --repo justeverydaynormaldev/aem-site-template-archetype --state open --limit 100 --json url --jq '.[].url' |
+while IFS= read -r url; do
+  gh project item-add 1 --owner justeverydaynormaldev --url "$url"
+done
+```
+
+Ne pas recréer un Project. Vérifier la liste réelle et la visibilité avant d'ajouter des éléments.
+
+## Rulesets et sécurité
+
+Après le premier CI vert, Settings → Rules → Rulesets, importer github/main-ruleset.json ou appliquer les règles équivalentes. Vérifier le nom réel du check foundation avant de rendre obligatoire. PR requise, force-push/suppression main interdits, résolution des conversations, zéro approbation obligatoire pour mainteneur solo. Les Rulesets privés dépendent du plan; ne pas rendre le repo public pour contourner une restriction.
+
+Activer Dependency graph, Dependabot alerts/security updates, secret scanning/push protection et code scanning si disponibles et pertinents. CodeQL viendra avec le langage/source correspondant. Aucun secret dans Git.
+
+## Automatisation et releases
+
+CI de phase 0 sur PR/push main; Dependabot surveille GitHub Actions. Ajouter npm et Maven lorsque les manifestes existent. .github/release.yml configure les notes automatiques, mais ne crée aucune release. Build/release workflows au MVP; aucune publication implicite. Les projets générés possèdent leurs propres workflows.
+
+.github/ contient la configuration consommée automatiquement; github/ contient les données à appliquer via CLI/UI. [Checklist](provisioning.md).
+
+## Références
+- https://cli.github.com/manual/gh_project
+- https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets
+- https://docs.github.com/en/code-security/concepts/supply-chain-security/about-the-dependabot-yml-file
