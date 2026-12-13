@@ -15,12 +15,13 @@ Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/ju
 - [x] Configuration CI, Dependabot (Actions), Issue Forms, PR template, release notes, Copilot, labels et milestones déclaratifs préparés.
 - [x] Premier run [Foundation CI #1](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49031030990) terminé avec succès sur le commit de fondation. Les prochains changements restent soumis à CI.
 - [x] 11 Issues natives créées : [#1 — Foundation](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/1), [#2 — Projet généré idéal](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/2), [backlog complet](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues).
-- [ ] Appliquer les labels, milestones et settings du repository via CLI ou UI.
+- [x] Bootstrap CLI exécuté par le mainteneur; labels et milestones des 11 Issues et stratégie squash-only vérifiés via connecteur le 13 décembre 2026.
 - [ ] Ajouter les Issues existantes au Project #1 et activer les workflows natifs.
 
 ## Phase 3 — Gouvernance
 
-- [ ] Vérifier la stratégie squash-only, suppression des branches et issues activées.
+- [x] Stratégie squash-only et Issues activées vérifiées.
+- [ ] Confirmer la suppression automatique des branches après merge (bootstrap terminé, setting non exposé par le connecteur).
 - [ ] Activer les Rulesets après CI vert, si le plan le permet.
 - [ ] Vérifier les fonctions de sécurité accessibles et documenter les limitations.
 - [ ] Confirmer la licence avant toute distribution publique.
