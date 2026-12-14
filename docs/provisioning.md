@@ -18,7 +18,7 @@ Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/ju
 - [x] Bootstrap CLI exécuté par le mainteneur; labels et milestones des 11 Issues et stratégie squash-only vérifiés via connecteur le 13 décembre 2026.
 - [x] Ajout des 11 Issues existantes au Project #1 : étape 5 confirmée par le mainteneur (non vérifiable via connecteur).
 - [x] Activation des 7 workflows natifs et filtre Auto-add (repository cible, is:issue is:open) confirmés par captures du mainteneur. Auto-close, Auto-archive et workflows de code review désactivés; Auto-add sub-issues et Pull request linked to issue activés.
-- [ ] Valider le comportement Auto-add et les statuts Todo/Done/Todo via le [smoke test #13](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/13). Les statuts configurés, comportements sub-issues et PR ne sont pas confirmés par les captures; vérifier ces derniers lors de leur première utilisation.
+- [x] [Smoke test #13](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/13) réussi : ajout automatique, Todo initial, fermeture → Done, réouverture → Todo confirmés par le mainteneur. Issue de test fermée définitivement. Les workflows liés aux sub-issues et PR restent à vérifier lors de leur première utilisation.
 
 ## Phase 3 — Gouvernance
 
