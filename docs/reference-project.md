@@ -6,7 +6,7 @@
 
 Le Reference Project est un vrai projet de Site Template, original, autonome, fonctionnel et prêt à personnaliser. L'archetype le générera ensuite en remplaçant uniquement les paramètres d'identité autorisés. Aucun clone, fork, pin, patch ou téléchargement du Standard Site Template. L'IA est facultative; elle ne participe ni à la génération déterministe ni au build.
 
-Cible : AEMaaCS Sites traditionnel, Page Editor, Quick Site Creation et livraison Publish. Adobe recommande EDS pour les nouveaux projets dans sa documentation Front-End Pipeline; EDS est volontairement hors périmètre. AEM 6.5, Forms, commerce, recherche, mécanismes multi-tenant, variantes multiples et thèmes partagés sont également hors MVP. Aucun backend custom, HTL custom, clientlib de thème spécifique, dépendance runtime au générateur ou réimplémentation des interactions Core.
+Cible : AEMaaCS Sites traditionnel, Page Editor, Quick Site Creation et livraison Publish. Adobe recommande EDS pour les nouveaux projets dans sa documentation Front-End Pipeline; EDS est volontairement hors périmètre. AEM 6.5, Forms, commerce, recherche, variantes multiples et thèmes partagés sont hors MVP. Le contrat multi-tenant, les pages d'erreur site-locales, le provisioning paramétrable et l'évolutivité des définitions font partie de la conception; leur périmètre d'implémentation reste à arbitrer. Aucun backend custom, HTL custom, clientlib de thème spécifique, dépendance runtime au générateur ou réimplémentation des interactions Core.
 
 ## 2. Contrats Adobe vérifiés sur documentation et code public
 
@@ -84,16 +84,59 @@ my-site-template/
 
 Dans le repository de l'archetype, placer ce projet sous reference-project/ (proposition). Ce sous-répertoire est le futur input du générateur, mais ne doit contenir aucune dépendance aux scripts, workflows ou chemins parents. Ne pas y initialiser un Git imbriqué. Le tester également après copie dans un dossier externe au repo. Les dossiers files/, DAM et XF ne contiennent que les ressources réellement nécessaires; ne pas créer de nœud global ni de contenu vide inutile. Les previews doivent être originales, représentatives et identifiées comme telles; pas de screenshots fictifs prétendant montrer AEM.
 
-## 4. Site Foundation — Issue #3
+## 4. Site Foundation — Issue #3 (revue D1)
 
-- Un template éditable polyvalent (Content Page), un template type si nécessaire selon le contrat AEM, une page d'accueil neutre et une page de référence des composants, pour tester le rendu réel. Pas de contenu marketing de démonstration imposé.
-- Header/footer basés sur des Experience Fragments et composants natifs si le provisioning et les références sont validés; aucune navigation custom. Ne pas les rendre nécessaires au premier import si le runtime ne les supporte pas.
-- Une langue initiale configurable au futur scaffolding (proposition : en pour la référence). Structure de langue extensible, pas de duplication systématique ni de mécanisme MSM imposé au MVP.
-- Catalogue initial proposé : Page et Container comme fondations; Title, Text, Image, Button, Teaser, Separator; Accordion, Tabs, Carousel; Experience Fragment et Navigation/Language Navigation si nécessaires au shell. Le catalogue élargi (Download, Embed, PDF Viewer, Content Fragment, List, etc.) sera priorisé selon les besoins. Pas d'obligation de supporter un composant non testé.
-- Utiliser des proxies déclaratifs sans overrides si leur emplacement site-local et leur remapping Quick Site Creation sont confirmés. Ne pas ajouter de package /apps ou dépendre d'un déploiement full-stack. Si le modèle natif ne le permet pas, documenter l'alternative native et soumettre la décision avant tout changement de scope.
-- Policies par composant et allowed components explicites; Styles authorables uniquement pour des variantes de présentation utiles et stables, pas pour changer le thème du site. Préserver IDs de styles et noms de classes après mise à jour.
-- Scopes FileVault dédiés au template, jamais /conf, /content, /apps ou /libs en racine globale. Vérifier type de package, modes de filtre, paths et références (cq:conf, cq:template, cq:policy, DAM, XF, resource types, allowed templates) et remapping après création de deux sites distincts.
-- Inventorier chaque composant avec resource type exact, version, policy, sélecteurs, dépendances natives et état de validation. Les versions exactes seront choisies à partir du runtime cible; aucune valeur non vérifiée dans le contrat.
+### Exigences exprimées par le mainteneur
+
+Fournir des Editable Templates utiles, solides et flexibles, des Template Types robustes pour les Template Authors, des policies par défaut évolutives, un parcours d'adoption des nouvelles versions pour les sites existants, une structure initiale paramétrable (langues, langue par défaut, MSM), des pages d'erreur site-locales et une convention multi-tenant simplifiant la gestion domain/content mapping et limitant les configurations Dispatcher spécifiques. Le provisioning propose une structure sans la rendre obligatoire après création. Les choix détaillés ci-dessous sont des propositions à challenger, non des capacités démontrées.
+
+### Template Foundation et Policy Foundation
+
+- Proposer des Editable Templates (Content Page, Landing Page, Home Page, Article Page, Error Page, Blank Page à challenger) et un petit nombre de Template Types réellement distincts structurellement (shell standard, composition libre, éventuellement shell erreur). Permettre aux Template Authors de créer leurs propres templates et policies en utilisant les consoles natives; ACL tenant-locales et groupes appropriés à valider avec la plateforme.
+- Template Type = copie initiale; pas d'héritage dynamique du type vers les templates. Structure de template et policies affectent potentiellement les pages existantes; initial content ne s'applique qu'aux nouvelles pages.
+- Identifier explicitement les définitions fournies et celles maintenues par les clients; un client peut réutiliser ou copier une policy, mais une copie n'hérite pas automatiquement des mises à jour. Définir les identités, compatibilités, resource types et IDs de style stables. Ne jamais écraser une personnalisation locale.
+- Header/footer XF natifs, localisables, sans texte de marque ni contenu traduit figé dans la structure du template. Vérifier les références et le remapping; permettre un shell sans chrome lorsque pertinent.
+- Catalogue initial de composants (à traiter en D2) : Page, Container, Title, Text, Image, Button, Teaser, Separator, Accordion, Tabs, Carousel, Experience Fragment, Navigation et Language Navigation. Resource types exacts et versions à confirmer au runtime. Proxies déclaratifs sans overrides uniquement si emplacement et remapping natifs confirmés; aucun /apps global ni déploiement full-stack implicite.
+- Scopes FileVault dédiés et références cohérentes; vérifier création de deux sites isolés. Pas de racine globale /content, /conf, /apps ou /libs dans le ZIP.
+
+### Lifecycle Management — exigence d'architecture, implémentation à planifier
+
+Le ZIP Quick Site Creation est un artefact de provisioning, pas un updater de sites existants. Séparer la release de Site Foundation, le cycle de vie des définitions gérées, les customisations locales et la release du thème.
+
+Proposition : identités stables, versionnement indépendant des définitions si nécessaire, manifeste des définitions livrées (identité, version, chemins relatifs, empreinte, compatibilité). Pour une évolution compatible, adoption explicite après analyse; pour un breaking change, installer côte à côte et migrer les usages sur demande. Les versions ne sont pas systématiquement dupliquées à chaque patch. Les anciennes versions restent disponibles tant qu'utilisées. Les templates clients restent autonomes.
+
+Prévoir un workflow distinct d'upgrade de Site Foundation : inventaire des usages et personnalisations, comparaison baseline précédente / état local / cible, rapport de compatibilité et dry-run, installation ciblée, migration sélective des cq:template et policy mappings seulement si compatible (vérifier aussi resource types, structure de composants, responsive layout et style IDs), test Author/Publish et stratégie de retour arrière. Restaurer les références seules ne suffit pas si la migration change le contenu. Pas de suppression de définitions utilisées, pas de modification globale ni d'installation silencieuse. Explorer les capacités natives de packaging et un outillage externe autorisé avant tout backend custom. Ce workflow et sa distribution restent à spécifier et valider; aucune API d'upgrade natif n'est présumée.
+
+### Content Foundation — paramétrage au build du Site Template
+
+Structure initiale configurable dans le futur générateur, sans UI custom Quick Site Creation ni dépendance aux noms de pages au runtime (sauf contrat de routing explicite).
+
+Profils proposés :
+- Unilingue : une racine de langue, même convention interne qu'un site multilingue.
+- Multilingue : langues/locale et langue par défaut paramétrables, branches éditoriales indépendantes, sans MSM obligatoire.
+- MSM : language masters séparés des branches de marché publiables, marchés et langues configurables; création des Live Copies via workflow natif, à tester. Les traductions et les relations MSM sont des concepts distincts. Ne pas fabriquer des relations de Live Copy en XML sans preuve.
+
+Exemples conceptuels :
+```text
+/content/<tenant>/fr/...
+/content/<tenant>/en/...
+/content/<tenant>/language-masters/{fr,en}/...
+/content/<tenant>/ca/{fr,en}/...
+```
+
+Le profil MSM est une alternative au profil simple, pas une obligation d'avoir simultanément ces chemins. Home, erreurs, navigation et XF localisés; showcase facultative/non publique. Ne pas imposer une arborescence éditoriale en dehors des points d'ancrage nécessaires. Vérifier langue par défaut dans la liste, unicité des locales, routes, noms réservés et remapping lors de la création réelle du site. Les profils sont des options de génération, pas des options présumées du wizard Adobe.
+
+### Multi-tenant Foundation — contrat entre Site et Delivery Platform
+
+Objectif : zéro règle Dispatcher custom par tenant dans le chemin standard, **pas zéro configuration de domaine**. Séparer l'enregistrement DNS/TLS/domaine CDN, le binding domaine → tenant/branche publique, le mapping Sling entrant et sortant, le cache et le routing Dispatcher/CDN. Un ZIP Site Template ne configure pas à lui seul ces couches de plateforme.
+
+Proposition de convention : tenantId stable, racine publique explicite sous /content/<tenant>, racines de langue et home définies, slug d'accueil configurable, branches internes non exposées. Une configuration/registry déclarative par domaine ou alias indique la cible et la langue par défaut; pas de vhost, farm ou rewrite bespoke par site lorsque la plateforme générique le permet. Le hostname n'est pas nécessairement le tenantId. Refuser hôtes inconnus, éviter le mapping de Host non validé vers des chemins JCR, isoler cache par tenant/racine, ne pas exposer language-masters, erreurs internes ou contenu d'autres sites. Vérifier canonical host, redirects, query strings, assets, vanity URLs, sitemap et liens sortants. DNS/certificat/CDN et éventuelles exigences vhost restent des responsabilités de plateforme. Étudier Sling Mapping natif, Dispatcher générique et transformations CDN supportées, sans présumer qu'un seul vhost/farm convient à toutes les topologies. Le Site Template peut produire une fiche de contrat/données de provisioning; le mécanisme d'application est hors de son build natif.
+
+Erreurs : fournir Error Page template et contenu 404 localisé par site (403/500/503 selon besoin et capacité). Distinguer page authorable et mécanisme de résolution d'erreur de la plateforme. Préserver le statut HTTP, pas de redirect 302 vers une page 200; éviter boucles, dépendance au Publish en panne et exposition d'erreurs techniques. Fallback générique pour domaine inconnu ou backend indisponible. AEM, Dispatcher et CDN peuvent produire des erreurs à des niveaux différents; les 5xx CDN exigent un mécanisme distinct. Valider deux domaines/tenants, erreurs localisées et isolation cache. Aucun error handler custom inclus dans le ZIP; toute évolution de plateforme doit faire l'objet d'une décision séparée.
+
+### Validation et découpage
+
+Distinguer le Reference Project initial (fondations et conventions), la génération paramétrable (Issue #8) et les capacités d'upgrade/routing à valider en POC. Ne pas réduire les exigences à un seul template ou un site monolingue figé, mais ne pas promettre l'automatisation complète avant les POC. Définir le scope MVP précis avec le mainteneur; proposer des Issues dédiées au lifecycle et au delivery contract sans changer silencieusement les contraintes Zero Custom Backend et Standalone.
 
 ## 5. Theme Foundation — Issue #4
 
@@ -166,7 +209,7 @@ Les sources du thème téléchargées via le Site Panel doivent conserver le REA
 | templateVersion | SemVer de l'artefact de provisioning. |
 | themePackageName | Identité du package frontend; valeur effective après création à vérifier. |
 | themeVersion | Version des sources frontend; distincte du hash/version déployé par Cloud Manager. |
-| locale | Langue initiale configurable, choix à valider au moment de générer. |
+| locales / defaultLocale / contentProfile | Langues, langue par défaut et profil de structure (unilingue, multilingue, MSM) à valider lors du scaffolding. |
 
 Le futur générateur doit remplacer uniquement ces paramètres et les références qui en dépendent, avec règles de validation, pas de search/replace global aveugle. Ne pas transformer les assets binaires. Refuser un répertoire non vide, chemins dangereux et collisions d'identité. Le mécanisme CLI et le nom npm final restent hors #2.
 
@@ -195,7 +238,7 @@ Séparer les statuts offline et runtime. Une CI verte ne prouve pas G4. Consigne
 
 ## 11. Décisions à revoir
 
-- Composition exacte du catalogue de composants, structure de langue et header/footer : #3.
+- Catalogue, Template Types, Editable Templates, policies, header/footer et profils de structure : #3/#8; stratégie d'upgrade et contrat multi-tenant à découper en chantiers dédiés.
 - Versions de resource types et mécanisme de proxies site-local : #3/#6.
 - Token contract et choix définitif du bundler : #4/#5.
 - Java/Maven/npm versions exactes et packaging sans drift : #5.
@@ -212,3 +255,12 @@ Séparer les statuts offline et runtime. Une CI verte ne prouve pas G4. Consigne
 - [Site Panel](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/administering/site-creation/site-rail).
 - [Core Components : guidelines](https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/developing/guidelines).
 - [Adobe Standard Site Template](https://github.com/adobe/aem-site-template-standard) : référence consultée pour le module Maven et les scopes FileVault, jamais une dépendance.
+
+### Références complémentaires — Site Foundation D1
+
+- [Editable Templates et Template Types](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/full-stack/components-templates/templates).
+- [MSM Best Practices](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/administering/reusing-content/msm/best-practices).
+- [Dispatcher avec plusieurs domaines](https://experienceleague.adobe.com/en/docs/experience-manager-dispatcher/using/configuring/dispatcher-domains).
+- [Custom Domain Names](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/using-cloud-manager/custom-domain-names/introduction).
+- [Custom Error Pages](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/full-stack/custom-error-page).
+- [CDN traffic configuration](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/content-delivery/cdn-configuring-traffic).
