@@ -17,7 +17,8 @@ Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/ju
 - [x] 11 Issues natives créées : [#1 — Foundation](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/1), [#2 — Projet généré idéal](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/2), [backlog complet](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues).
 - [x] Bootstrap CLI exécuté par le mainteneur; labels et milestones des 11 Issues et stratégie squash-only vérifiés via connecteur le 13 décembre 2026.
 - [x] Ajout des 11 Issues existantes au Project #1 : étape 5 confirmée par le mainteneur (non vérifiable via connecteur).
-- [ ] Activer les workflows natifs : Auto-add (is:issue is:open), Item added (Todo), Item reopened (Todo), Item closed (Done), Pull request merged (Done). Garder Auto-close et Auto-archive désactivés pour le MVP. Vérifier les effets éventuels de la synchronisation des statuts avant activation.
+- [x] Activation des 7 workflows natifs et filtre Auto-add (repository cible, is:issue is:open) confirmés par captures du mainteneur. Auto-close, Auto-archive et workflows de code review désactivés; Auto-add sub-issues et Pull request linked to issue activés.
+- [ ] Valider le comportement Auto-add et les statuts Todo/Done/Todo via le [smoke test #13](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/13). Les statuts configurés, comportements sub-issues et PR ne sont pas confirmés par les captures; vérifier ces derniers lors de leur première utilisation.
 
 ## Phase 3 — Gouvernance
 
