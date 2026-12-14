@@ -6,7 +6,7 @@ Fournir un archetype native-first, GitHub-powered et AI-ready pour construire de
 ## Principes non négociables
 
 - Native First : AEMaaCS Sites Page Editor, Quick Site Creation, Core Components et Site Themes natifs; pas d'EDS ni de framework de substitution.
-- Zero Custom Backend : pas de Java, Sling Models, servlet, HTL custom ni reconstruction DOM; proxies légers et configuration native permis après validation.
+- Zero Custom Backend : pas de Java, Sling Models, servlet, HTL custom ni reconstruction DOM; références directes aux Core Components natifs et configuration native; aucun proxy spécifique au site, aucun package /apps.
 - Independent by Design : aucune dépendance au Standard Site Template Adobe. Référence uniquement; conserver les notices si une réutilisation de code tiers est décidée.
 - Standalone by Design : chaque projet possède son build, lockfiles, CI et documentation; aucun appel au générateur après création.
 - Ready to Skin : tokens, foundations, conventions de skinning, identité neutre, light/dark natif, pas de preset de marque. Variants avancés hors MVP.
