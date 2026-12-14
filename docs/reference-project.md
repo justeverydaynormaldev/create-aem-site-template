@@ -96,8 +96,39 @@ Fournir des Editable Templates utiles, solides et flexibles, des Template Types 
 - Template Type = copie initiale; pas d'héritage dynamique du type vers les templates. Structure de template et policies affectent potentiellement les pages existantes; initial content ne s'applique qu'aux nouvelles pages.
 - Identifier explicitement les définitions fournies et celles maintenues par les clients; un client peut réutiliser ou copier une policy, mais une copie n'hérite pas automatiquement des mises à jour. Définir les identités, compatibilités, resource types et IDs de style stables. Ne jamais écraser une personnalisation locale.
 - Header/footer XF natifs, localisables, sans texte de marque ni contenu traduit figé dans la structure du template. Vérifier les références et le remapping; permettre un shell sans chrome lorsque pertinent.
-- Catalogue initial de composants (à traiter en D2) : Page, Container, Title, Text, Image, Button, Teaser, Separator, Accordion, Tabs, Carousel, Experience Fragment, Navigation et Language Navigation. Resource types exacts et versions à confirmer au runtime. Proxies déclaratifs sans overrides uniquement si emplacement et remapping natifs confirmés; aucun /apps global ni déploiement full-stack implicite.
+- Catalogue Core Components étendu (approche B validée en D2), référencé directement dans le contenu, les Template Types, Editable Templates et Content Policies. Aucun proxy spécifique au site, aucune définition de composant sous /apps, aucun déploiement full-stack préalable. Voir le catalogue et le contrat d'intégration D2 ci-dessous.
 - Scopes FileVault dédiés et références cohérentes; vérifier création de deux sites isolés. Pas de racine globale /content, /conf, /apps ou /libs dans le ZIP.
+
+### Component Catalog — revue D2
+
+**Décision : approche B (Comprehensive Core Catalog) et références directes aux Core Components natifs.** Le catalogue n'installe pas de composants : il configure l'utilisation de composants déjà disponibles dans AEMaaCS. Ne pas confondre le Proxy Component Pattern recommandé pour les projets applicatifs AEM avec Quick Site Creation. La référence Adobe utilise directement `core/wcm/components/page/v3/page` comme resource type de page, des chemins `/libs/core/wcm/components/...` dans les Allowed Components et des policies organisées par resource type natif. Son filtre FileVault ne couvre que /conf, /content, DAM et XF. Sur AEMaaCS, /apps est une zone de code immutable déployée séparément. Le MVP ne suppose aucun mécanisme de création de proxies locaux via Quick Site Creation; aucune dépendance à des proxies préinstallés.
+
+Exemple de convention (versions illustratives observées dans la référence Adobe, à confirmer sur le runtime cible) :
+
+```xml
+sling:resourceType="core/wcm/components/teaser/v2/teaser"
+```
+
+Allowed Component : `/libs/core/wcm/components/teaser/v2/teaser`. Policy sous `/conf/<tenant>/settings/wcm/policies/core/wcm/components/teaser/v2/teaser/<policy-id>` et mapping natif depuis le template. Vérifier le resource type exact, le chemin réellement exposé, les délégations, les clientlibs natives requises (sans dupliquer les comportements JS) et le mapping d'assets. Les versions illustratives ne constituent pas un pin définitif. Ne jamais écrire dans /libs.
+
+| Famille | Catalogue cible |
+| --- | --- |
+| Foundations | Page, Container |
+| Content & Media | Title, Text, Image, Button, Teaser, Separator, Download, Embed, PDF Viewer |
+| Interactive | Accordion, Tabs, Carousel |
+| Reusable & Dynamic Content | Experience Fragment, Content Fragment, Content Fragment List, List |
+| Navigation | Navigation, Language Navigation, Breadcrumb, Table of Contents |
+| WCM Forms | Form Container, Form Text, Form Options, Form Hidden, Form Button |
+| Différés | Quick Search, Content AI Search, Progress Bar |
+| Exclus | Social Media Sharing (déprécié) |
+
+Cible de couverture, pas une liste de composants certifiés disponibles dans tous les environnements. Vérifier disponibilité et prérequis réels, notamment modèles Content Fragment, sécurité des embeds et actions Forms. Les WCM Forms ne supposent pas AEM Forms; ne pas activer d'action de soumission non configurée. Les composants de navigation sont principalement utilisés par les templates et XF; les policies déterminent les Allowed Components selon le contexte. Les Template Authors peuvent adapter ces policies. Ne pas restreindre globalement le catalogue par des groupes de proxies inexistants.
+
+Proposer un manifeste de développement (id logique stable, catégorie, resourceType natif versionné, allowedComponentPath, policy paths, clientlib categories, skin/selectors, état de validation et lifecycle). Aucun resourceSuperType custom, aucune dépendance runtime à ce manifeste. Vérifier la cohérence des références dans le JCR; chaque entrée devient Active uniquement après validation authoring, policy, style system si applicable, markup, skin neutre, responsive, light/dark, accessibilité et Author/Publish. Prévoir une Component Showcase facultative, non publique par défaut. Distinguer Experimental, Active, Deprecated, Retired; ne retirer qu'après audit d'usage.
+
+**Impact lifecycle :** le resourceType versionné est porté par le contenu et les définitions qui l'utilisent. Une mise à jour majeure ne peut pas être centralisée via le supertype d'un proxy. Maintenir la compatibilité des versions existantes; une migration explicite peut devoir modifier les resource types, allowed components, mappings de policy, asset mappings, clientlibs, markup/skin et propriétés JCR, après inventaire et dry-run. Ne jamais effectuer un search/replace aveugle. Un nouveau ZIP n'upgrade pas les sites existants. Le manifeste est un contrat de compatibilité, pas une couche d'indirection.
+
+Preuves consultées : [page racine Adobe](https://github.com/adobe/aem-site-template-standard/blob/main/site/src/main/content/jcr_root/content/aem-site-template-standard/.content.xml), [policies Adobe](https://github.com/adobe/aem-site-template-standard/blob/main/site/src/main/content/jcr_root/conf/aem-site-template-standard/settings/wcm/policies/.content.xml), [filtre FileVault Adobe](https://github.com/adobe/aem-site-template-standard/blob/main/site/src/main/content/META-INF/vault/filter.xml), [Using Core Components (proxy pattern)](https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/get-started/using), [séparation code/contenu AEMaaCS](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/aem-project-content-package-structure). Le Standard Site Template demeure une référence uniquement; aucun code importé. La compatibilité de notre implémentation reste à démontrer dans #3–#6.
 
 ### Lifecycle Management — exigence d'architecture, implémentation à planifier
 
@@ -239,7 +270,7 @@ Séparer les statuts offline et runtime. Une CI verte ne prouve pas G4. Consigne
 ## 11. Décisions à revoir
 
 - Catalogue, Template Types, Editable Templates, policies, header/footer et profils de structure : #3/#8; stratégie d'upgrade et contrat multi-tenant à découper en chantiers dédiés.
-- Versions de resource types et mécanisme de proxies site-local : #3/#6.
+- Versions de resource types natifs, disponibilité, policies et mapping sans proxy : #3/#6.
 - Token contract et choix définitif du bundler : #4/#5.
 - Java/Maven/npm versions exactes et packaging sans drift : #5.
 - Handoff autonome, workflows et release policy : #7/#10.
