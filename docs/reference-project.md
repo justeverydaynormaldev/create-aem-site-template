@@ -169,23 +169,57 @@ Erreurs : fournir Error Page template et contenu 404 localisé par site (403/500
 
 Distinguer le Reference Project initial (fondations et conventions), la génération paramétrable (Issue #8) et les capacités d'upgrade/routing à valider en POC. Ne pas réduire les exigences à un seul template ou un site monolingue figé, mais ne pas promettre l'automatisation complète avant les POC. Définir le scope MVP précis avec le mainteneur; proposer des Issues dédiées au lifecycle et au delivery contract sans changer silencieusement les contraintes Zero Custom Backend et Standalone.
 
-## 5. Theme Foundation — Issue #4
+## 5. Theme Foundation — Issue #4 (D4 accepté)
 
-Une seule identité neutre, responsive, accessible, prête à skinner. Pas de branding ni de variants multiples au MVP.
+**Approche B : Neutral Design System.** Skin neutre, complet, responsive et accessible pour le catalogue supporté. La flexibilité du designer et la simplicité de l'authoring priment sur les variantes graphiques prédéfinies. Contrat sémantique et contextuel : même configuration de composant, représentations différentes selon le contexte. Une seule identité de départ; multi-thèmes hors MVP.
 
-| Niveau | Responsabilité |
-| --- | --- |
-| Primitives | Palette brute, familles de polices, échelles d'espacement, tailles, rayons et dimensions. |
-| Semantic | Surfaces, textes, action, focus, bordure, typographie et layout; les consommateurs ne connaissent pas les couleurs brutes. |
-| Component | Tokens spécifiques uniquement quand un composant exige une décision distincte; fallback sur les semantic tokens. |
-| Foundations | Reset ciblé, typographie, focus, layout responsive, styles de base. Pas de reset destructif pour l'authoring. |
-| Components | Un dossier par Core Component supporté; CSS sur le markup natif, sans reconstruction du DOM ni duplication du JS Core. |
+### Séparation des responsabilités
 
-Convention de tokens proposée : --color-surface, --color-text, --space-*, --font-*, --radius-*, --button-*; sémantique stable, nommage anglais. Les valeurs et le catalogue exacts relèvent de #4; pas de schéma de tokens artificiellement volumineux. CSS custom properties pour les valeurs runtime; Sass pour modules et composition au build, pas pour résoudre des tokens dynamiques en constantes.
+- Content Author : contenu, intention éditoriale, options fonctionnelles; sélectionner un style stable (ex. Featured, Supporting), sans reproduire les choix graphiques.
+- Template Author : composition, contexte de page, policies, styles autorisés et défauts; les templates clients réutilisent le contrat.
+- Designer : représentation selon marque, contexte de page, section, intention, état et espace disponible.
+- Frontend Developer : markup Core natif, Style System, CSS custom properties, Sass, sélecteurs et container queries si utiles. Aucun HTML custom, reconstruction DOM ou backend requis.
 
-Light par défaut; dark via @media (prefers-color-scheme: dark), color-scheme cohérent, overrides sémantiques centralisés. Pas de JS pour détecter le mode, pas de toggle custom. Tester les contrastes, focus, zoom, reduced motion et états interactifs dans les deux schemes. Utiliser les classes et comportements AEM/Core existants; conserver le layout responsive natif, vérifier les grilles AEM et breakpoints avant d'ajouter des règles.
+### Context-aware design contract
 
-Entrypoints theme.scss et theme.ts. TypeScript vanilla uniquement pour des comportements frontend indispensables; une sortie JS existe même si le besoin initial est minimal. Pas de React, Vue, Tailwind ou runtime de framework. Pas d'assets dist hors contrat ni de dépendance à des CDN tiers pour le design neutre; polices système par défaut.
+Représentation = identité de marque + contexte de page + contexte de section (si pertinent) + intention de composant + état/espace disponible + color scheme. Ne pas exposer le produit cartésien de ces dimensions à l'auteur. Exemple : Page Policy définissant une classe de contexte `.page-context--promotional` ou `.page-context--editorial`, style de Teaser `.teaser--featured` identique dans les deux cas. Ne pas coupler les sélecteurs au chemin JCR ou au nom du template. Vérifier la présence réelle des classes de page et de wrapper en Author et Publish. Core Page supporte le Style System et la référence Adobe utilise cq:styleDefaultClasses sur ses Page Policies.
+
+```css
+:root {
+  --type-heading-featured: var(--type-heading);
+}
+.page-context--promotional {
+  --type-heading-featured: var(--type-display);
+}
+.teaser--featured .cmp-teaser__title {
+  font-size: var(--type-heading-featured);
+}
+```
+
+Exemple conceptuel non testé; le contexte éditorial peut conserver le fallback ou redéfinir le rôle. CSS contextuelle explicite pour layout/composition lorsque les tokens ne suffisent pas. Ne pas changer l'ordre de lecture/focus ni masquer du contenu essentiel pour obtenir un layout. Tester XF réutilisés, composants imbriqués, fallbacks et héritage des variables; éviter les résolutions prématurées. Préférer des sélecteurs peu spécifiques et ne pas multiplier les styles AEM par contexte.
+
+### Tokens, naming et cascade
+
+- Brand/primitives : valeurs brutes de palette, typographie, espacement, formes, remplaçables.
+- Semantic : rôles stables (surface, texte, action, focus, emphasis, hiérarchie).
+- Context : redéfinir les rôles selon la page/section sans créer un style par contexte.
+- Component : tokens spécifiques uniquement si utiles; fallback sur rôles sémantiques.
+- Foundations : reset ciblé, typographie, layout, accessibilité.
+- Components : skinning natif, intentions, états, responsive.
+
+Nommer les styles publics selon leur intention (Featured, Supporting, Primary Action), plutôt que leur représentation (Image Left, Blue Background, Large Font, Rounded). Les primitives peuvent décrire des valeurs brutes; un token technique de propriété (radius, gap, title-size) est acceptable si sa responsabilité est stable. Ne pas utiliser une valeur brute comme contrat éditorial. Contextes nommés selon le rôle de la page. Labels author-friendly localisables; préserver IDs AEM, classes publiques et sens des styles. Ne pas confondre intention de design et sémantique HTML. Variantes combinables seulement si orthogonales et utiles. Exposer les options graphiques uniquement si un besoin éditorial réel le justifie.
+
+Organiser brand/tokens/foundations/layout/components/overrides, frontières et nomenclature exactes à définir en #4. CSS custom properties au runtime, Sass pour composition. Cascade layers proposées (reset, tokens, foundations, layout, components, utilities, overrides); vérifier la priorité des styles natifs non layerés. Liberté de modifier chaque couche au-delà des tokens. Pas de framework CSS/JS, de dépendance centrale ni de CDN tiers pour le design neutre. Light par défaut, dark via prefers-color-scheme et color-scheme; contrastes, focus, zoom, reduced motion dans les deux schemes. Entrypoints theme.scss et theme.ts; JS vanilla uniquement pour besoins non couverts par Core.
+
+### Critères d'acceptation
+
+- Même configuration Teaser Featured dans les contextes promotionnel et éditorial : rendu distinct sans modification de propriétés, cq:styleIds ou références.
+- Template client réutilisant un contexte existant ou aucun contexte spécialisé : fallback cohérent.
+- Changements de palette, typographie, layout et skinning sans modification du contenu ou des policies si le contrat est préservé. Changements incompatibles versionnés et migrés explicitement.
+- Component Showcase couvrant plusieurs contextes, états, espaces et schemes; validation Author/Publish, a11y, Core JS et XF.
+- Documenter API publique tokens/classes/IDs/contextes, détails internes, combinaisons supportées, fallbacks et limites du markup. Aucun catalogue certifié avant validation.
+
+Références : [AEM Style System](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/page-editor/style-system), [Core Page Component](https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/page), [Style System Best Practices](https://experienceleague.adobe.com/en/docs/experience-manager-learn/sites/developing/style-organization-style-system-understand-article), [policies de la référence Adobe](https://github.com/adobe/aem-site-template-standard/blob/main/site/src/main/content/jcr_root/conf/aem-site-template-standard/settings/wcm/policies/.content.xml). Exemples et naming illustratifs, à valider en #3/#4/#6.
 
 ## 6. Frontend Tooling — D3 accepté, validation build requise
 
@@ -271,7 +305,7 @@ Séparer les statuts offline et runtime. Une CI verte ne prouve pas G4. Consigne
 
 - Catalogue, Template Types, Editable Templates, policies, header/footer et profils de structure : #3/#8; stratégie d'upgrade et contrat multi-tenant à découper en chantiers dédiés.
 - Versions de resource types natifs, disponibilité, policies et mapping sans proxy : #3/#6.
-- Token contract D4 à revoir; validation du choix Vite (D3 accepté) et du contrat de build : #4/#5.
+- D4 accepté : Neutral Design System et contrat sémantique/contextuel; nomenclature exacte, intégration des contextes et validation du build Vite : #3/#4/#5/#6.
 - Java/Maven/npm versions exactes et packaging sans drift : #5.
 - Handoff autonome, workflows et release policy : #7/#10.
 - Paramètres et distribution du générateur : #8/#10.
