@@ -25,7 +25,7 @@
   },
   {
     "title": "Implémenter la Theme Foundation",
-    "body": "## Objectif / critères d’acceptation\n\nImplémenter le Design System neutre, sémantique, contextuel, responsive/mobile-first et light/dark. Construire les fixtures traçables et une Offline Component Showcase; browser tests et accessibilité sans runtime AEM.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "body": "## Objectif / critères d’acceptation\n\nImplémenter le Design System neutre, sémantique, contextuel, responsive/mobile-first et light/dark. Construire les fixtures traçables et une Offline Component Showcase; browser tests et accessibilité sans runtime AEM. Maintenir le Live Development natif Adobe (D3) dès la bêta : npm run live, proxy officiel, watch et configuration, testés hors AEM dans la mesure possible; intégration réelle différée à #6.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
     "labels": [
       "enhancement"
     ],
@@ -41,7 +41,7 @@
   },
   {
     "title": "Valider le runtime AEM",
-    "body": "## Objectif / critères d’acceptation\n\nValider pendant la bêta, après accès AEM : import et création de deux sites, Author/Publish, remapping, thème et pipeline natifs, accessibilité. Consigner preuves et écarts; ne bloque pas #8 ni la première bêta, mais bloque la release stable pour le scope revendiqué.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
+    "body": "## Objectif / critères d’acceptation\n\nValider pendant la bêta, après accès AEM : import et création de deux sites, Author/Publish, remapping, thème et pipeline natifs, accessibilité. Tester le Live Development natif : connexion au runtime autorisé, substitution CSS/JS/assets locaux, watch/reload et round-trip Download Theme Sources. Consigner preuves et écarts; ne bloque pas #8 ni la première bêta, mais bloque la release stable pour le scope revendiqué.\n\nConsigner les preuves et limites; aucun déploiement implicite.",
     "labels": [
       "research"
     ],
