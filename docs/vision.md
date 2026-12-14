@@ -16,6 +16,7 @@ Fournir un archetype native-first, GitHub-powered et AI-ready pour construire de
 - Opinionated & Parametric : génération déterministe à partir d'un Reference Project original et d'une configuration d'identité/structure; pas de générateur modulaire au MVP.
 - GitHub Native First : Issues, Projects, Milestones, Actions, Releases, Dependabot, Rulesets et Copilot. Configuration as Code si supportée; API/CLI pour le reste.
 - Quality by Default : build du projet généré, validation du package Adobe, tests structurels, accessibilité et runtime séparé.
+- Offline-first, Contract-driven : tests locaux et reproductibles fondés sur les contrats Adobe et des fixtures traçables; aucun runtime AEM requis avant la première bêta. Validation runtime obligatoire avant la release stable, voir [D6](adr/0002-offline-first-validation.md).
 - Always Current : surveiller contrats Adobe et dépendances déclarées, pas une baseline à synchroniser.
 - AI-ready : Copilot facultatif; génération déterministe sans IA.
 
