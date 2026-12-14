@@ -187,7 +187,7 @@ Light par défaut; dark via @media (prefers-color-scheme: dark), color-scheme co
 
 Entrypoints theme.scss et theme.ts. TypeScript vanilla uniquement pour des comportements frontend indispensables; une sortie JS existe même si le besoin initial est minimal. Pas de React, Vue, Tailwind ou runtime de framework. Pas d'assets dist hors contrat ni de dépendance à des CDN tiers pour le design neutre; polices système par défaut.
 
-## 6. Tooling proposé — à valider par le build réel
+## 6. Frontend Tooling — D3 accepté, validation build requise
 
 | Outil | Décision proposée |
 | --- | --- |
@@ -197,11 +197,11 @@ Entrypoints theme.scss et theme.ts. TypeScript vanilla uniquement pour des compo
 | Adobe Site Template Builder | Dépendance dev racine, version publiée et épinglée après vérification; ne pas réimplémenter le ZIP natif. |
 | FileVault Maven Plugin | Build content-package, versions compatibles avec le builder et validations natives; aucun profil de déploiement par défaut. |
 | Adobe Site Theme Builder | Dépendance dev dans theme/ pour proxy et live preview. |
-| CSS / JS build | Proposition : Dart Sass (modules SCSS) + esbuild (bundle TypeScript/JS); script Node minimal pour nettoyage, build et copie d'assets avec chemins stables; comparer à Parcel si la gestion des assets ou watch le justifie. |
-| Lint / format | ESLint pour JS/TS, Stylelint pour CSS/SCSS, Prettier et EditorConfig; configuration minimale, pas de doublons de règles. |
-| Tests | Node test runner pour les scripts/contrats; tests AEM et accessibilité séparés. Playwright/axe à introduire lorsque le scénario runtime ou une fixture représentative le justifie. |
+| CSS / JS build | Vite + Dart Sass, TypeScript vanilla, modules ES en source; sortie JavaScript classique IIFE proposée, à confirmer selon le chargement natif Adobe. |
+| Lint / format | ESLint, Stylelint, Prettier, EditorConfig, tsc --noEmit; contrat de support navigateurs explicite (Browserslist proposé, à relier effectivement aux outils de build concernés). |
+| Tests | Vitest pour les tests unitaires frontend; Node test runner possible pour les scripts/contrats. Playwright et axe-core à introduire avec des scénarios représentatifs; tests AEM séparés. |
 
-Pourquoi Sass + esbuild : deux sorties explicitement maîtrisées sans bundler framework, pas de dépendance à un plugin de renommage Adobe Standard. Ce choix est une hypothèse d'implémentation, pas un benchmark. Valider le graph d'assets (URLs relatives depuis dist/css et dist/js, éventuels imports), sourcemaps sans données sensibles et mode watch avant de confirmer. Si la simplicité n'est pas au rendez-vous, retenir un bundler alternatif qui respecte le même contrat.
+D3 accepté par le mainteneur : Vite remplace la proposition initiale esbuild + Sass afin de réduire l'orchestration custom. Opinionated by Default, Replaceable by Design : le contrat npm et dist reste indépendant du bundler. Valider dans #4/#5 les sorties stables dist/css/theme.css, dist/js/theme.js, dist/resources/ (assets présents selon besoin), la résolution relative des assets, le format de script réellement chargé par AEM, la compatibilité navigateur, le mode watch et le proxy Adobe. Pas de Vite dev server en remplacement du live Adobe, pas de dépendance au HTML entrypoint, pas de plugin maison sans nécessité. Node 22 à aligner avec le pipeline cible, versions exactes de Vite/Node à vérifier ensemble. Aucun build démontré à ce stade. Si le contrat échoue, soumettre une alternative à revue.
 
 Les versions exactes des dépendances seront fixées dans #3/#4/#5, avec lockfiles réels et vérification de vulnérabilités. Le builder officiel observé peut installer des dépendances du thème lui-même : vérifier qu'il ne modifie pas les manifestes/lockfiles lors du packaging et échouer en CI en cas de drift. Pas de téléchargement de la référence Adobe.
 
@@ -227,7 +227,7 @@ npm run build
 npm run live
 ```
 
-Le build racine appelle le builder officiel, valide l'artefact et conserve un ZIP versionné unique de référence pour distribution; l'alias latest reste local. Le build theme ne dépend que de theme/. Le live utilise le proxy Adobe et un watcher de compilation; configuration .env locale basée sur .env.example (AEM_URL, AEM_SITE, AEM_PROXY_PORT selon documentation). Aucun credential dans Git, aucun environnement de production par défaut, aucune commande de publication implicite.
+Le build racine appelle le builder officiel, valide l'artefact et conserve un ZIP versionné unique de référence pour distribution; l'alias latest reste local. Le build theme ne dépend que de theme/. Le live utilise le proxy Adobe Site Theme Builder et Vite build --watch (ou mode équivalent validé); prévoir un build initial et une orchestration minimale avec arrêt propre des processus. Interface frontend cible : build, watch, live, lint, format, typecheck, test, validate et clean; format en écriture ne fait pas partie des gates CI. configuration .env locale basée sur .env.example (AEM_URL, AEM_SITE, AEM_PROXY_PORT selon documentation). Aucun credential dans Git, aucun environnement de production par défaut, aucune commande de publication implicite.
 
 Les sources du thème téléchargées via le Site Panel doivent conserver le README, scripts, lockfile et tooling Copilot embarqués. La CI ne suppose pas que les fichiers cachés survivent au round-trip AEM; le vérifier réellement. Le nom NPM effectif du thème après provisioning et téléchargement est à relever; ne pas présumer qu'il est conservé. La sélection de version du thème et les changements de prefixPath restent natifs. Aucune association partagée forcée.
 
@@ -271,7 +271,7 @@ Séparer les statuts offline et runtime. Une CI verte ne prouve pas G4. Consigne
 
 - Catalogue, Template Types, Editable Templates, policies, header/footer et profils de structure : #3/#8; stratégie d'upgrade et contrat multi-tenant à découper en chantiers dédiés.
 - Versions de resource types natifs, disponibilité, policies et mapping sans proxy : #3/#6.
-- Token contract et choix définitif du bundler : #4/#5.
+- Token contract D4 à revoir; validation du choix Vite (D3 accepté) et du contrat de build : #4/#5.
 - Java/Maven/npm versions exactes et packaging sans drift : #5.
 - Handoff autonome, workflows et release policy : #7/#10.
 - Paramètres et distribution du générateur : #8/#10.
