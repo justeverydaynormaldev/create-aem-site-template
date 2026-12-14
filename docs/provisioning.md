@@ -7,7 +7,7 @@ Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/ju
 - [x] Repository privé créé : justeverydaynormaldev/aem-site-template-archetype.
 - [x] Branche main et README initial vérifiés; accès Read/Write/Admin confirmé via connecteur.
 - [x] URL du Project #1 transmise par le mainteneur.
-- [ ] Vérifier visibilité privée et association Project/repository (UI, non vérifiables via connecteur).
+- [x] Visibilité privée et association Project/repository : étape 5 confirmée par le mainteneur (non vérifiable via connecteur).
 
 ## Phase 2 — Fondation versionnée
 
@@ -16,7 +16,8 @@ Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/ju
 - [x] Premier run [Foundation CI #1](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49031030990) terminé avec succès sur le commit de fondation. Les prochains changements restent soumis à CI.
 - [x] 11 Issues natives créées : [#1 — Foundation](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/1), [#2 — Projet généré idéal](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/2), [backlog complet](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues).
 - [x] Bootstrap CLI exécuté par le mainteneur; labels et milestones des 11 Issues et stratégie squash-only vérifiés via connecteur le 13 décembre 2026.
-- [ ] Ajouter les Issues existantes au Project #1 et activer les workflows natifs.
+- [x] Ajout des 11 Issues existantes au Project #1 : étape 5 confirmée par le mainteneur (non vérifiable via connecteur).
+- [ ] Activer les workflows natifs : Auto-add (is:issue is:open), Item added (Todo), Item reopened (Todo), Item closed (Done), Pull request merged (Done). Garder Auto-close et Auto-archive désactivés pour le MVP. Vérifier les effets éventuels de la synchronisation des statuts avant activation.
 
 ## Phase 3 — Gouvernance
 
