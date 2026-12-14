@@ -19,6 +19,12 @@ Offline-first, Contract-driven, Evidence-based, Runtime-validated. Offline signi
 | L5 — End-to-end Build | Génération déterministe, projet externe autonome, build thème et packaging officiel, lockfiles, archives imbriquées, absence de secrets et provenance. |
 | L6 — AEM Integration | Import, création de deux sites, remapping réel, Page Editor, publication, thème, pipeline et rollback si accessible; après accès bêta, #6. |
 
+## Deux modes de développement — D3 maintenue intégralement
+
+Offline-first ne signifie pas Offline-only. D6 change l'ordre et les preuves de validation, pas le périmètre fonctionnel du produit. Le Reference Project et chaque projet généré doivent fournir dès la première bêta les deux modes complémentaires : le lab local sur fixtures et le Live Development natif AEM avec Adobe Site Theme Builder, proxy et Vite watch, configuration locale documentée et commande npm run live. Les deux consomment le même build du thème, sans duplication de tokens, skinning ou comportements JS. Le mode live ne nécessite pas le lab; le lab ne nécessite pas de runtime.
+
+Avant la bêta : implémenter et tester hors AEM les scripts, dépendances, configuration, build/watch, orchestration et gestion des erreurs lorsque le runtime est absent, sans inventer de preuve de connexion réelle. À la bêta (#6) : vérifier le proxy contre un environnement AEM autorisé, la substitution du CSS/JS/assets par les artefacts locaux, le rechargement après modification, l'authentification si nécessaire et l'expérience de développement depuis les sources téléchargées. Le workflow natif Front-End Pipeline demeure dans le scope de validation runtime. Aucun remplacement du proxy Adobe par le lab ou par un serveur simulant AEM.
+
 ## Public reference sources
 
 | Source | Usage | Limites |
