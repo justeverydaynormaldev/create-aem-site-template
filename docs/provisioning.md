@@ -31,7 +31,7 @@ Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/ju
 
 ## Phase 4 — MVP
 
-- [ ] Revoir et approuver la [conception du Reference Project](reference-project.md) (Issue #2), avant implémentation et générateur.
+- [x] Orientations D1–D5 revues, D2–D5 acceptées; [conception du Reference Project](reference-project.md) documentée (Issue #2). Le merge de la PR #16 clôture la revue de conception, pas les validations runtime ni les POC.
 - [ ] Implémenter et valider Site Foundation, Theme Foundation et packaging.
 - [ ] Valider le runtime AEM en sandbox autorisé.
 - [ ] Implémenter le générateur, les quality gates et le tooling autonome.
