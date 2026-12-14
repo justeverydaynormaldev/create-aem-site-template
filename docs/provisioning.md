@@ -33,8 +33,9 @@ Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/ju
 
 - [x] Orientations D1–D5 revues, D2–D5 acceptées; [conception du Reference Project](reference-project.md) documentée (Issue #2). Le merge de la PR #16 clôture la revue de conception, pas les validations runtime ni les POC.
 - [ ] Implémenter et valider Site Foundation, Theme Foundation et packaging.
-- [ ] Valider le runtime AEM en sandbox autorisé.
-- [ ] Implémenter le générateur, les quality gates et le tooling autonome.
-- [ ] Préparer une release uniquement après accord explicite.
+- [ ] Implémenter le tooling autonome, le générateur et les quality gates offline (voir [D6](adr/0002-offline-first-validation.md)).
+- [ ] Revue beta readiness : preuves offline, licence, droits des fixtures, audit historique/secrets, limites runtime; passage en public et prerelease uniquement après accord explicite.
+- [ ] Valider le runtime AEM en sandbox autorisé pendant la bêta (#6), traiter les écarts et compléter les tests.
+- [ ] Préparer la release stable après validation runtime et accord explicite.
 
 Le connecteur GitHub ne fournit pas d'opérations Projects, settings, milestones, création de labels ou Rulesets. Ne pas confondre configuration versionnée et configuration appliquée. Aucune modification à la Factory.
