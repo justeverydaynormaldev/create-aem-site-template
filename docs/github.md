@@ -40,7 +40,11 @@ Après le premier CI vert, Settings → Rules → Rulesets, importer github/main
 
 L'interface GitHub confirme que les Rulesets ne seront pas enforced avec la configuration actuelle. Ne pas créer un Ruleset inopérant ni changer de plan/visibilité pour ce MVP. Conserver github/main-ruleset.json comme configuration cible. Aucun contrôle serveur n'est revendiqué. Chaque changement significatif passe par une branche et une PR liée à une Issue; vérifier le CI foundation et la résolution des conversations avant squash merge autorisé par le mainteneur. Aucun push direct sur main ni force push. Réévaluer l'enforcement lors d'un changement de plan ou de visibilité décidé explicitement.
 
-Activer Dependency graph, Dependabot alerts/security updates, secret scanning/push protection et code scanning si disponibles et pertinents. CodeQL viendra avec le langage/source correspondant. Aucun secret dans Git.
+### Sécurité vérifiée en phase 0
+
+Capture du mainteneur : Dependency graph, Dependabot alerts, security updates et grouped security updates activés. Version updates via .github/dependabot.yml (GitHub Actions), runner GitHub standard. Malware alerts désactivées à la capture; activation recommandée, non bloquante. Automatic dependency submission désactivée, à réévaluer avec Maven/NPM; aucune règle auto-triage. Secret Scanning, Push Protection et Code Scanning non affichés dans la configuration fournie : ne pas revendiquer de couverture. Réévaluer CodeQL avec le langage et le plan appropriés. Aucun secret dans Git.
+
+La PR #14 a été mergée avec succès; sa branche de travail n'existe plus et le CI post-merge #10 est vert. La suppression automatique est configurée par le bootstrap; le connecteur ne permet pas de lire directement ce setting.
 
 ## Automatisation et releases
 
