@@ -1,6 +1,6 @@
 # Reference Project — Architecture cible du MVP
 
-> Statut : proposition soumise à revue (Issue #2). Ce document est un contrat de conception, pas une preuve de build, d'import AEM ou de compatibilité runtime. La première implémentation sera réalisée manuellement dans les Issues #3 à #7, avant le générateur (#8).
+> Statut : orientations D1–D5 revues; D2–D5 acceptées par le mainteneur. Merge de la PR #16 et validations d'implémentation requis (Issue #2). Ce document est un contrat de conception, pas une preuve de build, d'import AEM ou de compatibilité runtime. La première implémentation sera réalisée manuellement dans les Issues #3 à #7, avant le générateur (#8).
 
 ## 1. Produit et périmètre
 
@@ -279,20 +279,82 @@ Le build racine appelle le builder officiel, valide l'artefact et conserve un ZI
 
 Les sources du thème téléchargées via le Site Panel doivent conserver le README, scripts, lockfile et tooling Copilot embarqués. La CI ne suppose pas que les fichiers cachés survivent au round-trip AEM; le vérifier réellement. Le nom NPM effectif du thème après provisioning et téléchargement est à relever; ne pas présumer qu'il est conservé. La sélection de version du thème et les changements de prefixPath restent natifs. Aucune association partagée forcée.
 
-## 8. Identity et lifecycle
+## 8. Identity, lifecycle et Generation Contract — D5 accepté
 
-| Identité | Rôle |
+### Trois niveaux indépendants
+
+| Niveau | Responsabilité |
 | --- | --- |
-| templateId | Identifiant stable et unique du Site Template, du package racine et des chemins sources de provisioning. |
-| title / description | Métadonnées affichées dans AEM, sans effet sur les resource types. |
-| templateVersion | SemVer de l'artefact de provisioning. |
-| themePackageName | Identité du package frontend; valeur effective après création à vérifier. |
-| themeVersion | Version des sources frontend; distincte du hash/version déployé par Cloud Manager. |
-| locales / defaultLocale / contentProfile | Langues, langue par défaut et profil de structure (unilingue, multilingue, MSM) à valider lors du scaffolding. |
+| Archetype | Génération déterministe d'un projet à partir d'une référence versionnée et de paramètres déclaratifs. |
+| Site Template Project | Projet autonome : templates, policies, catalogue natif, thème, build et tooling librement modifiables. |
+| AEM Site | Provisioning natif via Quick Site Creation, identité du site, contenu, domaine et exploitation. |
 
-Le futur générateur doit remplacer uniquement ces paramètres et les références qui en dépendent, avec règles de validation, pas de search/replace global aveugle. Ne pas transformer les assets binaires. Refuser un répertoire non vide, chemins dangereux et collisions d'identité. Le mécanisme CLI et le nom npm final restent hors #2.
+Ne pas confondre l'identifiant source du Site Template avec le nom de chaque site créé à partir du ZIP. Le wizard natif reste responsable de l'identité du site provisionné. Les informations de binding domaine/contenu relèvent du contrat de delivery platform, pas du CLI de génération.
 
-Trois cycles indépendants : archetype → projet Site Template → site provisionné / thème autonome. Une nouvelle version de ZIP ne migre pas un site existant. Une version de thème compatible ne doit pas modifier les pages, templates et policies. Les changements incompatibles de contrat nécessitent une migration explicite. Pas de promesse de mutualisation des thèmes ni de rollback tant que #6/#11 ne l'ont pas démontrée.
+### Approche B — Opinionated & Parametric
+
+D5 : approche B confirmée par le mainteneur. Paramétrer l'identité du projet, les profils de structure et les options éditoriales initiales. Standardiser les décisions D1–D4, tout en laissant le projet généré librement modifiable. Pas de sélection du bundler, catalogue de composants ou matrice de fonctionnalités au scaffolding MVP. Ne pas introduire de runtime de configuration dans AEM.
+
+Exemple de configuration déclarative YAML (proposition de contrat, non implémentée) :
+
+```yaml
+template:
+  id: corporate-site-template
+  title: Corporate Site Template
+  description: A flexible corporate website foundation
+  version: 0.1.0
+
+theme:
+  name: corporate-site-theme
+  version: 0.1.0
+
+content:
+  profile: multilingual
+  defaultLocale: fr
+  locales: [fr, en]
+  homepage:
+    fr: accueil
+    en: home
+  showcase: true
+
+project:
+  documentationLanguage: fr
+```
+
+| Paramètre | Rôle |
+| --- | --- |
+| template.id | Identifiant stable du Site Template et de ses chemins source; nom npm dérivé/validé selon les contraintes réelles. |
+| template.title / description | Métadonnées affichées dans AEM, sans impact sur les resource types. |
+| template.version | SemVer de l'artefact de provisioning. |
+| theme.name / version | Identité et version du package frontend; comportement après provisioning et Download Theme Sources à vérifier. |
+| content.profile | unilingual, multilingual ou msm (support MSM conditionnel au POC natif). |
+| content.locales / defaultLocale | Langues uniques et langue par défaut appartenant à la liste. |
+| content.homepage | Slugs initiaux par langue, validés et sans collision. |
+| content.markets | Marchés, langues et langue par défaut par marché; seulement pour le profil MSM. |
+| content.showcase | Inclure la Component Showcase facultative, non publique par défaut. |
+| project.documentationLanguage | Langue de documentation parmi les traductions effectivement maintenues; pas de traduction automatique. Français par défaut. |
+
+Dériver les valeurs quand elles sont déterminables sans ambiguïté; fournir des defaults documentés. JSON Schema versionné, validation de structure et validation sémantique (identifiants compatibles JCR/npm, SemVer, slugs, langues, marchés, collisions et chemins réservés). Échouer clairement pour un profil non supporté; ne pas simuler MSM avec des relations non validées. Les profils unilingual et multilingual sont la cible initiale; le profil MSM et le niveau d'automatisation sont soumis à la preuve runtime. Paramètres exacts, règles de nommage et defaults détaillés à stabiliser en #8, après le Reference Project.
+
+### Interface CLI proposée
+
+```bash
+aem-site-template-archetype init
+aem-site-template-archetype validate --config archetype.yml
+aem-site-template-archetype generate --config archetype.yml --output ./corporate-site-template
+```
+
+Le mode interactif et le mode déclaratif utilisent le même schéma et le même moteur; la validation ne génère ni ne modifie de projet. Le mode déclaratif fonctionne sans interaction. Le langage, la distribution et les versions précises du CLI restent à décider en #8/#10. Aucune publication implicite.
+
+### Deterministic Generation
+
+Reference Project versionné + configuration normalisée + version du générateur = mêmes fichiers sources, indépendamment du dossier de destination. Copier les sources originales, transformer uniquement les champs et références identifiés de manière structurée (XML/JSON/chemins, templates textuels maîtrisés), produire et valider les profils de contenu; ne pas effectuer de remplacement global aveugle. Préserver les binaires, lockfiles cohérents et autonomie de theme/. Ne pas copier node_modules, dist, caches, secrets ni Git metadata. Éviter les timestamps, IDs aléatoires et chemins absolus dans les sources. Cette garantie porte sur les fichiers générés, non sur les ZIP Adobe dont la reproductibilité binaire doit être testée séparément. Tester en dossier externe, comparer les arbres et empreintes, vérifier l'échec sur destination non vide, chemins dangereux et liens symboliques sortants. Aucune IA, téléchargement de la référence Adobe, résolution arbitraire de dernières versions, création distante GitHub, déploiement ou écrasement implicites.
+
+### Provenance et adoption future
+
+Proposer .archetype/metadata.json avec nom/version de l'archetype, version du schéma de configuration, versions initiales Site Foundation et Theme Foundation. Ajouter une référence immuable/empreinte du Reference Project si nécessaire pour comparer les baselines. Aucune donnée secrète ni dépendance runtime; la provenance décrit l'origine, pas l'état courant des définitions personnalisées. Aucun mécanisme d'auto-update central. Les améliorations futures peuvent être adoptées explicitement via le Lifecycle Management, avec audit des usages et modifications locales.
+
+Trois cycles indépendants : archetype → projet Site Template → site provisionné / thème autonome. Une nouvelle version de ZIP ne migre pas un site existant. Une version de thème compatible ne doit pas modifier les pages, templates et policies. Les changements incompatibles nécessitent une migration explicite. Pas de promesse de mutualisation des thèmes ni de rollback tant que #6/#11 ne l'ont pas démontrée.
 
 ## 9. GitHub Native First — Issue #7
 
@@ -315,14 +377,14 @@ Le projet embarque des instructions Copilot, un agent Site Template et des skill
 
 Séparer les statuts offline et runtime. Une CI verte ne prouve pas G4. Consigner AEM/SDK/Core versions, résultats, limites et captures; pas de mise en production. L'absence d'un sandbox est un blocker de validation runtime, pas une raison d'inventer les résultats. Pas de release MVP présentée comme opérationnelle avant les gates nécessaires.
 
-## 11. Décisions à revoir
+## 11. Décisions d'implémentation et validations restantes
 
 - Catalogue, Template Types, Editable Templates, policies, header/footer et profils de structure : #3/#8; stratégie d'upgrade et contrat multi-tenant à découper en chantiers dédiés.
 - Versions de resource types natifs, disponibilité, policies et mapping sans proxy : #3/#6.
 - D4 accepté : Neutral Design System et contrat sémantique/contextuel; nomenclature exacte, intégration des contextes et validation du build Vite : #3/#4/#5/#6.
 - Java/Maven/npm versions exactes et packaging sans drift : #5.
 - Handoff autonome, workflows et release policy : #7/#10.
-- Paramètres et distribution du générateur : #8/#10.
+- D5 accepté : approche Opinionated & Parametric; schéma, moteur CLI, distributions, defaults détaillés et profils effectivement supportés à valider en #8/#10.
 - Shared Themes et variants multiples : #11, recherche indépendante.
 
 ## Références officielles consultées
