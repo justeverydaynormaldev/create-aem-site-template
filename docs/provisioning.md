@@ -23,11 +23,11 @@ Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/ju
 ## Phase 3 — Gouvernance
 
 - [x] Stratégie squash-only et Issues activées vérifiées.
-- [ ] Confirmer la suppression automatique des branches après merge (bootstrap terminé, setting non exposé par le connecteur).
+- [x] Suppression de la branche de travail de la [PR #14](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/14) constatée après merge; le setting lui-même n'est pas exposé par le connecteur. [CI post-merge](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49192429304) réussi.
 - [x] Limitation Rulesets documentée : capture du mainteneur confirmant que les règles ne seront pas enforced sur ce repository privé avec le plan actuel. Activation différée; github/main-ruleset.json conservé. Gouvernance PR + CI appliquée volontairement, sans enforcement serveur. Ce contrôle reste non satisfait techniquement.
-- [ ] Vérifier les fonctions de sécurité accessibles et documenter les limitations.
-- [ ] Confirmer la licence avant toute distribution publique.
-- [ ] Valider la sortie v0.0.1 et clôturer l'Issue de fondation.
+- [x] Sécurité vérifiée par capture : Dependency graph, Dependabot alerts, security updates et grouped security updates activés. Version updates configurées pour GitHub Actions; runner standard. Malware alerts désactivées (activation recommandée mais non bloquante); automatic dependency submission désactivée, auto-triage sans règle. Secret Scanning, Push Protection et Code Scanning non affichés : aucune couverture revendiquée.
+- [ ] Licence à décider avant toute distribution publique (reportée au jalon de release, non bloquante pour le développement privé).
+- [ ] Valider le CI et merger la PR finale de fondation, puis clôturer l'Issue #1 via la PR. Aucune release ni tag à créer implicitement.
 
 ## Phase 4 — MVP
 
