@@ -255,6 +255,8 @@ Les versions exactes des dépendances seront fixées dans #3/#4/#5, avec lockfil
 
 ## 7. Developer Experience
 
+D3 reste intégralement applicable : le projet généré offre dès la première bêta le Live Development natif Adobe (npm run live) et le développement offline sur fixtures avec un build commun. D6 diffère uniquement la validation d'intégration contre un runtime AEM. Implémenter et valider hors AEM les scripts/configurations et le watch; tester la substitution des ressources locales, le rechargement et le round-trip Download Theme Sources dans #6. Le lab ne remplace pas le proxy Adobe.
+
 Commandes cibles (non implémentées) :
 
 ```bash
