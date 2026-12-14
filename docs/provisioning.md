@@ -27,11 +27,11 @@ Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/ju
 - [x] Limitation Rulesets documentée : capture du mainteneur confirmant que les règles ne seront pas enforced sur ce repository privé avec le plan actuel. Activation différée; github/main-ruleset.json conservé. Gouvernance PR + CI appliquée volontairement, sans enforcement serveur. Ce contrôle reste non satisfait techniquement.
 - [x] Sécurité vérifiée par capture : Dependency graph, Dependabot alerts, security updates et grouped security updates activés. Version updates configurées pour GitHub Actions; runner standard. Malware alerts désactivées (activation recommandée mais non bloquante); automatic dependency submission désactivée, auto-triage sans règle. Secret Scanning, Push Protection et Code Scanning non affichés : aucune couverture revendiquée.
 - [ ] Licence à décider avant toute distribution publique (reportée au jalon de release, non bloquante pour le développement privé).
-- [ ] Valider le CI et merger la PR finale de fondation, puis clôturer l'Issue #1 via la PR. Aucune release ni tag à créer implicitement.
+- [x] Fondation terminée : [PR #15](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/15) mergée, [CI PR](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49193303180) et [CI post-merge](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49193539734) verts, branche supprimée, Issue #1 clôturée. Aucun tag ni release.
 
 ## Phase 4 — MVP
 
-- [ ] Concevoir manuellement le projet généré idéal (Issue dédiée), avant le générateur.
+- [ ] Revoir et approuver la [conception du Reference Project](reference-project.md) (Issue #2), avant implémentation et générateur.
 - [ ] Implémenter et valider Site Foundation, Theme Foundation et packaging.
 - [ ] Valider le runtime AEM en sandbox autorisé.
 - [ ] Implémenter le générateur, les quality gates et le tooling autonome.
