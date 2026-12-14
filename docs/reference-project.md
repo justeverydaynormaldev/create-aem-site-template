@@ -1,6 +1,6 @@
 # Reference Project — Architecture cible du MVP
 
-> Statut : orientations D1–D5 revues; D2–D5 acceptées par le mainteneur. Merge de la PR #16 et validations d'implémentation requis (Issue #2). Ce document est un contrat de conception, pas une preuve de build, d'import AEM ou de compatibilité runtime. La première implémentation sera réalisée manuellement dans les Issues #3 à #7, avant le générateur (#8).
+> Statut : orientations D1–D5 revues; D2–D5 acceptées par le mainteneur. PR #16 mergée, Issue #2 clôturée; D6 définit la stratégie de validation sans runtime avant la bêta. Ce document est un contrat de conception, pas une preuve de build, d'import AEM ou de compatibilité runtime. La première implémentation sera réalisée manuellement dans les Issues #3–#5 et #7, avant le générateur (#8); #6 est différée à la phase bêta.
 
 ## 1. Produit et périmètre
 
@@ -364,18 +364,20 @@ Settings, Rulesets, Projects et sécurité : documentation/CLI facultative et ex
 
 Le projet embarque des instructions Copilot, un agent Site Template et des skills ciblées (Site Foundation, Core skinning, tokens, packaging/QA). Le thème autonome embarque un agent Theme et les compétences frontend utiles. Pas de duplication des consignes; spécialiser selon le contexte, pas de droits de déploiement.
 
-## 10. Quality Gates et Definition of Done
+## 10. Quality Gates et Definition of Done — D6
+
+Voir [ADR-0002](adr/0002-offline-first-validation.md) : développement offline-first, sources publiques AEM Component Library et WKND, fixtures locales traçables, validation runtime après première bêta.
 
 | Gate | Preuve attendue |
 | --- | --- |
-| G1 — Site | XML lisible, scopes dédiés, références cohérentes, catalogue versionné, absence de backend custom. |
-| G2 — Theme | Build autonome avec lockfile intact, CSS/JS/ressources présents, URLs résolues, lint/tests, light/dark, aucun framework. |
+| G1 — Site | XML et FileVault validés, scopes dédiés, références cohérentes, catalogue versionné, simulation de remapping de deux sites, absence de backend custom. |
+| G2 — Theme | Build autonome avec lockfile intact, CSS/JS/ressources présents, URLs résolues, lint/tests, fixtures locales versionnées, browser tests responsive/contextes/light-dark et accessibilité, aucun framework. |
 | G3 — Package | Build Adobe officiel, métadonnées/identités cohérentes, archives imbriquées valides, pas de secrets ni chemins dangereux, sources autonomes, SHA-256 et provenance du commit. |
 | G4 — Runtime | Sandbox AEM autorisé : import, création de deux sites distincts, édition des composants, publication, CSS/JS/assets, rendu responsive et a11y, download theme sources, build autonome, déploiement frontend et rollback natif si accessible. |
 | G5 — Tooling | CI et artefacts du projet généré, config GitHub consommée nativement, docs d'utilisation; tester les instructions Copilot sans rendre l'IA obligatoire. |
-| G6 — Generator | Après validation du reference-project, génération déterministe, paramètres valides, projet autonome en dossier externe, aucun accès réseau au Standard Site Template. |
+| G6 — Generator | Après validation offline du reference-project, génération déterministe, paramètres valides, projet autonome en dossier externe, aucun accès réseau au Standard Site Template. |
 
-Séparer les statuts offline et runtime. Une CI verte ne prouve pas G4. Consigner AEM/SDK/Core versions, résultats, limites et captures; pas de mise en production. L'absence d'un sandbox est un blocker de validation runtime, pas une raison d'inventer les résultats. Pas de release MVP présentée comme opérationnelle avant les gates nécessaires.
+G1/G2/G3/G5/G6 bloquent la première bêta; G4 est différé jusqu'à l'accès AEM après publication explicitement autorisée de la bêta et bloque la release stable. Une CI verte ne prouve pas G4. Consigner versions, provenance, résultats, limites et hypothèses. Ne pas bloquer #3–#9 pour absence de runtime; ne pas prétendre au support runtime avant preuve. Les écarts bêta peuvent être structurants. Les checks live des sites publics ne bloquent pas le CI.
 
 ## 11. Décisions d'implémentation et validations restantes
 
