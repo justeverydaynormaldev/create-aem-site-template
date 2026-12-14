@@ -24,7 +24,7 @@ Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/ju
 
 - [x] Stratégie squash-only et Issues activées vérifiées.
 - [ ] Confirmer la suppression automatique des branches après merge (bootstrap terminé, setting non exposé par le connecteur).
-- [ ] Activer les Rulesets après CI vert, si le plan le permet.
+- [x] Limitation Rulesets documentée : capture du mainteneur confirmant que les règles ne seront pas enforced sur ce repository privé avec le plan actuel. Activation différée; github/main-ruleset.json conservé. Gouvernance PR + CI appliquée volontairement, sans enforcement serveur. Ce contrôle reste non satisfait techniquement.
 - [ ] Vérifier les fonctions de sécurité accessibles et documenter les limitations.
 - [ ] Confirmer la licence avant toute distribution publique.
 - [ ] Valider la sortie v0.0.1 et clôturer l'Issue de fondation.

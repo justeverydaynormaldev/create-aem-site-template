@@ -36,6 +36,10 @@ Ne pas recréer un Project. Vérifier la liste réelle et la visibilité avant d
 
 Après le premier CI vert, Settings → Rules → Rulesets, importer github/main-ruleset.json ou appliquer les règles équivalentes. Vérifier le nom réel du check foundation avant de rendre obligatoire. PR requise, force-push/suppression main interdits, résolution des conversations, zéro approbation obligatoire pour mainteneur solo. Les Rulesets privés dépendent du plan; ne pas rendre le repo public pour contourner une restriction.
 
+### Limitation actuelle : repository privé
+
+L'interface GitHub confirme que les Rulesets ne seront pas enforced avec la configuration actuelle. Ne pas créer un Ruleset inopérant ni changer de plan/visibilité pour ce MVP. Conserver github/main-ruleset.json comme configuration cible. Aucun contrôle serveur n'est revendiqué. Chaque changement significatif passe par une branche et une PR liée à une Issue; vérifier le CI foundation et la résolution des conversations avant squash merge autorisé par le mainteneur. Aucun push direct sur main ni force push. Réévaluer l'enforcement lors d'un changement de plan ou de visibilité décidé explicitement.
+
 Activer Dependency graph, Dependabot alerts/security updates, secret scanning/push protection et code scanning si disponibles et pertinents. CodeQL viendra avec le langage/source correspondant. Aucun secret dans Git.
 
 ## Automatisation et releases
