@@ -21,7 +21,7 @@ Chaque PR : scope précis, références SF/G1, artefacts réels, tests positifs/
 
 | Phase | Livrable | Contrats | G1 principalement concernés | État |
 | --- | --- | --- | --- | --- |
-| 01 | Native Contract Discovery | SF1–SF5, SF6.2 | G1.05, .06, .08, .15 | In progress |
+| 01 | Native Contract Discovery | SF1–SF5, SF6.2 | G1.05, .06, .08, .15 | Completed (exit approved; effective on merge #27) |
 | 02 | Reference Project Skeleton | SF1, SF3.4, SF5.1, SF6.1–2 | G1.01–.04, .10 | Planned |
 | 03 | First Vertical Slice | SF1–SF4, SF6.1–2 | G1.01–.10, .15 | Planned |
 | 04 | Template & Policy Expansion | SF1, SF2 | G1.06–.08, .10 | Planned |
@@ -139,4 +139,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise : revue de sortie Phase 01 — Native Contract Discovery.** [Batches A–C — preuves](evidence/site-foundation-native-discovery.md) : baseline 2.33.0, 27 descripteurs, F01 approuvé (19/8), contrats de la Vertical Slice, Standard Site Template figé sur commit et CAConfig native identifiée, F02 fallback XF et F03 chargement ACDL natif documentés. Revue de clôture proposée; après approbation et merge, Phase 02 — Reference Project Skeleton. Les contrôles de sérialisation sont à implémenter, les mappings et dépendances exacts de la tranche à confirmer avant Phase 03, et l'inspection complète par famille reste requise avant Phase 05. Phase 01 demeure In progress jusqu'à décision explicite; aucun G1 ou runtime validé.
+**Point de reprise après merge #27 : Phase 02 — Reference Project Skeleton.** Phase 01 exit approuvé le 15 décembre 2026. [Batches A–C](evidence/site-foundation-native-discovery.md) : baseline 2.33.0, 27 descripteurs, provenance immutable, F01 approuvé (19/8), F02/F03 documentés. Tests de sérialisation et schemas en Phase 02; mappings, RTE, métadonnées XF et dépendances obligatoires à confirmer avant Phase 03; inspection détaillée par famille avant Phase 05. Aucun G1 ni runtime certifié.
