@@ -1,0 +1,734 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "identity": {
+        "id": "page",
+        "title": "Page",
+        "category": "foundations",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/page/v3/page",
+        "allowedComponentPath": "/libs/core/wcm/components/page/v3/page",
+        "componentVersion": "3",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/page/v3/page/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "container",
+        "title": "Container",
+        "category": "foundations",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/container/v1/container",
+        "allowedComponentPath": "/libs/core/wcm/components/container/v1/container",
+        "componentVersion": "1",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/container/v1/container/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "title",
+        "title": "Title",
+        "category": "content-media",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/title/v3/title",
+        "allowedComponentPath": "/libs/core/wcm/components/title/v3/title",
+        "componentVersion": "3",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/title/v3/title/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "text",
+        "title": "Text",
+        "category": "content-media",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/text/v2/text",
+        "allowedComponentPath": "/libs/core/wcm/components/text/v2/text",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/text/v2/text/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "image",
+        "title": "Image",
+        "category": "content-media",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/image/v3/image",
+        "allowedComponentPath": "/libs/core/wcm/components/image/v3/image",
+        "componentVersion": "3",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/image/v3/image/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "button",
+        "title": "Button",
+        "category": "content-media",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/button/v2/button",
+        "allowedComponentPath": "/libs/core/wcm/components/button/v2/button",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/button/v2/button/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "teaser",
+        "title": "Teaser",
+        "category": "content-media",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/teaser/v2/teaser",
+        "allowedComponentPath": "/libs/core/wcm/components/teaser/v2/teaser",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "separator",
+        "title": "Separator",
+        "category": "content-media",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/separator/v1/separator",
+        "allowedComponentPath": "/libs/core/wcm/components/separator/v1/separator",
+        "componentVersion": "1",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/separator/v1/separator/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "download",
+        "title": "Download",
+        "category": "content-media",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/download/v2/download",
+        "allowedComponentPath": "/libs/core/wcm/components/download/v2/download",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/download/v2/download/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "embed",
+        "title": "Embed",
+        "category": "content-media",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/embed/v2/embed",
+        "allowedComponentPath": "/libs/core/wcm/components/embed/v2/embed",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "site-configured",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/embed/v2/embed/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "pdf-viewer",
+        "title": "PDF Viewer",
+        "category": "content-media",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/pdfviewer/v1/pdfviewer",
+        "allowedComponentPath": "/libs/core/wcm/components/pdfviewer/v1/pdfviewer",
+        "componentVersion": "1",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "external-service",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/pdfviewer/v1/pdfviewer/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "accordion",
+        "title": "Accordion",
+        "category": "interactive",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/accordion/v1/accordion",
+        "allowedComponentPath": "/libs/core/wcm/components/accordion/v1/accordion",
+        "componentVersion": "1",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/accordion/v1/accordion/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "tabs",
+        "title": "Tabs",
+        "category": "interactive",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/tabs/v1/tabs",
+        "allowedComponentPath": "/libs/core/wcm/components/tabs/v1/tabs",
+        "componentVersion": "1",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tabs/v1/tabs/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "carousel",
+        "title": "Carousel",
+        "category": "interactive",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/carousel/v1/carousel",
+        "allowedComponentPath": "/libs/core/wcm/components/carousel/v1/carousel",
+        "componentVersion": "1",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/carousel/v1/carousel/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "experience-fragment",
+        "title": "Experience Fragment",
+        "category": "reusable-dynamic",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/experiencefragment/v2/experiencefragment",
+        "allowedComponentPath": "/libs/core/wcm/components/experiencefragment/v2/experiencefragment",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/experiencefragment/v2/experiencefragment/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "content-fragment",
+        "title": "Content Fragment",
+        "category": "reusable-dynamic",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/contentfragment/v1/contentfragment",
+        "allowedComponentPath": "/libs/core/wcm/components/contentfragment/v1/contentfragment",
+        "componentVersion": "1",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "content-fragment-list",
+        "title": "Content Fragment List",
+        "category": "reusable-dynamic",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/contentfragmentlist/v2/contentfragmentlist",
+        "allowedComponentPath": "/libs/core/wcm/components/contentfragmentlist/v2/contentfragmentlist",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragmentlist/v2/contentfragmentlist/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "list",
+        "title": "List",
+        "category": "reusable-dynamic",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/list/v4/list",
+        "allowedComponentPath": "/libs/core/wcm/components/list/v4/list",
+        "componentVersion": "4",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/list/v4/list/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "navigation",
+        "title": "Navigation",
+        "category": "navigation",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/navigation/v2/navigation",
+        "allowedComponentPath": "/libs/core/wcm/components/navigation/v2/navigation",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/navigation/v2/navigation/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "language-navigation",
+        "title": "Language Navigation",
+        "category": "navigation",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/languagenavigation/v2/languagenavigation",
+        "allowedComponentPath": "/libs/core/wcm/components/languagenavigation/v2/languagenavigation",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/languagenavigation/v2/languagenavigation/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "breadcrumb",
+        "title": "Breadcrumb",
+        "category": "navigation",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/breadcrumb/v3/breadcrumb",
+        "allowedComponentPath": "/libs/core/wcm/components/breadcrumb/v3/breadcrumb",
+        "componentVersion": "3",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "out-of-the-box-candidate",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v3/breadcrumb/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "table-of-contents",
+        "title": "Table of Contents",
+        "category": "navigation",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/tableofcontents/v1/tableofcontents",
+        "allowedComponentPath": "/libs/core/wcm/components/tableofcontents/v1/tableofcontents",
+        "componentVersion": "1",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "site-configured",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tableofcontents/v1/tableofcontents/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "form-container",
+        "title": "Form Container",
+        "category": "wcm-forms",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/form/container/v2/container",
+        "allowedComponentPath": "/libs/core/wcm/components/form/container/v2/container",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "site-configured",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/container/v2/container/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "form-text",
+        "title": "Form Text",
+        "category": "wcm-forms",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/form/text/v2/text",
+        "allowedComponentPath": "/libs/core/wcm/components/form/text/v2/text",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "site-configured",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/text/v2/text/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "form-options",
+        "title": "Form Options",
+        "category": "wcm-forms",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/form/options/v2/options",
+        "allowedComponentPath": "/libs/core/wcm/components/form/options/v2/options",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "site-configured",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/options/v2/options/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "form-hidden",
+        "title": "Form Hidden",
+        "category": "wcm-forms",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/form/hidden/v2/hidden",
+        "allowedComponentPath": "/libs/core/wcm/components/form/hidden/v2/hidden",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "site-configured",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/hidden/v2/hidden/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "form-button",
+        "title": "Form Button",
+        "category": "wcm-forms",
+        "contractVersion": "0.1.0"
+      },
+      "native": {
+        "resourceType": "core/wcm/components/form/button/v2/button",
+        "allowedComponentPath": "/libs/core/wcm/components/form/button/v2/button",
+        "componentVersion": "2",
+        "coreComponentsBaseline": "2.33.0"
+      },
+      "readiness": "site-configured",
+      "lifecycle": "experimental",
+      "validation": {
+        "state": "specified",
+        "evidenceRefs": [
+          {
+            "id": "E01",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/button/v2/button/.content.xml",
+            "result": "passed",
+            "scope": "descriptor-presence"
+          }
+        ]
+      }
+    }
+  ]
+}
