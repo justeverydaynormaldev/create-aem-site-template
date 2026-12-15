@@ -1,6 +1,6 @@
 # Native Contract Discovery — Phase 01 / Evidence batches A–C
 
-Observation : 15 décembre 2026. Statut : In progress, batches A–C de découverte #3; revue de sortie Phase 01 proposée. Contrats : SF1–SF5, SF6.2; contribution G1.05, G1.06, G1.08, G1.15. [Plan](../site-foundation-implementation-plan.md) · [Contrat normatif](../site-foundation.md). Aucune implémentation de la Site Foundation, aucun test runtime ni validation G1 revendiqués.
+Observation : 15 décembre 2026. Statut : Phase 01 exit approuvé le 15 décembre 2026; clôture effective au merge de #27. Contrats : SF1–SF5, SF6.2; contribution G1.05, G1.06, G1.08, G1.15. [Plan](../site-foundation-implementation-plan.md) · [Contrat normatif](../site-foundation.md). Aucune implémentation de la Site Foundation, aucun test runtime ni validation G1 revendiqués.
 
 ## Méthode et niveau de preuve
 
@@ -250,4 +250,4 @@ Readiness reste **19 out-of-the-box candidates / 8 conditional** (F01); aucune n
 | Validation exhaustive de chaque famille / clientlibs transitives | À compléter avant chaque famille phase 05; ne pas supposer couverture intégrale |
 | Validation native de package, provisioning, authoring et delivery | #5/#6, not-executed |
 
-Recommandation de clôture Phase 01 après revue et merge de ce batch : le niveau de preuve initial requis par le plan est disponible. Les tests de sérialisation et l'implémentation des schemas/règles appartiennent à Phase 02; vérifier le sous-arbre de mappings, XF parent metadata, RTE, styles et fermeture de dépendances nécessaires avant d'implémenter la tranche en Phase 03. Une inconnue obligatoire bloque la tranche concernée, pas le skeleton ni les investigations indépendantes. Aucun statut Completed avant merge et accord du mainteneur; ne pas revendiquer G1. 
+Clôture Phase 01 approuvée par le mainteneur le 15 décembre 2026, effective au merge de #27 : le niveau de preuve initial requis par le plan est disponible. Les tests de sérialisation et l'implémentation des schemas/règles appartiennent à Phase 02; vérifier le sous-arbre de mappings, XF parent metadata, RTE, styles et fermeture de dépendances nécessaires avant d'implémenter la tranche en Phase 03. Une inconnue obligatoire bloque la tranche concernée, pas le skeleton ni les investigations indépendantes. Accord obtenu; aucun statut Completed effectif avant merge. Ne pas revendiquer G1. 
