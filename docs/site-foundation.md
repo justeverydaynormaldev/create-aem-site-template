@@ -1,6 +1,6 @@
 # Site Foundation — Design & Implementation Contract (Issue #3)
 
-Statut : Design Checkpoint #3, SF1–SF5, 23/23 décisions approuvées par le mainteneur lors des sessions des 14–15 décembre 2026 (America/Toronto). SF6 reste à concevoir. Ce document consolide les décisions, pas une preuve d'implémentation. Aucun test runtime ni packaging effectué dans ce checkpoint. [Issue #3](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/3).
+Statut : Design Checkpoint #4 — Final Site Foundation Design, SF1–SF6, 28/28 décisions approuvées par le mainteneur lors des sessions des 14–15 décembre 2026 (America/Toronto). Conception terminée; implémentation à entreprendre après merge du checkpoint. Ce document consolide les décisions, pas une preuve d'implémentation. Aucun test runtime ni packaging effectué dans ce checkpoint. [Issue #3](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/3).
 
 Contrats parents : [Reference Project, D1–D5](reference-project.md), [ADR-0001](adr/0001-architecture.md), [ADR-0002, D6](adr/0002-offline-first-validation.md). Ce document spécialise ces orientations; ne pas dupliquer leur vision. Les exemples de sérialisation et les valeurs cibles ci-dessous ne constituent pas des propriétés Adobe vérifiées. En cas d'écart entre une proposition et le contrat natif, documenter l'écart, soumettre la décision au mainteneur et ne pas inventer de configuration.
 
@@ -31,7 +31,11 @@ Contrats parents : [Reference Project, D1–D5](reference-project.md), [ADR-0001
 | SF5.4 | Platform-owned, Contract-driven Delivery | Approved |
 | SF5.5 | Localization by Design, MSM by Choice | Approved |
 | SF5.6 | Independent Lifecycle, Explicit Adoption | Approved |
-| SF6 | Offline Validation | Upcoming |
+| SF6.1 | Layered, Artifact-driven Validation | Approved |
+| SF6.1a | Continuous Quality Feedback | Approved |
+| SF6.2 | Evidence-driven Native Contract Validation | Approved |
+| SF6.3 | Contract-driven Provisioning Simulation | Approved |
+| SF6.4 | Evidence-driven Delivery & Progressive Quality Gates | Approved |
 
 ## Scope et contraintes
 
@@ -451,9 +455,111 @@ Tenant lifecycle : Provision -> Configure -> Customize -> Operate -> Assess -> E
 
 MVP : identités, versions, fingerprints, baselines historiques versionnées, contrats compatibilité, documentation et validations offline, six manifestes existants. Futur chantier : inventaire JCR, drift detection, three-way merge engine, migrations/rollback automatisés, health report/dashboard ou CLI compagnon (format non tranché). Health report cible : aligné/customized/conflits/inconnus, versions disponibles, compatibilité theme/Core, deprecated definitions et breaking changes, basé sur inventaire réel et preuves. Aucun dashboard/runtime ajouté. #3/#4/#5/#7/#9 contrats offline applicables; #6 contrats natifs scope revendiqué; upgrade/migration réelle à cadrer séparément.
 
+## SF6 — Offline Validation
+
+### SF6.1 — Layered, Artifact-driven Validation
+
+Spécialiser D6, sans le remplacer : L1 Static Validation, L2 Contract Testing, L3 Simulated Provisioning pour #3; L4 Browser (#4), L5 End-to-end Build (#5/#8/#9), L6 AEM Integration (#6). Validate the actual artifacts, not just the declared intentions : les six manifestes et leurs schemas expriment les contrats, les fichiers FileVault XML et assets constituent l'implémentation. Valider les deux et leur cohérence. Aucun émulateur AEM. Native Validators First : outils standards pour les formats et contrats techniques, règles spécifiques uniquement pour nos conventions.
+
+Tooling candidat Node.js (aligné D7 mais indépendant de l'initializer), Node.js Test Runner, Ajv, parser XML tel que fast-xml-parser ou équivalent, validateurs natifs Apache Jackrabbit FileVault, Node Crypto SHA-256 et File System API. JavaScript ou TypeScript, versions et dépendances exactes à choisir à l'implémentation; ne pas réimplémenter FileVault. Structure candidate autonome sous reference-project/ : manifests/schemas/, site/, theme/ (#4), scripts/validation/{static,contracts,provisioning,reporting}/ et tests/{site,fixtures,theme}/. Regrouper dans peu de validateurs réutilisables. Aucun import obligatoire du repo parent, aucun service IA, SDK ou runtime AEM requis. Les validateurs utiles sont distribués dans les sources des projets générés, pas dans le payload AEM runtime.
+
+Interface candidate : npm run validate:site (L1–L3), validate:site:static, validate:site:contracts, validate:site:provisioning, npm test, validate (validation globale à terme). Même commandes et règles localement et en CI; pas de logique de validation exclusivement dans GitHub Actions. Dépendances officielles installables avec lockfiles; exécution sur fixtures locales versionnées et déterministes, indépendante de WKND/AEM Component Library et de chemins absolus. Provenance/licences selon D6.
+
+Diagnostics actionnables avec ruleId stable (ex. SF-L2-POLICY-001), niveau, statut, sévérité, références de décisions, source (fichier/ressource), attendu/observé, message et lien preuve. Sortie console lisible et rapport JSON machine-readable, artefact généré (pas de septième manifeste), utilisable par CI et Copilot sans rendre l'IA obligatoire. Rapports distinguant passed, failed, not-executed, not-applicable et validations explicitement deferred, avec raison/stage. Sévérité et blocking/tracking distincts (SF6.1a) : erreur de contrat obligatoire bloquante; warning advisory non bloquant; info diagnostique. Un test obligatoire au stage courant échoué, absent ou non exécuté ne peut être reclassifié pour obtenir une CI verte. Deferred uniquement si attribution explicite à un stage ultérieur; G4 reste différé, jamais considéré vert. Les rapports doivent exposer les limites et l'état de validation SF3.4.
+
+Tester les validateurs par fixtures positives et négatives indépendantes : XML malformé, schema invalide, policy inexistante, Style ID inconnu, filtre global, référence cross-tenant, asset manquant, référence source résiduelle, référence externe légitime. Une règle doit démontrer qu'elle détecte l'écart qu'elle prétend couvrir. Tests incrémentaux avec les fonctionnalités; aucune preuve revendiquée par la seule déclaration d'une règle.
+
+### SF6.1a — Continuous Quality Feedback
+
+Non-blocking does not mean ignored. Les findings advisory explicitement admissibles alimentent le backlog du repository mainteneur, sans modifier les Quality Gates ni introduire d'automatisation GitHub dans les projets générés. Les rapports de validation demeurent autonomes et distribuables; le Quality Issue Reporter est repository-only. Suivi d'implémentation approuvé dans [#9](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/9#issuecomment-7735735779). Applicable à terme à L1–L6, pas seulement #3.
+
+Politique déclarative par règle : ruleId, severity, blocking=false, tracking=issue pour finding admissible (noms de champs à formaliser). Advisory test failure, dérive de compatibilité significative, nouvelle capacité/version upstream à investiguer, dépréciation ou amélioration de couverture optionnelle peuvent être suivis. Erreur obligatoire = bloque, pas de conversion en dette; recommandations mineures, info, deferred et not-applicable ne créent pas d'issue. La disponibilité d'une nouvelle baseline upstream n'implique ni upgrade ni changement automatique de contrat; incompatibilité avec baseline revendiquée obligatoire = bloquante.
+
+Job reporter distinct des validations, sur main de confiance avec permissions minimales issues: write et GITHUB_TOKEN; aucune création directe depuis PR non fiables. Pas de service externe ni IA. Consommer uniquement rapports de confiance, vérifier schéma et assainir données (pas de secrets, credentials, données personnelles ni contenu non fiable exécuté). Fingerprint déterministe ruleId + ressource + nature du finding, indépendant du commit/date; déduplication et contrôle de concurrence. Nouveau finding -> créer issue actionnable; finding connu -> réutiliser, actualiser preuves seulement si changement significatif; résolution candidate -> signaler, pas de fermeture automatique en v1; réapparition -> politique explicite de réouverture/suivi. Labels de triage (ex. automated, quality, compatibility, needs-triage), contrat impacté, contexte, lien CI/rapport, critères d'acceptation; priorisation humaine. Vérifier Project #1 Auto-add pour les issues bot, ne pas présumer son déclenchement.
+
+#9 : tester création, réutilisation, réapparition, absence de spam, permissions, concurrence, échec du reporter visible sans masquer le résultat original, exclusion du reporter/payload d'automatisation du projet généré et absence d'effet sur les gates. Aucun reporter implémenté dans #3; #3 produit les diagnostics et contrats de rapports qui le rendront possible. Aucun changement automatique de baseline, fermeture, merge ou déploiement.
+
+### SF6.2 — Evidence-driven Native Contract Validation
+
+Technical Validity, Internal Consistency, Native Compatibility. Représentation statique commune Normalized Repository Model : chemin dérivé du fichier et de la structure DocView, nodes, namespaces, propriétés typées/multivaluées, références, ordre significatif et provenance fichier. Préserver la sémantique FileVault (encodage des noms, types et valeurs, propriétés multivaluées), utiliser outils natifs pour ce qu'ils couvrent; ne pas supposer qu'un parser XML générique interprète tout DocView. Index des ressources et graphe des références sémantiques réutilisables L1/L2/L3; pas de JCR embarqué ni Sling Resolver.
+
+L1 : XML/JSON/YAML selon artefacts, schemas, DocView, types JCR avec définitions disponibles, filtres/include/exclude, métadonnées, doublons, racines et ressources réellement livrées, identités uniques/stables et noms réservés, fichiers requis, assets et fingerprints, absence de backend custom. Scopes autorisés uniquement /conf/<site-id>, /content/<site-id>, /content/dam/<site-id>, /content/experience-fragments/<site-id> selon profil; vérifier frontières de segments et ressources réelles, pas seulement filter.xml. Aucun filtre global, /apps, /libs ni /conf/global écrits. Tests natifs nécessitant package assemblé à compléter #5 (SF6.4).
+
+L2 : inspecter les 27 Core Components du catalogue SF3.1 contre la baseline candidate 2.33.0 (tag/release exact à vérifier); resource type, version individuelle, allowedComponentPath, propriétés JCR (noms/types/valeurs), dialogs/design dialogs, policies/mappings, catégories clientlibs/dépendances transitives, CAConfig et consommateurs, markup/sélecteurs/hooks pour #4. Valider strictement les propriétés dont dépend le contrat produit; absence d'une propriété dans un dialog ne prouve pas invalidité (consommation Sling Model, héritage, service). Vérifier code upstream et conventions natives avant de déclarer une propriété valide; ne pas inventer une propriété pour satisfaire une intention. Aucune mise à jour automatique de baseline.
+
+Reference Integrity : classifier chaque référence identifiée par sémantique, pas toute chaîne ressemblant à un chemin. Ressource/configuration locale obligatoire -> cible présente et compatible (page, XF variation, DAM, CF/model, template/policy/style); resource type natif -> preuve upstream; service platform-provided/site-configured/external-service -> contrat et prérequis documentés; URL externe -> format/politique sans test réseau obligatoire; référence cross-tenant -> refus dans baseline; dépendance inconnue -> analyse, bloque si obligatoire non vérifiée. Aucune obligation de copier les ressources Adobe dans le package. Zero Custom Backend != Zero Runtime Dependencies.
+
+Familles de règles : SF1 types/templates/structure/initial content/mappings; SF2 contextes/allowlists/policies/styles/defaults/fingerprints; SF3 catalogue/propriétés/dépendances; SF4 langues/XF/DAM/CF/404/profils/Showcase; SF5 scopes/identité/CAConfig/isolation/conventions delivery. Cross-manifest consistency des six fichiers : site-foundation.json, component-catalog.json, policy-catalog.json, style-registry.json, asset-catalog.json, content-model-catalog.json (IDs et références logiques, unicité, versions, dépendances, profil et parité avec XML/assets). Les classes publiques et le contrat thème sont vérifiés avec #4. Aucune duplication de registre de preuves.
+
+Evidence-driven : contrat officiel versionné et code upstream correspondant, Standard Site Template en référence uniquement, Component Library et WKND comme observations, hypothèses explicitement identifiées. D6 pour licences et provenance. Associer preuves aux entrées et résultats SF3.4 : source URL/tag/commit/fichier, méthode, version, état, scénario, artefact et limites; tag exact 2.33.0 à vérifier, ne pas déclarer inspection passée avant exécution. Offline Evidence (baseline et fixtures versionnées) séparée d'Online Discovery (check opt-in/manuel ou non bloquant, repo mainteneur, dérive/nouvelles versions/dépréciations -> SF6.1a si admissible). Aucun accès live aux sites publics bloquant; aucun renouvellement automatique des snapshots.
+
+Deux modes conceptuels : Reference Project (contrat structurel + inventaire exact du starter et defaults approuvés) et projet personnalisé (contrats applicables et cohérence, pas obligation de conserver starter/defaults). Autoriser ajout de templates/policies locales, suppression de contenu d'exemple sans dépendance résiduelle; ne pas confondre customization légitime et drift contraire à un contrat obligatoire. Validate the contract, not conformity to the original starter. Conserver ownership/fingerprints SF2.4/SF5.6.
+
+L1/L2 valident les conditions nécessaires, pas suffisantes : disponibilité réelle des resource types/services, application effective des policies, résolution CAConfig, authoring/dialogs, rendu HTL réel et publication restent #6. Les fixtures markup et browser tests #4 ne constituent pas des preuves de rendu AEM réel. Les écarts natifs obligatoires bloquent au stage applicable; les POC différés explicitement documentés.
+
+### SF6.3 — Contract-driven Provisioning Simulation
+
+Simulate the expected outcome, not the AEM provisioning engine. L3 réutilise le Normalized Repository Model des artefacts réels, clone indépendamment la source et transforme l'identité selon SF5.2. Construire Alpha et Bravo dans un modèle combiné avec racines organisationnelles communes autorisées mais scopes gérés disjoints; vérifier collisions, références et indépendance. Modèle in-memory, aucune écriture AEM, aucun package migration. Ce n'est ni Quick Site Creation, ni le générateur #8, ni un émulateur JCR/Sling/MSM/Dispatcher.
+
+Remapping par frontières exactes de segments (/content/alpha ne correspond pas à /content/alpha-legacy) et sémantique des propriétés natives identifiées : chemins locaux des quatre racines, cq:template, cq:conf, sling:configRef, cq:allowedTemplates selon structure, XF/DAM/CF/model, navigation, liens internes et policy mappings. Préserver types et multivaluées, resource types Core, Style IDs, CSS classes, textes éditoriaux, URLs externes et provenance légitime. Aucun search-and-replace global. Vérifier identité source attendue vs cible, absence de références source remappables résiduelles et collisions avec ressources existantes/réservées. Modifier une policy Alpha dans le modèle ne doit changer ni Bravo ni baseline; ce test ne certifie pas l'effet AEM réel.
+
+Invariants stables (identifiants candidats) :
+
+| ID | Invariant |
+| --- | --- |
+| INV-01 | Source inchangée après simulation |
+| INV-02 | Identités tenant uniques |
+| INV-03 | Scopes gérés distincts |
+| INV-04 | Références locales obligatoires résolues |
+| INV-05 | Aucune référence cross-tenant provisionnée |
+| INV-06 | Dépendances natives préservées |
+| INV-07 | Aucune référence source remappable résiduelle |
+| INV-08 | Aucune dépendance absente des profils supportés |
+| INV-09 | Types JCR préservés |
+| INV-10 | Résultats déterministes |
+
+Fixtures positives/négatives avec résultats attendus définis indépendamment de l'algorithme : Alpha+Bravo, duplicate Alpha, tenant réservé dam, références source/tenant inexistant/cross-tenant, asset obligatoire absent, cycle de références XF provisionnés, mutation source/Bravo, référence native et URL externe légitimes. Détecter et diagnostiquer; jamais corriger silencieusement les artefacts source. Collision/remapping incomplet/dépendance obligatoire/mutation de baseline/profil MVP incohérent = bloquant. Scénarios expérimentaux ou couverture optionnelle -> SF6.1a seulement si admissibles.
+
+Matrice candidate : Unilingual FR, Unilingual EN, Multilingual EN/FR x Essential/Starter x includeShowcase false/true = 12 combinaisons conceptuelles (6 sans Showcase); résolution Essential + Showcase à trancher explicitement (SF4.6), jamais de référence cassée ni modification implicite de la baseline Essential. #3 : vrai Reference Project bilingue et fixtures ciblées représentatives des autres profils, sans implémenter l'initializer. #8 : génération effective des profils supportés; #9 : matrice complète génération/build/validation; #6 : provisioning réel de profils représentatifs. Multi-market/MSM expérimental non bloquant bêta.
+
+Delivery Contract fixtures SF5.3/SF5.4 : domaine reconnu/alias/inconnu, racine default, langue, normalisation de homepage, mapping entrant/sortant, chemins cross-tenant interdits, collisions logiques (dont cache keys attendues), routes techniques et références. Exemples Alpha EN/FR, Bravo FR; résultats attendus indépendants du simulateur. Pas de preuve CDN, Dispatcher, Sling, cache/invalidation, statuts HTTP, vanity domain-scoped ni enforcement ACL. #6 valide Quick Site Creation, remapping effectif, permissions, indépendance fonctionnelle des définitions, binding thème et delivery; aucune certification de ces capacités par L3.
+
+### SF6.4 — Evidence-driven Delivery & Progressive Quality Gates
+
+Designed != Implemented != Offline Validated != Runtime Certified. Definition of Ready : vision et D1–D7 approuvés, SF1–SF6 (28 décisions) consolidés, Design Checkpoint #4 mergé, plan d'implémentation versionné; ne pas réouvrir les décisions approuvées sans arbitrage. [Plan d'implémentation](site-foundation-implementation-plan.md) = séquence opérationnelle; ce document demeure la source normative des décisions. Aucune implémentation avant approbation/merge du checkpoint.
+
+G1 — Site Foundation : critères stables ci-dessous. Associer chaque critère obligatoire à des règles/tests exécutables et preuves traçables. L1/L2/L3 source-level #3, package-level #5 pour les contrôles FileVault nécessitant l'assemblage et parité source/payload, integrated verification #9 sur Reference Project et projets générés. #3 clôturable après réussite de son périmètre source-level et transfert explicite des contrôles ultérieurs; ne pas annoncer G1 intégralement validé avant package-level réussi. #9 réexécute les gates intégrés. G1/G2/G3/G5/G6 bloquent bêta; G4/L6 #6 différé et bloquant stable sur scope revendiqué. G2 #4, G3 #5, G5 #7, G6 #8; #20 migration identité npm selon D7, avant #8. Pas de déploiement implicite.
+
+| ID | Critère G1 | Niveau |
+| --- | --- | --- |
+| G1.01 | Syntaxe et structure des artefacts valides | L1 |
+| G1.02 | Six manifestes conformes à leurs schemas | L1 |
+| G1.03 | Scopes FileVault dédiés et cohérents | L1 |
+| G1.04 | Aucun backend custom | L1 |
+| G1.05 | Catalogue Core Components versionné et vérifié | L2 |
+| G1.06 | Templates et policies cohérents | L2 |
+| G1.07 | Style IDs et références valides | L2 |
+| G1.08 | Configurations natives documentées et vérifiées | L2 |
+| G1.09 | Intégrité du contenu, des XF, CF et assets | L2 |
+| G1.10 | Identités, versions et fingerprints cohérents | L2 |
+| G1.11 | Simulation de deux tenants indépendants | L3 |
+| G1.12 | Remapping attendu sans références résiduelles | L3 |
+| G1.13 | Cohérence des profils MVP | L3 |
+| G1.14 | Fixtures du Delivery Contract valides | L3 |
+| G1.15 | Preuves traçables et résultats reproductibles | L1–L3 |
+
+Évaluation par stage : échec obligatoire ou preuve obligatoire au stage courant absente/non exécutée = failed. Advisory admissible peut alimenter backlog sans contourner gate (SF6.1a/#9). Deferred explicite avec justification et issue de destination, pas de faux passed. Source checks passed distinct de G1 passed; G4 deferred distinct de G1. Pas de pourcentage de réussite substitué aux critères obligatoires. Traçabilité décision -> contrat -> artefact réel -> ruleId/test -> preuve/CI -> critère G1, via manifestes/rapports existants; ex. SF2.3 -> Style IDs -> style-registry.json + policies -> SF-L2-STYLE-001 (illustratif) -> résultat -> G1.07. Aucun septième manifeste.
+
+Definition of Done #3 :
+- Implementation : Reference Project autonome; Template Types/Editable Templates; policies/Style System; 27 Core Components intégrés selon contrats; Content Foundation et Showcase AEM; Multi-tenant Foundation et Delivery Integration Guide; six manifestes/schemas cohérents; aucun proxy/HTL/bundle/backend custom.
+- Validation : L1 source-level, L2 et L3 réussis, fixtures positives/négatives exécutées, preuves upstream traçables, aucun échec obligatoire ouvert, limites et validations différées identifiées. Inventaire cible SF4 consolidé inchangé : 3 types, 9 templates, 27 composants, 4 pages éditoriales, 2 pages 404, 6 XF, 5 médias, 4 CF, 1 modèle CF, 2 langues, 6 manifestes, 4 scopes, hors Showcase additionnel et racines techniques.
+- Delivery & Governance : documentation développeur, validation locale reproductible, CI applicable verte, aucune dépendance au futur initializer, contrôles package-level transférés #5 et runtime #6, approbation explicite du mainteneur. #3 reste ouverte jusqu'à satisfaction de cette DoD. Aucun POC hors MVP imposé.
+
+Implémentation incrémentale Vertical-slice First en huit phases : 01 Native Contract Discovery; 02 Reference Project Skeleton; 03 First Vertical Slice (un type, un template, policies, une page, Page/Container/Title/Text/Image/Teaser, référence DAM; dépendances réellement requises résolues); 04 Template & Policy Expansion; 05 Component Catalog Expansion; 06 Content Foundation; 07 Multi-tenant & Provisioning Validation; 08 Site Foundation Acceptance. Tests ajoutés avec chaque tranche, pas à la fin. Détails et critères de sortie dans le plan versionné. Issue #3 = unité de livraison, PR courtes et ciblées vers main, pas de création systématique de sous-issues; créer issue additionnelle seulement si lifecycle distinct justifié. Toute déviation de contrat est documentée et soumise au mainteneur. CI, revue et squash merge uniquement après autorisation explicite. Aucune implémentation ou preuve d'exécution dans ce checkpoint.
+
 ## Reprise et limites
 
-Prochaine décision : SF6 — Offline Validation. SF5 consolide identité, isolation, delivery, localisation et lifecycle; multi-market/MSM, vanity domain-scoped, delivery générique et outillage de migration restent à démontrer dans des POC/chantiers distincts. Les profils simples demeurent la baseline MVP. Les validations L1–L3 et G1 seront détaillées dans SF6; #4, #5, #7, #8, #9 complètent les gates offline, #6 reste le runtime après bêta.
+Point de reprise après merge du checkpoint #4 : [Phase 01 — Native Contract Discovery](site-foundation-implementation-plan.md). SF1–SF6 approuvés, implémentation #3 non commencée. Les profils simples demeurent la baseline MVP; multi-market/MSM, vanity domain-scoped, delivery générique et outillage de migration restent des POC/chantiers distincts. G1 source-level relève de #3, package-level de #5 et integrated verification de #9; #4, #5, #7, #8, #9 complètent les gates offline, #6 reste le runtime après bêta. SF6.1a est planifiée dans #9 (reporter exclusivement mainteneur).
 
 Points de contrôle avant implémentation : inspection du tag Core 2.33.0 (y compris CF, types natifs et clientlibs), propriétés natives et types JCR exacts, mappings de policies y compris XF/descendants, classes wrapper/landmarks, breakpoints et Responsive Grid, CAConfig et remapping, prérequis CF/PDF/Embed/Forms, droits des assets et fixtures. Aucun résultat de ces tests n'est revendiqué ici. Les références publiques sont regroupées dans le [Reference Project](reference-project.md) et [ADR-0002](adr/0002-offline-first-validation.md); les preuves précises devront être attachées aux contrats à l'implémentation.
 
