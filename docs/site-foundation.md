@@ -1,6 +1,6 @@
 # Site Foundation — Design & Implementation Contract (Issue #3)
 
-Statut : checkpoint de conception SF1–SF3, 11/11 décisions approuvées par le mainteneur lors de la session du 14 décembre 2026 (America/Toronto). SF4–SF6 restent à concevoir. Ce document consolide les décisions, pas une preuve d'implémentation. Aucun test runtime ni packaging effectué dans ce checkpoint. [Issue #3](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/3).
+Statut : checkpoint de conception SF1–SF4, 17/17 décisions approuvées par le mainteneur lors de la session du 14 décembre 2026 (America/Toronto). SF5–SF6 restent à concevoir. Ce document consolide les décisions, pas une preuve d'implémentation. Aucun test runtime ni packaging effectué dans ce checkpoint. [Issue #3](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/3).
 
 Contrats parents : [Reference Project, D1–D5](reference-project.md), [ADR-0001](adr/0001-architecture.md), [ADR-0002, D6](adr/0002-offline-first-validation.md). Ce document spécialise ces orientations; ne pas dupliquer leur vision. Les exemples de sérialisation et les valeurs cibles ci-dessous ne constituent pas des propriétés Adobe vérifiées. En cas d'écart entre une proposition et le contrat natif, documenter l'écart, soumettre la décision au mainteneur et ne pas inventer de configuration.
 
@@ -19,7 +19,12 @@ Contrats parents : [Reference Project, D1–D5](reference-project.md), [ADR-0001
 | SF3.2 | Native First, Progressive Enhancement | Approved |
 | SF3.3 | Production-minded Defaults, Flexible Authoring | Approved |
 | SF3.4 | Declarative Development Contract | Approved |
-| SF4 | Content Foundation | Upcoming |
+| SF4.1 | Language-first & Profile-driven Site Structure | Approved |
+| SF4.2 | Shared XF Foundation, Contextual Templates | Approved |
+| SF4.3 | Minimal Starter Website | Approved |
+| SF4.4 | Responsibility-driven Asset Architecture | Approved |
+| SF4.5 | Minimal Structured Content Foundation | Approved |
+| SF4.6 | Native Error Content & Dual Showcase | Approved |
 | SF5 | Multi-tenant Foundation | Upcoming |
 | SF6 | Offline Validation | Upcoming |
 
@@ -232,7 +237,7 @@ Readiness cible : 20 candidats out-of-the-box sous réserve du provisioning de l
 
 ### SF3.4 — Declarative Development Contract
 
-Quatre manifestes JSON autonomes sous reference-project/manifests/ et leurs JSON Schemas versionnés sous manifests/schemas/. Contrat déclaré = manifestes; implémentation = FileVault XML et thème. Vérifier la cohérence plutôt que générer systématiquement le XML via un DSL propriétaire. Pas de dépendance runtime.
+Quatre manifestes JSON initiaux (étendus à six par SF4.4–SF4.5) sous reference-project/manifests/ et leurs JSON Schemas versionnés sous manifests/schemas/. Contrat déclaré = manifestes; implémentation = FileVault XML et thème. Vérifier la cohérence plutôt que générer systématiquement le XML via un DSL propriétaire. Pas de dépendance runtime.
 
 | Fichier | Responsabilité |
 | --- | --- |
@@ -251,9 +256,123 @@ Evidence : id, componentId/contract, niveau L1–L6, méthode, source upstream (
 
 Validations : schema, identities uniques/stables, resource type upstream, références policies, registre styles, contextes/Allowed Components, dépendances, FileVault, theme contract (#4), evidence. Regrouper dans peu de validateurs autonomes; outils natifs en priorité. AI-ready : agents peuvent lire contrats et preuves pour skinning, ajout de composant, drift upstream, migration; aucun recours obligatoire à l'IA. Docs dérivées des manifestes (catalogue, styles, policies, compatibilité, validation, prérequis) progressivement #7; ADR et guides manuels.
 
+## SF4 — Content Foundation
+
+### SF4.1 — Language-first & Profile-driven Site Structure
+
+Deux profils MVP et un profil expérimental : Unilingual (une racine de langue), Multilingual (branches indépendantes, sans MSM obligatoire), Multi-market/MSM (language masters séparés des branches marché/langue, Live Copies à créer via mécanismes natifs, POC/runtime #6, non bloquant pour la bêta). Même convention linguistique pour un site unilingue et multilingue. Ne pas fabriquer de relations MSM dans les XML; traduction et rollout sont distincts.
+
+Reference Project : Multilingual, EN/FR, locale en-CA/fr-CA, langue par défaut en, MSM off. Home Page distincte de la racine linguistique; slug home/accueil. Les racines de langue sont des pages AEM valides, non de simples dossiers; la racine du tenant est un point d'ancrage. Slugs éditoriaux localisables (about/a-propos). La résolution des chemins différents par Language Navigation est un scénario à vérifier, non une capacité garantie; aucun moteur custom. Ne pas dépendre des noms de pages au runtime hors routing explicite.
+
+```text
+/content/<site-id>/
+  en/
+    home
+    about
+    errors/404
+  fr/
+    accueil
+    a-propos
+    errors/404
+```
+
+Profil MSM conceptuel : /content/<site-id>/language-masters/{en,fr}, /ca/{en,fr}, /us/en, /fr/fr. Ne pas livrer simultanément profil simple et MSM par défaut. Le générateur #8 paramètre profile, tenant ID, language ID, locale, default language, home slug et market ID si applicable; validation de l'unicité des locales, appartenance de la langue par défaut, noms réservés et chemins. Le hostname n'est pas un tenant ID. Pas de custom wizard Quick Site Creation.
+
+JCR indépendant des URLs publiques. Cible indicative : /fr/accueil → /fr/, /en/home → /en/, /fr/services → /fr/services.html. Domaines, redirections, mappings entrants/sortants, résolution des racines et statut HTTP à finaliser SF5, pas de routing custom dans #3. Navigation root = racine linguistique (ou marché/langue), Language Navigation root = tenant, depth 1 pour profils simples, 2 candidat MSM (à vérifier, y compris exclusion des masters); Language Navigation initiale uniquement pour plusieurs langues. Les slugs traduits et fallbacks sont des scénarios #6.
+
+### SF4.2 — Shared XF Foundation, Contextual Templates
+
+Extension explicite de SF1 : un Template Type XF générique `experience-fragments-base` avec conteneur éditable sans chrome; trois Editable Templates `experience-fragments-header`, `experience-fragments-footer`, `experience-fragments-content`. Total 3 Template Types (2 Pages + 1 XF), 9 Editable Templates (6 Pages + 3 XF). Respecter conventions de resource type, nommage et Allowed Templates natives; vérifier leur sérialisation. Réutiliser les policies container.header, container.footer, container.default respectivement et les contextes SF2; pas de duplication arbitraire.
+
+Header : identité via Image liée ou Title, Navigation, Language Navigation pour profils multilingues, Container; Button facultatif autorisé mais non provisionné par défaut. Menu mobile relève du thème #4, pas de nouveau Core Component. Footer : identité, Text, Navigation/List/Text, copyright, Container; description et liens légaux facultatifs, jamais de fausses pages légales ni liens invalides. Generic Content XF : compositions libres (banner, information, contact, section réutilisable), pas un template par composition.
+
+```text
+/content/experience-fragments/<site-id>/
+  en/
+    header/master
+    footer/master
+    shared/example/master
+  fr/
+    header/master
+    footer/master
+    shared/example/master
+```
+
+Identifiants techniques stables entre langues, titres et contenu localisés. Starter : 3 fragments par langue (Header, Footer, Shared Content Example), Essential : 2 (Header/Footer). Le shared example n'est pas injecté globalement. Les Page Templates standard référencent Header/Footer de la langue par défaut; résolution XF native selon structure correspondante et référence depuis template, avec ordre documenté language root, blueprint, live copy, configured XF. Vérifier présence et localisation réelle; fallback vers une autre langue non souhaité. Ne pas présumer la même résolution pour une référence XF éditoriale dans une page. Les références éditoriales sont explicites. Header/Footer verrouillés dans Page Template mais contenu modifiable dans console XF. Rôles conceptuels Template Author, XF Author, Page Author, permissions natives sans rôle custom.
+
+Pas de Header/Footer imbriqués dans d'autres fragments structurels; aucune référence circulaire dans le contenu provisionné. Les allowlists ne garantissent pas l'absence de cycles en runtime; restrictions éventuelles à justifier, pas d'enforcement custom. Theme context-aware pour fragments intégrés, fallback visuel cohérent en édition XF autonome. Target/Social/omnichannel hors MVP, pas de désactivation artificielle des fonctions natives. #3 vérifie templates, mappings, Allowed Templates, références localisées, cycles et isolation; #4 skin/responsive/contextes; #6 wizard, fallback, publication et dépendances.
+
+### SF4.3 — Minimal Starter Website
+
+Deux profils de contenu indépendants du profil linguistique : Essential (racines, Home, Header/Footer, 404 par langue), Starter (Essential + About, exemples éditoriaux, Shared XF). Même capacité technique : 3 types, 9 templates, catalogue 27, mêmes policies et thème. Starter est la baseline Reference Project. Paramétrage #8, pas de wizard custom. Ne conserver aucune référence à un contenu absent de la distribution. Les modèles CF et assets d'exemple suivent SF4.4–SF4.5; le Showcase est un axe indépendant (SF4.6).
+
+| Page | EN | FR | Template | Profil |
+| --- | --- | --- | --- | --- |
+| Home | home | accueil | home-page | Essential/Starter |
+| About | about | a-propos | content-page | Starter |
+| Error | errors/404 | errors/404 | error-page | Essential/Starter |
+
+Home Starter : Hero = Featured Teaser (H1, image, description, CTA vers page existante), introduction Title H2 + Text, section Responsive Container + 2 Teasers. Header/Footer XF structurels. About : Breadcrumb (configurer site-local, vérifier chemin), Title H1, Text, Shared Content XF localisé, même shell standard. Contenu indicatif original/neutre en EN/FR, pas de vocation sectorielle ni identité de marque imposée. Essential : Home simplifiée, aucune référence About ou asset d'exemple absent. Article/Landing/Blank disponibles via templates, démontrés via Showcase plutôt qu'instanciés dans le site initial.
+
+Template Initial Content = squelette copié sur nouvelles pages (Home Featured Teaser + composition; Content libre; Article Breadcrumb/Title; Landing Featured Teaser/Button; Error Title/Text/Button; Blank vide). Aucun lien fictif, texte localisé ni asset arbitraire imposé dans le squelette. Provisioned Content = pages réellement éditées/localisées, toutes modifiables ou supprimables avec ajustement des références. Pas de dépendance du thème aux pages de démo. Site name paramétrable, aucun Lorem Ipsum, hiérarchie headings/alt/liens accessibles, références résolubles, aucun lien externe arbitraire, tracking tiers, collecte ou faux document légal, métadonnées SEO pertinentes sans garantie d'indexation. #3 valide structure et liens; #4 composition visuelle; #8 profils; #6 création/édition/publication.
+
+### SF4.4 — Responsibility-driven Asset Architecture
+
+DAM = contenu éditorial (logo modifiable par auteur, photos, illustrations, documents, CF); Theme Resources = design system (fonts, UI icons, patterns, textures, illustrations d'interface), lifecycle Git/build/Front-End Pipeline. Ne pas coder de chemin DAM tenant dans le thème; utiliser conventions du build. System font stack privilégiée pour le thème neutre, choix final #4. Organisation thème indicative src/resources/{fonts,icons,patterns,illustrations}, dist/{css,js,resources}; détails build #4.
+
+DAM tenant-local : /content/dam/<site-id>/brand, images/{shared,en,fr}, documents/{shared,en,fr}, fragments/{en,fr}; créer uniquement les dossiers nécessaires. Structure selon nature des assets, pas une copie de l'arbre de pages. Share by default, localize when necessary : un binaire pour photos/logo/illustrations neutres, versions locales pour infographies textuelles, PDF et CF. shared signifie intra-tenant uniquement. Alt text selon langue/contexte, pas seulement metadata DAM. Kebab-case, extensions minuscules pour assets distribués; pas d'enforcement custom.
+
+| Binaire | Format/dimensions cibles | Profil |
+| --- | --- | --- |
+| brand/logo.png | PNG transparent 512×512 | Essential/Starter |
+| images/shared/hero.jpg | JPEG 2560×1440 | Starter |
+| images/shared/editorial.jpg | JPEG 1600×1200 | Starter |
+| documents/en/sample.pdf | PDF accessible 1 page | Starter EN |
+| documents/fr/sample.pdf | PDF accessible 1 page | Starter FR |
+
+5 binaires Starter bilingue, 4 unilingue, 1 Essential. Budget média initial max 2 Mo, hors renditions et CF (quality gate produit, unité exacte à préciser en implémentation). Originaux neutres redistribuables. Metadata minimales dc:title, dc:description, dc:creator, dc:rights, MIME réel, langue si pertinente. Vérifier propriétés/types natifs, aucun Metadata Schema custom imposé.
+
+Provisionner originaux et metadata nécessaires; vérifier si renditions minimales requises. Pas de génération de toutes les largeurs responsive dans le package. Le traitement automatique à l'import Quick Site Creation n'est pas garanti; Reprocess Assets natif si nécessaire, vérifier #6. Asset Microservices et Web-Optimized Image Delivery/Adaptive Image Servlet natifs; aucun custom workflow/Asset Compute Worker. Remapping des références DAM dans pages/XF/CF attendu selon contrat Adobe, simulation deux tenants #3 et vérification runtime #6. Dossiers ne constituent pas ACL; permissions et delivery plateforme. Aucune dépendance cross-tenant par défaut, partage organisationnel possible hors baseline.
+
+Extension SF3.4 : `asset-catalog.json` + schema, id, path relatif DAM, category, profiles, localization, MIME, dimensions, provenance/origin/distributionStatus, checksum SHA-256 du vrai binaire. Pas de checksum fictif. Droits vérifiés avant bêta publique; aucun asset WKND/Adobe Stock/AEM Component Library sans droits explicites. #3 scope, fichiers, MIME, dimensions, taille, metadata, provenance, checksums, remapping; #4 rendu et ressources thème; #5 packaging; #6 processing/publication; #8 sélection de profil.
+
+### SF4.5 — Minimal Structured Content Foundation
+
+Structured Content-ready, not Headless-first. Un modèle générique `content-item` illustratif, pas un modèle métier universel; aucun champ composite ou modèle imbriqué. Modèle tenant-local sous /conf/<site-id>/settings/dam/cfm/models/content-item. Activer capacité modèles CF pour les deux profils, configuration/binding DAM site-local, Allowed Models natifs explicites dans Starter, pas de dépendance globale. Essential ne livre ni modèle d'exemple ni instance; permettre création de modèles locaux, adapter Allowed Models sans référence absente. Permissions natives distinctes.
+
+| Field | Type | Required | Localization |
+| --- | --- | --- | --- |
+| title | Single line text | Oui | Translatable |
+| summary | Multi-line text, plain text | Non | Translatable |
+| body | Multi-line text, rich text | Non | Translatable |
+| image | Content reference | Non | Partagée par défaut, DAM local |
+| link | Single line text | Non | Selon destination, URL/référence valide |
+
+Property Names stables, labels modèle EN, valeurs localisées. Vérifier contraintes/types/flags réellement disponibles. Le champ link n'est pas un CTA natif garanti. Pas de CSS dépendant des champs du modèle, ni JS qui transforme le CF en Card; skin du markup natif.
+
+Starter : 2 fragments par langue, `/content/dam/<site-id>/fragments/{en,fr}/examples/{create,compose}`, 4 instances pour Reference Project. Contenu original Create/Créer et Compose/Composer, réutilisation éventuelle des assets SF4.4. Un modèle partagé entre langues, identifiants techniques CF identiques, instances distinctes; workflows de traduction natifs, pas de résolution automatique présumée. Références de page et parent path explicitement localisés.
+
+CF individuel : create, variation Master, Title/Summary/Body, rendu natif Default. CF List : modèle content-item, dossier examples de la langue, Title/Summary, tri title ascendant, max 12, aucun filtre tag initial. Vérifier propriétés de sélection/tri, modèle et resource type dans baseline. Aucun QueryBuilder/Sling Model/endpoint/JS fetch custom. Les deux composants restent dans le catalogue des deux profils.
+
+Managed Evolution des modèles : labels et ajout optionnel généralement compatibles; default et champ devenu obligatoire à analyser; renommage Property Name, type changé, champ utilisé supprimé ou modèle référencé supprimé = candidats breaking. Conserver identité compatible, side-by-side content-item-v2 si incompatible, adoption explicite et migration future; pas de migration automatique #3. Extension SF3.4 : `content-model-catalog.json` + schema, id, contractVersion, path, profiles, lifecycle, fields (id/type/required/translatable), fingerprint canonique, références et compatibilité. Aucune dépendance runtime des manifestes. Pas de provisioning GraphQL endpoint/persisted queries/API custom/SPA; schémas natifs AEM éventuels préservés. #3 valide modèle/instances/types/Allowed Models/références/scope/remapping; #4 skin; #6 création/édition CF, requêtes réelles et publication; #8 profils.
+
+### SF4.6 — Native Error Content & Dual Showcase
+
+404 éditoriale par langue dans les deux profils, `errors/404` sous racine de langue, template error-page (freeform), Page Context Utility, aucun Header/Footer XF. Composition Image logo DAM, Text Supporting code erreur, Title H1, Text description, Button Primary vers Home localisée, layout Container Constrained si compatible avec la policy Error approuvée. Pas de nouveau composant. Vérifier application du layout sans autoriser un Container imbriqué interdit SF2.2 (utiliser main structurel si possible). Hide in Navigation, robots noindex, exclusion sitemap attendue : mécanismes natifs exacts à vérifier, y compris dossiers parents/navigation/listes. 403 gestion plateforme, 500/503/maintenance fallback indépendant d'AEM différés.
+
+Contenu éditorial ≠ statut HTTP. Requête inexistante doit conserver HTTP 404 dans l'architecture de delivery cible, non Soft 404; accès direct à la page 404 peut renvoyer 200. Sélection tenant/langue, cache, statut, routing et fallback sont responsabilités Delivery Platform; SF5 définit contrat, #6 vérifie avec delivery configurée. Aucun Dispatcher config ou Error Handler custom #3. Ne pas prétendre qu'une 404 éditoriale configure le CDN.
+
+Dual Showcase : AEM Component Showcase = contenu natif éditable pour dialogs, templates, policies et rendu réel; Offline Component Lab #4 = fixtures HTML versionnées, même thème compilé, interactions natives si reproductibles/licenciées, accessibilité/responsive/régressions. Pas d'équivalence runtime revendiquée. Identifiants de scénarios communs et contrats existants. Organisation conceptuelle showcase/{index,foundations,content-media,interactive,reusable-content,navigation,forms,compositions,templates}. Scope 27 composants, 9 Editable Templates, scénarios conditionnels (PDF/Embed/Forms). Couvrir configuration/defaults, styles déclarés, contextes, viewport/conteneurs, accessibilité, clavier/focus, interactions, instances multiples, contenu long/absent/états vides, selon risques; pas de produit cartésien exhaustif. Compositions : Hero, Grid, Editorial Section, FAQ, Tabs, Gallery, CF/CF List, Download/PDF, XF, WCM Forms sans collecte. Aucun composite custom.
+
+Scénarios référencés depuis component-catalog.json (ex. teaser.default, teaser.featured, teaser.supporting, teaser.without-image, teaser.long-content, teaser.multiple-instances, teaser.context-variations); transversaux depuis site-foundation.json. Aucun septième manifeste. Déclaration ≠ preuve. Inclure Showcase dans projet source Reference Project mais exclu par défaut des distributions Essential et Starter; option indépendante includeShowcase (false par défaut) pour Development/QA. Le Lab reste dans les sources dev, jamais distribué dans Site Template. Showcase masqué navigation, non publié par défaut; noindex/masquage ≠ contrôle d'accès. Vérifier packaging sélectif #5, automatisation #8. Si Essential + Showcase, résoudre explicitement les dépendances des scénarios (assets, modèle/CF, XF d'exemple) via sélection de fixtures ou profils compatibles; ne jamais générer de référence cassée. Ce point d'intégration reste à trancher à l'implémentation, pas de modification implicite de la baseline Essential. #3 structure Showcase et scénarios; #4 Lab/skin; #6 authoring/rendu/HTTP.
+
+### Inventaire consolidé — Reference Project
+
+Starter bilingue hors Showcase additionnel et racines techniques : 3 Template Types, 9 Editable Templates, 27 Core Components, 4 pages éditoriales, 2 pages 404, 6 XF (fragments, hors variations), 5 binaires médias, 4 CF, 1 CF Model, 2 langues, 6 manifestes JSON (+ schemas). Showcase source vise 27 composants. Ce sont des objectifs de conception, non des artefacts déjà implémentés ou certifiés.
+
 ## Reprise et limites
 
-Prochaine décision : SF4 — Content Foundation (structure initiale et profils linguistiques, XF, contenu de démonstration, DAM, CF, erreurs). SF5 — Multi-tenant Foundation puis SF6 — Offline Validation. Ne pas considérer les profils linguistiques, MSM, delivery contract ou structure de contenu définitifs avant approbation SF4/SF5. Les validations L1–L3 et G1 seront détaillées dans SF6; #4, #5, #7, #8, #9 complètent les gates offline, #6 reste le runtime après bêta.
+Prochaine décision : SF5 — Multi-tenant Foundation puis SF6 — Offline Validation. Les profils linguistiques simples et la structure de contenu sont approuvés dans SF4; MSM reste expérimental et le delivery contract doit être précisé dans SF5. Les validations L1–L3 et G1 seront détaillées dans SF6; #4, #5, #7, #8, #9 complètent les gates offline, #6 reste le runtime après bêta.
 
 Points de contrôle avant implémentation : inspection du tag Core 2.33.0 (y compris CF, types natifs et clientlibs), propriétés natives et types JCR exacts, mappings de policies y compris XF/descendants, classes wrapper/landmarks, breakpoints et Responsive Grid, CAConfig et remapping, prérequis CF/PDF/Embed/Forms, droits des assets et fixtures. Aucun résultat de ces tests n'est revendiqué ici. Les références publiques sont regroupées dans le [Reference Project](reference-project.md) et [ADR-0002](adr/0002-offline-first-validation.md); les preuves précises devront être attachées aux contrats à l'implémentation.
 
