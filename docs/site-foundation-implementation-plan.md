@@ -8,8 +8,8 @@ Source normative : [Site Foundation — 28 décisions SF1–SF6](site-foundation
 
 - [x] D1–D7 et SF1–SF6 approuvés par le mainteneur.
 - [x] Les 28 décisions sont consolidées dans la PR de checkpoint et le présent plan est versionné.
-- [ ] Checkpoint #4 revu et mergé après CI verte et accord explicite.
-- [ ] Reprendre Phase 01 sur une branche dédiée à #3, après vérification de l'état réel du repo.
+- [x] Checkpoint #4 mergé ([PR #24](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/24)), CI PR et post-merge vertes.
+- [x] Phase 01 reprise sur une branche dédiée à #3, après vérification du repo.
 
 ## Principes d'exécution
 
@@ -21,7 +21,7 @@ Chaque PR : scope précis, références SF/G1, artefacts réels, tests positifs/
 
 | Phase | Livrable | Contrats | G1 principalement concernés | État |
 | --- | --- | --- | --- | --- |
-| 01 | Native Contract Discovery | SF1–SF5, SF6.2 | G1.05, .06, .08, .15 | Planned |
+| 01 | Native Contract Discovery | SF1–SF5, SF6.2 | G1.05, .06, .08, .15 | In progress |
 | 02 | Reference Project Skeleton | SF1, SF3.4, SF5.1, SF6.1–2 | G1.01–.04, .10 | Planned |
 | 03 | First Vertical Slice | SF1–SF4, SF6.1–2 | G1.01–.10, .15 | Planned |
 | 04 | Template & Policy Expansion | SF1, SF2 | G1.06–.08, .10 | Planned |
@@ -139,4 +139,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise après merge du Design Checkpoint #4 : Phase 01 — Native Contract Discovery.** La conception est approuvée; l'implémentation est à commencer.
+**Point de reprise : Phase 01 — Native Contract Discovery, batch B.** [Batch A — preuves initiales et finding F01](evidence/site-foundation-native-discovery.md) : baseline 2.33.0 et présence des 27 descripteurs confirmées, première inspection du Standard Site Template et des dialogs. Vérifications détaillées de la Vertical Slice et arbitrage du prérequis Table of Contents (F01) à compléter; aucune validation runtime ni G1 revendiquée.
