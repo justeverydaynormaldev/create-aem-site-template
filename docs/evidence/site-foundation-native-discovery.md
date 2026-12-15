@@ -94,13 +94,13 @@ Conclusion limitée : les mécanismes nécessaires sont documentés; le modèle 
 
 [README Table of Contents v1 au tag 2.33.0](https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tableofcontents/v1/tableofcontents/README.md), blob 0950defa6e1db865d08781db91e381992d4efac0, et [Using Core Components](https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/get-started/using) : le filtre natif TableOfContentsFilter doit être activé par configuration OSGi; non activé par défaut AEMaaCS, configuration via full-stack pipeline. L'existence du descripteur ne suffit donc pas à la readiness out-of-the-box.
 
-Impact : SF3.1 conserve TOC dans les 27 candidats, mais SF3.3 (20 candidats out-of-the-box / 7 conditionnels) doit être réévaluée pour ce composant. Proposition à arbitrer : TOC = site-configured/platform dependency, support conditionnel (19/8 si aucune autre découverte), documenter activation native par plateforme et preuve #6; aucune configuration OSGi ni filtre custom embarqués. Ne pas modifier SF3.3, les compteurs ni le catalogue sans décision du mainteneur. Finding obligatoire à résoudre avant revendication de readiness TOC, n'empêche pas les investigations indépendantes de la tranche verticale.
+Décision F01 — Approved (mainteneur, 15 décembre 2026) : SF3.1 conserve TOC dans les 27 candidats. SF3.3 révisée de 20/7 à 19/8 à ce stade : TOC = site-configured/platform dependency, support conditionnel. Documenter activation native par plateforme et preuve #6; aucune configuration OSGi ni filtre custom embarqués. Classification approuvée, validation fonctionnelle toujours différée. Aucune certification runtime.
 
 ## Reste à faire — Phase 01
 
 - Figer la provenance Standard Site Template sur commit et approfondir les mappings (descendants/contextes/XF), types et conventions de scopes; inspecter les contrats exacts de la première tranche et ses dépendances XF.
 - Vérifier types, valeurs et consommation des propriétés des six composants de la tranche (dialogs, design dialogs, modèles, HTL, clientlibs), RTE, image, responsive grid et Style System.
 - Examiner CAConfig/ACDL, Image Delivery, PDF Viewer, Embed, WCM Forms, CF, XF et provisioning natif. Documenter prérequis, contradictions et classifications; compléter par famille avant phase 05.
-- Soumettre F01 au mainteneur, conserver #6 pour vérification AEM réelle. Aucun passage Phase 02 avant critères de sortie Phase 01 satisfaits et PR(s) revues.
+- F01 approuvé et intégré à SF3.3; conserver #6 pour vérification AEM réelle. Aucun passage Phase 02 avant critères de sortie Phase 01 satisfaits et PR(s) revues.
 
-Point de reprise : Phase 01, batch B — contrats détaillés de la première Vertical Slice et arbitrage F01. 27/27 descripteurs présents ne signifie pas 27/27 composants certifiés.
+Point de reprise : Phase 01, batch B — contrats détaillés de la première Vertical Slice; F01 approuvé. 27/27 descripteurs présents ne signifie pas 27/27 composants certifiés.
