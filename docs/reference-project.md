@@ -86,6 +86,8 @@ Dans le repository de l'archetype, placer ce projet sous reference-project/ (pro
 
 ## 4. Site Foundation — Issue #3 (revue D1)
 
+> [Contrat détaillé et decision log SF1–SF6](site-foundation.md) : checkpoint des décisions d'implémentation approuvées dans #3, à compléter progressivement.
+
 ### Exigences exprimées par le mainteneur
 
 Fournir des Editable Templates utiles, solides et flexibles, des Template Types robustes pour les Template Authors, des policies par défaut évolutives, un parcours d'adoption des nouvelles versions pour les sites existants, une structure initiale paramétrable (langues, langue par défaut, MSM), des pages d'erreur site-locales et une convention multi-tenant simplifiant la gestion domain/content mapping et limitant les configurations Dispatcher spécifiques. Le provisioning propose une structure sans la rendre obligatoire après création. Les choix détaillés ci-dessous sont des propositions à challenger, non des capacités démontrées.
