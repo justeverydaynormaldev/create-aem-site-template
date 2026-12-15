@@ -82,7 +82,7 @@ Objectif : compléter SF3, par familles de composants.
 
 - Inspecter/compléter preuves upstream avant chaque famille : Foundations, Content & Media, Interactive, Reusable & Dynamic, Navigation, WCM Forms. Les 27 candidats restent la cible approuvée; écart de baseline/version -> décision explicite.
 - Intégrer resource types natifs directs, configurations/policies réellement applicables, prérequis, readiness et états de validation. Vérifier références du catalogue, propriétés et types, allowedComponentPath, CAConfig, clientlibs et contrats markup destinés à #4.
-- Ne pas ajouter collecte WCM Forms, scripts tiers, credentials, API keys ou moteur de comportement custom. Les sept candidats conditionnels restent explicitement dépendants de leur configuration/service; absence de preuve runtime n'est pas une certification.
+- Ne pas ajouter collecte WCM Forms, scripts tiers, credentials, API keys ou moteur de comportement custom. Les huit candidats conditionnels (F01, 19/8 à ce stade) restent explicitement dépendants de leur configuration/service; absence de preuve runtime n'est pas une certification.
 - Tests L2, fixtures et evidence par contrat; vérifier les trois composants différés et le composant exclu conformément à SF3.1.
 
 Sortie : 27 entrées intégrées conformément aux contrats et vérifiées offline pour le scope applicable; limites, conditions externes et preuves runtime à réaliser #6. Aucun changement automatique de baseline.
@@ -139,4 +139,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise : Phase 01 — Native Contract Discovery, batch B.** [Batch A — preuves initiales et finding F01](evidence/site-foundation-native-discovery.md) : baseline 2.33.0 et présence des 27 descripteurs confirmées, première inspection du Standard Site Template et des dialogs. Vérifications détaillées de la Vertical Slice et arbitrage du prérequis Table of Contents (F01) à compléter; aucune validation runtime ni G1 revendiquée.
+**Point de reprise : Phase 01 — Native Contract Discovery, batch B.** [Batch A — preuves initiales et finding F01](evidence/site-foundation-native-discovery.md) : baseline 2.33.0 et présence des 27 descripteurs confirmées, première inspection du Standard Site Template et des dialogs. F01 approuvé et intégré à SF3.3 (19/8 à ce stade); vérifications détaillées de la Vertical Slice à compléter; aucune validation runtime ni G1 revendiquée.
