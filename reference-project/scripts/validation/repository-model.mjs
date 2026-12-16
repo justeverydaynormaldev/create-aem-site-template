@@ -1,4 +1,5 @@
 import { readFile, readdir, lstat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { join, relative, sep } from 'node:path';
 import { SaxesParser } from 'saxes';
 
@@ -11,6 +12,9 @@ const namespaces = new Map([
   ['http://www.day.com/jcr/cq/1.0', 'cq'],
   ['http://sling.apache.org/jcr/sling/1.0', 'sling'],
   ['internal', 'rep'],
+  ['http://www.day.com/dam/1.0','dam'],
+  ['http://purl.org/dc/elements/1.1/','dc'],
+  ['http://ns.adobe.com/tiff/1.0/','tiff'],
   ['http://www.jcp.org/jcr/sv/1.0', 'sv'],
   ['http://www.day.com/jcr/vault/1.0', 'vlt']
 ]);
@@ -174,19 +178,34 @@ export async function walkFiles(dir) {
 
 export async function readRepositoryModel(project, allowedScopes, filteredScopes) {
   const jcrRoot = join(project,'site/src/main/content/jcr_root');
-  const nodes = new Map(), issues = [];
+  const nodes = new Map(), issues = [], binaries = new Map();
   const sourceOf = path => relative(project,path).split(sep).join('/');
   const add = (source,error) => issues.push({source,message:error.message});
   let files;
   try { files = await walkFiles(jcrRoot); }
-  catch(error) { add('site/src/main/content/jcr_root',error); return {nodes,issues}; }
+  catch(error) { add('site/src/main/content/jcr_root',error); return {nodes,issues,binaries}; }
   for (const path of files) {
     const source = sourceOf(path);
     const staged = new Map();
     try {
       const parts = relative(jcrRoot,path).split(sep);
-      if (parts.pop() !== '.content.xml') throw new Error('Unsupported payload file at this stage');
-      const nodePath = '/' + parts.map(decodeSegment).join('/');
+      const filename=parts.pop();
+      const damScope=allowedScopes.find(s=>s.startsWith('/content/dam/'));
+      const isOriginal=filename==='original'&&parts.at(-1)==='renditions'&&parts.at(-2)==='_jcr_content';
+      const isCompanion=filename==='.content.xml'&&parts.at(-1)==='original.dir'&&parts.at(-2)==='renditions'&&parts.at(-3)==='_jcr_content';
+      if(isCompanion) parts[parts.length-1]='original';
+      if(isOriginal) parts.push('original');
+      if(filename!=='.content.xml'&&!isOriginal) throw new Error('Unsupported payload file at this stage');
+      const nodePath='/'+parts.map(decodeSegment).join('/');
+      if(isOriginal||isCompanion){
+        if(!damScope||!under(nodePath,damScope)||!filteredScopes.some(s=>under(nodePath,s))||!/\.jpg\/jcr:content\/renditions\/original$/.test(nodePath)) throw new Error('Unsupported original rendition path: '+nodePath);
+      }
+      if(isOriginal){
+        if(binaries.has(nodePath)) throw new Error('Duplicate binary resource: '+nodePath);
+        const bytes=await readFile(path);
+        binaries.set(nodePath,{path:nodePath,source,bytes,size:bytes.length,checksum:createHash('sha256').update(bytes).digest('hex')});
+        continue;
+      }
       const xml = parseXml(await readFile(path,'utf8'));
       if (xml.uri !== jcr || xml.local !== 'root') throw new Error('Expected jcr:root');
       const visit = (node,current) => {
@@ -204,5 +223,5 @@ export async function readRepositoryModel(project, allowedScopes, filteredScopes
       for (const [key,node] of staged) nodes.set(key,node);
     } catch(error) { add(source,error); }
   }
-  return {nodes,issues};
+  return {nodes,issues,binaries};
 }

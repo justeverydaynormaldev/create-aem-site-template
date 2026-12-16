@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join, resolve, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import Ajv from 'ajv';
+import { validateAssets } from './assets.mjs';
 import { parseXml, readRepositoryModel, walkFiles } from './repository-model.mjs';
 export { parseXml, parseProperty, decodeSegment } from './repository-model.mjs';
 
@@ -62,16 +63,17 @@ export async function validate(project = root) {
       }
     }
   } catch(error) { add('SF-L1-PAYLOAD-001','site',error.message); }
-  const {nodes,issues:modelIssues} = await readRepositoryModel(project,allowed,roots);
+  const {nodes,issues:modelIssues,binaries} = await readRepositoryModel(project,allowed,roots);
   for (const issue of modelIssues) add('SF-L1-DOCVIEW-001',issue.source,issue.message);
   for(const scope of roots) if(!nodes.has(scope)) add('SF-L1-SCOPE-003',filter,'Filtered root has no declared resource: '+scope);
   const acdl = nodes.get('/conf/'+id+'/sling:configs/'+configName)?.properties;
   if (!acdl || acdl.enabled?.type !== 'Boolean' || acdl.enabled.multi || acdl.enabled.value !== true || site.configuration.dataLayer.enabled !== true || site.configuration.dataLayer.skipClientlibInclude !== false || site.configuration.dataLayer.objectName !== 'adobeDataLayer' || (acdl.skipClientlibInclude && (acdl.skipClientlibInclude.type !== 'Boolean' || acdl.skipClientlibInclude.multi || acdl.skipClientlibInclude.value !== false)) || (acdl.name && (acdl.name.multi || !['Undefined','String'].includes(acdl.name.type) || acdl.name.value !== 'adobeDataLayer'))) add('SF-L1-CONFIG-001','site/src/main/content/jcr_root','Expected native Data Layer configuration missing or inconsistent');
+  if(manifests['asset-catalog']) for(const issue of validateAssets(site,manifests['asset-catalog'],nodes,binaries)) add(issue.ruleId,issue.source,issue.message);
   return issues;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const issues = await validate();
-  console.log(JSON.stringify({stage:'skeleton',level:'L1',status:issues.length?'failed':'passed',issues,limitations:['Supported DocView subset only; implicit JCR types unresolved','Binary assets, ordering-only nodes and import modes deferred','No native FileVault package or AEM runtime validation','L2/L3 not implemented']},null,2));
+  console.log(JSON.stringify({stage:'vertical-slice-b',level:'L1',status:issues.length?'failed':'passed',issues,limitations:['Supported DocView subset only; implicit JCR types unresolved','JPEG originals supported; other binary formats, ordering-only nodes and import modes deferred','No native FileVault package or AEM runtime validation','L3 not implemented']},null,2));
   process.exitCode = issues.length ? 1 : 0;
 }

@@ -2,5 +2,6 @@
 <workspaceFilter version="1.0">
     <filter root="/conf/reference-site"/>
     <filter root="/content/reference-site"/>
+    <filter root="/content/dam/reference-site"/>
     <filter root="/content/experience-fragments/reference-site"/>
 </workspaceFilter>

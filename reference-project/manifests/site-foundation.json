@@ -33,6 +33,7 @@
   "implementedScopes": [
     "/conf/reference-site",
     "/content/reference-site",
+    "/content/dam/reference-site",
     "/content/experience-fragments/reference-site"
   ],
   "configuration": {
