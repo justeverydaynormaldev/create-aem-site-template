@@ -6,16 +6,16 @@
                 <page jcr:primaryType="nt:unstructured">
                     <v3 jcr:primaryType="nt:unstructured">
                         <page jcr:primaryType="nt:unstructured">
-                            <promotional jcr:primaryType="nt:unstructured" jcr:title="page promotional" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--promotional" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1]">
+                            <promotional jcr:primaryType="nt:unstructured" jcr:title="page promotional" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--promotional" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1]">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                             </promotional>
-                            <default jcr:primaryType="nt:unstructured" jcr:title="page default" sling:resourceType="wcm/core/components/policy/policy" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1]">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="page default" sling:resourceType="wcm/core/components/policy/policy" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1]">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                             </default>
-                            <editorial jcr:primaryType="nt:unstructured" jcr:title="page editorial" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--editorial" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1]">
+                            <editorial jcr:primaryType="nt:unstructured" jcr:title="page editorial" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--editorial" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1]">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                             </editorial>
-                            <utility jcr:primaryType="nt:unstructured" jcr:title="page utility" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--utility" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1]">
+                            <utility jcr:primaryType="nt:unstructured" jcr:title="page utility" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--utility" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1]">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                             </utility>
                         </page>
