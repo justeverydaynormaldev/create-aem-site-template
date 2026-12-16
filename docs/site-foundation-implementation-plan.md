@@ -22,7 +22,7 @@ Chaque PR : scope précis, références SF/G1, artefacts réels, tests positifs/
 | Phase | Livrable | Contrats | G1 principalement concernés | État |
 | --- | --- | --- | --- | --- |
 | 01 | Native Contract Discovery | SF1–SF5, SF6.2 | G1.05, .06, .08, .15 | Completed (exit approved; effective on merge #27) |
-| 02 | Reference Project Skeleton | SF1, SF3.4, SF5.1, SF6.1–2 | G1.01–.04, .10 | In progress |
+| 02 | Reference Project Skeleton | SF1, SF3.4, SF5.1, SF6.1–2 | G1.01–.04, .10 | Completed (exit approved; effective on merge #30) |
 | 03 | First Vertical Slice | SF1–SF4, SF6.1–2 | G1.01–.10, .15 | Planned |
 | 04 | Template & Policy Expansion | SF1, SF2 | G1.06–.08, .10 | Planned |
 | 05 | Component Catalog Expansion | SF3 | G1.05–.08, .15 | Planned |
@@ -139,4 +139,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise : Phase 02 — Reference Project Skeleton, Exit Review.** Incrément A mergé (#28), npm ci, L1 et tests verts. Incrément B : modèle réutilisable, multivaluées/escaping, namespaces, encodages de noms, ordre inline, provenance, contrôles scopes/payload/identités et fixtures négatives. Revue de sortie proposée après CI et merge; Phase 02 reste In progress. Formes FileVault non supportées à compléter avant les artefacts concernés en Phase 03; aucune validation native package-level (#5), L2/L3, G1 ou runtime (#6) revendiquée.
+**Point de reprise après merge #30 : Phase 03 — First Vertical Slice.** Phase 02 exit approuvé le 15 décembre 2026 : #28 et #30, six manifestes/schemas, modèle normalisé, validations L1 et 27 tests du socle (CI #48 verte). Étendre les formes DocView et les règles avec les vrais artefacts, vérifier les mappings, les dépendances XF et les ressources DAM avant de déclarer la tranche complète. G1, L2/L3, validation native de package (#5) et runtime (#6) non revendiqués.
