@@ -29,7 +29,7 @@ export async function validateContracts(project=root) {
   const staticIssues=await validateStatic(project);
   if(staticIssues.length) return staticIssues;
   const load=async name=>JSON.parse(await readFile(join(project,'manifests',name+'.json'),'utf8'));
-  const [site,components,policies,styles]=await Promise.all(['site-foundation','component-catalog','policy-catalog','style-registry'].map(load));
+  const [site,components,policies,styles,assets]=await Promise.all(['site-foundation','component-catalog','policy-catalog','style-registry','asset-catalog'].map(load));
   const {nodes}=await readRepositoryModel(project,site.allowedScopes,site.implementedScopes);
   const issues=[];
   const add=(ruleId,source,message)=>issues.push({ruleId,level:'L2',status:'failed',severity:'error',blocking:true,source,message});
@@ -41,6 +41,7 @@ export async function validateContracts(project=root) {
   const native=new Set([...types.values(),xfPage,xfParent,policyType,'wcm/core/components/policies/mapping','wcm/core/components/policies/mappings']);
   const policiesByPath=new Map(policies.items.map(p=>[p.path,p]));
   const stylesById=new Map(styles.items.map(s=>[s.styleId,s]));
+  const assetPaths=new Set(assets.items.map(a=>'/content/dam/'+site.identity.templateId+'/'+a.path));
   const stylesByLogical=new Map(styles.items.map(s=>[s.id,s]));
   if(policiesByPath.size!==policies.items.length) add('SF-L2-POLICY-001','manifests/policy-catalog.json','Duplicate policy path');
   if(stylesById.size!==styles.items.length) add('SF-L2-STYLE-001','manifests/style-registry.json','Duplicate native style ID');
@@ -83,8 +84,19 @@ export async function validateContracts(project=root) {
       if(target===undefined) continue;
       if(key==='linkURL'&&typeof target==='string'&&/^https?:\/\//.test(target)) continue;
       if(typeof target!=='string'||!nodes.has(target)) add('SF-L2-REF-001',node.source,'Unresolved '+key+': '+target);
+      else if(key==='fileReference'&&(!assetPaths.has(target)||nodes.get(target)?.primaryType!=='dam:Asset')) add('SF-L2-ASSET-001',node.source,'File reference is not a catalogued DAM asset: '+target);
       else if(key==='fragmentVariationPath'&&type(nodes.get(target+'/jcr:content'))!==xfPage) add('SF-L2-XF-001',node.source,'Target is not an XF variation: '+target);
     }
+    if(rt===types.get('image')||rt===types.get('teaser')){
+      const ref=value(node,'fileReference');
+      if(ref!==undefined&&value(node,'isDecorative')!==true&&(typeof value(node,'alt')!=='string'||!value(node,'alt').trim())&&value(node,'altValueFromDAM')!==true) add('SF-L2-ASSET-002',node.source,'Missing image alternative text: '+path);
+    }
+    if(path.includes('/actions/')&&value(node,'link')!==undefined){
+      const link=value(node,'link');
+      if(typeof link!=='string'||(!/^https?:\/\//.test(link)&&!nodes.has(link+'/jcr:content'))) add('SF-L2-REF-001',node.source,'Unresolved CTA link: '+link);
+    }
+    const libs=value(node,'clientlibs');
+    if(Array.isArray(libs)&&libs.some(lib=>typeof lib==='string'&&lib.startsWith('core.wcm.components.commons.datalayer.'))) add('SF-L2-CONFIG-001',node.source,'Data Layer native clientlib must not be duplicated');
     const allowedTemplates=value(node,'cq:allowedTemplates');
     if(allowedTemplates!==undefined&&(!Array.isArray(allowedTemplates)||allowedTemplates.some(t=>!declaredTemplates.has(t)||!nodes.has(t)))) add('SF-L2-TEMPLATE-002',node.source,'Invalid allowed template reference');
     const allowed=value(node,'components');
@@ -110,6 +122,6 @@ export async function validateContracts(project=root) {
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const issues=await validateContracts();
-  console.log(JSON.stringify({stage:'vertical-slice-a',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','DAM and complete component contract validation pending']},null,2));
+  console.log(JSON.stringify({stage:'vertical-slice-b',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','Full component contracts and native asset processing pending']},null,2));
   process.exitCode=issues.length?1:0;
 }
