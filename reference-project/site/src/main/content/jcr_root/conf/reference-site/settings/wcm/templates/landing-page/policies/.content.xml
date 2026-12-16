@@ -99,6 +99,16 @@
                                                             <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                         </v1>
                                                     </separator>
+                                                    <download jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <download jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/download/v2/download/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </download>
+                                                    <embed jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <embed jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/embed/v2/embed/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </embed>
                                                 </components>
                                             </wcm>
                                         </core>
@@ -151,6 +161,16 @@
                                                             <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                         </v1>
                                                     </separator>
+                                                    <download jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <download jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/download/v2/download/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </download>
+                                                    <embed jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <embed jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/embed/v2/embed/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </embed>
                                                 </components>
                                             </wcm>
                                         </core>
@@ -203,6 +223,16 @@
                                                             <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                         </v1>
                                                     </separator>
+                                                    <download jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <download jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/download/v2/download/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </download>
+                                                    <embed jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <embed jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/embed/v2/embed/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </embed>
                                                 </components>
                                             </wcm>
                                         </core>
@@ -255,6 +285,16 @@
                                                             <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                         </v1>
                                                     </separator>
+                                                    <download jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <download jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/download/v2/download/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </download>
+                                                    <embed jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <embed jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/embed/v2/embed/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </embed>
                                                 </components>
                                             </wcm>
                                         </core>
@@ -288,6 +328,16 @@
                                     <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                 </v1>
                             </separator>
+                            <download jcr:primaryType="nt:unstructured">
+                                <v2 jcr:primaryType="nt:unstructured">
+                                    <download jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/download/v2/download/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                </v2>
+                            </download>
+                            <embed jcr:primaryType="nt:unstructured">
+                                <v2 jcr:primaryType="nt:unstructured">
+                                    <embed jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/embed/v2/embed/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                </v2>
+                            </embed>
                         </components>
                     </wcm>
                 </core>
@@ -389,6 +439,16 @@
                                                                 <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                             </v1>
                                                         </separator>
+                                                        <download jcr:primaryType="nt:unstructured">
+                                                            <v2 jcr:primaryType="nt:unstructured">
+                                                                <download jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/download/v2/download/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v2>
+                                                        </download>
+                                                        <embed jcr:primaryType="nt:unstructured">
+                                                            <v2 jcr:primaryType="nt:unstructured">
+                                                                <embed jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/embed/v2/embed/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v2>
+                                                        </embed>
                                                     </components>
                                                 </wcm>
                                             </core>
@@ -441,6 +501,16 @@
                                                                 <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                             </v1>
                                                         </separator>
+                                                        <download jcr:primaryType="nt:unstructured">
+                                                            <v2 jcr:primaryType="nt:unstructured">
+                                                                <download jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/download/v2/download/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v2>
+                                                        </download>
+                                                        <embed jcr:primaryType="nt:unstructured">
+                                                            <v2 jcr:primaryType="nt:unstructured">
+                                                                <embed jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/embed/v2/embed/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v2>
+                                                        </embed>
                                                     </components>
                                                 </wcm>
                                             </core>
@@ -493,6 +563,16 @@
                                                                 <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                             </v1>
                                                         </separator>
+                                                        <download jcr:primaryType="nt:unstructured">
+                                                            <v2 jcr:primaryType="nt:unstructured">
+                                                                <download jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/download/v2/download/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v2>
+                                                        </download>
+                                                        <embed jcr:primaryType="nt:unstructured">
+                                                            <v2 jcr:primaryType="nt:unstructured">
+                                                                <embed jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/embed/v2/embed/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v2>
+                                                        </embed>
                                                     </components>
                                                 </wcm>
                                             </core>
@@ -545,6 +625,16 @@
                                                                 <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                             </v1>
                                                         </separator>
+                                                        <download jcr:primaryType="nt:unstructured">
+                                                            <v2 jcr:primaryType="nt:unstructured">
+                                                                <download jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/download/v2/download/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v2>
+                                                        </download>
+                                                        <embed jcr:primaryType="nt:unstructured">
+                                                            <v2 jcr:primaryType="nt:unstructured">
+                                                                <embed jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/embed/v2/embed/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v2>
+                                                        </embed>
                                                     </components>
                                                 </wcm>
                                             </core>
@@ -578,6 +668,16 @@
                                         <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                     </v1>
                                 </separator>
+                                <download jcr:primaryType="nt:unstructured">
+                                    <v2 jcr:primaryType="nt:unstructured">
+                                        <download jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/download/v2/download/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                    </v2>
+                                </download>
+                                <embed jcr:primaryType="nt:unstructured">
+                                    <v2 jcr:primaryType="nt:unstructured">
+                                        <embed jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/embed/v2/embed/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                    </v2>
+                                </embed>
                             </components>
                         </wcm>
                     </core>

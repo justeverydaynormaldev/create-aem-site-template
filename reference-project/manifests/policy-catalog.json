@@ -6,7 +6,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/promotional",
       "contractVersion": "0.1.0",
-      "fingerprint": "edac4998fdf2a6c09e322fd4cb3da8ba5ba73a71faa1d74c5520bdfeadb773ba",
+      "fingerprint": "5e673d6a728faccce322a71cdd2c04f35eae1b131487867f6f3a0f0159f0f923",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -16,7 +16,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/default",
       "contractVersion": "0.1.0",
-      "fingerprint": "4eb459fcbb56cd80d55247ad0a0a543b65b50aa9acc7a8c2024864847110466b",
+      "fingerprint": "2ec9d5d0da4e3c68cb27bf76393de014ff5bc8738621469ff0fc55db4100c2b9",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -157,7 +157,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/editorial",
       "contractVersion": "0.1.0",
-      "fingerprint": "e37a744a617410db89323a5bac2a08d2c75083f167aab2f1ca4ecfea12b70ac7",
+      "fingerprint": "2f87d3ddcdc7cc0e57b53da97188f9f9abdafe1e2dcbd861ceca27f51423b388",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -167,7 +167,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/utility",
       "contractVersion": "0.1.0",
-      "fingerprint": "5950eb31baee2cb3d191ad6b2a27fa9a601ed23ec10f3daa78eaa8d3b0dfdae3",
+      "fingerprint": "1bdd79278caa3acb395be7d33a8ae33278434e4e47cdb7bfba566368bec6986a",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -288,6 +288,26 @@
         "separator.subtle",
         "separator.strong"
       ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "download.default",
+      "componentId": "download",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/download/v2/download/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "d3e774db0c2df49f0104b3ccc04bfb8d7a4bcf67d10c6f8022e001e801441048",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "embed.default",
+      "componentId": "embed",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/embed/v2/embed/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "e25704489f1aadb25a65a0191a98448916c87fb8368c189d7ba69a3e37f977dc",
+      "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
     }
