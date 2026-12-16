@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="cq:Page">
+    <jcr:content jcr:primaryType="cq:PageContent" sling:resourceType="core/wcm/components/page/v3/page" jcr:title="WCM Forms — opt-in only" jcr:description="Development and QA example: WCM Forms — opt-in only" cq:template="/conf/reference-site/settings/wcm/templates/content-page" hideInNav="{Boolean}true" cq:robotsTags="[noindex]">
+        <root jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="simple">
+            <main jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" id="main-content" roleAttribute="main">
+                <title jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="WCM Forms — opt-in only" type="h1"/>
+                <warning jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;No collection: the five conditional native components are documented, not rendered as a live form. Use the offline fixture contract until explicit opt-in.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <form-container jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Form Container: explicit site opt-in; check action configuration, native POST and validation in an isolated authorised runtime. No form or action has been provisioned.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <form-text jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Form Text: check label, help, required and textarea state with synthetic values only. Never use credential or personal data.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <form-options jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Form Options: verify local checkbox, radio and select options, labels and keyboard navigation. No external datasource.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <form-hidden jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Form Hidden: use only the inert fixture marker offline-example; no identifier, credential or collection.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <form-button jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Form Button: verify explicit button type, not submit; an inert offline fixture cannot guarantee live POST prevention.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <back jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/button/v2/button" jcr:title="Back to Showcase" link="/content/reference-site/en/showcase" cq:styleIds="[100060003]"/>
+            </main>
+        </root>
+    </jcr:content>
+</jcr:root>

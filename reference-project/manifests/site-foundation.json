@@ -116,5 +116,176 @@
       "path": "/conf/reference-site/settings/wcm/template-types/freeform-page",
       "validation": "implemented"
     }
-  ]
+  ],
+  "showcase": {
+    "contentMode": "reference-source",
+    "supportedProfiles": [
+      "starter"
+    ],
+    "pages": [
+      {
+        "path": ".",
+        "templateId": "content-page"
+      },
+      {
+        "path": "foundations",
+        "templateId": "content-page"
+      },
+      {
+        "path": "content-media",
+        "templateId": "content-page"
+      },
+      {
+        "path": "interactive",
+        "templateId": "content-page"
+      },
+      {
+        "path": "reusable-content",
+        "templateId": "content-page"
+      },
+      {
+        "path": "navigation",
+        "templateId": "content-page"
+      },
+      {
+        "path": "forms",
+        "templateId": "content-page"
+      },
+      {
+        "path": "compositions",
+        "templateId": "content-page"
+      },
+      {
+        "path": "templates",
+        "templateId": "content-page"
+      },
+      {
+        "path": "templates/article",
+        "templateId": "article-page"
+      },
+      {
+        "path": "templates/landing",
+        "templateId": "landing-page"
+      },
+      {
+        "path": "templates/blank",
+        "templateId": "blank-page"
+      }
+    ],
+    "templateExamples": [
+      {
+        "templateId": "home-page",
+        "scope": "site",
+        "path": "$home"
+      },
+      {
+        "templateId": "content-page",
+        "scope": "site",
+        "path": "showcase"
+      },
+      {
+        "templateId": "article-page",
+        "scope": "site",
+        "path": "showcase/templates/article"
+      },
+      {
+        "templateId": "landing-page",
+        "scope": "site",
+        "path": "showcase/templates/landing"
+      },
+      {
+        "templateId": "blank-page",
+        "scope": "site",
+        "path": "showcase/templates/blank"
+      },
+      {
+        "templateId": "error-page",
+        "scope": "site",
+        "path": "errors/404"
+      },
+      {
+        "templateId": "experience-fragments-header",
+        "scope": "xf",
+        "path": "header/master"
+      },
+      {
+        "templateId": "experience-fragments-footer",
+        "scope": "xf",
+        "path": "footer/master"
+      },
+      {
+        "templateId": "experience-fragments-content",
+        "scope": "xf",
+        "path": "shared/example/master"
+      }
+    ],
+    "transversalScenarios": [
+      {
+        "id": "composition.hero",
+        "scenarioRefs": [
+          "teaser.hero"
+        ]
+      },
+      {
+        "id": "composition.grid",
+        "scenarioRefs": [
+          "container.grid"
+        ]
+      },
+      {
+        "id": "composition.editorial",
+        "scenarioRefs": [
+          "container.editorial-section"
+        ]
+      },
+      {
+        "id": "composition.faq",
+        "scenarioRefs": [
+          "accordion.faq"
+        ]
+      },
+      {
+        "id": "composition.tabs",
+        "scenarioRefs": [
+          "tabs.active-item"
+        ]
+      },
+      {
+        "id": "composition.gallery",
+        "scenarioRefs": [
+          "carousel.gallery"
+        ]
+      },
+      {
+        "id": "composition.structured-content",
+        "scenarioRefs": [
+          "content-fragment.master",
+          "content-fragment-list.localized-query"
+        ]
+      },
+      {
+        "id": "composition.download-pdf",
+        "scenarioRefs": [
+          "download.local-pdf",
+          "pdf-viewer.service-opt-in"
+        ]
+      },
+      {
+        "id": "composition.xf",
+        "scenarioRefs": [
+          "experience-fragment.localized"
+        ]
+      },
+      {
+        "id": "composition.forms-no-collection",
+        "scenarioRefs": [
+          "form-container.container-opt-in",
+          "form-text.field-validation",
+          "form-options.local-options",
+          "form-hidden.fixture-marker",
+          "form-button.non-submit"
+        ]
+      }
+    ]
+  }
 }

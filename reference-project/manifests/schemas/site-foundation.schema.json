@@ -200,6 +200,111 @@
         ],
         "additionalProperties": false
       }
+    },
+    "showcase": {
+      "type": "object",
+      "properties": {
+        "contentMode": {
+          "enum": [
+            "reference-source",
+            "distribution"
+          ]
+        },
+        "supportedProfiles": {
+          "const": [
+            "starter"
+          ]
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?:\\.|[a-z][a-z0-9-]*(?:/[a-z][a-z0-9-]*)*)$"
+              },
+              "templateId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "path",
+              "templateId"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "templateExamples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "templateId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "enum": [
+                  "site",
+                  "xf"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^(?:\\$home|[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*)$"
+              }
+            },
+            "required": [
+              "templateId",
+              "scope",
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "transversalScenarios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*)+$"
+              },
+              "scenarioRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*)+$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "id",
+              "scenarioRefs"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "contentMode",
+        "supportedProfiles",
+        "pages",
+        "templateExamples",
+        "transversalScenarios"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -213,7 +318,8 @@
     "implementedScopes",
     "configuration",
     "templates",
-    "templateTypes"
+    "templateTypes",
+    "showcase"
   ],
   "additionalProperties": false
 }

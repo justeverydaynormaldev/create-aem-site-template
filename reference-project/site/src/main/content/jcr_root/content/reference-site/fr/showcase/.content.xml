@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="cq:Page">
+    <jcr:content jcr:primaryType="cq:PageContent" sling:resourceType="core/wcm/components/page/v3/page" jcr:title="Vitrine de composants" jcr:description="Exemple de développement et de QA : Vitrine de composants" cq:template="/conf/reference-site/settings/wcm/templates/content-page" hideInNav="{Boolean}true" cq:robotsTags="[noindex]">
+        <root jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="simple">
+            <main jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" id="main-content" roleAttribute="main">
+                <title jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Vitrine de composants" type="h1"/>
+                <intro jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Développement et QA uniquement. Les pages sont masquées de la navigation et ne doivent pas être publiées par défaut. Les intégrations conditionnelles ne sont pas activées.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <sections jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/list/v4/list" listFrom="static" maxItems="{Long}12" linkItems="{Boolean}true">
+                    <static jcr:primaryType="nt:unstructured">
+                        <item0 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/showcase/foundations" linkText="Fondations" linkTarget="_self"/>
+                        <item1 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/showcase/content-media" linkText="Contenu et médias" linkTarget="_self"/>
+                        <item2 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/showcase/interactive" linkText="Composants interactifs" linkTarget="_self"/>
+                        <item3 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/showcase/reusable-content" linkText="Contenu réutilisable" linkTarget="_self"/>
+                        <item4 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/showcase/navigation" linkText="Navigation du site" linkTarget="_self"/>
+                        <item5 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/showcase/forms" linkText="Formulaires WCM — activation explicite" linkTarget="_self"/>
+                        <item6 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/showcase/compositions" linkText="Compositions de page" linkTarget="_self"/>
+                        <item7 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/showcase/templates" linkText="Templates éditables" linkTarget="_self"/>
+                    </static>
+                </sections>
+            </main>
+        </root>
+    </jcr:content>
+</jcr:root>

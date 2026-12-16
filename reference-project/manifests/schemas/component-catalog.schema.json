@@ -394,6 +394,63 @@
               "additionalProperties": false
             },
             "uniqueItems": true
+          },
+          "showcaseScenarios": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*)+$"
+                },
+                "page": {
+                  "type": "string",
+                  "pattern": "^(?:\\.|[a-z][a-z0-9-]*(?:/[a-z][a-z0-9-]*)*)$"
+                },
+                "node": {
+                  "type": "string",
+                  "pattern": "^jcr:content(?:/root/main(?:/[a-z][a-z0-9-]*)*)?$"
+                },
+                "mode": {
+                  "enum": [
+                    "native",
+                    "conditional"
+                  ]
+                },
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "requiresMultilingual": {
+                  "const": true
+                },
+                "prerequisiteRefs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*)+$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "id",
+                "page",
+                "node",
+                "mode",
+                "checks"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "uniqueItems": true
           }
         },
         "required": [
@@ -401,7 +458,8 @@
           "native",
           "readiness",
           "lifecycle",
-          "validation"
+          "validation",
+          "showcaseScenarios"
         ],
         "additionalProperties": false
       }

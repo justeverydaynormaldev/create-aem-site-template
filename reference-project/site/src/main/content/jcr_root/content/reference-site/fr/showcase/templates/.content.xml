@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="cq:Page">
+    <jcr:content jcr:primaryType="cq:PageContent" sling:resourceType="core/wcm/components/page/v3/page" jcr:title="Templates éditables" jcr:description="Exemple de développement et de QA : Templates éditables" cq:template="/conf/reference-site/settings/wcm/templates/content-page" hideInNav="{Boolean}true" cq:robotsTags="[noindex]">
+        <root jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="simple">
+            <main jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" id="main-content" roleAttribute="main">
+                <title jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Templates éditables" type="h1"/>
+                <intro jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Les neuf templates sont représentés par des pages source natives ou des variations XF localisées. Utiliser ces exemples pour vérifier leur structure et leurs policies.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <template-pages jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/list/v4/list" listFrom="static" maxItems="{Long}12" linkItems="{Boolean}true">
+                    <static jcr:primaryType="nt:unstructured">
+                        <item0 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/showcase/templates/article" linkText="Template article" linkTarget="_self"/>
+                        <item1 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/showcase/templates/landing" linkText="Template promotionnel" linkTarget="_self"/>
+                        <item2 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/showcase/templates/blank" linkText="Template libre" linkTarget="_self"/>
+                        <item3 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/accueil" linkText="Template accueil" linkTarget="_self"/>
+                        <item4 jcr:primaryType="nt:unstructured" linkURL="/content/reference-site/fr/errors/404" linkText="Template erreur" linkTarget="_self"/>
+                    </static>
+                </template-pages>
+                <back jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/button/v2/button" jcr:title="Retour à la vitrine" link="/content/reference-site/fr/showcase" cq:styleIds="[100060003]"/>
+            </main>
+        </root>
+    </jcr:content>
+</jcr:root>
