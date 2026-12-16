@@ -144,7 +144,7 @@
       "componentId": "text",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/text/v2/text/default",
       "contractVersion": "0.1.0",
-      "fingerprint": "abeee9b0a6e1f1d974d55a4f7e96ae5d3726bf867489f5ff95af14cdc9f5928e",
+      "fingerprint": "9688968982d8492db768f76c9eaae244f8888063a4809a7885ecf82eeb3cba6d",
       "styleRefs": [
         "text.lead",
         "text.supporting"
@@ -283,7 +283,7 @@
       "componentId": "separator",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/separator/v1/separator/default",
       "contractVersion": "0.1.0",
-      "fingerprint": "793892ebaa92e0528929550e94c9cd2dc423a197046358f352784c68d198ee77",
+      "fingerprint": "62ad26acd6325e35892429c4f4f905c72816d139ed8062172a1fd6fdeefb3d69",
       "styleRefs": [
         "separator.subtle",
         "separator.strong"

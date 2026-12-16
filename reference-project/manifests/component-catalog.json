@@ -646,9 +646,208 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/title/v3/title/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "title-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/title/v3/title/README.md",
+            "result": "passed",
+            "scope": "Title properties and editor category",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "67cc3d440accd7d37b54aaeb723c80b5826cfd4d",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "title-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/title/v3/title/title.html",
+            "result": "passed",
+            "scope": "Root, heading, link and Data Layer hooks",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "69cc62aa26596c93da04d405ed61c1a8f4c6ab98",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "title-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/title/v3/title/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "allowedTypes, type, linkDisabled and style tab",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "4e9d40963f2fa164ffd6bb458d465542e2631d22",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "title-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/TitleImpl.java",
+            "result": "passed",
+            "scope": "Instance heading and policy fallback; link model",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "704108768ee9a023fe1b3b88fa367b64e894567e",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "source-title",
+            "source": "tests/site/editorial-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Source-level catalogue/policy consistency",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "Foundation CI is independent execution evidence"
+            ]
+          },
+          {
+            "id": "runtime-title",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Native authoring, rendering and accessibility",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Deferred until beta runtime access"
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "title.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "header",
+        "footer",
+        "article",
+        "error",
+        "container",
+        "panel"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-title",
+        "styleRefs": [
+          "title.featured",
+          "title.supporting"
+        ],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-title__text",
+          ".cmp-title__link",
+          "[data-cmp-data-layer]",
+          "[data-cmp-clickable]"
+        ],
+        "limitations": [
+          "Heading level is semantic, not a visual size; link conditional",
+          "Native authoring/runtime verification pending"
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.title.v2.editor",
+          "activation": "native",
+          "description": "Editor-only category included by edit/design dialogs"
+        }
+      ],
+      "configuration": [
+        {
+          "id": "title.heading",
+          "mechanism": "policy",
+          "property": "type",
+          "expected": "h2",
+          "scope": "title.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "title-design",
+            "title-model"
+          ]
+        },
+        {
+          "id": "title.allowed-headings",
+          "mechanism": "policy",
+          "property": "allowedTypes",
+          "expected": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6"
+          ],
+          "scope": "title.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "title-design"
+          ]
+        },
+        {
+          "id": "title.link",
+          "mechanism": "native-default",
+          "property": "linkDisabled",
+          "expected": false,
+          "scope": "native link handling, no forced link",
+          "state": "native-default",
+          "evidenceIds": [
+            "title-readme",
+            "title-model"
+          ]
+        },
+        {
+          "id": "title.instance",
+          "mechanism": "documentation",
+          "expected": [
+            "jcr:title",
+            "type",
+            "linkURL",
+            "id",
+            "linkAccessibilityLabel",
+            "linkTitleAttribute"
+          ],
+          "scope": "supported edit properties; instance heading overrides policy",
+          "state": "implemented",
+          "evidenceIds": [
+            "title-readme",
+            "title-model"
+          ]
+        },
+        {
+          "id": "title.styles",
+          "mechanism": "policy",
+          "property": "cq:styleGroups",
+          "expected": "SF2.3",
+          "scope": "title.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "title-design"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "title.runtime",
+          "owner": "platform",
+          "description": "Native dialog, authoring and actual markup/accessibility #6",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "title.theme",
+          "owner": "theme",
+          "description": "Skin public styles and native markup #4",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {
@@ -673,9 +872,234 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/text/v2/text/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "text-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/text/v2/text/README.md",
+            "result": "passed",
+            "scope": "Native Text properties",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "03a8708b645a66083206cdf25f9110effe13db82",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "text-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/text/v2/text/text.html",
+            "result": "passed",
+            "scope": "Rich text unwrap and root selector",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2443a03ff9e2835aef69c5ec3eaa502ad6c6b415",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "text-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/text/v2/text/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "RTE formatting, table, subsuperscript and special characters",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "b16d74581c9a3947050b40d3a7809d3637cecef9",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "text-dialog",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/text/v2/text/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Default plugin feature strings and hidden table header config",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "a36c669ea93078ebbddd9de679fc534a9a495fbd",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "text-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/TextImpl.java",
+            "result": "passed",
+            "scope": "Rich text flag",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "fa1a407e05cc14f147c79f66249645907b7aa36b",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "text-standard",
+            "source": "https://github.com/adobe/aem-site-template-standard/blob/2470e4fd5bbd06d434ba70c5cf2122385b364721/site/src/main/content/jcr_root/conf/aem-site-template-standard/settings/wcm/policies/.content.xml",
+            "result": "passed",
+            "scope": "Native policy feature strings, not copied defaults",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "2470e4fd5bbd06d434ba70c5cf2122385b364721",
+            "blobSha": "0c7d09d822b4b55a906dd13d1e8e4d8347558e71",
+            "limitations": [
+              "Reference only; runtime pending"
+            ]
+          },
+          {
+            "id": "source-text",
+            "source": "tests/site/editorial-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Source-level catalogue/policy consistency",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "Foundation CI is independent execution evidence"
+            ]
+          },
+          {
+            "id": "runtime-text",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Native authoring, rendering and accessibility",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Deferred until beta runtime access"
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "text.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "header",
+        "footer",
+        "article",
+        "error",
+        "container",
+        "panel"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-text",
+        "styleRefs": [
+          "text.lead",
+          "text.supporting"
+        ],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-text__paragraph",
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Rich text unwraps .cmp-text__paragraph; style semantic descendants under .cmp-text",
+          "RTE toolbar, XSS filtering and table accessibility not verified in AEM"
+        ]
+      },
+      "dependencies": [],
+      "configuration": [
+        {
+          "id": "text.formats",
+          "mechanism": "policy",
+          "property": "rtePlugins/paraformat/formats",
+          "expected": [
+            "p",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "blockquote"
+          ],
+          "scope": "text.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "text-design",
+            "text-dialog"
+          ]
+        },
+        {
+          "id": "text.plugins",
+          "mechanism": "policy",
+          "property": "rtePlugins",
+          "expected": {
+            "format": "bold,italic",
+            "links": "modifylink,unlink",
+            "lists": "*",
+            "paraformat": "*",
+            "subsuperscript": "*",
+            "misctools": "specialchars",
+            "table": "*",
+            "styles": "-",
+            "justify": "-"
+          },
+          "scope": "text.default; explicit native plugin config",
+          "state": "implemented",
+          "evidenceIds": [
+            "text-design",
+            "text-dialog",
+            "text-standard"
+          ]
+        },
+        {
+          "id": "text.rich",
+          "mechanism": "documentation",
+          "expected": [
+            "text",
+            "textIsRich",
+            "id"
+          ],
+          "scope": "native authored rich text; paragraph wrapper only for plain text",
+          "state": "implemented",
+          "evidenceIds": [
+            "text-readme",
+            "text-htl",
+            "text-model"
+          ]
+        },
+        {
+          "id": "text.table-accessibility",
+          "mechanism": "documentation",
+          "expected": "Use semantic headers and meaningful table structure; verify native dialog and rendering in #6",
+          "scope": "authoring guidance",
+          "state": "deferred",
+          "evidenceIds": [
+            "text-dialog"
+          ]
+        },
+        {
+          "id": "text.styles",
+          "mechanism": "policy",
+          "property": "cq:styleGroups",
+          "expected": "SF2.3",
+          "scope": "text.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "text-design"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "text.runtime",
+          "owner": "platform",
+          "description": "Native dialog, authoring and actual markup/accessibility #6",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "text.theme",
+          "owner": "theme",
+          "description": "Skin public styles and native markup #4",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {
@@ -733,9 +1157,211 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/button/v2/button/README.md",
             "scope": "initial-content-native-contract",
             "result": "passed"
+          },
+          {
+            "id": "button-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/button/v2/button/README.md",
+            "result": "passed",
+            "scope": "Button properties and icon contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "85326b50e5d7d757145e4c3e01059d064f099ed0",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "button-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/button/v2/button/button.html",
+            "result": "passed",
+            "scope": "Conditional native anchor or button",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "5a6550c74dfcb555da7646acf23d5aa67e83d7fa",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "button-dialog",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/button/v2/button/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native edit dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "b13cc3208efb00d1554b6653c1bce97e0dd2b09a",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "button-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/button/v2/button/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native style tab",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "db35416a92e2ab4ea1490fad7489ca25adefb2c9",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "button-icon",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/button/v2/button/icon.html",
+            "result": "passed",
+            "scope": "Icon class and aria-hidden",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "c942363069aab41b7f4096a65694d34f2fcbcade",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "button-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v2/ButtonImpl.java",
+            "result": "passed",
+            "scope": "Native link manager and legacy link fallback",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "0cf373d4c7029b7a5c45c879f900e19ccb53d6c3",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "source-button",
+            "source": "tests/site/editorial-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Source-level catalogue/policy consistency",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "Foundation CI is independent execution evidence"
+            ]
+          },
+          {
+            "id": "runtime-button",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Native authoring, rendering and accessibility",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Deferred until beta runtime access"
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "button.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "header",
+        "footer",
+        "article",
+        "error",
+        "container",
+        "panel"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-button",
+        "styleRefs": [
+          "button.primary",
+          "button.secondary",
+          "button.tertiary"
+        ],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-button__text",
+          ".cmp-button__icon",
+          ".cmp-button__icon--<icon>",
+          "[data-cmp-clickable]",
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Native anchor for valid link, button type=button otherwise; no implicit action",
+          "Icon styling belongs to theme; no icon-only control without accessible name"
+        ]
+      },
+      "dependencies": [],
+      "configuration": [
+        {
+          "id": "button.primary",
+          "mechanism": "theme",
+          "expected": "primary",
+          "scope": "no selected style; visual default #4",
+          "state": "deferred",
+          "evidenceIds": [
+            "button-htl",
+            "button-readme"
+          ]
+        },
+        {
+          "id": "button.intents",
+          "mechanism": "policy",
+          "property": "cq:styleGroups",
+          "expected": "SF2.3",
+          "scope": "button.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "button-design"
+          ]
+        },
+        {
+          "id": "button.instance",
+          "mechanism": "documentation",
+          "expected": [
+            "jcr:title",
+            "link",
+            "linkURL",
+            "linkTarget",
+            "icon",
+            "accessibilityLabel",
+            "id"
+          ],
+          "scope": "native link manager; link fallback supported; do not invent CTA destination",
+          "state": "implemented",
+          "evidenceIds": [
+            "button-readme",
+            "button-dialog",
+            "button-model"
+          ]
+        },
+        {
+          "id": "button.icon",
+          "mechanism": "theme",
+          "expected": "Native icon identifier, accessible text or accessible label; actual icon styling by theme",
+          "scope": "no custom behavior engine",
+          "state": "deferred",
+          "evidenceIds": [
+            "button-icon",
+            "button-htl"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "button.runtime",
+          "owner": "platform",
+          "description": "Native dialog, authoring and actual markup/accessibility #6",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "button.theme",
+          "owner": "theme",
+          "description": "Skin public styles and native markup #4",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {
@@ -780,16 +1406,172 @@
       "readiness": "out-of-the-box-candidate",
       "lifecycle": "experimental",
       "validation": {
-        "state": "specified",
+        "state": "implemented",
         "evidenceRefs": [
           {
             "id": "E01",
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/separator/v1/separator/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "separator-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/separator/v1/separator/README.md",
+            "result": "passed",
+            "scope": "Decorative policy and edit properties",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "d27f4f965551617927c34d6e8e6d5d1fb5cf51fe",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "separator-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/separator/v1/separator/separator.html",
+            "result": "passed",
+            "scope": "Native hr and conditional ARIA",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "1350b802ea3fccb337cb43b97efd235890953e22",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "separator-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/separator/v1/separator/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "isDecorative and style tab",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "7e6327ed6640d8e66f9b08d0028cb236ba62bb8c",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "separator-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/SeparatorImpl.java",
+            "result": "passed",
+            "scope": "Instance then policy then false decorative default",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6081e48924cb22729ccda3248d304cdad0f0b989",
+            "limitations": [
+              "Source inspection only; native runtime behavior pending"
+            ]
+          },
+          {
+            "id": "source-separator",
+            "source": "tests/site/editorial-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Source-level catalogue/policy consistency",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "Foundation CI is independent execution evidence"
+            ]
+          },
+          {
+            "id": "runtime-separator",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Native authoring, rendering and accessibility",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Deferred until beta runtime access"
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "separator.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "header",
+        "footer",
+        "article",
+        "error",
+        "container",
+        "panel"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-separator",
+        "styleRefs": [
+          "separator.subtle",
+          "separator.strong"
+        ],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-separator__horizontal-rule",
+          "hr[aria-hidden]"
+        ],
+        "limitations": [
+          "Visual intent does not determine whether separator is decorative",
+          "Native accessibility output runtime pending"
+        ]
+      },
+      "dependencies": [],
+      "configuration": [
+        {
+          "id": "separator.decorative",
+          "mechanism": "policy",
+          "property": "isDecorative",
+          "expected": false,
+          "scope": "separator.default; meaningful separator by default, instance can opt out",
+          "state": "implemented",
+          "evidenceIds": [
+            "separator-design",
+            "separator-model",
+            "separator-htl"
+          ]
+        },
+        {
+          "id": "separator.styles",
+          "mechanism": "policy",
+          "property": "cq:styleGroups",
+          "expected": "SF2.3",
+          "scope": "separator.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "separator-design"
+          ]
+        },
+        {
+          "id": "separator.instance",
+          "mechanism": "documentation",
+          "expected": [
+            "id",
+            "isDecorative"
+          ],
+          "scope": "native edit properties",
+          "state": "implemented",
+          "evidenceIds": [
+            "separator-readme"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "separator.runtime",
+          "owner": "platform",
+          "description": "Native dialog, authoring and actual markup/accessibility #6",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "separator.theme",
+          "owner": "theme",
+          "description": "Skin public styles and native markup #4",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {
