@@ -109,7 +109,7 @@
       "componentId": "teaser",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/teaser/v2/teaser/default",
       "contractVersion": "0.1.0",
-      "fingerprint": "236011fbbd9912d11cb98d626ae7de61d818f07af3cd1e0b13d8cdac732b11ef",
+      "fingerprint": "6a85797aa6c28d83d59b2666ca85c1b85f8cf2ebc6b1fb42e9a82727db4c0711",
       "styleRefs": [
         "teaser.featured",
         "teaser.supporting"
@@ -132,7 +132,7 @@
       "componentId": "image",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/image/v3/image/default",
       "contractVersion": "0.1.0",
-      "fingerprint": "f01a963dd91db1d93d6bfd06342e8ccbe59b90957058efd8ef828a0edee7b8a6",
+      "fingerprint": "a28ebd4e54c159bfefa10ebbd7a077224ceb7fbd9890c3929bd81654111f9232",
       "styleRefs": [
         "image.immersive"
       ],
