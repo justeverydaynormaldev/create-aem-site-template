@@ -2,6 +2,149 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "container.highlight",
+      "styleId": "100010001",
+      "label": "Highlight",
+      "classes": [
+        "section-context--highlight"
+      ],
+      "intent": "highlight",
+      "componentId": "container",
+      "group": "context",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.supporting",
+      "styleId": "100010002",
+      "label": "Supporting",
+      "classes": [
+        "section-context--supporting"
+      ],
+      "intent": "supporting",
+      "componentId": "container",
+      "group": "context",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.constrained",
+      "styleId": "100010003",
+      "label": "Constrained",
+      "classes": [
+        "container--constrained"
+      ],
+      "intent": "constrained",
+      "componentId": "container",
+      "group": "width",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.full-width",
+      "styleId": "100010004",
+      "label": "Full Width",
+      "classes": [
+        "container--full-width"
+      ],
+      "intent": "full-width",
+      "componentId": "container",
+      "group": "width",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "title.featured",
+      "styleId": "100020001",
+      "label": "Featured",
+      "classes": [
+        "title--featured"
+      ],
+      "intent": "featured",
+      "componentId": "title",
+      "group": "emphasis",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "title.supporting",
+      "styleId": "100020002",
+      "label": "Supporting",
+      "classes": [
+        "title--supporting"
+      ],
+      "intent": "supporting",
+      "componentId": "title",
+      "group": "emphasis",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "text.lead",
+      "styleId": "100030001",
+      "label": "Lead",
+      "classes": [
+        "text--lead"
+      ],
+      "intent": "lead",
+      "componentId": "text",
+      "group": "emphasis",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "text.supporting",
+      "styleId": "100030002",
+      "label": "Supporting",
+      "classes": [
+        "text--supporting"
+      ],
+      "intent": "supporting",
+      "componentId": "text",
+      "group": "emphasis",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "button.primary",
+      "styleId": "100060001",
+      "label": "Primary",
+      "classes": [
+        "button--primary"
+      ],
+      "intent": "primary",
+      "componentId": "button",
+      "group": "intent",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "button.secondary",
+      "styleId": "100060002",
+      "label": "Secondary",
+      "classes": [
+        "button--secondary"
+      ],
+      "intent": "secondary",
+      "componentId": "button",
+      "group": "intent",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "button.tertiary",
+      "styleId": "100060003",
+      "label": "Tertiary",
+      "classes": [
+        "button--tertiary"
+      ],
+      "intent": "tertiary",
+      "componentId": "button",
+      "group": "intent",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
       "id": "teaser.featured",
       "styleId": "100070001",
       "label": "Featured",
@@ -9,6 +152,73 @@
         "teaser--featured"
       ],
       "intent": "featured",
+      "componentId": "teaser",
+      "group": "emphasis",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "teaser.supporting",
+      "styleId": "100070002",
+      "label": "Supporting",
+      "classes": [
+        "teaser--supporting"
+      ],
+      "intent": "supporting",
+      "componentId": "teaser",
+      "group": "emphasis",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "image.immersive",
+      "styleId": "100050001",
+      "label": "Immersive",
+      "classes": [
+        "image--immersive"
+      ],
+      "intent": "immersive",
+      "componentId": "image",
+      "group": "presentation",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "list.featured",
+      "styleId": "100170001",
+      "label": "Featured",
+      "classes": [
+        "list--featured"
+      ],
+      "intent": "featured",
+      "componentId": "list",
+      "group": "presentation",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "separator.subtle",
+      "styleId": "100080001",
+      "label": "Subtle",
+      "classes": [
+        "separator--subtle"
+      ],
+      "intent": "subtle",
+      "componentId": "separator",
+      "group": "emphasis",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "separator.strong",
+      "styleId": "100080002",
+      "label": "Strong",
+      "classes": [
+        "separator--strong"
+      ],
+      "intent": "strong",
+      "componentId": "separator",
+      "group": "emphasis",
       "lifecycle": "experimental",
       "validation": "implemented"
     }

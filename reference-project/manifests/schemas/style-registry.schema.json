@@ -17,7 +17,7 @@
           },
           "styleId": {
             "type": "string",
-            "minLength": 1
+            "pattern": "^[1-9][0-9]*$"
           },
           "label": {
             "type": "string",
@@ -28,7 +28,9 @@
             "items": {
               "type": "string",
               "minLength": 1
-            }
+            },
+            "minItems": 1,
+            "uniqueItems": true
           },
           "intent": {
             "type": "string",
@@ -49,6 +51,19 @@
               "offline-validated",
               "runtime-validated"
             ]
+          },
+          "componentId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "group": {
+            "enum": [
+              "context",
+              "width",
+              "emphasis",
+              "intent",
+              "presentation"
+            ]
           }
         },
         "required": [
@@ -58,7 +73,9 @@
           "classes",
           "intent",
           "lifecycle",
-          "validation"
+          "validation",
+          "componentId",
+          "group"
         ],
         "additionalProperties": false
       }
