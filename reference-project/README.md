@@ -1,6 +1,6 @@
 # Reference Site — Site Template en construction
 
-Phase 03, incrément B (issue #3). Projet autonome, Node.js 22+, aucun accès AEM ni dépendance au générateur. Le package est privé et non publiable. Les métadonnées npm et conventions de version 0.1.0 sont initiales, pas une release.
+Phase 04, incrément A (issue #3). Projet autonome, Node.js 22+, aucun accès AEM ni dépendance au générateur. Le package est privé et non publiable. Les métadonnées npm et conventions de version 0.1.0 sont initiales, pas une release.
 
 ```bash
 npm ci
@@ -8,7 +8,7 @@ npm test
 npm run validate:site
 ```
 
-Le script retourne un rapport JSON et un exit code non nul en cas d'erreur. Les six manifestes et schemas draft-07 initialisent les contrats déclaratifs. Les 27 composants restent experimental; les neuf utilisés par cet incrément sont implemented, les autres specified, seuls leurs descripteurs ont été inspectés upstream; 19 candidats OOTB et 8 conditionnels. Les catalogues sans artefacts restent vides, pas de fingerprint inventé.
+Le script retourne un rapport JSON et un exit code non nul en cas d'erreur. Les six manifestes et schemas draft-07 initialisent les contrats déclaratifs. Les 27 composants restent experimental; les onze utilisés par cet incrément sont implemented, les autres specified, seuls leurs descripteurs ont été inspectés upstream; 19 candidats OOTB et 8 conditionnels. Les catalogues sans artefacts restent vides, pas de fingerprint inventé.
 
 Quatre scopes livrés et filtrés : /conf/reference-site, /content/reference-site, /content/experience-fragments/reference-site, /content/dam/reference-site. Binding ACDL/tenant-root présent. Pas de POM ni de package AEM utilisable avant #5.
 
@@ -16,7 +16,7 @@ Le modèle DocView est isolé dans scripts/validation/repository-model.mjs : XML
 
 Versions npm verrouillées et intégrités issues des métadonnées de lockfiles publics (npm/cli blob 28828eb12989b60e8b300e9f52223de6ad8894fa, Core Components 2.33.0 content/package-lock.json blob 14f2781e9ab970e073c903a00e0009834f8779b2, jsdom commit 9ee247c02ae693a29eff4ecd1f610b313d62790b); uniquement métadonnées de résolution, aucune dépendance à ces repos au build. CI exécute les mêmes commandes. L'installation initiale nécessite npm registry; les tests ne font pas d'appel réseau.
 
-Prochain jalon : revue de sortie Phase 03 après CI, en conservant les vérifications runtime et les contrats détaillés restants pour les phases correspondantes.
+Prochain incrément B : Authoring Governance (matrice SF2.2, contextes panel/form et mappings). Incrément C : Style System complet.
 
 ### Références de sérialisation
 
@@ -29,3 +29,7 @@ Deux types (`standard-page`, `experience-fragments-base`), trois templates (`hom
 ## Vertical Slice B — DAM et composition
 
 Deux originaux JPEG grayscale, illustrations géométriques procédurales créées pour ce projet sans source tierce : images/shared/hero.jpg (2560×1440) et editorial.jpg (1600×1200), 23 396 octets au total. Aucun asset Adobe ou WKND réutilisé. Provenance, métadonnées et SHA-256 dans asset-catalog.json; vérification des droits avant publication publique. Les originaux sont stockés avec le modèle natif dam:Asset/jcr:content/renditions/original + original.dir/.content.xml observé au commit Adobe 2470e4fd (asset.jpg/.content.xml blob 2977b306 et original.dir blob 8f1b8c8f). Pas de renditions artificielles ni traitement AEM simulé. L1 vérifie les marqueurs JPEG, dimensions, taille, MIME, checksum et métadonnées; ce n'est pas un décodeur complet. Budget SF4.4 : 2 MB décimaux (2 000 000 bytes), hors renditions et CF. Logo/PDF restants en Phase 06. Hero Featured H1 avec CTA explicite vers la Home de l'autre langue (aucune page About créée prématurément); Title H2, Text et section Image + deux Teasers éditoriaux sans liens fictifs. Alt localisés. Image policy et Teaser image delegate : largeurs SF3.3, qualité 82, Web-Optimized Image Delivery, lazy loading natif, Dynamic Media off. Clientlib Image v3 déclaré en Page policies, aucune catégorie Data Layer additionnelle. Text policy RTE initiale, couverture partielle des intentions SF3.3. Les mappings/allowlists restent partiels; application effective des policies, image processing, renditions et rendu à vérifier en #6. RTE avancé et intégralité des styles/policies à compléter en phases 04/05.
+
+## Phase 04 A — Template Expansion
+
+Trois Template Types et neuf Editable Templates matérialisés. Standard Page conserve Header/Footer XF et Freeform Page n'impose aucun chrome. Le type XF générique est réutilisé pour le nouveau Content XF. Les squelettes initial content ne contiennent ni texte éditorial localisé, ni lien ou asset fictif. Article: Breadcrumb/Title/Text; Landing: Featured Teaser, Container et Button; Error: Title/Text/Button; Content et Blank libres. Page contexts editorial et utility et policies Container article/error introduits; Breadcrumb v3 policy startLevel 2, showHidden false, hideCurrent false. Button v2 n'a pas besoin d'une policy vide; styles en incrément C. Contrats natifs inspectés au tag Core 2.33.0 : Button README blob 85326b50e5d7d757145e4c3e01059d064f099ed0, Breadcrumb README blob f088281977fd19443a71940c9b8eab23933100b5. Les allowlists page/XF à la racine sont séparées; aucune page About/404 ni Shared XF n'est encore instanciée (Phase 06). Les contextes et mappings restent partiels; la matrice complète appartient à l'incrément B. Pas de preuve du Template Editor ni de résolution runtime.
