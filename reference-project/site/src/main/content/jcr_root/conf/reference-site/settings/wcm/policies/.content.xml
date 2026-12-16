@@ -288,7 +288,7 @@
                 <list jcr:primaryType="nt:unstructured">
                     <v4 jcr:primaryType="nt:unstructured">
                         <list jcr:primaryType="nt:unstructured">
-                            <default jcr:primaryType="nt:unstructured" jcr:title="list default" sling:resourceType="wcm/core/components/policy/policy">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="list default" sling:resourceType="wcm/core/components/policy/policy" disableChildren="{Boolean}false" disableStatic="{Boolean}false" disableSearch="{Boolean}false" disableTags="{Boolean}false" linkItems="{Boolean}true">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                                 <cq:styleGroups jcr:primaryType="nt:unstructured">
                                     <presentation jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Presentation" cq:styleGroupMultiple="{Boolean}false">

@@ -12,6 +12,7 @@ import { validateEditorialContracts } from './editorial-contracts.mjs';
 import { validateMediaContracts } from './media-contracts.mjs';
 import { validateDocumentContracts } from './document-contracts.mjs';
 import { validateInteractiveContracts } from './interactive-contracts.mjs';
+import { validateReusableContracts } from './reusable-contracts.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const type=node=>node?.properties['sling:resourceType']?.value;
@@ -37,7 +38,7 @@ export async function validateContracts(project=root) {
   const staticIssues=await validateStatic(project);
   if(staticIssues.length) return staticIssues;
   const load=async name=>JSON.parse(await readFile(join(project,'manifests',name+'.json'),'utf8'));
-  const [site,components,policies,styles,assets]=await Promise.all(['site-foundation','component-catalog','policy-catalog','style-registry','asset-catalog'].map(load));
+  const [site,components,policies,styles,assets,models]=await Promise.all(['site-foundation','component-catalog','policy-catalog','style-registry','asset-catalog','content-model-catalog'].map(load));
   const {nodes}=await readRepositoryModel(project,site.allowedScopes,site.implementedScopes);
   const issues=[];
   const add=(ruleId,source,message)=>issues.push({ruleId,level:'L2',status:'failed',severity:'error',blocking:true,source,message});
@@ -134,10 +135,11 @@ export async function validateContracts(project=root) {
   validateMediaContracts(site,nodes,components,policies,add);
   validateDocumentContracts(nodes,components,policies,add);
   validateInteractiveContracts(nodes,components,policies,add);
+  validateReusableContracts(site,nodes,components,policies,models,add);
   return issues;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const issues=await validateContracts();
-  console.log(JSON.stringify({stage:'catalog-interactive-c',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','Full component contracts and native asset processing pending']},null,2));
+  console.log(JSON.stringify({stage:'catalog-reusable-d',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','Full component contracts and native asset processing pending']},null,2));
   process.exitCode=issues.length?1:0;
 }

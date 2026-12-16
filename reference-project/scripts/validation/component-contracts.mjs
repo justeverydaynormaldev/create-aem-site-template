@@ -9,7 +9,7 @@ export function validateComponentContracts(site,nodes,components,policies,styles
  const byId=new Map(components.items.map(c=>[c.identity.id,c]));
  const stylesById=new Map(styles.items.map(s=>[s.id,s]));
  const fail=(rule,id,message)=>add(rule,'manifests/component-catalog.json',id+': '+message);
- for(const id of ['page','container','title','text','button','separator','image','teaser','download','embed','pdf-viewer','accordion','tabs','carousel'])if(!byId.has(id)||!completeFields.every(k=>byId.get(id)[k]!==undefined))fail('SF-L2-COMPONENT-001',id,'Delivered component contract incomplete');
+ for(const id of ['page','container','title','text','button','separator','image','teaser','download','embed','pdf-viewer','accordion','tabs','carousel','experience-fragment','content-fragment','content-fragment-list','list'])if(!byId.has(id)||!completeFields.every(k=>byId.get(id)[k]!==undefined))fail('SF-L2-COMPONENT-001',id,'Delivered component contract incomplete');
  for(const c of components.items){
    const id=c.identity.id;
    if(!completeFields.some(k=>c[k]!==undefined))continue;

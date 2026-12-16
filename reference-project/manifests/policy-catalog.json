@@ -271,7 +271,7 @@
       "componentId": "list",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/list/v4/list/default",
       "contractVersion": "0.1.0",
-      "fingerprint": "d124e83a600e5b60f2bda16784ab26fe3e4b75c4cc09c6c1457ab61c314ebaf3",
+      "fingerprint": "3ab266354c2fa200d0b3de94758b41b48526d402deae62cf0c688a7e0f4a1f40",
       "styleRefs": [
         "list.featured"
       ],
