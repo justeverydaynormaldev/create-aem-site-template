@@ -313,7 +313,7 @@ Pas de Header/Footer imbriqués dans d'autres fragments structurels; aucune réf
 
 ### SF4.3 — Minimal Starter Website
 
-Deux profils de contenu indépendants du profil linguistique : Essential (racines, Home, Header/Footer, 404 par langue), Starter (Essential + About, exemples éditoriaux, Shared XF). Même capacité technique : 3 types, 9 templates, catalogue 27, mêmes policies et thème. Starter est la baseline Reference Project. Paramétrage #8, pas de wizard custom. Ne conserver aucune référence à un contenu absent de la distribution. Les modèles CF et assets d'exemple suivent SF4.4–SF4.5; le Showcase est un axe indépendant (SF4.6).
+Deux profils de contenu indépendants du profil linguistique : Essential (racines, Home, Header/Footer, 404 par langue), Starter (Essential + About, exemples éditoriaux, Shared XF). Même capacité technique : 3 types, 9 templates, catalogue 27, mêmes policies et thème. Starter est la baseline Reference Project. Paramétrage #8, pas de wizard custom. Ne conserver aucune référence à un contenu absent de la distribution. Les modèles CF et assets d'exemple suivent SF4.4–SF4.5; le Showcase est une option indépendante du profil linguistique, réservée à Starter au MVP (SF4.6).
 
 | Page | EN | FR | Template | Profil |
 | --- | --- | --- | --- | --- |
