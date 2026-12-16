@@ -86,6 +86,21 @@
                                                                 </v2>
                                                             </container>
                                                         </form>
+                                                        <button jcr:primaryType="nt:unstructured">
+                                                            <v2 jcr:primaryType="nt:unstructured">
+                                                                <button jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/button/v2/button/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v2>
+                                                        </button>
+                                                        <list jcr:primaryType="nt:unstructured">
+                                                            <v4 jcr:primaryType="nt:unstructured">
+                                                                <list jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/list/v4/list/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v4>
+                                                        </list>
+                                                        <separator jcr:primaryType="nt:unstructured">
+                                                            <v1 jcr:primaryType="nt:unstructured">
+                                                                <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v1>
+                                                        </separator>
                                                     </components>
                                                 </wcm>
                                             </core>
@@ -123,6 +138,21 @@
                                                                 <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                             </v1>
                                                         </container>
+                                                        <button jcr:primaryType="nt:unstructured">
+                                                            <v2 jcr:primaryType="nt:unstructured">
+                                                                <button jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/button/v2/button/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v2>
+                                                        </button>
+                                                        <list jcr:primaryType="nt:unstructured">
+                                                            <v4 jcr:primaryType="nt:unstructured">
+                                                                <list jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/list/v4/list/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v4>
+                                                        </list>
+                                                        <separator jcr:primaryType="nt:unstructured">
+                                                            <v1 jcr:primaryType="nt:unstructured">
+                                                                <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v1>
+                                                        </separator>
                                                     </components>
                                                 </wcm>
                                             </core>
@@ -160,6 +190,21 @@
                                                                 <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                             </v1>
                                                         </container>
+                                                        <button jcr:primaryType="nt:unstructured">
+                                                            <v2 jcr:primaryType="nt:unstructured">
+                                                                <button jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/button/v2/button/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v2>
+                                                        </button>
+                                                        <list jcr:primaryType="nt:unstructured">
+                                                            <v4 jcr:primaryType="nt:unstructured">
+                                                                <list jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/list/v4/list/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v4>
+                                                        </list>
+                                                        <separator jcr:primaryType="nt:unstructured">
+                                                            <v1 jcr:primaryType="nt:unstructured">
+                                                                <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v1>
+                                                        </separator>
                                                     </components>
                                                 </wcm>
                                             </core>
@@ -197,6 +242,21 @@
                                                                 <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                             </v1>
                                                         </container>
+                                                        <button jcr:primaryType="nt:unstructured">
+                                                            <v2 jcr:primaryType="nt:unstructured">
+                                                                <button jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/button/v2/button/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v2>
+                                                        </button>
+                                                        <list jcr:primaryType="nt:unstructured">
+                                                            <v4 jcr:primaryType="nt:unstructured">
+                                                                <list jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/list/v4/list/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v4>
+                                                        </list>
+                                                        <separator jcr:primaryType="nt:unstructured">
+                                                            <v1 jcr:primaryType="nt:unstructured">
+                                                                <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                            </v1>
+                                                        </separator>
                                                     </components>
                                                 </wcm>
                                             </core>
@@ -215,6 +275,21 @@
                                         </v2>
                                     </container>
                                 </form>
+                                <button jcr:primaryType="nt:unstructured">
+                                    <v2 jcr:primaryType="nt:unstructured">
+                                        <button jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/button/v2/button/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                    </v2>
+                                </button>
+                                <list jcr:primaryType="nt:unstructured">
+                                    <v4 jcr:primaryType="nt:unstructured">
+                                        <list jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/list/v4/list/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                    </v4>
+                                </list>
+                                <separator jcr:primaryType="nt:unstructured">
+                                    <v1 jcr:primaryType="nt:unstructured">
+                                        <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                    </v1>
+                                </separator>
                             </components>
                         </wcm>
                     </core>
@@ -300,6 +375,21 @@
                                                             </v2>
                                                         </container>
                                                     </form>
+                                                    <button jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <button jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/button/v2/button/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </button>
+                                                    <list jcr:primaryType="nt:unstructured">
+                                                        <v4 jcr:primaryType="nt:unstructured">
+                                                            <list jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/list/v4/list/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v4>
+                                                    </list>
+                                                    <separator jcr:primaryType="nt:unstructured">
+                                                        <v1 jcr:primaryType="nt:unstructured">
+                                                            <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v1>
+                                                    </separator>
                                                 </components>
                                             </wcm>
                                         </core>
@@ -337,6 +427,21 @@
                                                             <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                         </v1>
                                                     </container>
+                                                    <button jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <button jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/button/v2/button/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </button>
+                                                    <list jcr:primaryType="nt:unstructured">
+                                                        <v4 jcr:primaryType="nt:unstructured">
+                                                            <list jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/list/v4/list/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v4>
+                                                    </list>
+                                                    <separator jcr:primaryType="nt:unstructured">
+                                                        <v1 jcr:primaryType="nt:unstructured">
+                                                            <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v1>
+                                                    </separator>
                                                 </components>
                                             </wcm>
                                         </core>
@@ -374,6 +479,21 @@
                                                             <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                         </v1>
                                                     </container>
+                                                    <button jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <button jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/button/v2/button/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </button>
+                                                    <list jcr:primaryType="nt:unstructured">
+                                                        <v4 jcr:primaryType="nt:unstructured">
+                                                            <list jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/list/v4/list/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v4>
+                                                    </list>
+                                                    <separator jcr:primaryType="nt:unstructured">
+                                                        <v1 jcr:primaryType="nt:unstructured">
+                                                            <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v1>
+                                                    </separator>
                                                 </components>
                                             </wcm>
                                         </core>
@@ -411,6 +531,21 @@
                                                             <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                         </v1>
                                                     </container>
+                                                    <button jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <button jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/button/v2/button/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </button>
+                                                    <list jcr:primaryType="nt:unstructured">
+                                                        <v4 jcr:primaryType="nt:unstructured">
+                                                            <list jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/list/v4/list/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v4>
+                                                    </list>
+                                                    <separator jcr:primaryType="nt:unstructured">
+                                                        <v1 jcr:primaryType="nt:unstructured">
+                                                            <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v1>
+                                                    </separator>
                                                 </components>
                                             </wcm>
                                         </core>
@@ -429,6 +564,21 @@
                                     </v2>
                                 </container>
                             </form>
+                            <button jcr:primaryType="nt:unstructured">
+                                <v2 jcr:primaryType="nt:unstructured">
+                                    <button jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/button/v2/button/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                </v2>
+                            </button>
+                            <list jcr:primaryType="nt:unstructured">
+                                <v4 jcr:primaryType="nt:unstructured">
+                                    <list jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/list/v4/list/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                </v4>
+                            </list>
+                            <separator jcr:primaryType="nt:unstructured">
+                                <v1 jcr:primaryType="nt:unstructured">
+                                    <separator jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/separator/v1/separator/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                </v1>
+                            </separator>
                         </components>
                     </wcm>
                 </core>
