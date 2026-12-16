@@ -10,6 +10,208 @@
                                 <title jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/title/v3/title/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                             </v3>
                         </title>
+                        <text jcr:primaryType="nt:unstructured">
+                            <v2 jcr:primaryType="nt:unstructured">
+                                <text jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/text/v2/text/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                            </v2>
+                        </text>
+                        <image jcr:primaryType="nt:unstructured">
+                            <v3 jcr:primaryType="nt:unstructured">
+                                <image jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/image/v3/image/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                            </v3>
+                        </image>
+                        <teaser jcr:primaryType="nt:unstructured">
+                            <v2 jcr:primaryType="nt:unstructured">
+                                <teaser jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/teaser/v2/teaser/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                            </v2>
+                        </teaser>
+                        <container jcr:primaryType="nt:unstructured">
+                            <v1 jcr:primaryType="nt:unstructured">
+                                <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/default" sling:resourceType="wcm/core/components/policies/mapping">
+                                    <core jcr:primaryType="nt:unstructured">
+                                        <wcm jcr:primaryType="nt:unstructured">
+                                            <components jcr:primaryType="nt:unstructured">
+                                                <title jcr:primaryType="nt:unstructured">
+                                                    <v3 jcr:primaryType="nt:unstructured">
+                                                        <title jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/title/v3/title/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v3>
+                                                </title>
+                                                <text jcr:primaryType="nt:unstructured">
+                                                    <v2 jcr:primaryType="nt:unstructured">
+                                                        <text jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/text/v2/text/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v2>
+                                                </text>
+                                                <image jcr:primaryType="nt:unstructured">
+                                                    <v3 jcr:primaryType="nt:unstructured">
+                                                        <image jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/image/v3/image/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v3>
+                                                </image>
+                                                <teaser jcr:primaryType="nt:unstructured">
+                                                    <v2 jcr:primaryType="nt:unstructured">
+                                                        <teaser jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/teaser/v2/teaser/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v2>
+                                                </teaser>
+                                                <container jcr:primaryType="nt:unstructured">
+                                                    <v1 jcr:primaryType="nt:unstructured">
+                                                        <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v1>
+                                                </container>
+                                                <accordion jcr:primaryType="nt:unstructured">
+                                                    <v1 jcr:primaryType="nt:unstructured">
+                                                        <accordion jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/accordion/v1/accordion/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v1>
+                                                </accordion>
+                                                <tabs jcr:primaryType="nt:unstructured">
+                                                    <v1 jcr:primaryType="nt:unstructured">
+                                                        <tabs jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/tabs/v1/tabs/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v1>
+                                                </tabs>
+                                                <carousel jcr:primaryType="nt:unstructured">
+                                                    <v1 jcr:primaryType="nt:unstructured">
+                                                        <carousel jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/carousel/v1/carousel/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v1>
+                                                </carousel>
+                                                <breadcrumb jcr:primaryType="nt:unstructured">
+                                                    <v3 jcr:primaryType="nt:unstructured">
+                                                        <breadcrumb jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/breadcrumb/v3/breadcrumb/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v3>
+                                                </breadcrumb>
+                                                <form jcr:primaryType="nt:unstructured">
+                                                    <container jcr:primaryType="nt:unstructured">
+                                                        <v2 jcr:primaryType="nt:unstructured">
+                                                            <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/form/container/v2/container/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                        </v2>
+                                                    </container>
+                                                </form>
+                                            </components>
+                                        </wcm>
+                                    </core>
+                                </container>
+                            </v1>
+                        </container>
+                        <accordion jcr:primaryType="nt:unstructured">
+                            <v1 jcr:primaryType="nt:unstructured">
+                                <accordion jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/accordion/v1/accordion/default" sling:resourceType="wcm/core/components/policies/mapping">
+                                    <core jcr:primaryType="nt:unstructured">
+                                        <wcm jcr:primaryType="nt:unstructured">
+                                            <components jcr:primaryType="nt:unstructured">
+                                                <title jcr:primaryType="nt:unstructured">
+                                                    <v3 jcr:primaryType="nt:unstructured">
+                                                        <title jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/title/v3/title/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v3>
+                                                </title>
+                                                <text jcr:primaryType="nt:unstructured">
+                                                    <v2 jcr:primaryType="nt:unstructured">
+                                                        <text jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/text/v2/text/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v2>
+                                                </text>
+                                                <image jcr:primaryType="nt:unstructured">
+                                                    <v3 jcr:primaryType="nt:unstructured">
+                                                        <image jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/image/v3/image/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v3>
+                                                </image>
+                                                <teaser jcr:primaryType="nt:unstructured">
+                                                    <v2 jcr:primaryType="nt:unstructured">
+                                                        <teaser jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/teaser/v2/teaser/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v2>
+                                                </teaser>
+                                                <container jcr:primaryType="nt:unstructured">
+                                                    <v1 jcr:primaryType="nt:unstructured">
+                                                        <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v1>
+                                                </container>
+                                            </components>
+                                        </wcm>
+                                    </core>
+                                </accordion>
+                            </v1>
+                        </accordion>
+                        <tabs jcr:primaryType="nt:unstructured">
+                            <v1 jcr:primaryType="nt:unstructured">
+                                <tabs jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/tabs/v1/tabs/default" sling:resourceType="wcm/core/components/policies/mapping">
+                                    <core jcr:primaryType="nt:unstructured">
+                                        <wcm jcr:primaryType="nt:unstructured">
+                                            <components jcr:primaryType="nt:unstructured">
+                                                <title jcr:primaryType="nt:unstructured">
+                                                    <v3 jcr:primaryType="nt:unstructured">
+                                                        <title jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/title/v3/title/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v3>
+                                                </title>
+                                                <text jcr:primaryType="nt:unstructured">
+                                                    <v2 jcr:primaryType="nt:unstructured">
+                                                        <text jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/text/v2/text/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v2>
+                                                </text>
+                                                <image jcr:primaryType="nt:unstructured">
+                                                    <v3 jcr:primaryType="nt:unstructured">
+                                                        <image jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/image/v3/image/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v3>
+                                                </image>
+                                                <teaser jcr:primaryType="nt:unstructured">
+                                                    <v2 jcr:primaryType="nt:unstructured">
+                                                        <teaser jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/teaser/v2/teaser/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v2>
+                                                </teaser>
+                                                <container jcr:primaryType="nt:unstructured">
+                                                    <v1 jcr:primaryType="nt:unstructured">
+                                                        <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v1>
+                                                </container>
+                                            </components>
+                                        </wcm>
+                                    </core>
+                                </tabs>
+                            </v1>
+                        </tabs>
+                        <carousel jcr:primaryType="nt:unstructured">
+                            <v1 jcr:primaryType="nt:unstructured">
+                                <carousel jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/carousel/v1/carousel/default" sling:resourceType="wcm/core/components/policies/mapping">
+                                    <core jcr:primaryType="nt:unstructured">
+                                        <wcm jcr:primaryType="nt:unstructured">
+                                            <components jcr:primaryType="nt:unstructured">
+                                                <title jcr:primaryType="nt:unstructured">
+                                                    <v3 jcr:primaryType="nt:unstructured">
+                                                        <title jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/title/v3/title/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v3>
+                                                </title>
+                                                <text jcr:primaryType="nt:unstructured">
+                                                    <v2 jcr:primaryType="nt:unstructured">
+                                                        <text jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/text/v2/text/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v2>
+                                                </text>
+                                                <image jcr:primaryType="nt:unstructured">
+                                                    <v3 jcr:primaryType="nt:unstructured">
+                                                        <image jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/image/v3/image/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v3>
+                                                </image>
+                                                <teaser jcr:primaryType="nt:unstructured">
+                                                    <v2 jcr:primaryType="nt:unstructured">
+                                                        <teaser jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/teaser/v2/teaser/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v2>
+                                                </teaser>
+                                                <container jcr:primaryType="nt:unstructured">
+                                                    <v1 jcr:primaryType="nt:unstructured">
+                                                        <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v1>
+                                                </container>
+                                            </components>
+                                        </wcm>
+                                    </core>
+                                </carousel>
+                            </v1>
+                        </carousel>
+                        <breadcrumb jcr:primaryType="nt:unstructured">
+                            <v3 jcr:primaryType="nt:unstructured">
+                                <breadcrumb jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/breadcrumb/v3/breadcrumb/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                            </v3>
+                        </breadcrumb>
+                        <form jcr:primaryType="nt:unstructured">
+                            <container jcr:primaryType="nt:unstructured">
+                                <v2 jcr:primaryType="nt:unstructured">
+                                    <container jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/form/container/v2/container/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                </v2>
+                            </container>
+                        </form>
                     </components>
                 </wcm>
             </core>
