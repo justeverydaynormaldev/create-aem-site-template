@@ -17,6 +17,7 @@ import { validateNavigationContracts } from './navigation-contracts.mjs';
 import { validateFormsContracts } from './forms-contracts.mjs';
 import { validateStarterContent } from './starter-content.mjs';
 import { validateErrorContent } from './error-content.mjs';
+import { isNativeContentModelResource, validateStructuredContent } from './structured-content.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const type=node=>node?.properties['sling:resourceType']?.value;
@@ -86,7 +87,7 @@ export async function validateContracts(project=root) {
   }
   for(const [path,node] of nodes){
     const rt=type(node);
-    if(rt&&!native.has(rt)) add('SF-L2-NATIVE-001',node.source,'Unknown native resource type: '+rt);
+    if(rt&&!native.has(rt)&&!isNativeContentModelResource(site,path,rt)) add('SF-L2-NATIVE-001',node.source,'Unknown native resource type: '+rt);
     if(rt===policyType&&!policiesByPath.has(path)) add('SF-L2-POLICY-001',node.source,'Uncatalogued policy: '+path);
     const mapped=value(node,'cq:policy');
     if(mapped!==undefined&&(typeof mapped!=='string'||!policiesByPath.has(wcm+'/policies/'+mapped))) add('SF-L2-POLICY-001',node.source,'Missing policy mapping: '+mapped);
@@ -144,10 +145,11 @@ export async function validateContracts(project=root) {
   validateFormsContracts(nodes,components,policies,add);
   validateStarterContent(site,nodes,types,add);
   validateErrorContent(site,nodes,types,add);
+  validateStructuredContent(site,models,assets,nodes,types,add);
   return issues;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const issues=await validateContracts();
-  console.log(JSON.stringify({stage:'content-assets-b',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','XF localization, rendered headings, SEO and public URLs require runtime','HTTP error status, sitemap exclusion and real rendering deferred; CF and optional Showcase pending']},null,2));
+  console.log(JSON.stringify({stage:'content-structured-c',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','XF localization, rendered headings, SEO and public URLs require runtime','HTTP error status, sitemap exclusion, CF creation/editor/query/rendering deferred; optional Showcase pending']},null,2));
   process.exitCode=issues.length?1:0;
 }

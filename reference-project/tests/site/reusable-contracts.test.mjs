@@ -51,8 +51,8 @@ for(const [label,attrs] of [
  ['invalid native List order','orderBy="unknown"']
 ])test(label,async t=>assert.ok(fails(await fixture(t,p=>inject(p,list(attrs))))));
 test('List static link cannot target non-page local asset',async t=>assert.ok(fails(await fixture(t,p=>inject(p,list('listFrom="static"','<static jcr:primaryType="nt:unstructured"><item0 jcr:primaryType="nt:unstructured" linkURL="/content/dam/reference-site/images/shared/editorial.jpg"/></static>'))))));
-// Graphe synthétique pour isoler le contrat référence CF/CF List, sans
-// prétendre que des modèles ou fragments FileVault sont provisionnés en Phase 05.
+// Instances de composants synthétiques sur le modèle et les fragments réels
+// de Phase 06 C. Aucun rendu ou import FileVault simulé.
 async function modelFixture(change){
  const load=async name=>JSON.parse(await readFile(join(root,'manifests',name+'.json'),'utf8'));
  const [site,components,policies,models]=await Promise.all(['site-foundation','component-catalog','policy-catalog','content-model-catalog'].map(load));
@@ -62,12 +62,8 @@ async function modelFixture(change){
  const fragment=folder+'/create', single='/content/reference-site/en/home/jcr:content/root/main/cf-fixture', multi=single+'-list';
  const prop=(value,type='Undefined',isMulti=false)=>({value,type,multi:isMulti,explicit:type!=='Undefined'});
  const node=(path,primaryType,properties={})=>nodes.set(path,{path,primaryType,properties,source:'synthetic-cf-graph',inlineChildren:[]});
- models.items.push({path:model,fields:[{id:'title'},{id:'summary'},{id:'body'}]});
- node(model,'cq:Template');
- node(folder,'sling:OrderedFolder');
- node(fragment,'dam:Asset');
- node(fragment+'/jcr:content/data','nt:unstructured',{'cq:model':prop(model)});
- node(fragment+'/jcr:content/data/master','nt:unstructured');
+ assert.ok(models.items.some(m=>m.path===model));
+ assert.equal(nodes.get(fragment)?.primaryType,'dam:Asset');
  node(single,'nt:unstructured',{'sling:resourceType':prop('core/wcm/components/contentfragment/v1/contentfragment'),fragmentPath:prop(fragment),displayMode:prop('multi'),variationName:prop('master'),elementNames:prop(['title','summary','body'],'String',true)});
  node(multi,'nt:unstructured',{'sling:resourceType':prop('core/wcm/components/contentfragmentlist/v2/contentfragmentlist'),modelPath:prop(model),parentPath:prop(folder),elementNames:prop(['title','summary'],'String',true),maxItems:prop(12,'Long'),orderBy:prop('jcr:content/data/master/title'),sortOrder:prop('asc')});
  change?.({nodes,model,folder,fragment,single,multi,prop});

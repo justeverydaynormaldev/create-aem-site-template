@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:dam="http://www.day.com/dam/1.0" xmlns:mix="http://www.jcp.org/jcr/mix/1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" jcr:primaryType="dam:Asset" jcr:mixinTypes="[mix:referenceable,mix:versionable]">
+    <jcr:content jcr:primaryType="dam:AssetContent" cq:name="compose" cq:parentPath="/content/dam/reference-site/fragments/en/examples" jcr:title="Compose" jcr:description="Reuse content across different pages." contentFragment="{Boolean}true">
+        <data jcr:primaryType="nt:unstructured" cq:model="/conf/reference-site/settings/dam/cfm/models/content-item">
+            <master jcr:primaryType="nt:unstructured" jcr:mixinTypes="[cq:Taggable,dam:cfVariationNode]" title="Compose" summary="Reuse content across different pages." summary_x0040_ContentType="text/plain" body="&lt;p&gt;Bring related information together. Keep each item focused so that it can be used in more than one context.&lt;/p&gt;" body_x0040_ContentType="text/html" image="/content/dam/reference-site/images/shared/editorial.jpg" link="/content/reference-site/en/home"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured" jcr:mixinTypes="[cq:Taggable]" dc:language="{String}[en-CA]"/>
+        <related jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

@@ -1,3 +1,4 @@
+import { isReferenceStructuredAsset } from './structured-content.mjs';
 // Validation source-level des originaux éditoriaux et de leur inventaire.
 // Les signatures et marqueurs ne constituent pas un décodeur ou audit PDF/UA.
 const get=(n,k)=>n?.properties[k]?.value;
@@ -85,7 +86,7 @@ export function validateAssets(site,catalog,nodes,binaries){
     if(!item.provenance.origin.trim()||!item.provenance.distributionStatus.trim())add('Invalid asset provenance/localization: '+p);
   }
   for(const path of expected.keys())if(!seen.has(scope+'/'+path))add('Required profile asset missing: '+path);
-  for(const [p,node] of nodes)if(node.primaryType==='dam:Asset'&&!seen.has(p))add('Uncatalogued DAM asset: '+p,node.source);
+  for(const [p,node] of nodes)if(node.primaryType==='dam:Asset'&&!seen.has(p)&&!isReferenceStructuredAsset(site,nodes,p))add('Uncatalogued DAM asset: '+p,node.source);
   for(const [p,bin] of binaries)if(!seen.has(p.slice(0,-'/jcr:content/renditions/original'.length)))add('Uncatalogued binary: '+p,bin.source);
   if(total>2000000)add('Editorial media exceeds 2 MB (decimal bytes)');
   return issues;

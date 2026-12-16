@@ -13,6 +13,7 @@ const namespaces = new Map([
   ['http://sling.apache.org/jcr/sling/1.0', 'sling'],
   ['internal', 'rep'],
   ['http://www.day.com/dam/1.0','dam'],
+  ['http://www.adobe.com/jcr/granite/1.0','granite'],
   ['http://purl.org/dc/elements/1.1/','dc'],
   ['http://ns.adobe.com/tiff/1.0/','tiff'],
   ['http://www.jcp.org/jcr/sv/1.0', 'sv'],
