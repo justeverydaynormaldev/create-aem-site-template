@@ -26,8 +26,8 @@ Chaque PR : scope précis, références SF/G1, artefacts réels, tests positifs/
 | 03 | First Vertical Slice | SF1–SF4, SF6.1–2 | G1.01–.10, .15 | Completed (exit approved; effective on merge #32) |
 | 04 | Template & Policy Expansion | SF1, SF2 | G1.06–.08, .10 | Completed (exit approved; effective on merge #35) |
 | 05 | Component Catalog Expansion | SF3 | G1.05–.08, .15 | Completed (exit approved, merged #43; CI #82 passed) |
-| 06 | Content Foundation | SF4 | G1.09, .10, .13 | Completed (effective on maintainer Exit Review approval, squash merge of this review and green post-merge CI) |
-| 07 | Multi-tenant & Provisioning Validation | SF5, SF6.3 | G1.03, .08, .11–.14 | Planned |
+| 06 | Content Foundation | SF4 | G1.09, .10, .13 | Completed (Exit Review approved, merged #48; CI #93 passed) |
+| 07 | Multi-tenant & Provisioning Validation | SF5, SF6.3 | G1.03, .08, .11–.14 | In progress (Batch A for review) |
 | 08 | Site Foundation Acceptance | SF6.4 | G1.01–.15 (source-level) | Planned |
 
 Les références G1 ci-dessus indiquent les contributions, pas une certification complète au terme d'une phase isolée. Une phase peut nécessiter plusieurs PR. L'inventaire cible et les critères exacts sont définis dans le contrat normatif.
@@ -135,6 +135,8 @@ Handoffs conservés :
 - #6 : Quick Site Creation, import/authoring, XF localization, DAM processing, CF model editor / query / render, PDF/Embed/TOC/Forms opt-in, HTTP 404 réel, sitemap, permissions et publication.
 - #10 : revue de droits avant publication publique (originaux de projet avec provenance, revue de release encore pending; aucune certification PDF/UA), readiness bêta/stable. Aucun déploiement implicite.
 
+**Closeout officiel Phase 06 (16 décembre 2026)** : approbation explicite du mainteneur, PR #48 squash mergée sur [eb8187b5da16](https://github.com/justeverydaynormaldev/aem-site-template-archetype/commit/eb8187b5da16c5d29c673c7cbd74445b1ae64b62), CI PR #92 et CI post-merge #93 PASS (run 49765987992). Checklist #3 mise à jour; GO Phase 07. Aucun changement aux limitations de l'Exit Review.
+
 ### 07 — Multi-tenant & Provisioning Validation
 
 Objectif : compléter SF5 et L3 sur le modèle normalisé.
@@ -146,6 +148,12 @@ Objectif : compléter SF5 et L3 sur le modèle normalisé.
 - Documenter POC multi-market/MSM, vanity domain-scoped, delivery générique et migration comme distincts, non certifiés.
 
 Sortie : L3 applicable vert, preuve de cohérence structurelle des deux tenants simulés et fixtures delivery, documentation d'intégration et limitations explicites. Aucun test ACL, Dispatcher, Sling Resolver ou Quick Site Creation réel.
+
+#### Batch A — Tenant Identity & Semantic Reference Inventory (16 décembre 2026)
+
+Source-level uniquement, SF5.1–2 / SF6.3 et préparation G1.03, .08, .11–.14. Extension du manifeste/schema existants (aucune migration d'artefacts), séparation explicite template/tenant et refactor des consommateurs L1/L2. Contrat de roots et réservations par segment exact. L'inventaire sémantique réutilise le Normalized Repository Model : ressources, locators JCR (propriété/index/type/cardinalité), locators JSON des six manifestes, cible résolue, provenance et décision remap/preserve. Pas de mutation, pas de remplacement textuel global.
+
+Preflight obligatoire dans `npm run validate:site`, commande autonome `npm run validate:site:inventory`, détails avec `npm run validate:site:inventory -- --details`. Payload inchangé : 3 850 nœuds, 5 binaires; 3 014 valeurs classifiées, 305 à remapper (dont l'identité tenant) et 2 709 à préserver (dont 890 mappings policy relatifs et 5 paths DAM relatifs). Préservation contextuelle du scaffolding CFM, config de datatypes /mnt/overlay et template technique XF; contrôle des cibles obligatoires, types et frontières. Les textes éditoriaux et la provenance restent des littéraux, pas de remapping arbitraire ou prise en charge générique des liens HTML/UUID. Les tests ciblés couvrent notamment un Template ID distinct sans modification du payload, les cibles absentes, cross-tenant, préfixes voisins, réservations, types/cardinalité, URL externe et déterminisme sans mutation. Les cas de dossiers, collisions, cycles XF et remapping réellement simulés (INV-01–10) restent Batch B et profils/Delivery Guide restent à faire. Validation locale : foundation PASS, 8/8 Python, L1/L2 + inventaire PASS, 363/363 Node (+14), git diff --check PASS. Le preflight apporte des preuves partielles d'INV-04/.05/.06/.09/.10 sur la source seulement; aucun invariant L3 n'est déclaré passé.
 
 ### 08 — Site Foundation Acceptance
 
@@ -177,4 +185,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise : Phase 07 — Multi-tenant & Provisioning Validation, Batch A (Tenant Identity & Semantic Reference Inventory), après approbation explicite de l'Exit Review, squash merge de la PR documentaire et CI post-merge verte.** #47 squash mergée, CI #90 et #91 PASS; Exit Review Phase 06 ci-dessus : GO recommandé sur le périmètre source SF4. Tous les inventaires et checks applicables verts (349/349 Node, 8/8 Python), six manifestes et quatre scopes inchangés. Phase 07 doit construire le contrat de remapping sémantique et le simulateur déterministe Alpha/Bravo (INV-01–10), puis vérifier profils et Delivery Contract. Ne pas implémenter l'initializer, ni présumer de résolution AEM/ACL/HTTP réels. L3 non exécuté à ce stade. Phase 08 et DoD #3 restent à venir. G1 global non certifié; #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.
+**Point de reprise : Phase 07 — Batch B (Deterministic Alpha/Bravo Provisioning Simulation), après review, CI verte et squash merge de Batch A autorisé par le mainteneur.** Phase 06 officiellement clôturée (#48/#93, ci-dessus); Batch A implémente l'identité et l'inventaire source dans les six manifestes existants et leurs consommateurs. L3 non exécuté à ce stade. Batch B : cloner indépendamment les ressources réelles, appliquer les locators sémantiques, contrôler collisions, remapping, types, cibles, immutabilité et INV-01–10 selon périmètre; compléter profils et Delivery Contract ensuite. Aucun initializer, provisioner, runtime, ACL/HTTP réel ni G1 global certifié. Phase 08 et DoD #3 restent à venir; #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.

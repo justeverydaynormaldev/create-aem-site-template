@@ -3,6 +3,7 @@ import { join, resolve, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import Ajv from 'ajv';
 import { showcaseSelection } from './showcase.mjs';
+import { tenantRoots, validateTenantIdentity } from './tenant-identity.mjs';
 import { validateAssets } from './assets.mjs';
 import { parseXml, readRepositoryModel, walkFiles } from './repository-model.mjs';
 export { parseXml, parseProperty, decodeSegment } from './repository-model.mjs';
@@ -32,10 +33,11 @@ export async function validate(project = root) {
   const site = manifests['site-foundation'];
   if (!site) return issues;
   try { showcaseSelection(site); } catch(error) { add('SF-L1-SHOWCASE-001','manifests/site-foundation.json',error.message); return issues; }
-  const id = site.identity.templateId;
-  if (['dam','experience-fragments','global'].includes(id)) add('SF-L1-IDENTITY-001','manifests/site-foundation.json','Reserved template identity');
-  const allowed = ['/conf/'+id,'/content/'+id,'/content/dam/'+id,'/content/experience-fragments/'+id];
-  if (!same(site.allowedScopes,allowed) || new Set(site.implementedScopes).size !== site.implementedScopes.length || !site.implementedScopes.every(s=>allowed.includes(s))) add('SF-L1-SCOPE-001','manifests/site-foundation.json','Invalid scope declaration');
+  const identities = validateTenantIdentity(site);
+  for (const issue of identities) add(issue.ruleId,issue.source,issue.message);
+  if (identities.length) return issues;
+  const id = site.tenant.id;
+  const allowed = Object.values(tenantRoots(id));
   const languageIds = site.localization.languages.map(l=>l.id);
   const locales = site.localization.languages.map(l=>l.locale.toLowerCase());
   if (new Set(languageIds).size !== languageIds.length || new Set(locales).size !== locales.length || !languageIds.includes(site.localization.defaultLanguage) || (site.localization.profile === 'unilingual' ? languageIds.length !== 1 : languageIds.length < 2)) add('SF-L1-IDENTITY-002','manifests/site-foundation.json','Invalid language configuration');
@@ -76,6 +78,6 @@ export async function validate(project = root) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const issues = await validate();
-  console.log(JSON.stringify({stage:'content-showcase-d',level:'L1',status:issues.length?'failed':'passed',issues,limitations:['Supported DocView subset only; implicit JCR types unresolved','JPEG/PNG and original tagged PDF fixture signatures; full decoding, PDF/UA, ordering-only nodes and import modes deferred','No native FileVault package or AEM runtime validation','L3 not implemented']},null,2));
+  console.log(JSON.stringify({stage:'tenant-reference-inventory-a',level:'L1',status:issues.length?'failed':'passed',issues,limitations:['Supported DocView subset only; implicit JCR types unresolved','JPEG/PNG and original tagged PDF fixture signatures; full decoding, PDF/UA, ordering-only nodes and import modes deferred','No native FileVault package or AEM runtime validation','L3 not implemented']},null,2));
   process.exitCode = issues.length ? 1 : 0;
 }

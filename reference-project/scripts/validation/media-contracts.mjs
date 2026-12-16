@@ -50,7 +50,7 @@ export function validateMediaContracts(site,nodes,components,policies,add){
  // Hero : uniquement les squelettes et Home localisées de la baseline.
  const heroes=[
   ...site.templates.filter(t=>['home-page','landing-page'].includes(t.id)).map(t=>t.path+'/initial/jcr:content/root/main/hero'),
-  ...site.localization.languages.map(l=>'/content/'+site.identity.templateId+'/'+l.id+'/'+l.homeSlug+'/jcr:content/root/main/hero')
+  ...site.localization.languages.map(l=>'/content/'+site.tenant.id+'/'+l.id+'/'+l.homeSlug+'/jcr:content/root/main/hero')
  ];
  for(const path of heroes){
   const n=nodes.get(path), e=n?.properties.disableLazyLoading;

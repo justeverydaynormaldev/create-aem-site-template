@@ -53,7 +53,7 @@ export function validateSamplePdf(bytes,locale){
 }
 const expectedProfile=(profiles,expected)=>Array.isArray(profiles)&&profiles.length===expected.length&&expected.every(p=>profiles.includes(p));
 export function validateAssets(site,catalog,nodes,binaries){
-  const issues=[],scope='/content/dam/'+site.identity.templateId,seen=new Set();let total=0;
+  const issues=[],scope='/content/dam/'+site.tenant.id,seen=new Set();let total=0;
   const add=(message,source='manifests/asset-catalog.json')=>issues.push({ruleId:'SF-L1-ASSET-001',source,message});
   const locales=new Map(site.localization.languages.map(l=>[l.id,l.locale]));
   const expected=new Map([['brand/logo.png',{id:'brand.logo',mime:'image/png',category:'brand',loc:'shared',profiles:['essential','starter'],dimensions:{width:512,height:512}}]]);

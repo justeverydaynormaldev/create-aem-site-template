@@ -1,6 +1,6 @@
 # Reference Site — Site Template en construction
 
-Phase 05, batch A (issue #3). Projet autonome, Node.js 22+, aucun accès AEM ni dépendance au générateur. Le package est privé et non publiable. Les métadonnées npm et conventions de version 0.1.0 sont initiales, pas une release.
+Phase 07, batch A (issue #3). Projet autonome, Node.js 22+, aucun accès AEM ni dépendance au générateur. Le package est privé et non publiable. Les métadonnées npm et conventions de version 0.1.0 sont initiales, pas une release.
 
 ```bash
 npm ci
@@ -187,3 +187,18 @@ Le Reference Project livre un Showcase de développement/QA bilingue sous `/cont
 - L1/L2 vérifient schémas/contrat de sélection, inventaire, masquage, noindex, anatomie, H1, allowlists d'enfants, liens tenant/locale, dépendances existantes, scenarios/catalogue/styles/templates, absence de réplication et intégrations non activées. Tests positifs/négatifs y compris sélection Starter avec/sans Showcase, unilingue sur graphe ciblé sans Language Navigation, et rejet fail-fast Essential + Showcase. L3 Phase 07; packaging #5, Lab #4, authoring/rendu/navigation/HTTP/sitemap/publication #6, génération réelle #8/#9. Aucune certification G1 globale ni changement de readiness 19/8.
 
 Inventaire Starter hors Showcase inchangé et complet au niveau source : 4 pages éditoriales, 2 pages 404, 6 XF, 5 médias, 4 CF, 1 modèle. Showcase additionnel : 24 pages, 54 scénarios (46 natifs et 8 instructions conditionnelles), 10 compositions et 9 exemples de templates. Pas de septième manifeste.
+
+
+## Phase 07 A — Tenant Identity & Semantic Reference Inventory (SF5.1–2, SF6.3)
+
+Phase 06 officiellement clôturée (#48, CI post-merge #93). Identité `identity.templateId` distincte de `tenant.id` : les quatre roots dérivent uniquement du Tenant ID et tous les validateurs L1/L2 utilisent ce dernier. Les champs `tenant.idStrategy=explicit-tenant-id`, `configuration.strategy=tenant-root` / `inheritance=native`, `remapping.strategy=native-provisioning` / `crossTenantReferences=false` décrivent le contrat produit; ce ne sont pas des propriétés Adobe ni des preuves de comportement runtime. Aucun changement du payload.
+
+```bash
+npm run validate:site:inventory
+npm run validate:site:inventory -- --details
+node --test tests/site/reference-inventory.test.mjs
+```
+
+Le preflight est inclus dans `validate:site` (L1 + L2). Le rapport JSON détaille les cardinalités et erreurs bloquantes; `--details` ajoute les ressources et les locators ordonnés par emplacement. Chaque valeur classifiée porte une action `remap` ou `preserve`, un target local résolu le cas échéant, ainsi que la provenance et le type/cardinalité DocView des propriétés. L'inventaire comporte 3 850 nœuds, 5 binaires et 3 014 valeurs classifiées (305 remap, 2 709 preserve). Les 890 mappings relatifs `cq:policy` et 5 paths DAM relatifs sont conservés tout en résolvant leur cible sous les roots du tenant. Les 177 chemins natifs sont préservés dans leur contexte déclaré. Les textes, preuves et URLs externes ne font pas l'objet de substitution globale.
+
+Le preflight refuse notamment un chemin absolu inconnu, une cible locale absente ou de type incompatible, une référence tenant étrangère, une cardinalité invalide, des références UUID non prises en charge et les href/src HTML internes détectés; ce n'est pas un parseur HTML exhaustif. Il ne simule pas de provisioning, ne modifie aucun nœud ni manifeste, ne certifie aucun invariant L3 et ne valide pas le wizard, les ACL ou la résolution effective AEM (#6). Prochain Batch B : simulation déterministe Alpha/Bravo, puis profils et Delivery Integration Guide; génération effective #8 et matrice #9.

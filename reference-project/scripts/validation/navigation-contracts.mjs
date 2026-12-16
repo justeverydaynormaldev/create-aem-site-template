@@ -14,7 +14,7 @@ const chrome=['cmp-experiencefragment--header','cmp-experiencefragment--footer']
 const manifest='manifests/component-catalog.json';
 export function validateNavigationContracts(site,nodes,components,policies,add){
  const byId=new Map(components.items.map(c=>[c.identity.id,c]));
- const tenant='/content/'+site.identity.templateId, xf='/content/experience-fragments/'+site.identity.templateId;
+ const tenant='/content/'+site.tenant.id, xf='/content/experience-fragments/'+site.tenant.id;
  const languages=site.localization.languages.map(l=>l.id);
  const check=(ok,id,path,msg)=>{if(!ok)add('SF-L2-COMPONENT-010',nodes.get(path)?.source??manifest,id+': '+msg+' ('+path+')')};
  const cfg=(id,key)=>byId.get(id)?.configuration?.find(c=>c.id===id+'.'+key);

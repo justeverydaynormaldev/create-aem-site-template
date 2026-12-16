@@ -9,7 +9,7 @@ const xfPage='cq/experience-fragments/components/xfpage';
 const xfParent='cq/experience-fragments/components/experiencefragment';
 const aboutSlug={en:'about',fr:'a-propos'};
 export function validateStarterContent(site,nodes,types,add){
- const id=site.identity.templateId, tenant='/content/'+id, xf='/content/experience-fragments/'+id, dam='/content/dam/'+id;
+ const id=site.tenant.id, tenant='/content/'+id, xf='/content/experience-fragments/'+id, dam='/content/dam/'+id;
  const wcm='/conf/'+id+'/settings/wcm/templates/';
  const get=path=>nodes.get(path), value=(path,key)=>v(get(path),key), rt=path=>value(path,'sling:resourceType');
  const check=(ok,rule,path,msg)=>{if(!ok)add(rule,get(path)?.source??manifest,msg+' ('+path+')')};

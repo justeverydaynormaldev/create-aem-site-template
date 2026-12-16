@@ -30,7 +30,7 @@ export function showcaseSelection(site){
  return site.includeShowcase===true;
 }
 export function validateShowcase(site,nodes,components,styles,add){
- const id=site.identity.templateId,tenant='/content/'+id,conf='/conf/'+id+'/settings/wcm/templates/',xf='/content/experience-fragments/'+id;
+ const id=site.tenant.id,tenant='/content/'+id,conf='/conf/'+id+'/settings/wcm/templates/',xf='/content/experience-fragments/'+id;
  const get=p=>nodes.get(p),val=(p,k)=>v(get(p),k),rt=p=>val(p,'sling:resourceType');
  const rule=(family,p,msg)=>add('SF-L2-SHOWCASE-00'+family,get(p)?.source??manifest,msg+' ('+p+')');
  const check=(ok,f,p,msg)=>{if(!ok)rule(f,p,msg)};

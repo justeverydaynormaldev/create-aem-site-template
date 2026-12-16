@@ -13,7 +13,7 @@ const modes=['children','static','search','tags'];
 export function validateReusableContracts(site,nodes,components,policies,models,add){
  const byId=new Map(components.items.map(c=>[c.identity.id,c]));
  const modelByPath=new Map(models.items.map(m=>[m.path,m]));
- const tenant=site.identity.templateId, dam='/content/dam/'+tenant, conf='/conf/'+tenant+'/settings/dam/cfm/models', pages='/content/'+tenant, xf='/content/experience-fragments/'+tenant;
+ const tenant=site.tenant.id, dam='/content/dam/'+tenant, conf='/conf/'+tenant+'/settings/dam/cfm/models', pages='/content/'+tenant, xf='/content/experience-fragments/'+tenant;
  const check=(ok,id,path,msg)=>{if(!ok)add('SF-L2-COMPONENT-009',nodes.get(path)?.source??manifest,id+': '+msg+' ('+path+')')};
  const cfg=(id,key)=>byId.get(id)?.configuration?.find(c=>c.id===id+'.'+key);
  const expected=(id,key,mechanism,result,state,property)=>{const c=cfg(id,key);return c?.mechanism===mechanism&&c.state===state&&equal(c.expected,result)&&(!property||c.property===property)};

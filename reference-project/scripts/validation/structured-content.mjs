@@ -25,7 +25,7 @@ const itemsPath=p=>p+'/jcr:content/model/cq:dialog/content/items';
 // Les seuls resource types additionnels sont ceux de l'éditeur de modèle
 // natif, aux emplacements exacts du modèle. Pas d'allowlist globale Granite.
 export function isNativeContentModelResource(site,path,rt){
- const m=modelPath(site.identity.templateId),items=itemsPath(m);
+ const m=modelPath(site.tenant.id),items=itemsPath(m);
  if(path===m+'/jcr:content')return rt===entity;
  if(path===m+'/jcr:content/model')return rt===scaffold;
  if(path===m+'/jcr:content/model/cq:dialog')return rt===dialog;
@@ -50,7 +50,7 @@ export function contentModelFingerprint(nodes,path,tenantId){
  return createHash('sha256').update(JSON.stringify(canonical(path))).digest('hex');
 }
 const fragmentNames=['create','compose'];
-const expectedFolders=site=>site.localization.languages.map(l=>'/content/dam/'+site.identity.templateId+'/fragments/'+l.id+'/examples');
+const expectedFolders=site=>site.localization.languages.map(l=>'/content/dam/'+site.tenant.id+'/fragments/'+l.id+'/examples');
 const expectedFragments=site=>expectedFolders(site).flatMap(p=>fragmentNames.map(n=>p+'/'+n));
 // L1 garde le budget média séparé des CF, sans accepter un actif arbitraire
 // marqué contentFragment. L2 vérifiera l'intégralité du modèle et des données.
@@ -59,7 +59,7 @@ export function isReferenceStructuredAsset(site,nodes,path){
  return site.contentProfile==='starter'&&expectedFragments(site).includes(path)&&isType(nodes.get(path),'dam:Asset')&&isType(content,'dam:AssetContent')&&flag?.type==='Boolean'&&!flag.multi&&flag.value===true&&isType(nodes.get(path+'/jcr:content/data'),'nt:unstructured')&&isType(nodes.get(path+'/jcr:content/data/master'),'nt:unstructured');
 }
 export function validateStructuredContent(site,models,assets,nodes,types,add){
- const id=site.identity.templateId,conf='/conf/'+id,dam='/content/dam/'+id,tenant='/content/'+id,cfm=conf+'/settings/dam/cfm',m=modelPath(id);
+ const id=site.tenant.id,conf='/conf/'+id,dam='/content/dam/'+id,tenant='/content/'+id,cfm=conf+'/settings/dam/cfm',m=modelPath(id);
  const get=p=>nodes.get(p),val=(p,k)=>v(get(p),k),rt=p=>val(p,'sling:resourceType');
  const check=(ok,rule,p,message)=>{if(!ok)add(rule,get(p)?.source??manifest,message+' ('+p+')')};
  const modelRule='SF-L2-CF-001',fieldRule='SF-L2-CF-002',folderRule='SF-L2-CF-003',fragmentRule='SF-L2-CF-004',refRule='SF-L2-CF-005';

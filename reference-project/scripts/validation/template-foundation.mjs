@@ -19,7 +19,7 @@ const typeIds=['standard-page','freeform-page','experience-fragments-base'];
 const xfPage='cq/experience-fragments/components/xfpage';
 
 export function validateTemplateFoundation(site,nodes,types,add){
-  const id=site.identity.templateId,wcm='/conf/'+id+'/settings/wcm';
+  const id=site.tenant.id,wcm='/conf/'+id+'/settings/wcm';
   const manifest='manifests/site-foundation.json';
   const policyPath=(component,key)=>types.get(component)+'/'+key;
   const get=p=>nodes.get(p);

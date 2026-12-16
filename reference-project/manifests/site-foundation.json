@@ -42,7 +42,9 @@
       "enabled": true,
       "skipClientlibInclude": false,
       "objectName": "adobeDataLayer"
-    }
+    },
+    "strategy": "tenant-root",
+    "inheritance": "native"
   },
   "templates": [
     {
@@ -287,5 +289,17 @@
         ]
       }
     ]
+  },
+  "tenant": {
+    "id": "reference-site",
+    "idStrategy": "explicit-tenant-id",
+    "configRoot": "/conf/reference-site",
+    "contentRoot": "/content/reference-site",
+    "damRoot": "/content/dam/reference-site",
+    "xfRoot": "/content/experience-fragments/reference-site"
+  },
+  "remapping": {
+    "strategy": "native-provisioning",
+    "crossTenantReferences": false
   }
 }

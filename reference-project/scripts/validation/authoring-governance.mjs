@@ -27,7 +27,7 @@ const childContext=id=>id==='container'?'container':(['accordion','tabs','carous
 const value=(n,k)=>n?.properties[k]?.value;
 const equalSet=(a,b)=>Array.isArray(a)&&a.length===b.length&&new Set(a).size===a.length&&b.every(v=>a.includes(v));
 export function validateAuthoringGovernance(site,nodes,types,policies,add){
- const prefix='/conf/'+site.identity.templateId+'/settings/wcm/policies/';
+ const prefix='/conf/'+site.tenant.id+'/settings/wcm/policies/';
  const byId=new Map(policies.items.map(p=>[p.id,p]));
  const fail=(rule,path,message)=>add(rule,nodes.get(path)?.source??'manifests/policy-catalog.json',message+': '+path);
  for(const [id,ctx] of Object.entries(policyContexts)){

@@ -48,15 +48,15 @@ export async function validateContracts(project=root) {
   const {nodes}=await readRepositoryModel(project,site.allowedScopes,site.implementedScopes);
   const issues=[];
   const add=(ruleId,source,message)=>issues.push({ruleId,level:'L2',status:'failed',severity:'error',blocking:true,source,message});
-  const conf='/conf/'+site.identity.templateId;
-  const content='/content/'+site.identity.templateId;
-  const xf='/content/experience-fragments/'+site.identity.templateId;
+  const conf='/conf/'+site.tenant.id;
+  const content='/content/'+site.tenant.id;
+  const xf='/content/experience-fragments/'+site.tenant.id;
   const wcm=conf+'/settings/wcm';
   const types=new Map(components.items.map(c=>[c.identity.id,c.native.resourceType]));
   const native=new Set([...types.values(),xfPage,xfParent,policyType,'wcm/core/components/policies/mapping','wcm/core/components/policies/mappings']);
   const policiesByPath=new Map(policies.items.map(p=>[p.path,p]));
   const stylesById=new Map(styles.items.map(s=>[s.styleId,s]));
-  const assetPaths=new Set(assets.items.map(a=>'/content/dam/'+site.identity.templateId+'/'+a.path));
+  const assetPaths=new Set(assets.items.map(a=>'/content/dam/'+site.tenant.id+'/'+a.path));
   const stylesByLogical=new Map(styles.items.map(s=>[s.id,s]));
   if(policiesByPath.size!==policies.items.length) add('SF-L2-POLICY-001','manifests/policy-catalog.json','Duplicate policy path');
   if(stylesById.size!==styles.items.length) add('SF-L2-STYLE-001','manifests/style-registry.json','Duplicate native style ID');
@@ -152,6 +152,6 @@ export async function validateContracts(project=root) {
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const issues=await validateContracts();
-  console.log(JSON.stringify({stage:'content-showcase-d',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','XF localization, rendered headings, SEO and public URLs require runtime','HTTP error status, sitemap exclusion, CF creation/editor/query/rendering deferred; Showcase authoring, rendering and selective publication deferred']},null,2));
+  console.log(JSON.stringify({stage:'tenant-reference-inventory-a',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','XF localization, rendered headings, SEO and public URLs require runtime','HTTP error status, sitemap exclusion, CF creation/editor/query/rendering deferred; Showcase authoring, rendering and selective publication deferred']},null,2));
   process.exitCode=issues.length?1:0;
 }
