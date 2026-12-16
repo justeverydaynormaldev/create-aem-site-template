@@ -139,3 +139,24 @@ Reference Project Starter bilingue, EN/FR (en-CA/fr-CA, default EN, MSM off). Ra
 - L2 contrôle les racines et redirections, inventaire nominal, composition, H1 source, CTA et XF explicites localisés, descriptions et copy distinctes, master/variation/template natifs, absence de chrome recopié et graphe des références XF (cycles et imbrication Header/Footer rejetés). Fixtures de mutation; aucune simulation du HTML rendu ni preuve HTTP, SEO, authoring, publication ou fallback linguistique. Validations runtime #6. Conditions de source du Starter, pas de support certifié du profil Essential ni de générateur #8.
 
 Aucun changement à template initial/structure, policy, manifeste, asset binaire ou Style ID. Choix éditoriaux originaux neutres; conserver les deux images procédurales existantes en attendant revue droits de publication. Inventaire courant : 4/4 pages éditoriales, 6/6 XF, 2/5 originaux média, 0/2 pages 404, 0/4 CF et 0/1 CF Model. Next B — Asset Foundation (logo et PDF EN/FR, metadata/provenance, checksums, budget et 404 localisées dépendantes du logo; scinder si nécessaire). Puis C — Structured Content et D — AEM Component Showcase, dépendances de profils à arbitrer avant activation. Aucun support Essential + Showcase revendiqué.
+
+## Phase 06 B — Asset Foundation & Native Error Content (SF4.4, SF4.6)
+
+Batch A #44 mergé, CI post-merge #85 verte. La baseline Starter bilingue contient désormais les cinq originaux éditoriaux :
+
+| ID / DAM relatif | Format | Profil | Localisation | Octets |
+| --- | --- | --- | --- | ---: |
+| brand/logo.png | PNG RGBA 512×512 | Essential, Starter | shared | 3 444 |
+| images/shared/hero.jpg | JPEG 2560×1440 | Starter | shared | 15 106 |
+| images/shared/editorial.jpg | JPEG 1600×1200 | Starter | shared | 8 290 |
+| documents/en/sample.pdf | PDF balisé, 1 page | Starter | en | 2 606 |
+| documents/fr/sample.pdf | PDF balisé, 1 page | Starter | fr | 2 630 |
+| Total | | | | 32 076 |
+
+Budget SF4.4 : 32 076 / 2 000 000 octets décimaux (originaux, hors renditions et CF). Logo abstrait original transparent, sans identité de marque; alt propre au contexte de chaque page. PDF originaux localisés, texte sélectionnable, H1/P/P dans le structure tree, langue `en-CA`/`fr-CA`, title et ToUnicode, pas d'action, formulaire ou ressource externe. Création déterministe des trois nouveaux binaires par script de maintenance `../scripts/create_reference_media.py` (non requis au build, pas une dépendance du projet autonome). Métadonnées DAM (dc:title/description/creator/rights, MIME/size, dc:language pour PDF, dimensions image) et checksum réel dans le catalogue. Aucun fichier de tiers incorporé; revue de droits avant distribution publique. Les PDFs utilisent une police standard PDF, sans police tierce embarquée. Revue assistive/PDF/UA et droits de publication restent à faire; ne pas présenter un PDF balisé comme certifié accessible.
+
+`/en/errors/404` et `/fr/errors/404` utilisent `error-page` (freeform / Page Utility), sans Header/Footer. Parents techniques `errors` via blank-page, redirection native locale vers le contenu 404, aucune règle de routing custom. Parent et page finale masqués avec `hideInNav=true`, `cq:robotsTags=[noindex]`. Main Constrained (`100010003`), logo partagé avec alt local, Text Supporting (`100030002`) avec code 404, un H1, description et Button Primary (`100060001`) vers Home locale via `link`. Aucun Container imbriqué ni changement de Style ID/mapping/policy/template. Le rendu final et l'exclusion sitemap/navigation réels, traitement DAM, remapping, statut HTTP et comportement CDN/Dispatcher restent #6 et SF5; une page éditoriale 404 n'est pas un handler d'erreur HTTP.
+
+L1 : signatures PNG/JPEG/PDF, dimensions cibles, RGBA, marqueurs de structure/page/langue PDF (fixtures non compressées, pas un parseur générique), profils et inventaire exact, SHA-256, MIME, métadonnées, budget, formes FileVault. L2 : anatomie freeform, masquage et noindex, CTA local, styles, alt, références et copy distincte. Fixtures positives/négatives (format, profil, langue, taille, missing media, redirection, template, logo, H1, CTA). Local : Python foundation 8/8, L1/L2 verts, tests Node 279/279, pypdf strict (deux PDF à une page, langue et texte extractible), PNG décodé RGBA 512×512 avec transparence. CI PR et post-merge à confirmer; aucune certification G1 globale ou runtime.
+
+Inventaire : 4/4 éditoriales, 2/2 pages 404, 6/6 XF, 5/5 originaux, 0/4 CF, 0/1 modèle. Deux parents techniques masqués hors inventaire éditorial. Aucun service PDF Viewer activé (scope Showcase à venir). Next C — Structured Content, puis D — Showcase; dépendances Essential + Showcase à arbitrer. Profils générés #8, thème #4, package #5, runtime #6.

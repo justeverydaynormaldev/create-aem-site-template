@@ -251,3 +251,19 @@ Readiness reste **19 out-of-the-box candidates / 8 conditional** (F01); aucune n
 | Validation native de package, provisioning, authoring et delivery | #5/#6, not-executed |
 
 Clôture Phase 01 approuvée par le mainteneur le 15 décembre 2026, effective au merge de #27 : le niveau de preuve initial requis par le plan est disponible. Les tests de sérialisation et l'implémentation des schemas/règles appartiennent à Phase 02; vérifier le sous-arbre de mappings, XF parent metadata, RTE, styles et fermeture de dépendances nécessaires avant d'implémenter la tranche en Phase 03. Une inconnue obligatoire bloque la tranche concernée, pas le skeleton ni les investigations indépendantes. Accord obtenu; aucun statut Completed effectif avant merge. Ne pas revendiquer G1. 
+
+## Phase 06 B — Asset Foundation et erreur éditoriale (SF4.4/SF4.6)
+
+Observation upstream le 16 décembre 2026; baseline Core Components 2.33.0 inchangée.
+
+| Source | Preuve | Conclusion source-level |
+| --- | --- | --- |
+| [Adobe SDK — Constant Field Values](https://experienceleague.adobe.com/en/tools/aem-api-documentation/cloud-service/javadoc/constant-values.html), `com.adobe.aem.wcm.seo.SeoTags.PN_ROBOTS_TAGS` | valeur exacte `cq:robotsTags` | Propriété robots native; sélectionner `[noindex]` sur pages et parents techniques. |
+| [Page v2 model](https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v2/PageImpl.java) | blob `0661d1161ed167618647fcad1e64323a3a3747ac` | Adaptation SeoTags, exclusion des liens canonical/alternate si noindex. Page v3 hérite du modèle (blob `2f15e7dab1f0001dd444b6df74cf6d606e76e624`). |
+| [Page v3 head](https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/page/v3/page/head.html) | blob `4d5613fe661134f3b0e2b944b48883ca4a42ee7e` | Le markup head utilise les robots tags du modèle. |
+| [Page Properties](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/page-properties) | documentation Adobe AEMaaCS | Les propriétés de page sont gérées nativement; disponibilité selon type de page. |
+| [Button v2 dialog](https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/button/v2/button/_cq_dialog/.content.xml) | champ `./link` vérifié (déjà référencé dans le Component Catalog) | CTA 404 vers Home locale via le champ natif `link`, avec `jcr:title` et style Primary existant. |
+
+Le masquage `hideInNav` est distinct de `noindex`, des ACL et du statut HTTP. L'exclusion effective du sitemap, des résultats Navigation/List, le rendu des robots tags et le remapping restent à vérifier avec la configuration Delivery Platform en #6. L'accès direct à l'artefact éditorial n'implique pas un statut 404; ne pas implémenter un handler ou une redirection CDN ici.
+
+La forme DAM `dam:Asset/jcr:content/renditions/original` + companion `original.dir/.content.xml` déjà observée en Phase 03 est réutilisée, sans prétendre avoir exécuté import FileVault, processing DAM ou rendu Adobe. Les nouveaux originaux ont été produits pour le projet (voir script mainteneur `scripts/create_reference_media.py`); aucun fichier upstream redistribué. Le PDF balisé est un exemple limité : texte sélectionnable, H1 et paragraphes dans le structure tree, langue document, title, ToUnicode et ordre de lecture explicite. Contrôle local par pypdf strict et extraction Poppler, sans certification PDF/UA, sans essai de lecteur d'écran. Font standard PDF Helvetica (pas de fichier de police tiers embarqué); revue d'accessibilité et droits de publication avant bêta.

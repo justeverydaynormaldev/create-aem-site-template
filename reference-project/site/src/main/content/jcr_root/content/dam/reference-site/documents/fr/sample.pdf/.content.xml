@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:dam="http://www.day.com/dam/1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:tiff="http://ns.adobe.com/tiff/1.0/" jcr:primaryType="dam:Asset">
+    <jcr:content jcr:primaryType="dam:AssetContent">
+        <metadata jcr:primaryType="nt:unstructured" dam:MIMEtype="application/pdf" dam:size="{Long}2630" dc:format="application/pdf" dc:title="Exemple de document" dc:description="Document éditorial original d’une page en français" dc:creator="Reference Site project" dc:rights="Original project-generated content; intended for distribution with the project" dc:language="{String}[fr-CA]"/>
+        <renditions jcr:primaryType="nt:folder"/>
+    </jcr:content>
+</jcr:root>

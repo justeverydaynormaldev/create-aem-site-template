@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validate } from '../../scripts/validation/static.mjs';
 import { validateContracts } from '../../scripts/validation/contracts.mjs';
-import { jpegDimensions } from '../../scripts/validation/assets.mjs';
+import { jpegDimensions, pngDimensions, validateSamplePdf } from '../../scripts/validation/assets.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const asset='site/src/main/content/jcr_root/content/dam/reference-site/images/shared/hero.jpg';
 const original=asset+'/_jcr_content/renditions/original';
@@ -58,4 +58,58 @@ test('broken CTA target rejected',async t=>{
 test('native Data Layer duplicate clientlib flagged',async t=>{
  const issues=await fixture(t,p=>edit(p,'site/src/main/content/jcr_root/conf/reference-site/settings/wcm/policies/.content.xml',s=>s.replace('clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1,core.wcm.components.breadcrumb.v2]"','clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1,core.wcm.components.breadcrumb.v2,core.wcm.components.commons.datalayer.v1]"')),validateContracts);
  assert.ok(issues.some(i=>i.ruleId==='SF-L2-CONFIG-001'));
+});
+
+const dam='site/src/main/content/jcr_root/content/dam/reference-site/';
+const logo=dam+'brand/logo.png', pdfEn=dam+'documents/en/sample.pdf', pdfFr=dam+'documents/fr/sample.pdf';
+const rendition=p=>p+'/_jcr_content/renditions/original';
+const fail=(issues,keyword)=>issues.some(i=>i.ruleId==='SF-L1-ASSET-001'&&i.message.includes(keyword));
+test('logo has PNG RGBA format and exact dimensions',async()=>assert.deepEqual(pngDimensions(await readFile(join(root,rendition(logo)))),{width:512,height:512}));
+test('both PDF fixtures have one page and localized tag/text markers',async()=>{
+ for(const [asset,locale] of [[pdfEn,'en-CA'],[pdfFr,'fr-CA']])validateSamplePdf(await readFile(join(root,rendition(asset))),locale);
+});
+test('PNG rejects non-alpha color type',async()=>{
+ const bytes=await readFile(join(root,rendition(logo)));bytes[25]=2;
+ assert.throws(()=>pngDimensions(bytes),/RGBA/);
+});
+test('PNG rejects truncated IEND',async()=>{
+ const bytes=await readFile(join(root,rendition(logo)));
+ assert.throws(()=>pngDimensions(bytes.subarray(0,-6)),/PNG/);
+});
+test('PDF rejects wrong locale even with valid structure',async()=>{
+ const bytes=await readFile(join(root,rendition(pdfEn)));
+ assert.throws(()=>validateSamplePdf(bytes,'fr-CA'),/locale mismatch/);
+});
+test('PDF rejects missing structure marker',async()=>{
+ const bytes=await readFile(join(root,rendition(pdfFr)));
+ const broken=Buffer.from(bytes.toString('latin1').replace('/Marked true','/Marked false'),'latin1');
+ assert.throws(()=>validateSamplePdf(broken,'fr-CA'),/Missing PDF tag/);
+});
+test('PDF rejects two-page declaration',async()=>{
+ const bytes=await readFile(join(root,rendition(pdfEn)));
+ const broken=Buffer.from(bytes.toString('latin1').replace('/Count 1','/Count 2'),'latin1');
+ assert.throws(()=>validateSamplePdf(broken,'en-CA'),/one-page/);
+});
+test('PDF DAM language mismatch fails',async t=>{
+ const issues=await fixture(t,p=>edit(p,pdfFr+'/.content.xml',s=>s.replace('dc:language="{String}[fr-CA]"','dc:language="{String}[en-CA]"')));
+ assert.ok(fail(issues,'DAM language'));
+});
+test('missing required asset cannot be hidden by deleting its declaration',async t=>{
+ const issues=await fixture(t,async p=>{
+  await rm(join(p,pdfEn),{recursive:true});
+  await edit(p,'manifests/asset-catalog.json',s=>{const j=JSON.parse(s);j.items=j.items.filter(i=>i.id!=='document.sample-en');return JSON.stringify(j)});
+ });
+ assert.ok(fail(issues,'Required profile asset missing'));
+});
+test('logo must be available in both profiles',async t=>{
+ const issues=await fixture(t,p=>edit(p,'manifests/asset-catalog.json',s=>{const j=JSON.parse(s);j.items.find(i=>i.id==='brand.logo').profiles=['starter'];return JSON.stringify(j)}));
+ assert.ok(fail(issues,'invalid asset declaration'));
+});
+test('PDF companion MIME must match original',async t=>{
+ const issues=await fixture(t,p=>edit(p,pdfEn+'/_jcr_content/renditions/original.dir/.content.xml',s=>s.replace('application/pdf','image/png')));
+ assert.ok(fail(issues,'MIME'));
+});
+test('media budget remains a blocking gate',async t=>{
+ const issues=await fixture(t,p=>writeFile(join(p,rendition(logo)),Buffer.alloc(2000001)));
+ assert.ok(fail(issues,'exceeds 2 MB'));
 });
