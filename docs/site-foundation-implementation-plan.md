@@ -26,7 +26,7 @@ Chaque PR : scope précis, références SF/G1, artefacts réels, tests positifs/
 | 03 | First Vertical Slice | SF1–SF4, SF6.1–2 | G1.01–.10, .15 | Completed (exit approved; effective on merge #32) |
 | 04 | Template & Policy Expansion | SF1, SF2 | G1.06–.08, .10 | Completed (exit approved; effective on merge #35) |
 | 05 | Component Catalog Expansion | SF3 | G1.05–.08, .15 | Completed (exit approved, merged #43; CI #82 passed) |
-| 06 | Content Foundation | SF4 | G1.09, .10, .13 | In progress |
+| 06 | Content Foundation | SF4 | G1.09, .10, .13 | Completed (effective on maintainer Exit Review approval, squash merge of this review and green post-merge CI) |
 | 07 | Multi-tenant & Provisioning Validation | SF5, SF6.3 | G1.03, .08, .11–.14 | Planned |
 | 08 | Site Foundation Acceptance | SF6.4 | G1.01–.15 (source-level) | Planned |
 
@@ -97,6 +97,44 @@ Objectif : compléter SF4 sur le Reference Project bilingue EN/FR (en-CA/fr-CA, 
 
 Sortie : inventaire cible SF4 réalisé, contenu cohérent et personnalisable, aucun asset sans provenance compatible, aucun lien local obligatoire cassé. HTTP 404 réel, authoring et publication restent #6.
 
+#### Exit Review — Phase 06 (16 décembre 2026)
+
+Périmètre : Reference Project source, contrat SF4.1–SF4.6 et critères de sortie Phase 06. Baseline revue : commit squash de #47 [`72404d519d0a41e507fd12d9d37e368ed5b89a27`](https://github.com/justeverydaynormaldev/aem-site-template-archetype/commit/72404d519d0a41e507fd12d9d37e368ed5b89a27), 234 blobs Git locaux identiques à la baseline GitHub. Revue de clôture proposée au mainteneur; aucune clôture effective avant approbation, merge et CI verte de la PR documentaire.
+
+| Batch | PR | CI PR | CI post-merge |
+| --- | --- | --- | --- |
+| A — Starter Editorial & XF | [#44](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/44) | [#84 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49713407085) | [#85 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49758246016) |
+| B — Asset Foundation & Error Content | [#45](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/45) | [#86 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49759648265) | [#87 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49760226217) |
+| C — Structured Content | [#46](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/46) | [#88 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49761818443) | [#89 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49762316728) |
+| D — AEM Component Showcase | [#47](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/47) | [#90 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49763516726) | [#91 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49764250788) |
+
+Inventaire réel (census XML et binaires indépendant des manifestes, rapprochement des chemins et checksums) :
+
+| Critère source | Cible | Observé | Statut |
+| --- | ---: | ---: | --- |
+| SF4.1–3 — Pages éditoriales, racines exclues | 4 | 4 (home/about, accueil/a-propos) | PASS |
+| SF4.2 — XF master web, fragments distincts | 6 | 6 (Header/Footer/Shared, EN/FR) | PASS |
+| SF4.4 — Originaux DAM | 5 | 5, SHA-256 conformes, 32 076 / 2 000 000 octets | PASS |
+| SF4.5 — CF et modèle | 4 + 1 | 4 + content-item (5 champs) | PASS |
+| SF4.6 — Erreurs éditoriales | 2 | 2, parents techniques distincts | PASS |
+| SF4.6 — Showcase source | 27 composants, 9 templates | 24 pages masquées/noindex; 54 scénarios (46 natifs + 8 instructions conditionnelles), 10 compositions, 9 exemples templates | PASS source |
+| SF4.6 — Profils | 9 admissibles, 3 rejetés | sélection source/distribution et fail-fast testés; Essential + Showcase rejeté | PASS ciblé |
+
+Compléments : 5 pages techniques hors inventaire, 35 cq:Page du site au total; 3 Template Types, 9 Editable Templates, 27 Core Components (19 candidats / 7 site-configured / 1 external-service, experimental), 29 policies, 17 styles, six manifestes/schemas, quatre scopes tenant-local inchangés. Audit du modèle normalisé : 3 850 nœuds, zéro issue de parsing; 154 références explicites non vides des propriétés auditées (link/linkURL, XF, DAM, navigationRoot, CF/model/parentPath, cq:redirectTarget, cq:model, cq:parentPath, Allowed Models), aucune référence non résolue ni externe sur ces propriétés. Pas d'instance native active des 8 composants conditionnels, aucun état de réplication source sous /content. Ce census n'est pas un test de resolver, ACL ou absence de lien cassé en runtime.
+
+Réexécution locale sur baseline identique : `python3 scripts/check_foundation.py` PASS; `python3 -m unittest discover -s tests` 8/8; `npm run validate:site` L1/L2 PASS, zéro issue bloquante; `npm test` 349/349 (+31 tests de D); `git diff --check` PASS. Evidence de sérialisation et limites : [README Reference Project](../reference-project/README.md), [native discovery](evidence/site-foundation-native-discovery.md), manifestes et tests versionnés. Données, références, identités et fingerprints apportent des preuves source G1.09 et G1.10; G1.13 reste à compléter en Phase 07/L3, même si les fixtures ciblées de sélection passent. G1 global non certifié.
+
+Point de vigilance non bloquant : job Foundation CI limité à 5 min; #90 : 3 min 47 s (Node 3 min 36 s); #91 : 3 min 23 s (Node 3 min 10 s). Mesurer le coût des futurs tests L3 en Phase 07, conserver couverture et quality gates, ne pas modifier le timeout sans justification.
+
+Décision recommandée : **GO Phase 07 après approbation et clôture de la Phase 06.** Aucun écart obligatoire source-level identifié au périmètre SF4. Les 8 conditions d'activation ne sont ni un échec ni un rendu certifié : mode conditionnel approuvé dans SF4.6; aucun service/POST/collecte ni instance active. La formulation SF4.3 est alignée sur la restriction Starter-only déjà approuvée, sans nouvelle décision de conception.
+
+Handoffs conservés :
+- Phase 07 / #3 : simulation L3, INV-01–10, isolation/remapping de deux tenants et cohérence des profils/Delivery Contract; Phase 08 / #3 : traçabilité G1.01–15 et DoD source-level.
+- #4 : thème/skin, Lab offline et couverture des scénarios communs, rendu responsive, a11y.
+- #5 : FileVault package, exclusion effective du Showcase par défaut; #8/#9 : initializer, sélection/génération effective et matrice E2E.
+- #6 : Quick Site Creation, import/authoring, XF localization, DAM processing, CF model editor / query / render, PDF/Embed/TOC/Forms opt-in, HTTP 404 réel, sitemap, permissions et publication.
+- #10 : revue de droits avant publication publique (originaux de projet avec provenance, revue de release encore pending; aucune certification PDF/UA), readiness bêta/stable. Aucun déploiement implicite.
+
 ### 07 — Multi-tenant & Provisioning Validation
 
 Objectif : compléter SF5 et L3 sur le modèle normalisé.
@@ -139,4 +177,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise : Phase 06 — Content Foundation, Exit Review, après merge D et CI post-merge verte.** #46 mergée, CI post-merge #89 passed (run 49762316728). Batch C a livré le modèle content-item et les 4 CF localisés. Batch D propose le Showcase source bilingue (24 pages, 54 scénarios : 46 natifs + 8 instructions conditionnelles; 19/8 readiness, 9 exemples de templates, 10 compositions, styles approuvés démontrés). Décision approuvée le 16 décembre 2026 : Starter + Showcase uniquement, Essential + Showcase rejeté fail-fast; source/distribution distincts, includeShowcase=false par défaut. L1/L2 PASS, 349/349 tests Node (+31), 8/8 tests Python, aucun changement de baseline éditoriale ni template/policy/Style ID. Inventaire Starter hors Showcase complet. Après D mergé et CI verte : vérifier sortie de Phase 06 et persister clôture avant Phase 07 (Multi-tenant & Provisioning Validation / L3). Exclusion package #5, Lab #4, runtime #6 et génération #8/#9 restent différés. G1 global non certifié.
+**Point de reprise : Phase 07 — Multi-tenant & Provisioning Validation, Batch A (Tenant Identity & Semantic Reference Inventory), après approbation explicite de l'Exit Review, squash merge de la PR documentaire et CI post-merge verte.** #47 squash mergée, CI #90 et #91 PASS; Exit Review Phase 06 ci-dessus : GO recommandé sur le périmètre source SF4. Tous les inventaires et checks applicables verts (349/349 Node, 8/8 Python), six manifestes et quatre scopes inchangés. Phase 07 doit construire le contrat de remapping sémantique et le simulateur déterministe Alpha/Bravo (INV-01–10), puis vérifier profils et Delivery Contract. Ne pas implémenter l'initializer, ni présumer de résolution AEM/ACL/HTTP réels. L3 non exécuté à ce stade. Phase 08 et DoD #3 restent à venir. G1 global non certifié; #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.
