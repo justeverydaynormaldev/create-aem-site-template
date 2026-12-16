@@ -1,6 +1,6 @@
 # Reference Site — Site Template en construction
 
-Phase 04, incrément A (issue #3). Projet autonome, Node.js 22+, aucun accès AEM ni dépendance au générateur. Le package est privé et non publiable. Les métadonnées npm et conventions de version 0.1.0 sont initiales, pas une release.
+Phase 04, incrément B (issue #3). Projet autonome, Node.js 22+, aucun accès AEM ni dépendance au générateur. Le package est privé et non publiable. Les métadonnées npm et conventions de version 0.1.0 sont initiales, pas une release.
 
 ```bash
 npm ci
@@ -16,7 +16,7 @@ Le modèle DocView est isolé dans scripts/validation/repository-model.mjs : XML
 
 Versions npm verrouillées et intégrités issues des métadonnées de lockfiles publics (npm/cli blob 28828eb12989b60e8b300e9f52223de6ad8894fa, Core Components 2.33.0 content/package-lock.json blob 14f2781e9ab970e073c903a00e0009834f8779b2, jsdom commit 9ee247c02ae693a29eff4ecd1f610b313d62790b); uniquement métadonnées de résolution, aucune dépendance à ces repos au build. CI exécute les mêmes commandes. L'installation initiale nécessite npm registry; les tests ne font pas d'appel réseau.
 
-Prochain incrément B : Authoring Governance (matrice SF2.2, contextes panel/form et mappings). Incrément C : Style System complet.
+Prochain incrément C : Style System complet, styles et mappings associés.
 
 ### Références de sérialisation
 
@@ -33,3 +33,11 @@ Deux originaux JPEG grayscale, illustrations géométriques procédurales créé
 ## Phase 04 A — Template Expansion
 
 Trois Template Types et neuf Editable Templates matérialisés. Standard Page conserve Header/Footer XF et Freeform Page n'impose aucun chrome. Le type XF générique est réutilisé pour le nouveau Content XF. Les squelettes initial content ne contiennent ni texte éditorial localisé, ni lien ou asset fictif. Article: Breadcrumb/Title/Text; Landing: Featured Teaser, Container et Button; Error: Title/Text/Button; Content et Blank libres. Page contexts editorial et utility et policies Container article/error introduits; Breadcrumb v3 policy startLevel 2, showHidden false, hideCurrent false. Button v2 n'a pas besoin d'une policy vide; styles en incrément C. Contrats natifs inspectés au tag Core 2.33.0 : Button README blob 85326b50e5d7d757145e4c3e01059d064f099ed0, Breadcrumb README blob f088281977fd19443a71940c9b8eab23933100b5. Les allowlists page/XF à la racine sont séparées; aucune page About/404 ni Shared XF n'est encore instanciée (Phase 06). Les contextes et mappings restent partiels; la matrice complète appartient à l'incrément B. Pas de preuve du Template Editor ni de résolution runtime.
+
+## Phase 04 B — Authoring Governance
+
+Les neuf contextes SF2.2 sont matérialisés : sept policies Container (root, main, header, footer, article, error, default), trois policies natives Accordion/Tabs/Carousel partageant l'allowlist Panel et une Form Container policy. Main et Container : 22 composants, Article : 20, Header/Footer : 10 chacun, Error : 6, Panel : 14, Form : 4. Root : Container/XF structurels, verrouillé. Page est structurel; les quatre champs de formulaire sont uniquement autorisés directement dans Form. Les composants conditionnels restent conditionnels. Accordion : heading h3, h2–h6 autorisés; singleExpansion relève de l'instance, pas de policy. Carousel : autoplay false, autopauseDisabled false. Form : aucune action ni service configuré. Aucun formulaire opérationnel provisionné.
+
+Les mappings par resource type couvrent les policies actuellement matérialisées dans les contextes, avec un niveau de descendants explicite pour Container/Panel et les mappings nommés Hero/Section. Les policies futures et clientlibs site des familles seront intégrées en C/Phase 05; aucune policy vide inventée pour des composants sans contrat natif établi. Les allowlists natives ne garantissent ni résolution récursive à profondeur arbitraire ni enforcement de sécurité; vérifier Template Editor et composants directs en #6. Le pattern source est le Standard Site Template figé (home-page/policies/.content.xml blob ea4ad4c21d6c205df199a155a3b8e440b5c2d984). Aucun composant caché Panel Container ajouté au catalogue.
+
+Sources Core 2.33.0 : [Panel Container descriptor](https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/panelcontainer/v1/panelcontainer/.content.xml) blob 3dcc8c6498fa365707f5c0e0cbc871eee366999f et design dialog blob 671ebdc33e485c406fa94feae91cb86e87c7dd72 (components); Accordion README 8ca8870081b2c43453a9eedd5cf19cbf1b68b3bd, Tabs bfe05c7bdd226807ee280b3fad6f0487b4b56e43, Carousel ea12ad1095807cde2c47dfe31a5e737388a35d09, Form Container c081e3581ac0461d79c7662ce7d567ee039a1a98. Les trois composants interactifs héritent du Panel Container natif; chemin candidat commons/editor/dialog/panelcontainer infructueux, remplacé par le chemin réel panelcontainer/v1/panelcontainer. Les contrats complets d'édition, clientlibs et fonctionnement restent Phase 05/#4/#6. Les fingerprints modifiés sont conservés dans le catalogue; la baseline pré-release précédente est dans l'historique Git. Aucun upgrade runtime implicite.
