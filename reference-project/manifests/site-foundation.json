@@ -31,7 +31,9 @@
     "/content/experience-fragments/reference-site"
   ],
   "implementedScopes": [
-    "/conf/reference-site"
+    "/conf/reference-site",
+    "/content/reference-site",
+    "/content/experience-fragments/reference-site"
   ],
   "configuration": {
     "dataLayer": {
@@ -41,6 +43,36 @@
       "objectName": "adobeDataLayer"
     }
   },
-  "templates": [],
-  "templateTypes": []
+  "templates": [
+    {
+      "id": "home-page",
+      "type": "standard-page",
+      "path": "/conf/reference-site/settings/wcm/templates/home-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "experience-fragments-header",
+      "type": "experience-fragments-base",
+      "path": "/conf/reference-site/settings/wcm/templates/experience-fragments-header",
+      "validation": "implemented"
+    },
+    {
+      "id": "experience-fragments-footer",
+      "type": "experience-fragments-base",
+      "path": "/conf/reference-site/settings/wcm/templates/experience-fragments-footer",
+      "validation": "implemented"
+    }
+  ],
+  "templateTypes": [
+    {
+      "id": "standard-page",
+      "path": "/conf/reference-site/settings/wcm/template-types/standard-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "experience-fragments-base",
+      "path": "/conf/reference-site/settings/wcm/template-types/experience-fragments-base",
+      "validation": "implemented"
+    }
+  ]
 }

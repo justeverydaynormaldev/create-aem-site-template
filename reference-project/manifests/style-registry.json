@@ -1,4 +1,16 @@
 {
   "schemaVersion": 1,
-  "items": []
+  "items": [
+    {
+      "id": "teaser.featured",
+      "styleId": "100070001",
+      "label": "Featured",
+      "classes": [
+        "teaser--featured"
+      ],
+      "intent": "featured",
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    }
+  ]
 }

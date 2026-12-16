@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="cq:Page">
+    <jcr:content jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/page/v3/page/default" sling:resourceType="wcm/core/components/policies/mappings">
+        <root jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/root" sling:resourceType="wcm/core/components/policies/mappings">
+            <main jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/main" sling:resourceType="wcm/core/components/policies/mappings">
+                <core jcr:primaryType="nt:unstructured">
+                    <wcm jcr:primaryType="nt:unstructured">
+                        <components jcr:primaryType="nt:unstructured">
+                            <title jcr:primaryType="nt:unstructured">
+                                <v3 jcr:primaryType="nt:unstructured">
+                                    <title jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/title/v3/title/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                </v3>
+                            </title>
+                            <teaser jcr:primaryType="nt:unstructured">
+                                <v2 jcr:primaryType="nt:unstructured">
+                                    <teaser jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/teaser/v2/teaser/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                </v2>
+                            </teaser>
+                        </components>
+                    </wcm>
+                </core>
+                <hero jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/teaser/v2/teaser/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                <section jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/container/v1/container/default" sling:resourceType="wcm/core/components/policies/mapping">
+                    <core jcr:primaryType="nt:unstructured">
+                        <wcm jcr:primaryType="nt:unstructured">
+                            <components jcr:primaryType="nt:unstructured">
+                                <title jcr:primaryType="nt:unstructured">
+                                    <v3 jcr:primaryType="nt:unstructured">
+                                        <title jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/title/v3/title/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                    </v3>
+                                </title>
+                                <teaser jcr:primaryType="nt:unstructured">
+                                    <v2 jcr:primaryType="nt:unstructured">
+                                        <teaser jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/teaser/v2/teaser/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                    </v2>
+                                </teaser>
+                            </components>
+                        </wcm>
+                    </core>
+                </section>
+            </main>
+        </root>
+    </jcr:content>
+</jcr:root>
