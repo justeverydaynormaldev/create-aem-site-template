@@ -152,13 +152,19 @@
       "readiness": "out-of-the-box-candidate",
       "lifecycle": "experimental",
       "validation": {
-        "state": "specified",
+        "state": "implemented",
         "evidenceRefs": [
           {
             "id": "E01",
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/button/v2/button/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "E13",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/button/v2/button/README.md",
+            "scope": "initial-content-native-contract",
+            "result": "passed"
           }
         ]
       }
@@ -557,13 +563,19 @@
       "readiness": "out-of-the-box-candidate",
       "lifecycle": "experimental",
       "validation": {
-        "state": "specified",
+        "state": "implemented",
         "evidenceRefs": [
           {
             "id": "E01",
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v3/breadcrumb/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "E13",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v3/breadcrumb/README.md",
+            "scope": "initial-content-native-contract",
+            "result": "passed"
           }
         ]
       }

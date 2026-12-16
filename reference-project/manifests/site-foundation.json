@@ -62,6 +62,42 @@
       "type": "experience-fragments-base",
       "path": "/conf/reference-site/settings/wcm/templates/experience-fragments-footer",
       "validation": "implemented"
+    },
+    {
+      "id": "content-page",
+      "type": "standard-page",
+      "path": "/conf/reference-site/settings/wcm/templates/content-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "article-page",
+      "type": "standard-page",
+      "path": "/conf/reference-site/settings/wcm/templates/article-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "landing-page",
+      "type": "freeform-page",
+      "path": "/conf/reference-site/settings/wcm/templates/landing-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "error-page",
+      "type": "freeform-page",
+      "path": "/conf/reference-site/settings/wcm/templates/error-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "blank-page",
+      "type": "freeform-page",
+      "path": "/conf/reference-site/settings/wcm/templates/blank-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "experience-fragments-content",
+      "type": "experience-fragments-base",
+      "path": "/conf/reference-site/settings/wcm/templates/experience-fragments-content",
+      "validation": "implemented"
     }
   ],
   "templateTypes": [
@@ -73,6 +109,11 @@
     {
       "id": "experience-fragments-base",
       "path": "/conf/reference-site/settings/wcm/template-types/experience-fragments-base",
+      "validation": "implemented"
+    },
+    {
+      "id": "freeform-page",
+      "path": "/conf/reference-site/settings/wcm/template-types/freeform-page",
       "validation": "implemented"
     }
   ]
