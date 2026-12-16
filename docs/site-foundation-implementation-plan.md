@@ -25,8 +25,8 @@ Chaque PR : scope précis, références SF/G1, artefacts réels, tests positifs/
 | 02 | Reference Project Skeleton | SF1, SF3.4, SF5.1, SF6.1–2 | G1.01–.04, .10 | Completed (exit approved; effective on merge #30) |
 | 03 | First Vertical Slice | SF1–SF4, SF6.1–2 | G1.01–.10, .15 | Completed (exit approved; effective on merge #32) |
 | 04 | Template & Policy Expansion | SF1, SF2 | G1.06–.08, .10 | Completed (exit approved; effective on merge #35) |
-| 05 | Component Catalog Expansion | SF3 | G1.05–.08, .15 | Exit proposed (27/27; pending approval, merge and green post-merge CI) |
-| 06 | Content Foundation | SF4 | G1.09, .10, .13 | Planned |
+| 05 | Component Catalog Expansion | SF3 | G1.05–.08, .15 | Completed (exit approved, merged #43; CI #82 passed) |
+| 06 | Content Foundation | SF4 | G1.09, .10, .13 | In progress |
 | 07 | Multi-tenant & Provisioning Validation | SF5, SF6.3 | G1.03, .08, .11–.14 | Planned |
 | 08 | Site Foundation Acceptance | SF6.4 | G1.01–.15 (source-level) | Planned |
 
@@ -139,4 +139,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise : Phase 06 — Content Foundation (SF4), après validation de la sortie Phase 05.** #42 mergée, CI post-merge #80 passed (run 49711989692). Batch F : cinq WCM Forms détaillés, 27/27 contrats (19 candidats out-of-the-box, 7 site-configured, 1 external-service), 29 policies/890 mappings/17 styles inchangés; tous experimental, aucune instance Form/action/collecte ni activation globale de leurs clientlibs. Contrat de POST/CSRF natif, opt-in, displayValidation false, submit default et fixture isolée documentés. Sortie Phase 05 proposée : effective uniquement après approbation/merge Batch F et CI post-merge verte; ni G1 ni runtime certifiés. Phase 06 : démarrer SF4 par inventaire du starter et contenu neutre localisé; périmètre Showcase conditionnel et Essential + Showcase à arbitrer conformément au plan.
+**Point de reprise : Phase 06 — Content Foundation, Batch B (Asset Foundation et 404).** #43 mergée, CI post-merge #82 passed (run 49712956482) : sortie Phase 05 confirmée 27/27. Batch A propose quatre pages éditoriales et six XF localisés (starter EN/FR), CTA About local, metadata et graphe de références L2; aucun changement templates/policies/manifestes. Après approbation/merge A et CI post-merge verte : B logo et PDF EN/FR, provenance/checksums/budget, pages 404 (split selon risque); C Structured Content; D AEM Component Showcase. Dépendances Essential + Showcase à arbitrer avant D. 19/8 readiness et experimental inchangés; L6 #6, G1 global non certifié.

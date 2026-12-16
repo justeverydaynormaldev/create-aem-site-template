@@ -4,6 +4,7 @@
         <root jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" id="site-footer" roleAttribute="contentinfo">
             <identity jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p>Reference site&lt;/p>" textIsRich="{Boolean}true"/>
             <navigation jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/navigation/v2/navigation" navigationRoot="/content/reference-site/en" structureDepth="{Long}2" structureStart="{Long}1" collectAllPages="{Boolean}false" accessibilityLabel="Footer navigation"/>
+            <copyright jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p>© Reference Site&lt;/p>" textIsRich="{Boolean}true"/>
         </root>
     </jcr:content>
 </jcr:root>

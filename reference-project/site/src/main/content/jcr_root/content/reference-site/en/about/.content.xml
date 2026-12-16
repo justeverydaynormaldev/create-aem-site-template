@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="cq:Page">
+    <jcr:content jcr:primaryType="cq:PageContent" sling:resourceType="core/wcm/components/page/v3/page" jcr:title="About" jcr:description="Learn how editable pages, reusable content and a shared visual foundation work together." cq:template="/conf/reference-site/settings/wcm/templates/content-page">
+        <root jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="simple">
+            <main jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" id="main-content" roleAttribute="main">
+                <breadcrumb jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/breadcrumb/v3/breadcrumb" startLevel="{Long}2" showHidden="{Boolean}false" hideCurrent="{Boolean}false" disableShadowing="{Boolean}false"/>
+                <title jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="About this site" type="h1"/>
+                <intro jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p>This reference site brings together editable pages, reusable content and a consistent foundation. Adapt the examples to your own content, identity and audience.&lt;/p>" textIsRich="{Boolean}true"/>
+                <shared jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/experiencefragment/v2/experiencefragment" fragmentVariationPath="/content/experience-fragments/reference-site/en/shared/example/master"/>
+            </main>
+        </root>
+    </jcr:content>
+</jcr:root>

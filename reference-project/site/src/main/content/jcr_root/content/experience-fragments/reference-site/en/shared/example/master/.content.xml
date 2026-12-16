@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="cq:Page">
+    <jcr:content jcr:primaryType="cq:PageContent" sling:resourceType="cq/experience-fragments/components/xfpage" jcr:title="Shared content example" cq:template="/conf/reference-site/settings/wcm/templates/experience-fragments-content" cq:xfMasterVariation="{Boolean}true" cq:xfVariantType="web" cq:tags="[experience-fragments:variation/web]">
+        <root jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid">
+            <title jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Designed to be reused" type="h2"/>
+            <text jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p>This section is an Experience Fragment. Edit it in one place and reference it wherever the same editorial message is useful.&lt;/p>" textIsRich="{Boolean}true"/>
+        </root>
+    </jcr:content>
+</jcr:root>
