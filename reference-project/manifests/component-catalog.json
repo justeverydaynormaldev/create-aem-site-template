@@ -125,7 +125,7 @@
       "readiness": "out-of-the-box-candidate",
       "lifecycle": "experimental",
       "validation": {
-        "state": "specified",
+        "state": "implemented",
         "evidenceRefs": [
           {
             "id": "E01",

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:dam="http://www.day.com/dam/1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:tiff="http://ns.adobe.com/tiff/1.0/" jcr:primaryType="dam:Asset">
+    <jcr:content jcr:primaryType="dam:AssetContent">
+        <metadata jcr:primaryType="nt:unstructured" dam:MIMEtype="image/jpeg" dam:size="{Long}8290" dc:format="image/jpeg" dc:title="Geometric study" dc:description="Original abstract composition with geometric forms" dc:creator="Reference Site project" dc:rights="Original project-generated illustration; intended for distribution with the project" tiff:ImageWidth="{Long}1600" tiff:ImageLength="{Long}1200"/>
+        <renditions jcr:primaryType="nt:folder"/>
+    </jcr:content>
+</jcr:root>
