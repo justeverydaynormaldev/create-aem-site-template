@@ -33,7 +33,7 @@ test('complete CF contract required',async t=>{
 for(const prop of ['disableChildren','disableStatic','disableSearch','disableTags'])test(prop+' stays false',async t=>assert.ok(fails(await fixture(t,p=>edit(p,policy,s=>s.replace(prop+'="{Boolean}false"',prop+'="{Boolean}true"'))))));
 test('List links enabled by default',async t=>assert.ok(fails(await fixture(t,p=>edit(p,policy,s=>s.replace('linkItems="{Boolean}true"','linkItems="{Boolean}false"'))))));
 test('List maxItems cannot be invented in policy',async t=>assert.ok(fails(await fixture(t,p=>edit(p,policy,s=>s.replace('linkItems="{Boolean}true"','linkItems="{Boolean}true" maxItems="{Long}10"'))))));
-test('CF VCF site lib cannot be globally enabled',async t=>assert.ok(fails(await fixture(t,p=>edit(p,policy,s=>s.replace('core.wcm.components.carousel.v1]','core.wcm.components.carousel.v1,core.wcm.components.contentfragment.v1]'))))));
+test('CF VCF site lib cannot be globally enabled',async t=>assert.ok(fails(await fixture(t,p=>edit(p,policy,s=>s.replace('core.wcm.components.carousel.v1,core.wcm.components.breadcrumb.v2]','core.wcm.components.carousel.v1,core.wcm.components.breadcrumb.v2,core.wcm.components.contentfragment.v1]'))))));
 test('valid native XF web variation reference passes',async t=>assert.deepEqual(await fixture(t,p=>inject(p,xf('/content/experience-fragments/reference-site/en/header/master'))),[]));
 test('XF must not reference folder or another tenant',async t=>assert.ok(fails(await fixture(t,p=>inject(p,xf('/content/experience-fragments/reference-site/en/header'))))));
 test('standard CF rejects VCF mode',async t=>assert.ok(fails(await fixture(t,p=>inject(p,cf('displayMode="vcf" vcfTemplate="synthetic"'))))));

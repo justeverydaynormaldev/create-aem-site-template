@@ -13,6 +13,7 @@ import { validateMediaContracts } from './media-contracts.mjs';
 import { validateDocumentContracts } from './document-contracts.mjs';
 import { validateInteractiveContracts } from './interactive-contracts.mjs';
 import { validateReusableContracts } from './reusable-contracts.mjs';
+import { validateNavigationContracts } from './navigation-contracts.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const type=node=>node?.properties['sling:resourceType']?.value;
@@ -136,10 +137,11 @@ export async function validateContracts(project=root) {
   validateDocumentContracts(nodes,components,policies,add);
   validateInteractiveContracts(nodes,components,policies,add);
   validateReusableContracts(site,nodes,components,policies,models,add);
+  validateNavigationContracts(site,nodes,components,policies,add);
   return issues;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const issues=await validateContracts();
-  console.log(JSON.stringify({stage:'catalog-reusable-d',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','Full component contracts and native asset processing pending']},null,2));
+  console.log(JSON.stringify({stage:'catalog-navigation-e',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','Full component contracts and native asset processing pending']},null,2));
   process.exitCode=issues.length?1:0;
 }

@@ -202,6 +202,19 @@
             "limitations": [
               "Inspection source uniquement; validation runtime #6."
             ]
+          },
+          {
+            "id": "breadcrumb-v2-siteLib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v2/breadcrumb/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Native recommended base Breadcrumb v2 category reused by v3",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "0369a739d5e4cf2647fd6d264fb59365a7d1272a",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
           }
         ]
       },
@@ -276,6 +289,12 @@
           "id": "core.wcm.components.carousel.v1",
           "activation": "policy",
           "description": "Native interactive site category; dependencies resolved natively."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.breadcrumb.v2",
+          "activation": "policy",
+          "description": "Native Breadcrumb v3 recommended base category reused from v2."
         }
       ],
       "configuration": [
@@ -328,7 +347,8 @@
             "core.wcm.components.pdfviewer.v1",
             "core.wcm.components.accordion.v1",
             "core.wcm.components.tabs.v1",
-            "core.wcm.components.carousel.v1"
+            "core.wcm.components.carousel.v1",
+            "core.wcm.components.breadcrumb.v2"
           ],
           "scope": "current page policies; expansion by family",
           "state": "implemented",
@@ -339,7 +359,8 @@
             "pdf-sdk-activation",
             "accordion-siteLib",
             "tabs-siteLib",
-            "carousel-siteLib"
+            "carousel-siteLib",
+            "breadcrumb-v2-siteLib"
           ]
         },
         {
@@ -6744,9 +6765,337 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/navigation/v2/navigation/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "navigation-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/navigation/v2/navigation/.content.xml",
+            "result": "passed",
+            "scope": "Native resource type descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "8b852a4e86d6df05ed42fe3ad1319dabd7b1b45c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "navigation-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/navigation/v2/navigation/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "26c86469a8ae501414b540d3c8a59d7086a33018",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "navigation-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/navigation/v2/navigation/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native edit dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "7dbf2ca27dba1be5080d6a6bd1efda43f7f4c04f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "navigation-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/navigation/v2/navigation/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design policy and dialog semantics",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "45f5e47336b15e4928b0bd5a5af0ff4110f7afca",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "navigation-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/navigation/v2/navigation/navigation.html",
+            "result": "passed",
+            "scope": "Native HTML and hooks",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "9b87e8224b7b1087c5eb1be91fe624208bd09de9",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "navigation-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v2/NavigationImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model behavior",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e5355da792d5955edc868ad0e176b611add51a79",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "navigation-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/Navigation.java",
+            "result": "passed",
+            "scope": "Native property constants",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "4d17727e0b978a950a6161dbd09d8133e7afb1ac",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "navigation-v1",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/NavigationImpl.java",
+            "result": "passed",
+            "scope": "Native defaults, localized root and PageFilter",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "156c427f0beaec91c2486cf0716d7715e0a974c7",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "navigation-group",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/navigation/v2/navigation/group.html",
+            "result": "passed",
+            "scope": "Native nested navigation groups",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "bb00abe9a4c3d8b5261e0f0dea5f994ba862b102",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "navigation-item",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/navigation/v2/navigation/item.html",
+            "result": "passed",
+            "scope": "Native level/active state",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "d1d6d7aa89336ef9ae7095355f1ea465f58b2695",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "navigation-item-content",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/navigation/v2/navigation/itemContent.html",
+            "result": "passed",
+            "scope": "Native anchor, current state",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "9ee3e941aba37619ab64c9a97ab4050abdbc0764",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "navigation-editorlib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/navigation/v1/navigation/clientlibs/editor/.content.xml",
+            "result": "passed",
+            "scope": "Inherited editor category, jQuery author only",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "04fcff0f7a760c31051029c81c0b95d3bf3ab186",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-navigation",
+            "source": "tests/site/navigation-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Policy, instances, references, fixtures source",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-navigation",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Effective policies, authoring, liens, résolution, accessibilité et publication",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "navigation.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "header",
+        "footer",
+        "container"
+      ],
+      "prerequisites": [
+        {
+          "id": "navigation.runtime",
+          "owner": "platform",
+          "description": "Vérifier authoring, effective policies, localisation, rendu, URLs publiques, états vides, accessibilité et ACDL si disponible #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "navigation.theme",
+          "owner": "theme",
+          "description": "Skin du markup natif, responsive, focus et Lab #4; intégration #5/#6; aucun moteur de navigation custom.",
+          "verification": "deferred"
+        }
+      ],
+      "theme": {
+        "rootSelector": ".cmp-navigation",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-navigation__group",
+          ".cmp-navigation__item",
+          ".cmp-navigation__item--active",
+          "[class*=\"cmp-navigation__item--level-\"]",
+          ".cmp-navigation__item-link",
+          "[aria-current]",
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Menu mobile, focus et progressive enhancement thème #4, pas de nouveau composant ni de source de données navigation custom."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "platform",
+          "id": "AEM PageManager, LanguageManager and LinkManager",
+          "activation": "native",
+          "description": "Arbre pages, PageFilter, localisation et redirection natives."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.navigation.v1.editor",
+          "activation": "native",
+          "description": "Edit/design dialogs, jQuery dépendance authoring uniquement."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "navigation.site-clientlibs",
+          "mechanism": "documentation",
+          "expected": [],
+          "scope": "Aucune catégorie site dédiée; pas d'editor lib en livraison.",
+          "state": "implemented",
+          "evidenceIds": [
+            "navigation-htl",
+            "navigation-readme"
+          ]
+        },
+        {
+          "id": "navigation.root",
+          "mechanism": "documentation",
+          "property": "navigationRoot",
+          "expected": "tenant-language-root",
+          "scope": "Root instance localisé explicite, pas de root global ni default EN partagé; les 4 XF header/footer sont déjà localisés.",
+          "state": "implemented",
+          "evidenceIds": [
+            "navigation-design",
+            "navigation-v1"
+          ]
+        },
+        {
+          "id": "navigation.depth",
+          "mechanism": "policy",
+          "property": "structureDepth",
+          "expected": 2,
+          "scope": "Niveaux relatifs à la racine; profondeur finie.",
+          "state": "implemented",
+          "evidenceIds": [
+            "navigation-design",
+            "navigation-v1"
+          ]
+        },
+        {
+          "id": "navigation.start",
+          "mechanism": "policy",
+          "property": "structureStart",
+          "expected": 1,
+          "scope": "Exclure racine de langue; instance override possible.",
+          "state": "implemented",
+          "evidenceIds": [
+            "navigation-design",
+            "navigation-v1"
+          ]
+        },
+        {
+          "id": "navigation.collect-all",
+          "mechanism": "policy",
+          "property": "collectAllPages",
+          "expected": false,
+          "scope": "Pas de collecte illimitée par défaut; true override natif ignore structureDepth.",
+          "state": "implemented",
+          "evidenceIds": [
+            "navigation-design",
+            "navigation-v1"
+          ]
+        },
+        {
+          "id": "navigation.shadowing",
+          "mechanism": "policy",
+          "property": "disableShadowing",
+          "expected": false,
+          "scope": "Redirections LinkManager natives, false = cible; pas de shadow tree artificiel.",
+          "state": "implemented",
+          "evidenceIds": [
+            "navigation-design",
+            "navigation-readme"
+          ]
+        },
+        {
+          "id": "navigation.label",
+          "mechanism": "documentation",
+          "property": "accessibilityLabel",
+          "expected": "localized-distinct-label",
+          "scope": "Labels source Header/Footer distincts et localisés; validation a11y réelle #6.",
+          "state": "implemented",
+          "evidenceIds": [
+            "navigation-edit",
+            "navigation-htl"
+          ]
+        },
+        {
+          "id": "navigation.hidden",
+          "mechanism": "native-default",
+          "expected": "PageFilter",
+          "scope": "Exclusion des pages hideInNav selon contrat natif; permissions indépendantes.",
+          "state": "native-default",
+          "evidenceIds": [
+            "navigation-v1",
+            "navigation-readme"
+          ]
+        }
+      ]
     },
     {
       "identity": {
@@ -6771,9 +7120,303 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/languagenavigation/v2/languagenavigation/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "language-navigation-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/languagenavigation/v2/languagenavigation/.content.xml",
+            "result": "passed",
+            "scope": "Native resource type descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "ddfde2c79c21e51c53108aeca56cbb48335f6420",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "language-navigation-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/languagenavigation/v2/languagenavigation/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2792ef62647f9d3f6ebe4a19b2b4fa4f9d529930",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "language-navigation-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/languagenavigation/v2/languagenavigation/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native edit dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "b87205c0275b1f61dabed9759e0441ea2c45f70e",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "language-navigation-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/languagenavigation/v2/languagenavigation/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design policy and dialog semantics",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "34b1b4c06fd3de47b73379f8ba2f9ecbe79e2531",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "language-navigation-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/languagenavigation/v2/languagenavigation/languagenavigation.html",
+            "result": "passed",
+            "scope": "Native HTML and hooks",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "f863d2f4dc74df37b59e8f52969e30700532edff",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "language-navigation-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v2/LanguageNavigationImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model behavior",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "88ba7e5087c9d6e408b3ee0dbe6fac5ffb508ed2",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "language-navigation-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/LanguageNavigation.java",
+            "result": "passed",
+            "scope": "Native property constants",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "cb0742397e19e87710536cd29e3c469504ff3500",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "language-navigation-v1",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/LanguageNavigationImpl.java",
+            "result": "passed",
+            "scope": "Native relative-path resolution and language root fallback",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "ad8e0bf4dbdc163cf360de0645ec4e866f1769ef",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "language-navigation-group",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/languagenavigation/v2/languagenavigation/group.html",
+            "result": "passed",
+            "scope": "Native nested language groups",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6e2739c91b8f90816ca9200e8bd0056c0d81df9c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "language-navigation-item",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/languagenavigation/v2/languagenavigation/item.html",
+            "result": "passed",
+            "scope": "Active, country, language and level modifiers",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "7f4dd2120f97841ef0288904d0444009b5e62cc2",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "language-navigation-item-content",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/languagenavigation/v2/languagenavigation/itemContent.html",
+            "result": "passed",
+            "scope": "Native lang, hreflang, alternate link",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "c2d43559093fefee8a8ae910a4c8f508ef8aca5a",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-language-navigation",
+            "source": "tests/site/navigation-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Policy, instances, references, fixtures source",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-language-navigation",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Effective policies, authoring, liens, résolution, accessibilité et publication",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "language-navigation.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "header",
+        "footer",
+        "container"
+      ],
+      "prerequisites": [
+        {
+          "id": "language-navigation.runtime",
+          "owner": "platform",
+          "description": "Vérifier authoring, effective policies, localisation, rendu, URLs publiques, états vides, accessibilité et ACDL si disponible #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "language-navigation.theme",
+          "owner": "theme",
+          "description": "Skin du markup natif, responsive, focus et Lab #4; intégration #5/#6; aucun moteur de navigation custom.",
+          "verification": "deferred"
+        }
+      ],
+      "theme": {
+        "rootSelector": ".cmp-languagenavigation",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-languagenavigation__group",
+          ".cmp-languagenavigation__item",
+          ".cmp-languagenavigation__item--active",
+          "[class*=\"cmp-languagenavigation__item--langcode-\"]",
+          "[class*=\"cmp-languagenavigation__item--countrycode-\"]",
+          "[class*=\"cmp-languagenavigation__item--level-\"]",
+          ".cmp-languagenavigation__item-link",
+          ".cmp-languagenavigation__item-title",
+          "[hreflang]",
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Pas de switcher JS ni de mécanisme de traduction; slugs différents et liens publics à vérifier #6.",
+          "Les liens hreflang du composant ne sont pas une preuve de SEO head/alternates équivalents."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "platform",
+          "id": "AEM PageManager and LinkManager",
+          "activation": "native",
+          "description": "Relative-path locale et fallback racine, redirection native."
+        },
+        {
+          "kind": "platform",
+          "id": "AEM language structure",
+          "activation": "native",
+          "description": "Racines sites et langues valides, profil simple depth 1. MSM futur #6/#8."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "language-navigation.site-clientlibs",
+          "mechanism": "documentation",
+          "expected": [],
+          "scope": "Aucune catégorie site dédiée; pas d'editor lib en livraison.",
+          "state": "implemented",
+          "evidenceIds": [
+            "language-navigation-htl",
+            "language-navigation-readme"
+          ]
+        },
+        {
+          "id": "language-navigation.root",
+          "mechanism": "policy",
+          "property": "navigationRoot",
+          "expected": "/content/reference-site",
+          "scope": "Tenant-local, valeur remappée au provisioning #7/#8; pas /content.",
+          "state": "implemented",
+          "evidenceIds": [
+            "language-navigation-design",
+            "language-navigation-v1"
+          ]
+        },
+        {
+          "id": "language-navigation.depth",
+          "mechanism": "policy",
+          "property": "structureDepth",
+          "expected": 1,
+          "scope": "Profil simple multilingue, MSM off; 2 candidat MSM non certifié.",
+          "state": "implemented",
+          "evidenceIds": [
+            "language-navigation-design",
+            "language-navigation-v1"
+          ]
+        },
+        {
+          "id": "language-navigation.presence",
+          "mechanism": "initial-content",
+          "expected": "multiple-languages-only",
+          "scope": "Headers EN/FR seulement; profils unilingues ne provisionnent pas ce composant.",
+          "state": "implemented",
+          "evidenceIds": [
+            "language-navigation-readme",
+            "language-navigation-v1"
+          ]
+        },
+        {
+          "id": "language-navigation.fallback",
+          "mechanism": "native-default",
+          "expected": "relative-path-or-language-root",
+          "scope": "Modèle tente le chemin relatif sous langue cible puis racine; slugs différents et redirect vers Home à vérifier #6, aucune identité de page inventée.",
+          "state": "native-default",
+          "evidenceIds": [
+            "language-navigation-v1",
+            "language-navigation-item-content"
+          ]
+        },
+        {
+          "id": "language-navigation.label",
+          "mechanism": "documentation",
+          "property": "accessibilityLabel",
+          "expected": "localized-distinct-label",
+          "scope": "Labels localisés du switcher dans les headers existants.",
+          "state": "implemented",
+          "evidenceIds": [
+            "language-navigation-edit",
+            "language-navigation-htl"
+          ]
+        }
+      ]
     },
     {
       "identity": {
@@ -6804,9 +7447,303 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v3/breadcrumb/README.md",
             "scope": "initial-content-native-contract",
             "result": "passed"
+          },
+          {
+            "id": "breadcrumb-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v3/breadcrumb/.content.xml",
+            "result": "passed",
+            "scope": "Native resource type descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "c8f15fef14fb8b60596fe40fd91aa66657ccc925",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "breadcrumb-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v3/breadcrumb/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "f088281977fd19443a71940c9b8eab23933100b5",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "breadcrumb-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v3/breadcrumb/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native edit dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6a2dd12056547b98120b58ee81b91b7e73232a08",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "breadcrumb-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v3/breadcrumb/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design policy and dialog semantics",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6e43cf36276ce72a9aace959f5c40fad4347c640",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "breadcrumb-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v3/breadcrumb/breadcrumb.html",
+            "result": "passed",
+            "scope": "Native HTML and hooks",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "8cc7e900d4c84caf3da6b5f5a3985b863bcd6370",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "breadcrumb-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v3/BreadcrumbImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model behavior",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "117c2b216cdd9e41d98e133d05e73955c4b7f8c1",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "breadcrumb-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/Breadcrumb.java",
+            "result": "passed",
+            "scope": "Native property constants",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "159ad4b50f9f5e7d73dccfdd7cddfeab6e1808dc",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "breadcrumb-v1",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/BreadcrumbImpl.java",
+            "result": "passed",
+            "scope": "Start level, hidden and current defaults",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "108d6e1074a8c0ce300dfb26e1b55ade2d233291",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "breadcrumb-v2-siteLib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v2/breadcrumb/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Recommended base CSS category reused from v2",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "0369a739d5e4cf2647fd6d264fb59365a7d1272a",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "breadcrumb-css-txt",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v2/breadcrumb/clientlibs/site/css.txt",
+            "result": "passed",
+            "scope": "CSS source inventory",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "4deec186615abb72839f920ee8f606deac082e4b",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "breadcrumb-css",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/breadcrumb/v2/breadcrumb/clientlibs/site/css/breadcrumb.less",
+            "result": "passed",
+            "scope": "Native base styling",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "c543bd3beef010c529a4d93dc9a736ae18ff0f69",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-breadcrumb",
+            "source": "tests/site/navigation-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Policy, instances, references, fixtures source",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-breadcrumb",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Effective policies, authoring, liens, résolution, accessibilité et publication",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "breadcrumb.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "header",
+        "article",
+        "container"
+      ],
+      "prerequisites": [
+        {
+          "id": "breadcrumb.runtime",
+          "owner": "platform",
+          "description": "Vérifier authoring, effective policies, localisation, rendu, URLs publiques, états vides, accessibilité et ACDL si disponible #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "breadcrumb.theme",
+          "owner": "theme",
+          "description": "Skin du markup natif, responsive, focus et Lab #4; intégration #5/#6; aucun moteur de navigation custom.",
+          "verification": "deferred"
+        }
+      ],
+      "theme": {
+        "rootSelector": ".cmp-breadcrumb",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-breadcrumb__list",
+          ".cmp-breadcrumb__item",
+          ".cmp-breadcrumb__item--active",
+          ".cmp-breadcrumb__item-link",
+          "[aria-current]",
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Liste ordonnée et microdata natives; séparateurs/skin par thème #4, ne pas inventer une hiérarchie ni forcer lien page courante."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "platform",
+          "id": "AEM PageManager and LinkManager",
+          "activation": "native",
+          "description": "Parents absolus, hideInNav et redirections natives."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.breadcrumb.v2",
+          "activation": "policy",
+          "description": "Catégorie CSS de base recommandée, réutilisée de v2 par v3; quatre Page policies, aucune duplication dans thème."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "breadcrumb.site-clientlibs",
+          "mechanism": "policy",
+          "property": "clientlibs",
+          "expected": [
+            "core.wcm.components.breadcrumb.v2"
+          ],
+          "scope": "Quatre Page policies; CSS Core avant thème à vérifier #5/#6.",
+          "state": "implemented",
+          "evidenceIds": [
+            "breadcrumb-readme",
+            "breadcrumb-v2-siteLib",
+            "breadcrumb-css"
+          ]
+        },
+        {
+          "id": "breadcrumb.start",
+          "mechanism": "policy",
+          "property": "startLevel",
+          "expected": 2,
+          "scope": "0=/content, 1=tenant, 2=langue; baseline langue, jamais /content.",
+          "state": "implemented",
+          "evidenceIds": [
+            "breadcrumb-design",
+            "breadcrumb-v1"
+          ]
+        },
+        {
+          "id": "breadcrumb.show-hidden",
+          "mechanism": "policy",
+          "property": "showHidden",
+          "expected": false,
+          "scope": "Page hideInNav exclue (y compris courante si masquée); override instance.",
+          "state": "implemented",
+          "evidenceIds": [
+            "breadcrumb-design",
+            "breadcrumb-v1"
+          ]
+        },
+        {
+          "id": "breadcrumb.hide-current",
+          "mechanism": "policy",
+          "property": "hideCurrent",
+          "expected": false,
+          "scope": "Page courante visible si non cachée en navigation; override instance.",
+          "state": "implemented",
+          "evidenceIds": [
+            "breadcrumb-design",
+            "breadcrumb-v1"
+          ]
+        },
+        {
+          "id": "breadcrumb.shadowing",
+          "mechanism": "policy",
+          "property": "disableShadowing",
+          "expected": false,
+          "scope": "Redirection native cible par défaut.",
+          "state": "implemented",
+          "evidenceIds": [
+            "breadcrumb-design",
+            "breadcrumb-readme"
+          ]
+        },
+        {
+          "id": "breadcrumb.initial",
+          "mechanism": "initial-content",
+          "expected": "article-page",
+          "scope": "Breadcrumb initial existant sans texte ni root fixé.",
+          "state": "implemented",
+          "evidenceIds": [
+            "breadcrumb-edit",
+            "breadcrumb-readme"
+          ]
+        }
+      ]
     },
     {
       "identity": {
@@ -6831,9 +7768,397 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tableofcontents/v1/tableofcontents/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "table-of-contents-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tableofcontents/v1/tableofcontents/.content.xml",
+            "result": "passed",
+            "scope": "Native resource type descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "dce02c1c9e85cf94677b6f683a61281d3513fefe",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "table-of-contents-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tableofcontents/v1/tableofcontents/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "0950defa6e1db865d08781db91e381992d4efac0",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "table-of-contents-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tableofcontents/v1/tableofcontents/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native edit dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "c4e13f2f167467fe4605596d4393f4100a78947e",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "table-of-contents-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tableofcontents/v1/tableofcontents/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design policy and dialog semantics",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "f76cf63786389fc66e065a40957938b4040a3f20",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "table-of-contents-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tableofcontents/v1/tableofcontents/tableofcontents.html",
+            "result": "passed",
+            "scope": "Native HTML and hooks",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2814ef6afe01f4679d32d240ad72272067500219",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "table-of-contents-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/TableOfContentsImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model behavior",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "ccf9ba622cdf117d7d3081a6e8c65d26bfcbc600",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "table-of-contents-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/TableOfContents.java",
+            "result": "passed",
+            "scope": "Native property constants",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "d783b45c1d755f2956e4fccde2f3a16f89c60de2",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "table-of-contents-filter",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/servlets/TableOfContentsFilter.java",
+            "result": "passed",
+            "scope": "Required native filter, conditional activation, ignore/include classes, heading IDs and list rendering",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "7a8b4a254d84ae78326fe270cb1a6ce82a942b5d",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "table-of-contents-filter-config",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/config/src/content/jcr_root/apps/core/wcm/config/com.adobe.cq.wcm.core.components.internal.servlets.TableOfContentsFilter.config",
+            "result": "passed",
+            "scope": "Upstream enabling property (evidence only, not provisioned)",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "1cea0936e2a1aba79fdea5fb4b79d4d2ffd2df72",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "table-of-contents-editorlib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tableofcontents/v1/tableofcontents/clientlibs/editor/.content.xml",
+            "result": "passed",
+            "scope": "Native editor category",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "54b027ee85984327351f1d271e0356ccca4aa871",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "toc-editor-config",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tableofcontents/v1/tableofcontents/_cq_editConfig.xml",
+            "result": "passed",
+            "scope": "Native refresh page after edit/insert",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "fddbacb4cf91ddc76b754d3c19a127365455023a",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "xf-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/experiencefragment/v2/experiencefragment/experiencefragment.html",
+            "result": "passed",
+            "scope": "Header/footer XF native modifier used for chrome exclusion",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "1d7ad2662b9b9497f5ff3233ce8d626bcdce9e30",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-table-of-contents",
+            "source": "tests/site/navigation-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Policy, instances, references, fixtures source",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-table-of-contents",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Effective policies, authoring, liens, résolution, accessibilité et publication",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "table-of-contents.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "article",
+        "container"
+      ],
+      "prerequisites": [
+        {
+          "id": "table-of-contents.runtime",
+          "owner": "platform",
+          "description": "Vérifier authoring, effective policies, localisation, rendu, URLs publiques, états vides, accessibilité et ACDL si disponible #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "table-of-contents.theme",
+          "owner": "theme",
+          "description": "Skin du markup natif, responsive, focus et Lab #4; intégration #5/#6; aucun moteur de navigation custom.",
+          "verification": "deferred"
+        },
+        {
+          "id": "table-of-contents.platform-enable",
+          "owner": "platform",
+          "description": "Décision F01 : config OSGi native enabled=true via Full-stack Pipeline (hors site template), validation réelle #6 avant activation; aucun fichier OSGi dans repo.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "table-of-contents.showcase",
+          "owner": "site",
+          "description": "Scénario conditionnel Phase 06 #6; H2–H3 explicites, aucun TOC opérationnel dans baseline avant opt-in.",
+          "verification": "deferred"
+        }
+      ],
+      "theme": {
+        "rootSelector": ".cmp-toc__content",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-toc__placeholder",
+          ".cmp-toc__template-placeholder",
+          ".cmp-toc__content ul",
+          ".cmp-toc__content ol",
+          ".cmp-toc__content li",
+          ".cmp-toc__content a"
+        ],
+        "limitations": [
+          "Le filtre natif remplace le placeholder et génère listes/ancres; pas de runtime simulé ni de JS TOC custom.",
+          "Le modèle getData retourne null; aucune promesse d'ACDL TOC. Vérifier IDs multiples, focus, liens et accessibilité #6."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "platform",
+          "id": "com.adobe.cq.wcm.core.components.internal.servlets.TableOfContentsFilter",
+          "activation": "deferred",
+          "description": "OSGi natif configuration REQUIRE; enabled=false par défaut, opt-in plateforme via full-stack pipeline AEMaaCS."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.tableofcontents.v1.editor",
+          "activation": "native",
+          "description": "Edit/design dialogs, refresh page natif. Aucun JS site."
+        },
+        {
+          "kind": "platform",
+          "id": "AEM HTML request filter",
+          "activation": "native",
+          "description": "Filtre natif GET HTML sur cq:Page, création des IDs des headings et ancres."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "table-of-contents.site-clientlibs",
+          "mechanism": "documentation",
+          "expected": [],
+          "scope": "Aucune catégorie site dédiée; pas d'editor lib en livraison.",
+          "state": "implemented",
+          "evidenceIds": [
+            "table-of-contents-htl",
+            "table-of-contents-readme"
+          ]
+        },
+        {
+          "id": "table-of-contents.filter",
+          "mechanism": "platform",
+          "expected": "com.adobe.cq.wcm.core.components.internal.servlets.TableOfContentsFilter",
+          "scope": "Configuration OSGi native séparée; aucun /apps, fichier config ou filtre custom livré.",
+          "state": "deferred",
+          "evidenceIds": [
+            "table-of-contents-filter",
+            "table-of-contents-filter-config",
+            "table-of-contents-readme"
+          ]
+        },
+        {
+          "id": "table-of-contents.filter-enabled",
+          "mechanism": "platform",
+          "property": "enabled",
+          "expected": true,
+          "scope": "Opt-in explicite par la plateforme, disabled par défaut; pas de TOC provisionné avant preuve activation.",
+          "state": "deferred",
+          "evidenceIds": [
+            "table-of-contents-filter",
+            "table-of-contents-filter-config"
+          ]
+        },
+        {
+          "id": "table-of-contents.restrict-list",
+          "mechanism": "policy",
+          "property": "restrictListType",
+          "expected": "norestriction",
+          "scope": "Liste libre bulleted/numbered; défaut natif bulleted.",
+          "state": "implemented",
+          "evidenceIds": [
+            "table-of-contents-design",
+            "table-of-contents-model"
+          ]
+        },
+        {
+          "id": "table-of-contents.restrict-start",
+          "mechanism": "policy",
+          "property": "restrictStartLevel",
+          "expected": "norestriction",
+          "scope": "Ne pas transformer le default souhaité en verrouillage auteur; choix H1–H6.",
+          "state": "implemented",
+          "evidenceIds": [
+            "table-of-contents-design",
+            "table-of-contents-model"
+          ]
+        },
+        {
+          "id": "table-of-contents.restrict-stop",
+          "mechanism": "policy",
+          "property": "restrictStopLevel",
+          "expected": "norestriction",
+          "scope": "Ne pas transformer le default souhaité en verrouillage auteur; choix H1–H6.",
+          "state": "implemented",
+          "evidenceIds": [
+            "table-of-contents-design",
+            "table-of-contents-model"
+          ]
+        },
+        {
+          "id": "table-of-contents.starter-heading-preset",
+          "mechanism": "documentation",
+          "expected": {
+            "startLevel": "h2",
+            "stopLevel": "h3"
+          },
+          "scope": "Preset explicite des exemples Phase 06 si activation autorisée; default natif H1–H6 quand absent. Pas de mécanisme policy default-only.",
+          "state": "deferred",
+          "evidenceIds": [
+            "table-of-contents-edit",
+            "table-of-contents-model"
+          ]
+        },
+        {
+          "id": "table-of-contents.native-heading-range",
+          "mechanism": "native-default",
+          "expected": {
+            "startLevel": "h1",
+            "stopLevel": "h6"
+          },
+          "scope": "Defaults réels du modèle sans restriction/instance.",
+          "state": "native-default",
+          "evidenceIds": [
+            "table-of-contents-model"
+          ]
+        },
+        {
+          "id": "table-of-contents.ignore-chrome",
+          "mechanism": "policy",
+          "property": "ignoreClasses",
+          "expected": [
+            "cmp-experiencefragment--header",
+            "cmp-experiencefragment--footer"
+          ],
+          "scope": "Classes de wrappers XF natifs provenant des noms techniques header/footer; filtre descend les headings de ces classes. Renommage nécessite adaptation; sélecteurs/rendu à vérifier #6.",
+          "state": "implemented",
+          "evidenceIds": [
+            "table-of-contents-filter",
+            "xf-htl"
+          ]
+        },
+        {
+          "id": "table-of-contents.include-classes",
+          "mechanism": "native-default",
+          "property": "includeClasses",
+          "expected": [],
+          "scope": "Aucune inclusion restrictive supplémentaire; omission native.",
+          "state": "native-default",
+          "evidenceIds": [
+            "table-of-contents-filter",
+            "table-of-contents-model"
+          ]
+        },
+        {
+          "id": "table-of-contents.list-type",
+          "mechanism": "native-default",
+          "property": "listType",
+          "expected": "bulleted",
+          "scope": "Default modèle, sélection instance libre.",
+          "state": "native-default",
+          "evidenceIds": [
+            "table-of-contents-model",
+            "table-of-contents-edit"
+          ]
+        }
+      ]
     },
     {
       "identity": {
