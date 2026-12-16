@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:dam="http://www.day.com/dam/1.0" xmlns:mix="http://www.jcp.org/jcr/mix/1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" jcr:primaryType="dam:Asset" jcr:mixinTypes="[mix:referenceable,mix:versionable]">
+    <jcr:content jcr:primaryType="dam:AssetContent" cq:name="create" cq:parentPath="/content/dam/reference-site/fragments/en/examples" jcr:title="Create" jcr:description="Give a new idea a clear structure." contentFragment="{Boolean}true">
+        <data jcr:primaryType="nt:unstructured" cq:model="/conf/reference-site/settings/dam/cfm/models/content-item">
+            <master jcr:primaryType="nt:unstructured" jcr:mixinTypes="[cq:Taggable,dam:cfVariationNode]" title="Create" summary="Give a new idea a clear structure." summary_x0040_ContentType="text/plain" body="&lt;p&gt;Start with a title and a short description. Add the details that help readers understand what you are creating.&lt;/p&gt;" body_x0040_ContentType="text/html" image="/content/dam/reference-site/images/shared/hero.jpg" link="/content/reference-site/en/about"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured" jcr:mixinTypes="[cq:Taggable]" dc:language="{String}[en-CA]"/>
+        <related jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

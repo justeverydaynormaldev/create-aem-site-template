@@ -1,4 +1,63 @@
 {
   "schemaVersion": 1,
-  "items": []
+  "items": [
+    {
+      "id": "content-item",
+      "contractVersion": "0.1.0",
+      "path": "/conf/reference-site/settings/dam/cfm/models/content-item",
+      "profiles": [
+        "starter"
+      ],
+      "lifecycle": "experimental",
+      "fields": [
+        {
+          "id": "title",
+          "type": "single-line-text",
+          "required": true,
+          "translatable": true
+        },
+        {
+          "id": "summary",
+          "type": "multi-line-plain-text",
+          "required": false,
+          "translatable": true
+        },
+        {
+          "id": "body",
+          "type": "multi-line-rich-text",
+          "required": false,
+          "translatable": true
+        },
+        {
+          "id": "image",
+          "type": "content-reference",
+          "required": false,
+          "translatable": false
+        },
+        {
+          "id": "link",
+          "type": "single-line-text",
+          "required": false,
+          "translatable": true
+        }
+      ],
+      "fingerprint": "1be2d3913cc753448154db95bafb7e08486fbbbb103e7c4106ad6bff267addfb",
+      "validation": "implemented",
+      "references": {
+        "fragments": [
+          "/content/dam/reference-site/fragments/en/examples/create",
+          "/content/dam/reference-site/fragments/en/examples/compose",
+          "/content/dam/reference-site/fragments/fr/examples/create",
+          "/content/dam/reference-site/fragments/fr/examples/compose"
+        ],
+        "allowedModelFolders": [
+          "/content/dam/reference-site/fragments/en/examples",
+          "/content/dam/reference-site/fragments/fr/examples"
+        ]
+      },
+      "compatibility": {
+        "strategy": "side-by-side-on-breaking"
+      }
+    }
+  ]
 }

@@ -80,6 +80,44 @@
               "offline-validated",
               "runtime-validated"
             ]
+          },
+          "references": {
+            "type": "object",
+            "properties": {
+              "fragments": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "allowedModelFolders": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "fragments",
+              "allowedModelFolders"
+            ],
+            "additionalProperties": false
+          },
+          "compatibility": {
+            "type": "object",
+            "properties": {
+              "strategy": {
+                "const": "side-by-side-on-breaking"
+              }
+            },
+            "required": [
+              "strategy"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -90,7 +128,9 @@
           "lifecycle",
           "fields",
           "fingerprint",
-          "validation"
+          "validation",
+          "references",
+          "compatibility"
         ],
         "additionalProperties": false
       }
