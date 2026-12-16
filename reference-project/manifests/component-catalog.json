@@ -5128,9 +5128,276 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/experiencefragment/v2/experiencefragment/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "experience-fragment-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/experiencefragment/v2/experiencefragment/.content.xml",
+            "result": "passed",
+            "scope": "Native resource type descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "387f5eceb05a1d87f81ce587f0a1d5faba3fd25b",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "experience-fragment-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/experiencefragment/v2/experiencefragment/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "4c524b0c19ae1ed0c8ae77b34abfb100d8b3de7c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "experience-fragment-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/experiencefragment/v2/experiencefragment/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native instance dialog fields",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2950dff6d405e5e310aaf06d83a3fd9aba2cf80e",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "experience-fragment-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/experiencefragment/v2/experiencefragment/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design configuration",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6e9eb4ff26615e52854b3622aabf543af49466c0",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "experience-fragment-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/experiencefragment/v2/experiencefragment/experiencefragment.html",
+            "result": "passed",
+            "scope": "Native HTL output and conditional placeholder",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "1d7ad2662b9b9497f5ff3233ce8d626bcdce9e30",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "experience-fragment-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/ExperienceFragmentImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model behavior",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "89b70a0a23ecbc350f373421ec89dbb4454c16f1",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "experience-fragment-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/ExperienceFragment.java",
+            "result": "passed",
+            "scope": "Native property constants and exported API",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "8717c5859bb046336f9849b294c2d05a4c059b2c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "experience-fragment-data",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/ExperienceFragmentDataImpl.java",
+            "result": "passed",
+            "scope": "Template localization and fallback",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "fe9269cc7a4403e71aff0428ca506461e2bffb65",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "experience-fragment-editorlib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/experiencefragment/v2/experiencefragment/clientlibs/editorhook/.content.xml",
+            "result": "passed",
+            "scope": "Native editor hook only",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "d7dd4abbbf263e858c8d9c80bfab739b5a5dd354",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-experience-fragment",
+            "source": "tests/site/reusable-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Contrats, policies et fixtures synthétiques",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-experience-fragment",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Rendu, résolution effective, authoring, publication et accessibilité",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [],
+      "authoringContexts": [
+        "root",
+        "main",
+        "article",
+        "container",
+        "panel"
+      ],
+      "prerequisites": [
+        {
+          "id": "experience-fragment.runtime",
+          "owner": "platform",
+          "description": "Vérifier résolution effective, authoring, rendu, publication, permissions, état vide, accessibilité et instances multiples #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "experience-fragment.theme",
+          "owner": "theme",
+          "description": "Skin du markup natif, responsive et Lab #4; intégration #5/#6, pas de moteur custom.",
+          "verification": "deferred"
+        }
+      ],
+      "theme": {
+        "rootSelector": ".cmp-experiencefragment",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          "[class*=\"cmp-experiencefragment--\"]"
+        ],
+        "limitations": [
+          "Modificateur natif dérivé du nom de fragment, pas de Style System.",
+          "Classes internes xf-* privées; styler les composants enfants natifs, pas de skin dépendant du nom authored."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "native-resource-type",
+          "id": "cq/experience-fragments/components/xfpage",
+          "activation": "native",
+          "description": "Page variation XF platform-provided."
+        },
+        {
+          "kind": "platform",
+          "id": "AEM Experience Fragments",
+          "activation": "native",
+          "description": "Résolution et inclusion d'une variation web native."
+        },
+        {
+          "kind": "clientlib",
+          "id": "cq.xf.editor.picker.validator",
+          "activation": "native",
+          "description": "Edit dialog uniquement."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.experiencefragment.editor.hook.v2",
+          "activation": "native",
+          "description": "Hook editor natif, jamais en Page policy."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "experience-fragment.policy",
+          "mechanism": "documentation",
+          "expected": "none",
+          "scope": "Ne pas inventer une policy ni un mapping; aucune intention Style System pour cette entrée.",
+          "state": "not-applicable",
+          "evidenceIds": [
+            "experience-fragment-design"
+          ]
+        },
+        {
+          "id": "experience-fragment.site-clientlibs",
+          "mechanism": "documentation",
+          "expected": [],
+          "scope": "Aucune catégorie directe Page pour le rendu standard; authoring natif séparé.",
+          "state": "implemented",
+          "evidenceIds": [
+            "experience-fragment-htl",
+            "experience-fragment-readme"
+          ]
+        },
+        {
+          "id": "experience-fragment.variation",
+          "mechanism": "documentation",
+          "property": "fragmentVariationPath",
+          "expected": "tenant-local-web-variation",
+          "scope": "Chemin vers la page variation, sans /jcr:content; cible web et tenant-local.",
+          "state": "implemented",
+          "evidenceIds": [
+            "experience-fragment-edit",
+            "experience-fragment-data"
+          ]
+        },
+        {
+          "id": "experience-fragment.localization",
+          "mechanism": "native-default",
+          "expected": "template-localization-with-configured-fallback",
+          "scope": "Seulement template; correspondance structure langue, fallback variation configurée si absence de cible localisée; pas de réécriture page-level.",
+          "state": "native-default",
+          "evidenceIds": [
+            "experience-fragment-data",
+            "experience-fragment-model"
+          ]
+        },
+        {
+          "id": "experience-fragment.header-footer",
+          "mechanism": "initial-content",
+          "expected": "default-language-master",
+          "scope": "Références structure standard vers master langue default; masters EN/FR présents, résolution localisée réelle #6.",
+          "state": "implemented",
+          "evidenceIds": [
+            "experience-fragment-readme",
+            "experience-fragment-data"
+          ]
+        },
+        {
+          "id": "experience-fragment.render",
+          "mechanism": "native-default",
+          "expected": "native-disabled-wcmmode-include",
+          "scope": "Wrapper seulement si configuré et children exportables, placeholder author natif.",
+          "state": "native-default",
+          "evidenceIds": [
+            "experience-fragment-htl",
+            "experience-fragment-model"
+          ]
+        }
+      ]
     },
     {
       "identity": {
@@ -5148,16 +5415,433 @@
       "readiness": "out-of-the-box-candidate",
       "lifecycle": "experimental",
       "validation": {
-        "state": "specified",
+        "state": "implemented",
         "evidenceRefs": [
           {
             "id": "E01",
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "content-fragment-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/.content.xml",
+            "result": "passed",
+            "scope": "Native resource type descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6e473d00a9e8e6596d0189fe4f5b9b600dc3a7dc",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "1edc16538cfac74f760d4e0294653d18319d9b7f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native instance dialog fields",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "3b0e599ddce3f70d7a8c3ffdf7c034a7c0f4c542",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design configuration",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "9a3e83b31855600d6d6af03912a01e40197eb55c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/contentfragment.html",
+            "result": "passed",
+            "scope": "Native HTL output and conditional placeholder",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "cc0ab08a5078048fd9fd2925fa3d052e723fb8ac",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/contentfragment/ContentFragmentImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model behavior",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "78b47037b14bd0dbb6da03e38319c4755a6b561f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/contentfragment/ContentFragment.java",
+            "result": "passed",
+            "scope": "Native property constants and exported API",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2664ebb88ae840fa0fc359db476c79b9ec5445a2",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-dam",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/contentfragment/DAMContentFragmentImpl.java",
+            "result": "passed",
+            "scope": "Selected elements, variation, DAM conversion",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "5387ca5ef2131298019b51c20dd4c2d33ace845a",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-templates",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/templates.html",
+            "result": "passed",
+            "scope": "Native article/description list, paragraph and conditional VCF render",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "780d4d309f020691d61f33d0b996508ebb25adb2",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-element",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/element.html",
+            "result": "passed",
+            "scope": "Element markup and datatype hook",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2acd885896ba75addcb73a40e7833ac823fe573d",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-siteLib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Conditional VCF category, not required for standard rendering",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "54504fc349b99f6c3804c6232176ea7688884b8e",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-site-js",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/clientlibs/site/js/vcf.js",
+            "result": "passed",
+            "scope": "VCF URL fetch conditional on markup",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "750da47a01f0fa713dc62f4d75498b305f7c1b0a",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-site-js-txt",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/clientlibs/site/js.txt",
+            "result": "passed",
+            "scope": "Site category script inventory",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2bc8b16a5c7e5e7f7807d5c74123b233777ffcfb",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-editor-dialog",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/clientlibs/editor/dialog/.content.xml",
+            "result": "passed",
+            "scope": "Dialog category and transitive authoring dependencies",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "7d3b543bd3e9842c5d2e9e89e1ff003e5155d95a",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "cf-element-source",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/servlets/contentfragment/ElementsDataSourceServlet.java",
+            "result": "passed",
+            "scope": "Native element datasource",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "5681d0328f5cabb59b46a4610ddb64167f92e1da",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "cf-utils",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/ContentFragmentUtils.java",
+            "result": "passed",
+            "scope": "Native internal grid type default",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "c70c9c7186fdc4e1828caeda1ca8696e29d89a72",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-content-fragment",
+            "source": "tests/site/reusable-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Contrats, policies et fixtures synthétiques",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-content-fragment",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Rendu, résolution effective, authoring, publication et accessibilité",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [],
+      "authoringContexts": [
+        "main",
+        "article",
+        "container",
+        "panel"
+      ],
+      "prerequisites": [
+        {
+          "id": "content-fragment.runtime",
+          "owner": "platform",
+          "description": "Vérifier résolution effective, authoring, rendu, publication, permissions, état vide, accessibilité et instances multiples #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "content-fragment.theme",
+          "owner": "theme",
+          "description": "Skin du markup natif, responsive et Lab #4; intégration #5/#6, pas de moteur custom.",
+          "verification": "deferred"
+        },
+        {
+          "id": "content-fragment.content-model",
+          "owner": "site",
+          "description": "Modèle content-item et références DAM par langue à livrer Phase 06; aucune instance fictive dans ce batch.",
+          "verification": "deferred"
+        }
+      ],
+      "theme": {
+        "rootSelector": ".cmp-contentfragment",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-contentfragment__title",
+          ".cmp-contentfragment__description",
+          ".cmp-contentfragment__elements",
+          ".cmp-contentfragment__element",
+          ".cmp-contentfragment__element-title",
+          ".cmp-contentfragment__element-value",
+          "[data-cmp-contentfragment-model]",
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Markup article, DL/dt/dd natif; ne pas transformer en Card ni styler en fonction du nom ou des champs d'un modèle.",
+          "Mode singleText peut utiliser une grille native interne; VCF hors baseline, pas de CSS/JS custom."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "platform",
+          "id": "AEM Content Fragment Models and DAM",
+          "activation": "native",
+          "description": "Modèle/instances locaux SF4.5, provisioning Phase 06."
+        },
+        {
+          "kind": "native-resource-type",
+          "id": "dam/cfm/components/grid",
+          "activation": "native",
+          "description": "Grille interne par défaut en singleText; pas de policy ajoutée."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.contentfragment.v1.dialog",
+          "activation": "native",
+          "description": "Edit dialog; dépendances authoring natives."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.contentfragment.v1",
+          "activation": "deferred",
+          "description": "Chargement natif conditionnel dans HTL VCF; pas d'inclusion Page pour CF standard."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "content-fragment.policy",
+          "mechanism": "documentation",
+          "expected": "none",
+          "scope": "Ne pas inventer une policy ni un mapping; aucune intention Style System pour cette entrée.",
+          "state": "not-applicable",
+          "evidenceIds": [
+            "content-fragment-design"
+          ]
+        },
+        {
+          "id": "content-fragment.site-clientlibs",
+          "mechanism": "documentation",
+          "expected": [],
+          "scope": "Aucune catégorie directe Page pour le rendu standard; authoring natif séparé.",
+          "state": "implemented",
+          "evidenceIds": [
+            "content-fragment-htl",
+            "content-fragment-readme"
+          ]
+        },
+        {
+          "id": "content-fragment.fragment",
+          "mechanism": "documentation",
+          "property": "fragmentPath",
+          "expected": "tenant-local-model-backed-DAM-fragment",
+          "scope": "Source baseline; modèle/instances SF4.5 en Phase 06.",
+          "state": "deferred",
+          "evidenceIds": [
+            "content-fragment-model",
+            "content-fragment-dam"
+          ]
+        },
+        {
+          "id": "content-fragment.variation",
+          "mechanism": "native-default",
+          "property": "variationName",
+          "expected": "master",
+          "scope": "Variation optionnelle, master natif quand non fournie; choix explicite, pas de résolution langue implicite.",
+          "state": "native-default",
+          "evidenceIds": [
+            "content-fragment-model",
+            "content-fragment-dam",
+            "content-fragment-readme"
+          ]
+        },
+        {
+          "id": "content-fragment.elements",
+          "mechanism": "native-default",
+          "property": "elementNames",
+          "expected": "all-in-model-order",
+          "scope": "Option String[] ordonnée de noms d'éléments; starter title/summary/body en Phase 06.",
+          "state": "native-default",
+          "evidenceIds": [
+            "content-fragment-dam",
+            "content-fragment-readme"
+          ]
+        },
+        {
+          "id": "content-fragment.display-modes",
+          "mechanism": "documentation",
+          "property": "displayMode",
+          "expected": [
+            "multi",
+            "singleText"
+          ],
+          "scope": "multi par défaut du dialogue; singleText pour élément multiligne; VCF découvert mais non supporté dans baseline.",
+          "state": "implemented",
+          "evidenceIds": [
+            "content-fragment-edit",
+            "content-fragment-templates"
+          ]
+        },
+        {
+          "id": "content-fragment.internal-grid",
+          "mechanism": "native-default",
+          "property": "cfm-grid-type",
+          "expected": "dam/cfm/components/grid",
+          "scope": "Valeur native de cfm-grid-type; aucune policy override.",
+          "state": "native-default",
+          "evidenceIds": [
+            "cf-utils",
+            "content-fragment-design",
+            "content-fragment-templates"
+          ]
+        },
+        {
+          "id": "content-fragment.paragraphs",
+          "mechanism": "documentation",
+          "expected": [
+            "paragraphScope",
+            "paragraphRange",
+            "paragraphHeadings"
+          ],
+          "scope": "Uniquement singleText; comportement réel et grille native à vérifier #6.",
+          "state": "deferred",
+          "evidenceIds": [
+            "content-fragment-edit",
+            "content-fragment-model"
+          ]
+        },
+        {
+          "id": "content-fragment.vcf",
+          "mechanism": "documentation",
+          "expected": "not-supported-in-baseline",
+          "scope": "Pas de VCF template, service externe, mock, fetch ou clientlib globale; option conditionnelle upstream non prise en charge.",
+          "state": "not-applicable",
+          "evidenceIds": [
+            "content-fragment-templates",
+            "content-fragment-siteLib",
+            "content-fragment-site-js"
+          ]
+        }
+      ]
     },
     {
       "identity": {
@@ -5175,16 +5859,366 @@
       "readiness": "out-of-the-box-candidate",
       "lifecycle": "experimental",
       "validation": {
-        "state": "specified",
+        "state": "implemented",
         "evidenceRefs": [
           {
             "id": "E01",
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragmentlist/v2/contentfragmentlist/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "content-fragment-list-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragmentlist/v2/contentfragmentlist/.content.xml",
+            "result": "passed",
+            "scope": "Native resource type descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "9016e220ab38728b30b6c46f63fe2b946b8d2f94",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-list-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragmentlist/v2/contentfragmentlist/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "8e2db7f9681f30d225a09877b8f502927367ee74",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-list-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragmentlist/v2/contentfragmentlist/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native instance dialog fields",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e5c6a167c316e96fd1ee48b0e55a80294ff64935",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-list-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragmentlist/v2/contentfragmentlist/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design configuration",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "65667cd65741581524203ecd09d05b4a3c23046b",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-list-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragmentlist/v2/contentfragmentlist/contentfragmentlist.html",
+            "result": "passed",
+            "scope": "Native HTL output and conditional placeholder",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "8f90636d90fb79f4fb860a21b6c7a3914047251f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-list-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/contentfragment/ContentFragmentListImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model behavior",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "17f035abd7e3eb526004378cf785471295dade02",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-list-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/contentfragment/ContentFragmentList.java",
+            "result": "passed",
+            "scope": "Native property constants and exported API",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "b6ff93b6bac82e9cfd4066103e09cd3a8174182a",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-templates",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/templates.html",
+            "result": "passed",
+            "scope": "Shared CF template; no independent fetch engine",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "780d4d309f020691d61f33d0b996508ebb25adb2",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "content-fragment-element",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/contentfragment/v1/contentfragment/element.html",
+            "result": "passed",
+            "scope": "Shared native element rendering",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2acd885896ba75addcb73a40e7833ac823fe573d",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "cf-list-orderby",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/servlets/contentfragment/ModelElementsDataSourceServlet.java",
+            "result": "passed",
+            "scope": "Order by property path datasource",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "9badab87f5c2a02d5d9ceaca6631b4acfd59cbcf",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "cf-list-model-source",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/servlets/contentfragment/ModelDataSourceServlet.java",
+            "result": "passed",
+            "scope": "Native model datasource",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "31184281cb342c260b39fe4582d692019dbe567b",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-content-fragment-list",
+            "source": "tests/site/reusable-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Contrats, policies et fixtures synthétiques",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-content-fragment-list",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Rendu, résolution effective, authoring, publication et accessibilité",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [],
+      "authoringContexts": [
+        "main",
+        "article",
+        "container",
+        "panel"
+      ],
+      "prerequisites": [
+        {
+          "id": "content-fragment-list.runtime",
+          "owner": "platform",
+          "description": "Vérifier résolution effective, authoring, rendu, publication, permissions, état vide, accessibilité et instances multiples #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "content-fragment-list.theme",
+          "owner": "theme",
+          "description": "Skin du markup natif, responsive et Lab #4; intégration #5/#6, pas de moteur custom.",
+          "verification": "deferred"
+        },
+        {
+          "id": "content-fragment-list.content-model",
+          "owner": "site",
+          "description": "Modèle, dossier examples localisé, éléments et tri natifs, max initial 12, en Phase 06.",
+          "verification": "deferred"
+        }
+      ],
+      "theme": {
+        "rootSelector": ".cmp-contentfragmentlist",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-contentfragment",
+          ".cmp-contentfragment__title",
+          ".cmp-contentfragment__description",
+          ".cmp-contentfragment__elements",
+          ".cmp-contentfragment__element",
+          ".cmp-contentfragment__element-title",
+          ".cmp-contentfragment__element-value",
+          "[data-cmp-contentfragment-model]",
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Section native et articles CF réutilisés, aucun Card Grid/Query JS custom.",
+          "Aucune promesse sur ordre, performance, permissions ou pagination réelle avant #6."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "component",
+          "id": "content-fragment",
+          "activation": "native",
+          "description": "Réutilisation native du template CF v1."
+        },
+        {
+          "kind": "platform",
+          "id": "AEM QueryBuilder and Content Fragment Models",
+          "activation": "native",
+          "description": "Requête locale par model et parent, tags optionnels; runtime #6."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.contentfragmentlist.v1.editor",
+          "activation": "native",
+          "description": "Edit dialog malgré resource type v2; pas de catégorie site."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "content-fragment-list.policy",
+          "mechanism": "documentation",
+          "expected": "none",
+          "scope": "Ne pas inventer une policy ni un mapping; aucune intention Style System pour cette entrée.",
+          "state": "not-applicable",
+          "evidenceIds": [
+            "content-fragment-list-design"
+          ]
+        },
+        {
+          "id": "content-fragment-list.site-clientlibs",
+          "mechanism": "documentation",
+          "expected": [],
+          "scope": "Aucune catégorie directe Page pour le rendu standard; authoring natif séparé.",
+          "state": "implemented",
+          "evidenceIds": [
+            "content-fragment-list-htl",
+            "content-fragment-list-readme"
+          ]
+        },
+        {
+          "id": "content-fragment-list.model",
+          "mechanism": "documentation",
+          "property": "modelPath",
+          "expected": "tenant-local-catalogued-model",
+          "scope": "Le modèle est obligatoire pour requête effective, SF4.5 Phase 06.",
+          "state": "deferred",
+          "evidenceIds": [
+            "content-fragment-list-model",
+            "cf-list-model-source"
+          ]
+        },
+        {
+          "id": "content-fragment-list.parent",
+          "mechanism": "documentation",
+          "property": "parentPath",
+          "expected": "tenant-local-DAM-folder",
+          "scope": "Parent explicite en baseline; défaut natif /content/dam trop large, pas de requête globale.",
+          "state": "implemented",
+          "evidenceIds": [
+            "content-fragment-list-model",
+            "content-fragment-list-edit"
+          ]
+        },
+        {
+          "id": "content-fragment-list.tags",
+          "mechanism": "documentation",
+          "property": "tagNames",
+          "expected": "optional-tag-ids",
+          "scope": "String[] optionnel, filtre tag natif; effectivité et permissions #6.",
+          "state": "deferred",
+          "evidenceIds": [
+            "content-fragment-list-model",
+            "content-fragment-list-edit"
+          ]
+        },
+        {
+          "id": "content-fragment-list.elements",
+          "mechanism": "documentation",
+          "property": "elementNames",
+          "expected": "ordered-model-field-names",
+          "scope": "String[]; starter title/summary, toutes les valeurs si omis.",
+          "state": "deferred",
+          "evidenceIds": [
+            "content-fragment-list-readme",
+            "cf-list-orderby"
+          ]
+        },
+        {
+          "id": "content-fragment-list.order-by",
+          "mechanism": "documentation",
+          "property": "orderBy",
+          "expected": "jcr:content/data/master/title",
+          "scope": "Starter tri title ascendant, propriété JCR exacte générée par datasource.",
+          "state": "deferred",
+          "evidenceIds": [
+            "cf-list-orderby",
+            "content-fragment-list-model"
+          ]
+        },
+        {
+          "id": "content-fragment-list.sort",
+          "mechanism": "native-default",
+          "property": "sortOrder",
+          "expected": "asc",
+          "scope": "Tri natif ascendant par défaut (orderBy natif jcr:created).",
+          "state": "native-default",
+          "evidenceIds": [
+            "content-fragment-list-model",
+            "content-fragment-list-edit"
+          ]
+        },
+        {
+          "id": "content-fragment-list.max-items",
+          "mechanism": "documentation",
+          "property": "maxItems",
+          "expected": 12,
+          "scope": "Recommandé initial, instance seulement; natif -1 si absent (tous). Pas de limite de policy fictive.",
+          "state": "deferred",
+          "evidenceIds": [
+            "content-fragment-list-edit",
+            "content-fragment-list-model"
+          ]
+        },
+        {
+          "id": "content-fragment-list.variation",
+          "mechanism": "native-default",
+          "expected": "master",
+          "scope": "Le modèle List passe variation null à DAMContentFragmentImpl; pas de variationName List inventée.",
+          "state": "native-default",
+          "evidenceIds": [
+            "content-fragment-list-model",
+            "content-fragment-templates"
+          ]
+        }
+      ]
     },
     {
       "identity": {
@@ -5202,16 +6236,490 @@
       "readiness": "out-of-the-box-candidate",
       "lifecycle": "experimental",
       "validation": {
-        "state": "specified",
+        "state": "implemented",
         "evidenceRefs": [
           {
             "id": "E01",
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/list/v4/list/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "list-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/list/v4/list/.content.xml",
+            "result": "passed",
+            "scope": "Native resource type descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "47d8c669df50816b84b1f6f974657370194d91ad",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/list/v4/list/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6769e412015e5f5050d46c8eb54c57c5da6b1ed4",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/list/v4/list/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native instance dialog fields",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "a84f75b32789b055764fb71e084e4163a9fe2883",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/list/v4/list/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design configuration",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6a6943c1ce8c2fb628291208c07866ca9e262516",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/list/v4/list/list.html",
+            "result": "passed",
+            "scope": "Native HTL output and conditional placeholder",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "819fe598081e273de94d510f0e26c1cc3818d42c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v4/ListImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model behavior",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "d73a4ace67d42cec1855d506a8023cb429d28d96",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/List.java",
+            "result": "passed",
+            "scope": "Native property constants and exported API",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "972d07d0c8f0d3c1f94a1622dfe3e70d57d743d8",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-v1",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/ListImpl.java",
+            "result": "passed",
+            "scope": "Native source, root fallback, limits, flags and date defaults",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "b6594201190f546b765fec711a8957e05944729f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-v2",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v2/ListImpl.java",
+            "result": "passed",
+            "scope": "PageListItem inheritance",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "9974b2770904c3931b38b91320ed69f7acac1782",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-v3",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v3/ListImpl.java",
+            "result": "passed",
+            "scope": "Teaser delegation instance default",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "81993427ffd251904e76c729eb70a87d6f93cca4",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-item",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/list/v4/list/item.html",
+            "result": "passed",
+            "scope": "Native link/title/date/description",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "28941ec0a8acf1422361b4539b145a25640dd15e",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-teaser",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/list/v4/list/teaser.html",
+            "result": "passed",
+            "scope": "Native teaser delegation markup",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "846617ff5d3f1c68e999256169cec9f4e9749f7c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-external-item",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v4/ExternalLinkListItemImpl.java",
+            "result": "passed",
+            "scope": "Static external link handling",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "87ba494d92e36ce6b829bf8717239175c5afa758",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "list-editorlib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/list/v4/list/clientlibs/editor/.content.xml",
+            "result": "passed",
+            "scope": "Native editor category",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "296db75b76d4ea8322cf18ded1763152b8e59f8b",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-list",
+            "source": "tests/site/reusable-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Contrats, policies et fixtures synthétiques",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-list",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Rendu, résolution effective, authoring, publication et accessibilité",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "list.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "header",
+        "footer",
+        "article",
+        "error",
+        "container",
+        "panel"
+      ],
+      "prerequisites": [
+        {
+          "id": "list.runtime",
+          "owner": "platform",
+          "description": "Vérifier résolution effective, authoring, rendu, publication, permissions, état vide, accessibilité et instances multiples #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "list.theme",
+          "owner": "theme",
+          "description": "Skin du markup natif, responsive et Lab #4; intégration #5/#6, pas de moteur custom.",
+          "verification": "deferred"
+        }
+      ],
+      "theme": {
+        "rootSelector": ".cmp-list",
+        "styleRefs": [
+          "list.featured"
+        ],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-list__item",
+          ".cmp-list__item-link",
+          ".cmp-list__item-title",
+          ".cmp-list__item-date",
+          ".cmp-list__item-description",
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Style Featured existant, Default sans classe ajoutée. Ne pas confondre intention Featured et option native displayItemAsTeaser.",
+          "Links et markup natifs; Teaser v2 délégation native, pas de Card/HTML custom."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "component",
+          "id": "teaser",
+          "activation": "native",
+          "description": "teaserDelegate v2 native si displayItemAsTeaser."
+        },
+        {
+          "kind": "native-resource-type",
+          "id": "core/wcm/components/image",
+          "activation": "native",
+          "description": "Supertype natif du descripteur List v4."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.list.v4.editor",
+          "activation": "native",
+          "description": "Edit dialog seulement, pas de clientlib site List."
+        },
+        {
+          "kind": "platform",
+          "id": "AEM PageManager and QueryBuilder",
+          "activation": "native",
+          "description": "Children, search, tags et static avec LinkManager; résultats et permissions à vérifier #6."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "list.site-clientlibs",
+          "mechanism": "documentation",
+          "expected": [],
+          "scope": "Aucune catégorie directe Page pour le rendu standard; authoring natif séparé.",
+          "state": "implemented",
+          "evidenceIds": [
+            "list-htl",
+            "list-readme"
+          ]
+        },
+        {
+          "id": "list.disable-children",
+          "mechanism": "policy",
+          "property": "disableChildren",
+          "expected": false,
+          "scope": "Source autorisée dans le dialogue natif; pas une ACL.",
+          "state": "implemented",
+          "evidenceIds": [
+            "list-design",
+            "list-edit"
+          ]
+        },
+        {
+          "id": "list.disable-static",
+          "mechanism": "policy",
+          "property": "disableStatic",
+          "expected": false,
+          "scope": "Source autorisée dans le dialogue natif; pas une ACL.",
+          "state": "implemented",
+          "evidenceIds": [
+            "list-design",
+            "list-edit"
+          ]
+        },
+        {
+          "id": "list.disable-search",
+          "mechanism": "policy",
+          "property": "disableSearch",
+          "expected": false,
+          "scope": "Source autorisée dans le dialogue natif; pas une ACL.",
+          "state": "implemented",
+          "evidenceIds": [
+            "list-design",
+            "list-edit"
+          ]
+        },
+        {
+          "id": "list.disable-tags",
+          "mechanism": "policy",
+          "property": "disableTags",
+          "expected": false,
+          "scope": "Source autorisée dans le dialogue natif; pas une ACL.",
+          "state": "implemented",
+          "evidenceIds": [
+            "list-design",
+            "list-edit"
+          ]
+        },
+        {
+          "id": "list.link-items",
+          "mechanism": "policy",
+          "property": "linkItems",
+          "expected": true,
+          "scope": "Default native policy explicite, override instance possible.",
+          "state": "implemented",
+          "evidenceIds": [
+            "list-design",
+            "list-v1"
+          ]
+        },
+        {
+          "id": "list.show-description",
+          "mechanism": "native-default",
+          "property": "showDescription",
+          "expected": false,
+          "scope": "Instance > policy > défaut natif.",
+          "state": "native-default",
+          "evidenceIds": [
+            "list-design",
+            "list-v1"
+          ]
+        },
+        {
+          "id": "list.show-modification-date",
+          "mechanism": "native-default",
+          "property": "showModificationDate",
+          "expected": false,
+          "scope": "Instance > policy > défaut natif.",
+          "state": "native-default",
+          "evidenceIds": [
+            "list-design",
+            "list-v1"
+          ]
+        },
+        {
+          "id": "list.date-format",
+          "mechanism": "native-default",
+          "property": "dateFormat",
+          "expected": "yyyy-MM-dd",
+          "scope": "Default natif si date affichée; pas de format forcé.",
+          "state": "native-default",
+          "evidenceIds": [
+            "list-v1"
+          ]
+        },
+        {
+          "id": "list.sources",
+          "mechanism": "documentation",
+          "property": "listFrom",
+          "expected": [
+            "children",
+            "static",
+            "search",
+            "tags"
+          ],
+          "scope": "Modes natifs; fixed correspond à static, pas de mode custom.",
+          "state": "implemented",
+          "evidenceIds": [
+            "list-edit",
+            "list-v1",
+            "list-model"
+          ]
+        },
+        {
+          "id": "list.root",
+          "mechanism": "documentation",
+          "expected": "tenant-local-page-or-current-page",
+          "scope": "parentPage/searchIn/tagsSearchRoot par instance; fallback natif page courante.",
+          "state": "implemented",
+          "evidenceIds": [
+            "list-v1",
+            "list-edit"
+          ]
+        },
+        {
+          "id": "list.static",
+          "mechanism": "documentation",
+          "expected": "static/item*/linkURL,linkTarget,linkText",
+          "scope": "Multifield composite v4; pages legacy supporté par upstream, pas de nouveau contenu legacy.",
+          "state": "implemented",
+          "evidenceIds": [
+            "list-model",
+            "list-edit",
+            "list-readme"
+          ]
+        },
+        {
+          "id": "list.max-items",
+          "mechanism": "documentation",
+          "property": "maxItems",
+          "expected": 10,
+          "scope": "Recommandé initial pour sources dynamiques, instance seulement; natif 0 = sans limite, static v4 ignore maxItems.",
+          "state": "deferred",
+          "evidenceIds": [
+            "list-readme",
+            "list-model",
+            "list-v1"
+          ]
+        },
+        {
+          "id": "list.sort",
+          "mechanism": "native-default",
+          "property": "sortOrder",
+          "expected": "asc",
+          "scope": "Tri title/modified par instance, asc/desc; sans orderBy conserver ordre natif.",
+          "state": "native-default",
+          "evidenceIds": [
+            "list-model",
+            "list-v1"
+          ]
+        },
+        {
+          "id": "list.child-depth",
+          "mechanism": "native-default",
+          "property": "childDepth",
+          "expected": 1,
+          "scope": "Dialogue 1–100, par instance.",
+          "state": "native-default",
+          "evidenceIds": [
+            "list-edit",
+            "list-v1"
+          ]
+        },
+        {
+          "id": "list.as-teaser",
+          "mechanism": "native-default",
+          "property": "displayItemAsTeaser",
+          "expected": false,
+          "scope": "Option instance native, délégation Teaser v2, distincte de Featured Style.",
+          "state": "native-default",
+          "evidenceIds": [
+            "list-desc",
+            "list-v3",
+            "list-teaser"
+          ]
+        }
+      ]
     },
     {
       "identity": {
