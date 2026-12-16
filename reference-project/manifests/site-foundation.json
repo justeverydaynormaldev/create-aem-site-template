@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "templateId": "reference-site",
+    "contractVersion": "0.1.0"
+  },
+  "coreComponentsBaseline": "2.33.0",
+  "localization": {
+    "profile": "multilingual",
+    "defaultLanguage": "en",
+    "languages": [
+      {
+        "id": "en",
+        "locale": "en-CA",
+        "homeSlug": "home"
+      },
+      {
+        "id": "fr",
+        "locale": "fr-CA",
+        "homeSlug": "accueil"
+      }
+    ],
+    "msmEnabled": false
+  },
+  "contentProfile": "starter",
+  "includeShowcase": false,
+  "allowedScopes": [
+    "/conf/reference-site",
+    "/content/reference-site",
+    "/content/dam/reference-site",
+    "/content/experience-fragments/reference-site"
+  ],
+  "implementedScopes": [
+    "/conf/reference-site"
+  ],
+  "configuration": {
+    "dataLayer": {
+      "name": "com.adobe.cq.wcm.core.components.internal.DataLayerConfig",
+      "enabled": true,
+      "skipClientlibInclude": false,
+      "objectName": "adobeDataLayer"
+    }
+  },
+  "templates": [],
+  "templateTypes": []
+}

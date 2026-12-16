@@ -1,0 +1,20 @@
+{
+  "name": "reference-site",
+  "version": "0.1.0",
+  "private": true,
+  "title": "Reference Site",
+  "description": "Projet de référence AEM Site Template — socle de développement.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate:site:static": "node scripts/validation/static.mjs",
+    "test": "node --test",
+    "validate:site": "npm run validate:site:static"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "saxes": "6.0.0"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "site-foundation.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "templateId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "contractVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      },
+      "required": [
+        "templateId",
+        "contractVersion"
+      ],
+      "additionalProperties": false
+    },
+    "coreComponentsBaseline": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "localization": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "enum": [
+            "unilingual",
+            "multilingual"
+          ]
+        },
+        "defaultLanguage": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              "locale": {
+                "type": "string",
+                "minLength": 1
+              },
+              "homeSlug": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              }
+            },
+            "required": [
+              "id",
+              "locale",
+              "homeSlug"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "msmEnabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "profile",
+        "defaultLanguage",
+        "languages",
+        "msmEnabled"
+      ],
+      "additionalProperties": false
+    },
+    "contentProfile": {
+      "enum": [
+        "essential",
+        "starter"
+      ]
+    },
+    "includeShowcase": {
+      "type": "boolean"
+    },
+    "allowedScopes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "implementedScopes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "properties": {
+        "dataLayer": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "const": "com.adobe.cq.wcm.core.components.internal.DataLayerConfig"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "skipClientlibInclude": {
+              "type": "boolean"
+            },
+            "objectName": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "name",
+            "enabled",
+            "skipClientlibInclude",
+            "objectName"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "dataLayer"
+      ],
+      "additionalProperties": false
+    },
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "validation": {
+            "enum": [
+              "specified",
+              "implemented",
+              "offline-validated",
+              "runtime-validated"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "path",
+          "validation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "templateTypes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "validation": {
+            "enum": [
+              "specified",
+              "implemented",
+              "offline-validated",
+              "runtime-validated"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "validation"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "identity",
+    "coreComponentsBaseline",
+    "localization",
+    "contentProfile",
+    "includeShowcase",
+    "allowedScopes",
+    "implementedScopes",
+    "configuration",
+    "templates",
+    "templateTypes"
+  ],
+  "additionalProperties": false
+}

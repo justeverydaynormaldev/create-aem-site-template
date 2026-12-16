@@ -16,3 +16,15 @@ jobs:
         run: python3 scripts/check_foundation.py
       - name: Tests
         run: python3 -m unittest discover -s tests
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: reference-project/.nvmrc
+      - name: Install reference project dependencies
+        working-directory: reference-project
+        run: npm ci
+      - name: Reference project static validation
+        working-directory: reference-project
+        run: npm run validate:site:static
+      - name: Reference project tests
+        working-directory: reference-project
+        run: npm test
