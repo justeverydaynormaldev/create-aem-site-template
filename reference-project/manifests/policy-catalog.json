@@ -1,4 +1,107 @@
 {
   "schemaVersion": 1,
-  "items": []
+  "items": [
+    {
+      "id": "page.promotional",
+      "componentId": "page",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/promotional",
+      "contractVersion": "0.1.0",
+      "fingerprint": "a22eab5ece49049bcdd1d5c61619092beeae119f3b4ca22aab32bd416e773616",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "page.default",
+      "componentId": "page",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "09b18c8dc6fe69297c91d422c3ca1e6a16e79684eaf38793fdc810bb621c5c22",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.root",
+      "componentId": "container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/container/v1/container/root",
+      "contractVersion": "0.1.0",
+      "fingerprint": "7865e96ffe6de654971f89c78bdbbb1028a00a20a99056990a0b22da790851e0",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.main",
+      "componentId": "container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/container/v1/container/main",
+      "contractVersion": "0.1.0",
+      "fingerprint": "966a1b3e5028239c8afe87ec59a59732684e8caeb011e750d2ef828f472b7ac5",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.default",
+      "componentId": "container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/container/v1/container/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "f47df253f5f4aca6f9aa2c63ff86b45181cb5c39c199c3f3eeb298da217b7fc2",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.header",
+      "componentId": "container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/container/v1/container/header",
+      "contractVersion": "0.1.0",
+      "fingerprint": "9f68b8480ff01c23f773baf1501055bc68e095960892ec195667f534c54a8c49",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.footer",
+      "componentId": "container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/container/v1/container/footer",
+      "contractVersion": "0.1.0",
+      "fingerprint": "72a91afc7d9472176222fb1aae92cc43980440073eef1ef032007f3191f9278e",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "title.default",
+      "componentId": "title",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/title/v3/title/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "a6733ffbcde45f369e946c57911fdf06791aa3b10fd1eb722e6d6259071e30a1",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "teaser.default",
+      "componentId": "teaser",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/teaser/v2/teaser/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "87ce4e9aa133eb5f38f315107fca824accb5f5199df11b86d272d389072438b4",
+      "styleRefs": [
+        "teaser.featured"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "xf-page.default",
+      "componentId": "xf-page",
+      "path": "/conf/reference-site/settings/wcm/policies/cq/experience-fragments/components/xfpage/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "d961da076261a411e98b72b6bb8305ad0da625ee7a1c05eb4a814a6f38d60601",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    }
+  ]
 }

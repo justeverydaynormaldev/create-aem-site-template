@@ -85,9 +85,9 @@ test('empty filtered root rejected',async t=>{
   const issues=await fixture(t,async p=>{
     const path=join(p,'manifests/site-foundation.json');
     const data=JSON.parse(await readFile(path,'utf8'));
-    data.implementedScopes.push('/content/reference-site');
+    data.implementedScopes.push('/content/dam/reference-site');
     await writeFile(path,JSON.stringify(data));
-    await writeFile(join(p,filter),'<workspaceFilter version="1.0"><filter root="/conf/reference-site"/><filter root="/content/reference-site"/></workspaceFilter>');
+    await writeFile(join(p,filter),'<workspaceFilter version="1.0"><filter root="/conf/reference-site"/><filter root="/content/reference-site"/><filter root="/content/experience-fragments/reference-site"/><filter root="/content/dam/reference-site"/></workspaceFilter>');
   });
   assert.ok(issues.some(i=>i.ruleId==='SF-L1-SCOPE-003'));
 });

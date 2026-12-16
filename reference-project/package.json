@@ -11,7 +11,8 @@
   "scripts": {
     "validate:site:static": "node scripts/validation/static.mjs",
     "test": "node --test",
-    "validate:site": "npm run validate:site:static"
+    "validate:site": "npm run validate:site:static && npm run validate:site:contracts",
+    "validate:site:contracts": "node scripts/validation/contracts.mjs"
   },
   "devDependencies": {
     "ajv": "8.20.0",
