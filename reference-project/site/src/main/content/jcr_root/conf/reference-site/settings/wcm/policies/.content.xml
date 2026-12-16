@@ -171,8 +171,8 @@
                             <default jcr:primaryType="nt:unstructured" jcr:title="text default" sling:resourceType="wcm/core/components/policy/policy">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                                 <rtePlugins jcr:primaryType="nt:unstructured">
-                                    <format jcr:primaryType="nt:unstructured" features="[bold,italic]"/>
-                                    <links jcr:primaryType="nt:unstructured" features="[modifylink,unlink]"/>
+                                    <format jcr:primaryType="nt:unstructured" features="bold,italic"/>
+                                    <links jcr:primaryType="nt:unstructured" features="modifylink,unlink"/>
                                     <lists jcr:primaryType="nt:unstructured" features="*"/>
                                     <paraformat jcr:primaryType="nt:unstructured" features="*">
                                         <formats jcr:primaryType="nt:unstructured" override="{Boolean}true">
@@ -185,7 +185,10 @@
                                             <item6 jcr:primaryType="nt:unstructured" tag="blockquote" description="blockquote"/>
                                         </formats>
                                     </paraformat>
-                                    <misctools jcr:primaryType="nt:unstructured" features="-"/>
+                                    <subsuperscript jcr:primaryType="nt:unstructured" features="*"/>
+                                    <misctools jcr:primaryType="nt:unstructured" features="specialchars"/>
+                                    <table jcr:primaryType="nt:unstructured" features="*"/>
+                                    <justify jcr:primaryType="nt:unstructured" features="-"/>
                                     <styles jcr:primaryType="nt:unstructured" features="-"/>
                                 </rtePlugins>
                                 <cq:styleGroups jcr:primaryType="nt:unstructured">
@@ -301,7 +304,7 @@
                 <separator jcr:primaryType="nt:unstructured">
                     <v1 jcr:primaryType="nt:unstructured">
                         <separator jcr:primaryType="nt:unstructured">
-                            <default jcr:primaryType="nt:unstructured" jcr:title="separator default" sling:resourceType="wcm/core/components/policy/policy">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="separator default" sling:resourceType="wcm/core/components/policy/policy" isDecorative="{Boolean}false">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                                 <cq:styleGroups jcr:primaryType="nt:unstructured">
                                     <emphasis jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Emphasis" cq:styleGroupMultiple="{Boolean}false">
