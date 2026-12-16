@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="cq:Page">
+    <jcr:content jcr:primaryType="cq:PageContent" sling:resourceType="core/wcm/components/page/v3/page" jcr:title="Compositions de page" jcr:description="Exemple de développement et de QA : Compositions de page" cq:template="/conf/reference-site/settings/wcm/templates/content-page" hideInNav="{Boolean}true" cq:robotsTags="[noindex]">
+        <root jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="simple">
+            <main jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" id="main-content" roleAttribute="main">
+                <title jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Compositions de page" type="h1"/>
+                <hero jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/teaser/v2/teaser" jcr:title="Construire une page avec les composants natifs" jcr:description="&lt;p&gt;Une composition Hero mise en vedette.&lt;/p&gt;" titleType="h2" titleFromPage="{Boolean}false" descriptionFromPage="{Boolean}false" imageFromPageImage="{Boolean}false" actionsEnabled="{Boolean}true" cq:styleIds="[100070001]" fileReference="/content/dam/reference-site/images/shared/hero.jpg" alt="Composition géométrique abstraite" altValueFromDAM="{Boolean}false" isDecorative="{Boolean}false" disableLazyLoading="{Boolean}true">
+                    <actions jcr:primaryType="nt:unstructured">
+                        <item0 jcr:primaryType="nt:unstructured" link="/content/reference-site/fr/a-propos" text="Explorer cet exemple"/>
+                    </actions>
+                </hero>
+                <grid jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" cq:styleIds="[100010003]">
+                    <one jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/teaser/v2/teaser" jcr:title="Composer" jcr:description="&lt;p&gt;Premier élément de grille.&lt;/p&gt;" titleType="h2" titleFromPage="{Boolean}false" descriptionFromPage="{Boolean}false" imageFromPageImage="{Boolean}false" actionsEnabled="{Boolean}false"/>
+                    <two jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/teaser/v2/teaser" jcr:title="Adapter" jcr:description="&lt;p&gt;Deuxième élément de grille.&lt;/p&gt;" titleType="h2" titleFromPage="{Boolean}false" descriptionFromPage="{Boolean}false" imageFromPageImage="{Boolean}false" actionsEnabled="{Boolean}false"/>
+                    <three jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/teaser/v2/teaser" jcr:title="Partager" jcr:description="&lt;p&gt;Troisième élément de grille.&lt;/p&gt;" titleType="h2" titleFromPage="{Boolean}false" descriptionFromPage="{Boolean}false" imageFromPageImage="{Boolean}false" actionsEnabled="{Boolean}false"/>
+                </grid>
+                <editorial jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" cq:styleIds="[100010002]">
+                    <heading jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Section éditoriale" type="h2"/>
+                    <copy jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Combiner du contenu sans composite custom.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                    <image jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/image/v3/image" fileReference="/content/dam/reference-site/images/shared/editorial.jpg" alt="Une étude géométrique" altValueFromDAM="{Boolean}false" isDecorative="{Boolean}false" imageFromPageImage="{Boolean}false"/>
+                </editorial>
+                <back jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/button/v2/button" jcr:title="Retour à la vitrine" link="/content/reference-site/fr/showcase" cq:styleIds="[100060003]"/>
+            </main>
+        </root>
+    </jcr:content>
+</jcr:root>

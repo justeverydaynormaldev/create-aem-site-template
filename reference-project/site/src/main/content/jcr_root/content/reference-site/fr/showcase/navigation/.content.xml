@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="cq:Page">
+    <jcr:content jcr:primaryType="cq:PageContent" sling:resourceType="core/wcm/components/page/v3/page" jcr:title="Navigation du site" jcr:description="Exemple de développement et de QA : Navigation du site" cq:template="/conf/reference-site/settings/wcm/templates/content-page" hideInNav="{Boolean}true" cq:robotsTags="[noindex]">
+        <root jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="simple">
+            <main jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" id="main-content" roleAttribute="main">
+                <title jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Navigation du site" type="h1"/>
+                <nav jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/navigation/v2/navigation" navigationRoot="/content/reference-site/fr" structureDepth="{Long}2" structureStart="{Long}1" collectAllPages="{Boolean}false" disableShadowing="{Boolean}false" accessibilityLabel="Exemple de navigation de la vitrine"/>
+                <languages jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/languagenavigation/v2/languagenavigation" navigationRoot="/content/reference-site" structureDepth="{Long}1" accessibilityLabel="Sélection linguistique de la vitrine"/>
+                <breadcrumb jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/breadcrumb/v3/breadcrumb" startLevel="{Long}2" showHidden="{Boolean}false" hideCurrent="{Boolean}false" disableShadowing="{Boolean}false" accessibilityLabel="Fil d’Ariane de la vitrine"/>
+                <toc-heading jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Table des matières — conditionnelle" type="h2"/>
+                <toc-conditional jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Le filtre natif TableOfContentsFilter doit être activé par la plateforme (F01). Le template article démontre les titres H2/H3; vérifier leur extraction et l’exclusion du chrome après activation, sans TOC active ici.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <back jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/button/v2/button" jcr:title="Retour à la vitrine" link="/content/reference-site/fr/showcase" cq:styleIds="[100060003]"/>
+            </main>
+        </root>
+    </jcr:content>
+</jcr:root>

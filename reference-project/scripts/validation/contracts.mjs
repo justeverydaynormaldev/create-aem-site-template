@@ -16,6 +16,7 @@ import { validateReusableContracts } from './reusable-contracts.mjs';
 import { validateNavigationContracts } from './navigation-contracts.mjs';
 import { validateFormsContracts } from './forms-contracts.mjs';
 import { validateStarterContent } from './starter-content.mjs';
+import { validateShowcase } from './showcase.mjs';
 import { validateErrorContent } from './error-content.mjs';
 import { isNativeContentModelResource, validateStructuredContent } from './structured-content.mjs';
 
@@ -146,10 +147,11 @@ export async function validateContracts(project=root) {
   validateStarterContent(site,nodes,types,add);
   validateErrorContent(site,nodes,types,add);
   validateStructuredContent(site,models,assets,nodes,types,add);
+  validateShowcase(site,nodes,components,styles,add);
   return issues;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const issues=await validateContracts();
-  console.log(JSON.stringify({stage:'content-structured-c',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','XF localization, rendered headings, SEO and public URLs require runtime','HTTP error status, sitemap exclusion, CF creation/editor/query/rendering deferred; optional Showcase pending']},null,2));
+  console.log(JSON.stringify({stage:'content-showcase-d',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','XF localization, rendered headings, SEO and public URLs require runtime','HTTP error status, sitemap exclusion, CF creation/editor/query/rendering deferred; Showcase authoring, rendering and selective publication deferred']},null,2));
   process.exitCode=issues.length?1:0;
 }

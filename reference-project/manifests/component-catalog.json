@@ -432,6 +432,19 @@
           "description": "Theme CSS and clientlibs integration #4/#5; no duplicate native ACDL",
           "verification": "deferred"
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "page.default",
+          "page": ".",
+          "node": "jcr:content",
+          "mode": "native",
+          "checks": [
+            "page-shell",
+            "language",
+            "native-policy"
+          ]
+        }
       ]
     },
     {
@@ -740,6 +753,63 @@
           "description": "12-column responsive grid CSS and breakpoint alignment #4",
           "verification": "deferred"
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "container.highlight-constrained",
+          "page": "foundations",
+          "node": "jcr:content/root/main/highlight",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive"
+          ]
+        },
+        {
+          "id": "container.supporting-full-width",
+          "page": "foundations",
+          "node": "jcr:content/root/main/supporting-section",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive"
+          ]
+        },
+        {
+          "id": "container.empty",
+          "page": "foundations",
+          "node": "jcr:content/root/main/empty-container",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive"
+          ]
+        },
+        {
+          "id": "container.grid",
+          "page": "compositions",
+          "node": "jcr:content/root/main/grid",
+          "mode": "native",
+          "checks": [
+            "composition",
+            "responsive-grid",
+            "multiple-instances"
+          ]
+        },
+        {
+          "id": "container.editorial-section",
+          "page": "compositions",
+          "node": "jcr:content/root/main/editorial",
+          "mode": "native",
+          "checks": [
+            "composition",
+            "context",
+            "heading-order"
+          ]
+        }
       ]
     },
     {
@@ -965,6 +1035,41 @@
           "owner": "theme",
           "description": "Skin public styles and native markup #4",
           "verification": "deferred"
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "title.default",
+          "page": "foundations",
+          "node": "jcr:content/root/main/heading-default",
+          "mode": "native",
+          "checks": [
+            "defaults",
+            "semantic-render",
+            "responsive"
+          ]
+        },
+        {
+          "id": "title.featured",
+          "page": "foundations",
+          "node": "jcr:content/root/main/heading-featured",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive"
+          ]
+        },
+        {
+          "id": "title.supporting",
+          "page": "foundations",
+          "node": "jcr:content/root/main/heading-supporting",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive"
+          ]
         }
       ]
     },
@@ -1217,6 +1322,41 @@
           "owner": "theme",
           "description": "Skin public styles and native markup #4",
           "verification": "deferred"
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "text.rich",
+          "page": "foundations",
+          "node": "jcr:content/root/main/rich",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive"
+          ]
+        },
+        {
+          "id": "text.lead",
+          "page": "foundations",
+          "node": "jcr:content/root/main/lead",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive"
+          ]
+        },
+        {
+          "id": "text.supporting",
+          "page": "foundations",
+          "node": "jcr:content/root/main/supporting",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive"
+          ]
         }
       ]
     },
@@ -1677,6 +1817,41 @@
           "description": "Remote assets uniquement si configuration/entitlements explicites; hors baseline.",
           "verification": "deferred"
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "image.default",
+          "page": "content-media",
+          "node": "jcr:content/root/main/image",
+          "mode": "native",
+          "checks": [
+            "local-asset",
+            "alt-semantics",
+            "responsive"
+          ]
+        },
+        {
+          "id": "image.immersive",
+          "page": "content-media",
+          "node": "jcr:content/root/main/immersive",
+          "mode": "native",
+          "checks": [
+            "local-asset",
+            "alt-semantics",
+            "responsive"
+          ]
+        },
+        {
+          "id": "image.decorative",
+          "page": "content-media",
+          "node": "jcr:content/root/main/decorative",
+          "mode": "native",
+          "checks": [
+            "local-asset",
+            "alt-semantics",
+            "responsive"
+          ]
+        }
       ]
     },
     {
@@ -1911,6 +2086,56 @@
           "owner": "theme",
           "description": "Skin public styles and native markup #4",
           "verification": "deferred"
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "button.default",
+          "page": "foundations",
+          "node": "jcr:content/root/main/button-default",
+          "mode": "native",
+          "checks": [
+            "defaults",
+            "semantic-render",
+            "responsive",
+            "keyboard-focus"
+          ]
+        },
+        {
+          "id": "button.primary",
+          "page": "foundations",
+          "node": "jcr:content/root/main/primary",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive",
+            "keyboard-focus"
+          ]
+        },
+        {
+          "id": "button.secondary",
+          "page": "foundations",
+          "node": "jcr:content/root/main/secondary",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive",
+            "keyboard-focus"
+          ]
+        },
+        {
+          "id": "button.tertiary",
+          "page": "foundations",
+          "node": "jcr:content/root/main/tertiary",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive",
+            "keyboard-focus"
+          ]
         }
       ]
     },
@@ -2547,6 +2772,103 @@
           "description": "Style Featured/Supporting contextuel, ordre visuel sans modifier ordre sémantique, markup natif #4.",
           "verification": "deferred"
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "teaser.default",
+          "page": "content-media",
+          "node": "jcr:content/root/main/teaser-default",
+          "mode": "native",
+          "checks": [
+            "native-elements",
+            "responsive",
+            "link-focus",
+            "style-or-state"
+          ]
+        },
+        {
+          "id": "teaser.featured",
+          "page": "content-media",
+          "node": "jcr:content/root/main/teaser-featured",
+          "mode": "native",
+          "checks": [
+            "native-elements",
+            "responsive",
+            "link-focus",
+            "style-or-state"
+          ]
+        },
+        {
+          "id": "teaser.supporting",
+          "page": "content-media",
+          "node": "jcr:content/root/main/teaser-supporting",
+          "mode": "native",
+          "checks": [
+            "native-elements",
+            "responsive",
+            "link-focus",
+            "style-or-state"
+          ]
+        },
+        {
+          "id": "teaser.without-image",
+          "page": "content-media",
+          "node": "jcr:content/root/main/teaser-no-image",
+          "mode": "native",
+          "checks": [
+            "native-elements",
+            "responsive",
+            "link-focus",
+            "style-or-state"
+          ]
+        },
+        {
+          "id": "teaser.long-content",
+          "page": "content-media",
+          "node": "jcr:content/root/main/teaser-long",
+          "mode": "native",
+          "checks": [
+            "native-elements",
+            "responsive",
+            "link-focus",
+            "style-or-state"
+          ]
+        },
+        {
+          "id": "teaser.multiple-instances",
+          "page": "content-media",
+          "node": "jcr:content/root/main/teaser-context/one",
+          "mode": "native",
+          "checks": [
+            "native-elements",
+            "responsive",
+            "link-focus",
+            "style-or-state"
+          ]
+        },
+        {
+          "id": "teaser.context-variations",
+          "page": "content-media",
+          "node": "jcr:content/root/main/teaser-context/two",
+          "mode": "native",
+          "checks": [
+            "native-elements",
+            "responsive",
+            "link-focus",
+            "style-or-state"
+          ]
+        },
+        {
+          "id": "teaser.hero",
+          "page": "compositions",
+          "node": "jcr:content/root/main/hero",
+          "mode": "native",
+          "checks": [
+            "composition",
+            "eager-image",
+            "CTA"
+          ]
+        }
       ]
     },
     {
@@ -2729,6 +3051,41 @@
           "owner": "theme",
           "description": "Skin public styles and native markup #4",
           "verification": "deferred"
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "separator.default",
+          "page": "foundations",
+          "node": "jcr:content/root/main/separator-default",
+          "mode": "native",
+          "checks": [
+            "defaults",
+            "semantic-render",
+            "responsive"
+          ]
+        },
+        {
+          "id": "separator.subtle",
+          "page": "foundations",
+          "node": "jcr:content/root/main/separator-subtle",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive"
+          ]
+        },
+        {
+          "id": "separator.strong",
+          "page": "foundations",
+          "node": "jcr:content/root/main/separator-strong",
+          "mode": "native",
+          "checks": [
+            "style-or-state",
+            "semantic-render",
+            "responsive"
+          ]
         }
       ]
     },
@@ -3054,6 +3411,19 @@
           "description": "Skin neutre et définition des métadonnées #4.",
           "verification": "deferred"
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "download.local-pdf",
+          "page": "content-media",
+          "node": "jcr:content/root/main/download",
+          "mode": "native",
+          "checks": [
+            "local-pdf",
+            "filename-size-format",
+            "native-attachment"
+          ]
+        }
       ]
     },
     {
@@ -3341,6 +3711,24 @@
           "owner": "theme",
           "description": "Skin neutre du wrapper, contenu provider hors contrôle CSS #4.",
           "verification": "deferred"
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "embed.provider-opt-in",
+          "page": "content-media",
+          "node": "jcr:content/root/main/embed-conditional",
+          "mode": "conditional",
+          "checks": [
+            "provider-policy",
+            "no-payload",
+            "empty-state"
+          ],
+          "prerequisiteRefs": [
+            "embed.provider-approval",
+            "embed.runtime",
+            "embed.theme"
+          ]
         }
       ]
     },
@@ -3714,6 +4102,25 @@
           "owner": "external",
           "description": "Enregistrement Adobe PDF Embed API, domaine et service autorisés; aucun faux client ID.",
           "verification": "deferred"
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "pdf-viewer.service-opt-in",
+          "page": "content-media",
+          "node": "jcr:content/root/main/pdf-conditional",
+          "mode": "conditional",
+          "checks": [
+            "client-id",
+            "local-download-fallback",
+            "external-sdk"
+          ],
+          "prerequisiteRefs": [
+            "pdf-viewer.activation",
+            "pdf-viewer.runtime",
+            "pdf-viewer.theme",
+            "pdf-viewer.external"
+          ]
         }
       ]
     },
@@ -4186,6 +4593,34 @@
           "description": "Vérifier livraison XF autonome et inclus dans Page et résolution des clientlibs natives #6, sans inventer de propriété XF Page.",
           "verification": "runtime-pending"
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "accordion.faq",
+          "page": "interactive",
+          "node": "jcr:content/root/main/faq",
+          "mode": "native",
+          "checks": [
+            "child-order",
+            "native-state",
+            "keyboard-focus",
+            "accessibility",
+            "responsive"
+          ]
+        },
+        {
+          "id": "accordion.multiple-expansion",
+          "page": "interactive",
+          "node": "jcr:content/root/main/multi",
+          "mode": "native",
+          "checks": [
+            "child-order",
+            "native-state",
+            "keyboard-focus",
+            "accessibility",
+            "responsive"
+          ]
+        }
       ]
     },
     {
@@ -4622,6 +5057,34 @@
           "owner": "platform",
           "description": "Vérifier livraison XF autonome et inclus dans Page et résolution des clientlibs natives #6, sans inventer de propriété XF Page.",
           "verification": "runtime-pending"
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "tabs.active-item",
+          "page": "interactive",
+          "node": "jcr:content/root/main/tabs",
+          "mode": "native",
+          "checks": [
+            "child-order",
+            "native-state",
+            "keyboard-focus",
+            "accessibility",
+            "responsive"
+          ]
+        },
+        {
+          "id": "tabs.default",
+          "page": "interactive",
+          "node": "jcr:content/root/main/tabs-default",
+          "mode": "native",
+          "checks": [
+            "child-order",
+            "native-state",
+            "keyboard-focus",
+            "accessibility",
+            "responsive"
+          ]
         }
       ]
     },
@@ -5124,6 +5587,21 @@
           "description": "Vérifier livraison XF autonome et inclus dans Page et résolution des clientlibs natives #6, sans inventer de propriété XF Page.",
           "verification": "runtime-pending"
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "carousel.gallery",
+          "page": "interactive",
+          "node": "jcr:content/root/main/carousel",
+          "mode": "native",
+          "checks": [
+            "child-order",
+            "native-state",
+            "keyboard-focus",
+            "accessibility",
+            "responsive"
+          ]
+        }
       ]
     },
     {
@@ -5416,6 +5894,20 @@
           "evidenceIds": [
             "experience-fragment-htl",
             "experience-fragment-model"
+          ]
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "experience-fragment.localized",
+          "page": "reusable-content",
+          "node": "jcr:content/root/main/xf-example",
+          "mode": "native",
+          "checks": [
+            "tenant-local",
+            "same-language",
+            "native-render",
+            "empty-state-or-limit"
           ]
         }
       ]
@@ -5862,6 +6354,20 @@
             "content-fragment-site-js"
           ]
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "content-fragment.master",
+          "page": "reusable-content",
+          "node": "jcr:content/root/main/cf-example",
+          "mode": "native",
+          "checks": [
+            "tenant-local",
+            "same-language",
+            "native-render",
+            "empty-state-or-limit"
+          ]
+        }
       ]
     },
     {
@@ -6237,6 +6743,20 @@
           "evidenceIds": [
             "content-fragment-list-model",
             "content-fragment-templates"
+          ]
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "content-fragment-list.localized-query",
+          "page": "reusable-content",
+          "node": "jcr:content/root/main/cf-list-example",
+          "mode": "native",
+          "checks": [
+            "tenant-local",
+            "same-language",
+            "native-render",
+            "empty-state-or-limit"
           ]
         }
       ]
@@ -6740,6 +7260,55 @@
             "list-teaser"
           ]
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "list.static-index",
+          "page": ".",
+          "node": "jcr:content/root/main/sections",
+          "mode": "native",
+          "checks": [
+            "static-multifield",
+            "local-targets",
+            "hidden-page-explicit-links"
+          ]
+        },
+        {
+          "id": "list.empty",
+          "page": "reusable-content",
+          "node": "jcr:content/root/main/empty-list",
+          "mode": "native",
+          "checks": [
+            "tenant-local",
+            "same-language",
+            "native-render",
+            "empty-state-or-limit"
+          ]
+        },
+        {
+          "id": "list.featured",
+          "page": "reusable-content",
+          "node": "jcr:content/root/main/featured-list",
+          "mode": "native",
+          "checks": [
+            "tenant-local",
+            "same-language",
+            "native-render",
+            "empty-state-or-limit"
+          ]
+        },
+        {
+          "id": "list.children",
+          "page": "reusable-content",
+          "node": "jcr:content/root/main/child-list",
+          "mode": "native",
+          "checks": [
+            "tenant-local",
+            "same-language",
+            "native-render",
+            "empty-state-or-limit"
+          ]
+        }
       ]
     },
     {
@@ -7095,6 +7664,19 @@
             "navigation-readme"
           ]
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "navigation.language-root",
+          "page": "navigation",
+          "node": "jcr:content/root/main/nav",
+          "mode": "native",
+          "checks": [
+            "local-root",
+            "hidden-pages",
+            "keyboard-focus"
+          ]
+        }
       ]
     },
     {
@@ -7415,6 +7997,20 @@
             "language-navigation-edit",
             "language-navigation-htl"
           ]
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "language-navigation.multilingual",
+          "page": "navigation",
+          "node": "jcr:content/root/main/languages",
+          "mode": "native",
+          "checks": [
+            "tenant-root",
+            "locale-switch",
+            "fallback"
+          ],
+          "requiresMultilingual": true
         }
       ]
     },
@@ -7741,6 +8337,19 @@
           "evidenceIds": [
             "breadcrumb-edit",
             "breadcrumb-readme"
+          ]
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "breadcrumb.language-level",
+          "page": "navigation",
+          "node": "jcr:content/root/main/breadcrumb",
+          "mode": "native",
+          "checks": [
+            "hidden-current-page",
+            "start-level",
+            "keyboard-focus"
           ]
         }
       ]
@@ -8158,6 +8767,25 @@
             "table-of-contents-edit"
           ]
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "table-of-contents.filter-opt-in",
+          "page": "navigation",
+          "node": "jcr:content/root/main/toc-conditional",
+          "mode": "conditional",
+          "checks": [
+            "F01-platform-filter",
+            "H2-H3",
+            "chrome-exclusion"
+          ],
+          "prerequisiteRefs": [
+            "table-of-contents.runtime",
+            "table-of-contents.theme",
+            "table-of-contents.platform-enable",
+            "table-of-contents.showcase"
+          ]
+        }
       ]
     },
     {
@@ -8488,6 +9116,25 @@
           "description": "Lab offline sans collecte, skin natif #4; package #5; validation réelle #6.",
           "verification": "deferred"
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "form-container.container-opt-in",
+          "page": "forms",
+          "node": "jcr:content/root/main/form-container",
+          "mode": "conditional",
+          "checks": [
+            "explicit-opt-in",
+            "offline-no-collection",
+            "no-live-form",
+            "label-and-keyboard"
+          ],
+          "prerequisiteRefs": [
+            "form-container.site-opt-in",
+            "form-container.runtime",
+            "form-container.theme"
+          ]
+        }
       ]
     },
     {
@@ -8815,6 +9462,25 @@
           "description": "Lab offline sans collecte, skin natif #4; package #5; validation réelle #6.",
           "verification": "deferred"
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "form-text.field-validation",
+          "page": "forms",
+          "node": "jcr:content/root/main/form-text",
+          "mode": "conditional",
+          "checks": [
+            "explicit-opt-in",
+            "offline-no-collection",
+            "no-live-form",
+            "label-and-keyboard"
+          ],
+          "prerequisiteRefs": [
+            "form-text.site-opt-in",
+            "form-text.runtime",
+            "form-text.theme"
+          ]
+        }
       ]
     },
     {
@@ -9087,6 +9753,25 @@
           "description": "Lab offline sans collecte, skin natif #4; package #5; validation réelle #6.",
           "verification": "deferred"
         }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "form-options.local-options",
+          "page": "forms",
+          "node": "jcr:content/root/main/form-options",
+          "mode": "conditional",
+          "checks": [
+            "explicit-opt-in",
+            "offline-no-collection",
+            "no-live-form",
+            "label-and-keyboard"
+          ],
+          "prerequisiteRefs": [
+            "form-options.site-opt-in",
+            "form-options.runtime",
+            "form-options.theme"
+          ]
+        }
       ]
     },
     {
@@ -9296,6 +9981,25 @@
           "owner": "theme",
           "description": "Lab offline sans collecte, skin natif #4; package #5; validation réelle #6.",
           "verification": "deferred"
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "form-hidden.fixture-marker",
+          "page": "forms",
+          "node": "jcr:content/root/main/form-hidden",
+          "mode": "conditional",
+          "checks": [
+            "explicit-opt-in",
+            "offline-no-collection",
+            "no-live-form",
+            "label-and-keyboard"
+          ],
+          "prerequisiteRefs": [
+            "form-hidden.site-opt-in",
+            "form-hidden.runtime",
+            "form-hidden.theme"
+          ]
         }
       ]
     },
@@ -9548,6 +10252,25 @@
           "owner": "theme",
           "description": "Lab offline sans collecte, skin natif #4; package #5; validation réelle #6.",
           "verification": "deferred"
+        }
+      ],
+      "showcaseScenarios": [
+        {
+          "id": "form-button.non-submit",
+          "page": "forms",
+          "node": "jcr:content/root/main/form-button",
+          "mode": "conditional",
+          "checks": [
+            "explicit-opt-in",
+            "offline-no-collection",
+            "no-live-form",
+            "label-and-keyboard"
+          ],
+          "prerequisiteRefs": [
+            "form-button.site-opt-in",
+            "form-button.runtime",
+            "form-button.theme"
+          ]
         }
       ]
     }

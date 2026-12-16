@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join, resolve, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import Ajv from 'ajv';
+import { showcaseSelection } from './showcase.mjs';
 import { validateAssets } from './assets.mjs';
 import { parseXml, readRepositoryModel, walkFiles } from './repository-model.mjs';
 export { parseXml, parseProperty, decodeSegment } from './repository-model.mjs';
@@ -30,6 +31,7 @@ export async function validate(project = root) {
   }
   const site = manifests['site-foundation'];
   if (!site) return issues;
+  try { showcaseSelection(site); } catch(error) { add('SF-L1-SHOWCASE-001','manifests/site-foundation.json',error.message); return issues; }
   const id = site.identity.templateId;
   if (['dam','experience-fragments','global'].includes(id)) add('SF-L1-IDENTITY-001','manifests/site-foundation.json','Reserved template identity');
   const allowed = ['/conf/'+id,'/content/'+id,'/content/dam/'+id,'/content/experience-fragments/'+id];
@@ -74,6 +76,6 @@ export async function validate(project = root) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const issues = await validate();
-  console.log(JSON.stringify({stage:'content-structured-c',level:'L1',status:issues.length?'failed':'passed',issues,limitations:['Supported DocView subset only; implicit JCR types unresolved','JPEG/PNG and original tagged PDF fixture signatures; full decoding, PDF/UA, ordering-only nodes and import modes deferred','No native FileVault package or AEM runtime validation','L3 not implemented']},null,2));
+  console.log(JSON.stringify({stage:'content-showcase-d',level:'L1',status:issues.length?'failed':'passed',issues,limitations:['Supported DocView subset only; implicit JCR types unresolved','JPEG/PNG and original tagged PDF fixture signatures; full decoding, PDF/UA, ordering-only nodes and import modes deferred','No native FileVault package or AEM runtime validation','L3 not implemented']},null,2));
   process.exitCode = issues.length ? 1 : 0;
 }

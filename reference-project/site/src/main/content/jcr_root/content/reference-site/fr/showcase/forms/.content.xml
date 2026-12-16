@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="cq:Page">
+    <jcr:content jcr:primaryType="cq:PageContent" sling:resourceType="core/wcm/components/page/v3/page" jcr:title="Formulaires WCM — activation explicite" jcr:description="Exemple de développement et de QA : Formulaires WCM — activation explicite" cq:template="/conf/reference-site/settings/wcm/templates/content-page" hideInNav="{Boolean}true" cq:robotsTags="[noindex]">
+        <root jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="simple">
+            <main jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" id="main-content" roleAttribute="main">
+                <title jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Formulaires WCM — activation explicite" type="h1"/>
+                <warning jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Aucune collecte : les cinq composants natifs conditionnels sont documentés, pas rendus dans un formulaire actif. Utiliser le contrat de fixture offline avant activation explicite.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <form-container jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Form Container : activation explicite du site; vérifier la configuration d’action, le POST natif et la validation dans un runtime isolé autorisé. Aucun formulaire ni action provisionné.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <form-text jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Form Text : vérifier label, aide, état obligatoire et textarea avec des valeurs synthétiques seulement. Aucune donnée personnelle ni identifiant.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <form-options jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Form Options : vérifier les options locales checkbox, radio et select, les labels et la navigation clavier. Aucune datasource externe.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <form-hidden jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Form Hidden : utiliser uniquement le marqueur inerte offline-example; aucun identifiant, secret ni collecte.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <form-button jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Form Button : vérifier le type button explicite, pas submit; une fixture offline inerte ne garantit pas l’absence de POST en runtime.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <back jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/button/v2/button" jcr:title="Retour à la vitrine" link="/content/reference-site/fr/showcase" cq:styleIds="[100060003]"/>
+            </main>
+        </root>
+    </jcr:content>
+</jcr:root>

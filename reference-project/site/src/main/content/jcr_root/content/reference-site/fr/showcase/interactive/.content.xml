@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="cq:Page">
+    <jcr:content jcr:primaryType="cq:PageContent" sling:resourceType="core/wcm/components/page/v3/page" jcr:title="Composants interactifs" jcr:description="Exemple de développement et de QA : Composants interactifs" cq:template="/conf/reference-site/settings/wcm/templates/content-page" hideInNav="{Boolean}true" cq:robotsTags="[noindex]">
+        <root jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="simple">
+            <main jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" id="main-content" roleAttribute="main">
+                <title jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Composants interactifs" type="h1"/>
+                <faq-heading jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Questions fréquentes" type="h2"/>
+                <faq jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/accordion/v1/accordion" singleExpansion="{Boolean}true" expandedItems="{String}[item-one]" headingElement="h3">
+                    <item-one jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" jcr:title="Premier panneau">
+                        <copy jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Contenu du premier panneau.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                    </item-one>
+                    <item-two jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" jcr:title="Deuxième panneau">
+                        <copy jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Le contenu du deuxième panneau est éditable.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                    </item-two>
+                </faq>
+                <multi jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/accordion/v1/accordion" singleExpansion="{Boolean}false" expandedItems="{String}[item-one,item-two]" headingElement="h3">
+                    <item-one jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" jcr:title="Premier panneau">
+                        <copy jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Contenu du premier panneau.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                    </item-one>
+                    <item-two jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" jcr:title="Deuxième panneau">
+                        <copy jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Le contenu du deuxième panneau est éditable.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                    </item-two>
+                </multi>
+                <tabs jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/tabs/v1/tabs" activeItem="item-two" accessibilityLabel="Exemples de contenu">
+                    <item-one jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" jcr:title="Premier panneau">
+                        <copy jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Contenu du premier panneau.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                    </item-one>
+                    <item-two jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" jcr:title="Deuxième panneau">
+                        <copy jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Le contenu du deuxième panneau est éditable.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                    </item-two>
+                </tabs>
+                <tabs-default jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/tabs/v1/tabs" accessibilityLabel="Onglets exemple par défaut">
+                    <item-one jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" jcr:title="Premier panneau">
+                        <copy jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Contenu du premier panneau.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                    </item-one>
+                    <item-two jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" jcr:title="Deuxième panneau">
+                        <copy jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;Le contenu du deuxième panneau est éditable.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                    </item-two>
+                </tabs-default>
+                <carousel jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/carousel/v1/carousel" activeItem="item-one" autoplay="{Boolean}false" autopauseDisabled="{Boolean}false" accessibilityLabel="Galerie exemple" accessibilityPrevious="Précédent" accessibilityNext="Suivant" accessibilityPlay="Lecture" accessibilityPause="Pause">
+                    <item-one jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/image/v3/image" jcr:title="Formes superposées" fileReference="/content/dam/reference-site/images/shared/hero.jpg" alt="Formes superposées" altValueFromDAM="{Boolean}false" isDecorative="{Boolean}false" imageFromPageImage="{Boolean}false"/>
+                    <item-two jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/image/v3/image" jcr:title="Cercle et rectangles" fileReference="/content/dam/reference-site/images/shared/editorial.jpg" alt="Cercle et rectangles" altValueFromDAM="{Boolean}false" isDecorative="{Boolean}false" imageFromPageImage="{Boolean}false"/>
+                </carousel>
+                <back jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/button/v2/button" jcr:title="Retour à la vitrine" link="/content/reference-site/fr/showcase" cq:styleIds="[100060003]"/>
+            </main>
+        </root>
+    </jcr:content>
+</jcr:root>
