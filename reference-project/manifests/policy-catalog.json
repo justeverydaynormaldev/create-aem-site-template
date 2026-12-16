@@ -326,7 +326,7 @@
       "componentId": "language-navigation",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/languagenavigation/v2/languagenavigation/default",
       "contractVersion": "0.1.0",
-      "fingerprint": "31001c02582b9e43a18b938a85b2ccf4c2db61993ec5dc7317f071ac1faaefb5",
+      "fingerprint": "e2bdbfb26d64c1f48e7dbac647b25497cbb99c32a2c1defe3e6f51bb9e14c5c9",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"

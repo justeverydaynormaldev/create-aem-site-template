@@ -1,6 +1,6 @@
 # Reference Site — Site Template en construction
 
-Phase 07, batch A (issue #3). Projet autonome, Node.js 22+, aucun accès AEM ni dépendance au générateur. Le package est privé et non publiable. Les métadonnées npm et conventions de version 0.1.0 sont initiales, pas une release.
+Phase 07, batch B (issue #3). Projet autonome, Node.js 22+, aucun accès AEM ni dépendance au générateur. Le package est privé et non publiable. Les métadonnées npm et conventions de version 0.1.0 sont initiales, pas une release.
 
 ```bash
 npm ci
@@ -202,3 +202,17 @@ node --test tests/site/reference-inventory.test.mjs
 Le preflight est inclus dans `validate:site` (L1 + L2). Le rapport JSON détaille les cardinalités et erreurs bloquantes; `--details` ajoute les ressources et les locators ordonnés par emplacement. Chaque valeur classifiée porte une action `remap` ou `preserve`, un target local résolu le cas échéant, ainsi que la provenance et le type/cardinalité DocView des propriétés. L'inventaire comporte 3 850 nœuds, 5 binaires et 3 014 valeurs classifiées (305 remap, 2 709 preserve). Les 890 mappings relatifs `cq:policy` et 5 paths DAM relatifs sont conservés tout en résolvant leur cible sous les roots du tenant. Les 177 chemins natifs sont préservés dans leur contexte déclaré. Les textes, preuves et URLs externes ne font pas l'objet de substitution globale.
 
 Le preflight refuse notamment un chemin absolu inconnu, une cible locale absente ou de type incompatible, une référence tenant étrangère, une cardinalité invalide, des références UUID non prises en charge et les href/src HTML internes détectés; ce n'est pas un parseur HTML exhaustif. Il ne simule pas de provisioning, ne modifie aucun nœud ni manifeste, ne certifie aucun invariant L3 et ne valide pas le wizard, les ACL ou la résolution effective AEM (#6). Prochain Batch B : simulation déterministe Alpha/Bravo, puis profils et Delivery Integration Guide; génération effective #8 et matrice #9.
+
+
+## Phase 07 B — Deterministic Alpha/Bravo Provisioning Simulation (SF6.3)
+
+Batch A mergé (#49, CI post-merge #95). L3 consomme le Normalized Repository Model et l'inventaire sémantique réels. Aucun initializer ni package, aucun changement DocView. Les deux instances clonées indépendamment ont le même profil EN/FR Starter (Showcase reference-source). Chaque instance possède ses 4 racines tenant, 3 850 nœuds, 5 binaires, six manifestes et 3 014 valeurs classifiées. Modèle combiné : 7 700 nœuds et 10 binaires. Les ancêtres organisationnels sont permis sans être générés.
+
+```bash
+npm run validate:site:provisioning
+node --test tests/site/provisioning-simulation.test.mjs
+```
+
+La commande est obligatoire dans `npm run validate:site`, rapporte les digests SHA-256, inventaires, invariants et erreurs bloquantes. Oracle distinct, vérification de toutes les propriétés et des manifestes à l'aide des locators et reclassification des destinations : 305 remaps par tenant, 2 709 préservations, cibles, types/cardinalité/ordre, provenance, ressources natives et binaires. Détection de collisions (y compris existants), références résiduelles/cross-tenant et cycles XF. Mutation indépendante d'une policy, d'un binaire et d'un manifeste Alpha avec preuve d'immutabilité source/Bravo; rejeu avec ordre inversé. Fingerprints stables : normalisation ciblée du binding exact navigationRoot Language Navigation (un seul fingerprint pré-release ajusté, pas de changement de policy); modèle CF normalisé comme précédemment. Aucun mécanisme d'upgrade ou d'écriture JCR.
+
+**Résultat L3 limité au Reference Project** : INV-01–07, INV-09–10 PASS; INV-08 partial-reference-profile. Les fixtures profils et Delivery Guide restent à compléter en Phase 07; génération réelle #8, matrice end-to-end #9, runtime #6. Cette preuve n'est pas une certification des ACL, de Quick Site Creation, du Sling Resolver/Dispatcher ou du provisioning natif.

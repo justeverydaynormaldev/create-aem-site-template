@@ -11,9 +11,10 @@
   "scripts": {
     "validate:site:static": "node scripts/validation/static.mjs",
     "test": "node --test",
-    "validate:site": "npm run validate:site:static && npm run validate:site:contracts && npm run validate:site:inventory",
+    "validate:site": "npm run validate:site:static && npm run validate:site:contracts && npm run validate:site:inventory && npm run validate:site:provisioning",
     "validate:site:contracts": "node scripts/validation/contracts.mjs",
-    "validate:site:inventory": "node scripts/validation/reference-inventory.mjs"
+    "validate:site:inventory": "node scripts/validation/reference-inventory.mjs",
+    "validate:site:provisioning": "node scripts/validation/provisioning-simulation.mjs"
   },
   "devDependencies": {
     "ajv": "8.20.0",
