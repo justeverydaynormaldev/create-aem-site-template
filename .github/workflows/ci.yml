@@ -22,7 +22,7 @@ jobs:
       - name: Install reference project dependencies
         working-directory: reference-project
         run: npm ci
-      - name: Reference project source validation (L1 and L2)
+      - name: Reference project source validation (L1-L3 reference profile)
         working-directory: reference-project
         run: npm run validate:site
       - name: Reference project tests

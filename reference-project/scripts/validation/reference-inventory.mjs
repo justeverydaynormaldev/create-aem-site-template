@@ -237,13 +237,17 @@ export function buildReferenceInventory(site,manifests,nodes,binaries=new Map())
  issues.sort((a,b)=>lexical(JSON.stringify(a.location??a.source),JSON.stringify(b.location??b.source))||lexical(a.ruleId,b.ruleId));
  return {resources,references,issues};
 }
-export async function loadReferenceInventory(project=projectRoot){
+export async function loadReferenceSource(project=projectRoot){
  const manifests=Object.fromEntries(await Promise.all(manifestNames.map(async name=>[name,JSON.parse(await readFile(join(project,fileOf(name)),'utf8'))])));
  const site=manifests['site-foundation'],identities=validateTenantIdentity(site);
- if(identities.length)return buildReferenceInventory(site,manifests,new Map());
+ if(identities.length)return {manifests,nodes:new Map(),binaries:new Map(),issues:identities.map(i=>({...i,level:'L1',status:'failed',severity:'error',blocking:true}))};
  const {nodes,binaries,issues}=await readRepositoryModel(project,site.allowedScopes,site.implementedScopes);
- if(issues.length)return {resources:[],references:[],issues:issues.map(i=>({...i,ruleId:'SF-L1-DOCVIEW-001',level:'L1',status:'failed',severity:'error',blocking:true}))};
- return buildReferenceInventory(site,manifests,nodes,binaries);
+ return {manifests,nodes,binaries,issues:issues.map(i=>({...i,ruleId:'SF-L1-DOCVIEW-001',level:'L1',status:'failed',severity:'error',blocking:true}))};
+}
+export async function loadReferenceInventory(project=projectRoot){
+ const {manifests,nodes,binaries,issues}=await loadReferenceSource(project);
+ if(issues.length)return {resources:[],references:[],issues};
+ return buildReferenceInventory(manifests['site-foundation'],manifests,nodes,binaries);
 }
 export function summarizeInventory(inventory){
  const byKind={},byAction={},byProperty={};
@@ -256,7 +260,7 @@ export function summarizeInventory(inventory){
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
   const result=await loadReferenceInventory();
-  console.log(JSON.stringify({stage:'tenant-reference-inventory-a',level:'L2',status:result.issues.length?'failed':'passed',summary:summarizeInventory(result),issues:result.issues,...(process.argv.includes('--details')?{resources:result.resources,references:result.references}:{}),limitations:['Semantic inventory only; no cloning/remapping or L3 result yet','No runtime validation, ACL, JCR UUID resolution, arbitrary HTML remapping or initializer']},null,2));
+  console.log(JSON.stringify({stage:'tenant-reference-inventory-a',level:'L2',status:result.issues.length?'failed':'passed',summary:summarizeInventory(result),issues:result.issues,...(process.argv.includes('--details')?{resources:result.resources,references:result.references}:{}),limitations:['Semantic inventory only; cloning/remapping and L3 reported separately','No runtime validation, ACL, JCR UUID resolution, arbitrary HTML remapping or initializer']},null,2));
   process.exitCode=result.issues.length?1:0;
  }catch(error){console.error(error.message);process.exitCode=1;}
 }

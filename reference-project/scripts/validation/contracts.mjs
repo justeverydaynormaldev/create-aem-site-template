@@ -30,11 +30,18 @@ const nativeXfTemplate='/libs/cq/experience-fragments/components/experiencefragm
 
 // Fingerprint canonique du sous-arbre inline, sans dépendance au format XML
 // ni au chemin absolu de la définition. Préserve types, cardinalité et ordre.
-export function policyFingerprint(nodes,path) {
+export function policyFingerprint(nodes,path,tenantId) {
   const canonical=p=>{
     const node=nodes.get(p);
     if(!node) throw new Error('Missing policy node: '+p);
-    return [Object.keys(node.properties).sort().map(k=>[k,node.properties[k]]),
+    return [Object.keys(node.properties).sort().map(k=>{
+      const prop=node.properties[k];
+      // Contrat Language Navigation SF5.2 : seul le binding exact à la
+      // racine du tenant est équivalent entre deux instances.
+      if(tenantId&&p==='/conf/'+tenantId+'/settings/wcm/policies/core/wcm/components/languagenavigation/v2/languagenavigation/default'&&k==='navigationRoot'&&prop.value==='/content/'+tenantId)
+        return [k,{...prop,value:'/content/{site-id}'}];
+      return [k,prop];
+    }),
       node.inlineChildren.map(name=>[name,canonical(p+'/'+name)])];
   };
   return createHash('sha256').update(JSON.stringify(canonical(path))).digest('hex');
@@ -66,7 +73,7 @@ export async function validateContracts(project=root) {
     if(!rt||!node||type(node)!==policyType||!p.path.startsWith(wcm+'/policies/'+rt+'/')) {
       add('SF-L2-POLICY-001','manifests/policy-catalog.json','Invalid policy definition: '+p.id);continue;
     }
-    if(policyFingerprint(nodes,p.path)!==p.fingerprint) add('SF-L2-POLICY-002',node.source,'Policy fingerprint mismatch: '+p.id);
+    if(policyFingerprint(nodes,p.path,site.tenant.id)!==p.fingerprint) add('SF-L2-POLICY-002',node.source,'Policy fingerprint mismatch: '+p.id);
     const refs=new Set(p.styleRefs);
     const actual=new Set();
     for(const [path,child] of nodes){
@@ -152,6 +159,6 @@ export async function validateContracts(project=root) {
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const issues=await validateContracts();
-  console.log(JSON.stringify({stage:'tenant-reference-inventory-a',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','XF localization, rendered headings, SEO and public URLs require runtime','HTTP error status, sitemap exclusion, CF creation/editor/query/rendering deferred; Showcase authoring, rendering and selective publication deferred']},null,2));
+  console.log(JSON.stringify({stage:'site-source-contracts',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','XF localization, rendered headings, SEO and public URLs require runtime','HTTP error status, sitemap exclusion, CF creation/editor/query/rendering deferred; Showcase authoring, rendering and selective publication deferred']},null,2));
   process.exitCode=issues.length?1:0;
 }
