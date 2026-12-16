@@ -85,6 +85,8 @@ export async function validateContracts(project=root) {
       if(typeof target!=='string'||!nodes.has(target)) add('SF-L2-REF-001',node.source,'Unresolved '+key+': '+target);
       else if(key==='fragmentVariationPath'&&type(nodes.get(target+'/jcr:content'))!==xfPage) add('SF-L2-XF-001',node.source,'Target is not an XF variation: '+target);
     }
+    const allowedTemplates=value(node,'cq:allowedTemplates');
+    if(allowedTemplates!==undefined&&(!Array.isArray(allowedTemplates)||allowedTemplates.some(t=>!declaredTemplates.has(t)||!nodes.has(t)))) add('SF-L2-TEMPLATE-002',node.source,'Invalid allowed template reference');
     const allowed=value(node,'components');
     if(allowed!==undefined&&(!Array.isArray(allowed)||allowed.some(p=>typeof p!=='string'||!p.startsWith('/libs/')||!typesHas(p.slice(6))))) add('SF-L2-NATIVE-001',node.source,'Unknown allowed component path');
     const ids=value(node,'cq:styleIds');
@@ -106,7 +108,6 @@ export async function validateContracts(project=root) {
   }
   return issues;
 }
-const nativeXfTemplate='/libs/cq/experience-fragments/components/experiencefragment/template';
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const issues=await validateContracts();
   console.log(JSON.stringify({stage:'vertical-slice-a',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','DAM and complete component contract validation pending']},null,2));
