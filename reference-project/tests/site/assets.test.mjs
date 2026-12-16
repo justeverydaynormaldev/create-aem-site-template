@@ -52,7 +52,7 @@ test('missing image alt rejected',async t=>{
  assert.ok(issues.some(i=>i.ruleId==='SF-L2-ASSET-002'));
 });
 test('broken CTA target rejected',async t=>{
- const issues=await fixture(t,p=>edit(p,page,s=>s.replace('link="/content/reference-site/fr/accueil"','link="/content/reference-site/fr/missing"')),validateContracts);
+ const issues=await fixture(t,p=>edit(p,page,s=>s.replace('link="/content/reference-site/en/about"','link="/content/reference-site/en/missing"')),validateContracts);
  assert.ok(issues.some(i=>i.ruleId==='SF-L2-REF-001'));
 });
 test('native Data Layer duplicate clientlib flagged',async t=>{
