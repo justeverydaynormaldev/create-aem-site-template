@@ -1124,9 +1124,441 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/image/v3/image/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "image-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/image/v3/image/README.md",
+            "result": "passed",
+            "scope": "Responsive sizes, properties, SVG and browser loading",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "36516c3525e862a2f1ed1821935c6c2236158884",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "image-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/image/v3/image/image.html",
+            "result": "passed",
+            "scope": "Native markup, alt, sizes, srcset and loading hooks",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "15e844d7bcec3522f317192d2656591e0d429d32",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "image-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/image/v3/image/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Policy properties and native style system",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "3b1558e048343cc9aabcc9a6052ec5e4a5635a7e",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "image-dialog",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/image/v3/image/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "DAM selection, inherited image, alt, lazy-loading override",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "02210f3e5b39e0e0a44e0f9d2d8a14c44d5e4abb",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "image-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v3/ImageImpl.java",
+            "result": "passed",
+            "scope": "v3 responsive output, lazy override and remote asset gating",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "0c57d7ea59ff580b6acc9f6e2389a4ae053012e6",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "image-model-v2",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v2/ImageImpl.java",
+            "result": "passed",
+            "scope": "Inherited DAM metadata and delegated Asset Delivery restrictions",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "83d970e7ef2d653fcbba4fb32a97b81dba0db412",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "image-model-v1",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/ImageImpl.java",
+            "result": "passed",
+            "scope": "Inherited rendition configuration, native AssetDelivery and fallback",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "93319e59721168bdc1bedce894bedb72f1c8f1b0",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "image-editconfig",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/image/v3/image/_cq_editConfig.xml",
+            "result": "passed",
+            "scope": "DAM drop target and crop reset; no inline crop plugin in this descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "a9dae1afb768eca87e5fea3662aacbab1fa0cb6b",
+            "limitations": [
+              "Disponibilité effective du crop natif à vérifier; ne pas transposer l'éditeur v2 à v3."
+            ]
+          },
+          {
+            "id": "image-site-clientlib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/image/v3/image/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Native site category",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "50783d839404d6c191953e67fa2aa7843ece4f67",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "source-image",
+            "source": "tests/site/media-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Cohérence contrat/policy/fixtures",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "La CI foundation constitue la preuve indépendante d'exécution."
+            ]
+          },
+          {
+            "id": "runtime-image",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Authoring, livraison native, markup, accessibilité, XF",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Différé jusqu'à l'accès runtime bêta."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "image.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "header",
+        "footer",
+        "article",
+        "error",
+        "container",
+        "panel"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-image",
+        "styleRefs": [
+          "image.immersive"
+        ],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-image__image",
+          ".cmp-image__link",
+          ".cmp-image__title",
+          "[data-cmp-is=\"image\"]",
+          "[data-cmp-hook-image=\"imageV3\"]",
+          "[data-cmp-data-layer]",
+          "[data-cmp-clickable]"
+        ],
+        "limitations": [
+          "Lien et légende conditionnels, aucun art direction responsive automatique; SVG sans variantes de largeur.",
+          "Style Immersive et sizes selon layout relèvent de #4; ne pas remplacer srcset ou loading natifs."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.image.v3",
+          "activation": "policy",
+          "description": "Déjà déclarée dans les quatre Page policies; XF autonome à vérifier en #6."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.image.v3.editor",
+          "activation": "native",
+          "description": "Chargée par les dialogues d'édition/design; non publiée."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.commons.editor.dialog.pageimagethumbnail.v1",
+          "activation": "native",
+          "description": "Chargée par le dialogue Image."
+        },
+        {
+          "kind": "platform",
+          "id": "DAM",
+          "activation": "native",
+          "description": "Originaux tenant-local; traitement et renditions par AEM."
+        },
+        {
+          "kind": "service",
+          "id": "AssetDelivery",
+          "activation": "native",
+          "description": "Service optionnel de la plateforme; fallback servlet natif si indisponible/non éligible."
+        },
+        {
+          "kind": "service",
+          "id": "NextGenDynamicMediaConfig",
+          "activation": "external",
+          "description": "Remote assets opt-in via plateforme; aucun service configuré par le template."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "image.widths",
+          "mechanism": "policy",
+          "property": "allowedRenditionWidths",
+          "expected": [
+            "320",
+            "480",
+            "640",
+            "960",
+            "1280",
+            "1600",
+            "1920",
+            "2560"
+          ],
+          "scope": "image.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "image-design",
+            "image-model",
+            "image-model-v1",
+            "image-model-v2"
+          ]
+        },
+        {
+          "id": "image.quality",
+          "mechanism": "policy",
+          "property": "jpegQuality",
+          "expected": 82,
+          "scope": "image.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "image-design",
+            "image-model",
+            "image-model-v1",
+            "image-model-v2"
+          ]
+        },
+        {
+          "id": "image.asset-delivery",
+          "mechanism": "policy",
+          "property": "enableAssetDelivery",
+          "expected": true,
+          "scope": "image.default; préférence, pas garantie de delivery",
+          "state": "implemented",
+          "evidenceIds": [
+            "image-design",
+            "image-model",
+            "image-model-v1",
+            "image-model-v2"
+          ]
+        },
+        {
+          "id": "image.dynamic-media",
+          "mechanism": "policy",
+          "property": "enableDmFeatures",
+          "expected": false,
+          "scope": "image.default; Dynamic Media classique désactivé",
+          "state": "implemented",
+          "evidenceIds": [
+            "image-design",
+            "image-model",
+            "image-model-v1",
+            "image-model-v2"
+          ]
+        },
+        {
+          "id": "image.lazy",
+          "mechanism": "policy",
+          "property": "disableLazyLoading",
+          "expected": false,
+          "scope": "image.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "image-design",
+            "image-model",
+            "image-model-v1",
+            "image-model-v2"
+          ]
+        },
+        {
+          "id": "image.decorative",
+          "mechanism": "policy",
+          "property": "isDecorative",
+          "expected": false,
+          "scope": "image.default; opt-in par instance",
+          "state": "implemented",
+          "evidenceIds": [
+            "image-design",
+            "image-model",
+            "image-model-v1",
+            "image-model-v2"
+          ]
+        },
+        {
+          "id": "image.alt-local",
+          "mechanism": "policy",
+          "property": "altValueFromDAM",
+          "expected": false,
+          "scope": "image.default; alternative contextuelle localisée, héritage opt-in",
+          "state": "implemented",
+          "evidenceIds": [
+            "image-design",
+            "image-model",
+            "image-model-v1",
+            "image-model-v2"
+          ]
+        },
+        {
+          "id": "image.instance",
+          "mechanism": "documentation",
+          "expected": [
+            "fileReference",
+            "imageFromPageImage",
+            "alt",
+            "altValueFromDAM",
+            "altValueFromPageImage",
+            "isDecorative",
+            "linkURL",
+            "jcr:title",
+            "titleValueFromDAM",
+            "displayPopupTitle",
+            "id",
+            "disableLazyLoading"
+          ],
+          "scope": "Propriétés supportées; lien facultatif, asset DAM par défaut",
+          "state": "implemented",
+          "evidenceIds": [
+            "image-readme",
+            "image-dialog",
+            "image-model"
+          ]
+        },
+        {
+          "id": "image.crop",
+          "mechanism": "native-default",
+          "property": "imageCrop",
+          "expected": "native-only",
+          "scope": "Contrat natif; UI de crop v3 et transformations effectives #6",
+          "state": "deferred",
+          "evidenceIds": [
+            "image-editconfig",
+            "image-readme"
+          ]
+        },
+        {
+          "id": "image.sizes",
+          "mechanism": "theme",
+          "property": "sizes",
+          "expected": "layout-dependent",
+          "scope": "Ne pas imposer sizes sans contrat de layout #4",
+          "state": "deferred",
+          "evidenceIds": [
+            "image-design",
+            "image-htl"
+          ]
+        },
+        {
+          "id": "image.remote",
+          "mechanism": "platform",
+          "expected": "opt-in",
+          "scope": "NextGenDynamicMediaConfig activée et repositoryId non vide; distinct de enableDmFeatures",
+          "state": "deferred",
+          "evidenceIds": [
+            "image-model"
+          ]
+        },
+        {
+          "id": "image.delivery-fallback",
+          "mechanism": "native-default",
+          "expected": "AdaptiveImageServlet",
+          "scope": "src/srcset natifs; Asset Delivery si éligible; pas de garantie de format/qualité effective",
+          "state": "native-default",
+          "evidenceIds": [
+            "image-model-v1",
+            "image-model-v2",
+            "image-model"
+          ]
+        },
+        {
+          "id": "image.clientlib",
+          "mechanism": "policy",
+          "property": "clientlibs",
+          "expected": "core.wcm.components.image.v3",
+          "scope": "Page policies; XF standalone à vérifier",
+          "state": "implemented",
+          "evidenceIds": [
+            "image-site-clientlib",
+            "image-readme"
+          ]
+        },
+        {
+          "id": "image.styles",
+          "mechanism": "policy",
+          "property": "cq:styleGroups",
+          "expected": "SF2.3",
+          "scope": "image.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "image-design"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "image.runtime",
+          "owner": "platform",
+          "description": "Vérifier DAM processing, crop, srcset, alt, SVG, fallback, Asset Delivery, standalone XF #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "image.theme",
+          "owner": "theme",
+          "description": "Skin Immersive, responsive sizing et intégration clientlib existante #4/#5.",
+          "verification": "deferred"
+        },
+        {
+          "id": "image.remote-service",
+          "owner": "external",
+          "description": "Remote assets uniquement si configuration/entitlements explicites; hors baseline.",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {
@@ -1386,9 +1818,617 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "teaser-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/README.md",
+            "result": "passed",
+            "scope": "Teaser elements, CTA, native policy contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "ed17e9e74d2b2d7ff8ebcfddd0632c0a052a2fac",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-descriptor",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/.content.xml",
+            "result": "passed",
+            "scope": "Native imageDelegate points to Image v3",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "b7eca7b5c629963e6ab455c4239cae38c87a5822",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v2/TeaserImpl.java",
+            "result": "passed",
+            "scope": "v2 inheritance, link and image delegation semantics",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "56b7f724b84929fb703380ca6bcc224c6983f1db",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-model-v1",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/TeaserImpl.java",
+            "result": "passed",
+            "scope": "Inherited showTitleType guard, actions and heading fallback",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "7142dc99b83e1b810812cd8d749bdda492895aac",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-image-delegate",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/AbstractImageDelegatingModel.java",
+            "result": "passed",
+            "scope": "Native wrapped resource resolves delegated image type",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e8391a67f04a0d127dc6958c11c0edca5def7756",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Default heading, allowedHeadingElements, showTitleType and style system",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "f5211e6cbc8f02a9cc33dd6ffcb03dc3f5a219f0",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-dialog",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "CTA multifield, heading choices, delegated Image edit dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "bd9cad1c358db63e2eedcf6f7255bde2b9b3eb20",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/teaser.html",
+            "result": "passed",
+            "scope": "Conditional wrapper link, markup root and content before image",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "428da981741108c82d14727df15ab533c7dc96fa",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-image-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/image.html",
+            "result": "passed",
+            "scope": "Conditional delegated Image markup",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "d26167c9c6e25789c918be54098fd1d2787d69f1",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-title-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/title.html",
+            "result": "passed",
+            "scope": "Dynamic heading and conditional title link",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2c79c278e4eda5e3c33cf93c7c5f064d9f0d2d66",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-actions-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/actions.html",
+            "result": "passed",
+            "scope": "Actions container and action iteration",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "feb26ca9fb6f2ac9c420a7386a8b53cfd675cd9d",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-action-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/action.html",
+            "result": "passed",
+            "scope": "CTA anchor class",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "3c71b0d479434238fa5e147f9fc5d20c4f13c1b3",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-description-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/description.html",
+            "result": "passed",
+            "scope": "Rich text description hook",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "1766352c027b34b9d1cb374392079ae685e152ca",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-pretitle-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/teaser/v2/teaser/pretitle.html",
+            "result": "passed",
+            "scope": "Optional pretitle",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "1cfc5ff6cdc3945a6ac344263081508dd5c0768f",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-image-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v3/ImageImpl.java",
+            "result": "passed",
+            "scope": "Delegated Image v3 per-instance lazy override and responsive output",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "0c57d7ea59ff580b6acc9f6e2389a4ae053012e6",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-image-model-v2",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v2/ImageImpl.java",
+            "result": "passed",
+            "scope": "Asset Delivery conditional policy delegate restrictions",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "83d970e7ef2d653fcbba4fb32a97b81dba0db412",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-image-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/image/v3/image/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native shared image policy properties; effective policy resolution pending",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "3b1558e048343cc9aabcc9a6052ec5e4a5635a7e",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "teaser-image-model-v1",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/ImageImpl.java",
+            "result": "passed",
+            "scope": "Native fallback and inherited image policy properties",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "93319e59721168bdc1bedce894bedb72f1c8f1b0",
+            "limitations": [
+              "Inspection du code source uniquement; vérification runtime #6."
+            ]
+          },
+          {
+            "id": "source-teaser",
+            "source": "tests/site/media-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Cohérence contrat/policy/fixtures",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "La CI foundation constitue la preuve indépendante d'exécution."
+            ]
+          },
+          {
+            "id": "runtime-teaser",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Authoring, livraison native, markup, accessibilité, XF",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Différé jusqu'à l'accès runtime bêta."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "teaser.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "article",
+        "container",
+        "panel"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-teaser",
+        "styleRefs": [
+          "teaser.featured",
+          "teaser.supporting"
+        ],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-teaser__link",
+          ".cmp-teaser__content",
+          ".cmp-teaser__image",
+          ".cmp-teaser__pretitle",
+          ".cmp-teaser__title",
+          ".cmp-teaser__title-link",
+          ".cmp-teaser__description",
+          ".cmp-teaser__action-container",
+          ".cmp-teaser__action-link",
+          ".cmp-image",
+          "[data-cmp-data-layer]",
+          "[data-cmp-clickable]"
+        ],
+        "limitations": [
+          "Les éléments sont conditionnels: image facultative; contenu avant image dans l'ordre DOM.",
+          "Link wrapper si lien valide, texte présent et aucun CTA; avec CTA, liens indépendants; image link supprimé lorsque d'autres éléments existent.",
+          "Featured et Supporting sont des intentions visuelles #4, pas des niveaux de heading ni un nouveau Hero component."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "component",
+          "id": "image",
+          "activation": "native",
+          "description": "Image v3 déléguée via imageDelegate du descripteur Adobe; aucun proxy."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.image.v3",
+          "activation": "policy",
+          "description": "Page policies; partager la même catégorie avec Image, sans duplication."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.teaser.v1.design",
+          "activation": "native",
+          "description": "Design dialog seulement."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.teaser.v2.editor",
+          "activation": "native",
+          "description": "Edit dialog seulement."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.image.v3.editor",
+          "activation": "native",
+          "description": "Edit dialog délégué."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "teaser.heading",
+          "mechanism": "policy",
+          "property": "titleType",
+          "expected": "h2",
+          "scope": "teaser.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-design",
+            "teaser-model-v1",
+            "teaser-title-htl"
+          ]
+        },
+        {
+          "id": "teaser.allowed-headings",
+          "mechanism": "policy",
+          "property": "allowedHeadingElements",
+          "expected": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6"
+          ],
+          "scope": "teaser.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-design",
+            "teaser-dialog"
+          ]
+        },
+        {
+          "id": "teaser.show-heading",
+          "mechanism": "policy",
+          "property": "showTitleType",
+          "expected": true,
+          "scope": "teaser.default; active le choix de heading et l'override H1 des Hero",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-design",
+            "teaser-dialog",
+            "teaser-model-v1"
+          ]
+        },
+        {
+          "id": "teaser.hero-heading",
+          "mechanism": "initial-content",
+          "property": "titleType",
+          "expected": "h1",
+          "scope": "Home/Landing initial content et Home EN/FR provisionnées",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-model-v1",
+            "teaser-title-htl"
+          ]
+        },
+        {
+          "id": "teaser.native-parts",
+          "mechanism": "native-default",
+          "expected": {
+            "actionsDisabled": false,
+            "pretitleHidden": false,
+            "titleHidden": false,
+            "descriptionHidden": false
+          },
+          "scope": "Parties natives facultatives, aucun élément forcé",
+          "state": "native-default",
+          "evidenceIds": [
+            "teaser-readme",
+            "teaser-design",
+            "teaser-model",
+            "teaser-model-v1"
+          ]
+        },
+        {
+          "id": "teaser.widths",
+          "mechanism": "policy",
+          "property": "allowedRenditionWidths",
+          "expected": [
+            "320",
+            "480",
+            "640",
+            "960",
+            "1280",
+            "1600",
+            "1920",
+            "2560"
+          ],
+          "scope": "teaser.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-image-design",
+            "teaser-image-model",
+            "teaser-image-model-v1",
+            "teaser-image-model-v2",
+            "teaser-image-delegate"
+          ]
+        },
+        {
+          "id": "teaser.quality",
+          "mechanism": "policy",
+          "property": "jpegQuality",
+          "expected": 82,
+          "scope": "teaser.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-image-design",
+            "teaser-image-model",
+            "teaser-image-model-v1",
+            "teaser-image-model-v2",
+            "teaser-image-delegate"
+          ]
+        },
+        {
+          "id": "teaser.asset-delivery",
+          "mechanism": "policy",
+          "property": "enableAssetDelivery",
+          "expected": true,
+          "scope": "teaser.default; préférence, pas garantie de delivery",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-image-design",
+            "teaser-image-model",
+            "teaser-image-model-v1",
+            "teaser-image-model-v2",
+            "teaser-image-delegate"
+          ]
+        },
+        {
+          "id": "teaser.dynamic-media",
+          "mechanism": "policy",
+          "property": "enableDmFeatures",
+          "expected": false,
+          "scope": "teaser.default; Dynamic Media classique désactivé",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-image-design",
+            "teaser-image-model",
+            "teaser-image-model-v1",
+            "teaser-image-model-v2",
+            "teaser-image-delegate"
+          ]
+        },
+        {
+          "id": "teaser.lazy",
+          "mechanism": "policy",
+          "property": "disableLazyLoading",
+          "expected": false,
+          "scope": "teaser.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-image-design",
+            "teaser-image-model",
+            "teaser-image-model-v1",
+            "teaser-image-model-v2",
+            "teaser-image-delegate"
+          ]
+        },
+        {
+          "id": "teaser.decorative",
+          "mechanism": "policy",
+          "property": "isDecorative",
+          "expected": false,
+          "scope": "teaser.default; opt-in par instance",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-image-design",
+            "teaser-image-model",
+            "teaser-image-model-v1",
+            "teaser-image-model-v2",
+            "teaser-image-delegate"
+          ]
+        },
+        {
+          "id": "teaser.alt-local",
+          "mechanism": "policy",
+          "property": "altValueFromDAM",
+          "expected": false,
+          "scope": "teaser.default; alternative contextuelle localisée, héritage opt-in",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-image-design",
+            "teaser-image-model",
+            "teaser-image-model-v1",
+            "teaser-image-model-v2",
+            "teaser-image-delegate"
+          ]
+        },
+        {
+          "id": "teaser.image-delegate",
+          "mechanism": "native-default",
+          "property": "imageDelegate",
+          "expected": "core/wcm/components/image/v3/image",
+          "scope": "Descripteur natif, pas une propriété ajoutée à /conf",
+          "state": "native-default",
+          "evidenceIds": [
+            "teaser-descriptor",
+            "teaser-image-delegate"
+          ]
+        },
+        {
+          "id": "teaser.hero-eager",
+          "mechanism": "initial-content",
+          "property": "disableLazyLoading",
+          "expected": true,
+          "scope": "Hero Home/Landing initial content et Home EN/FR; ciblé seulement, LCP à mesurer #6",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-dialog",
+            "teaser-image-model"
+          ]
+        },
+        {
+          "id": "teaser.delivery-fallback",
+          "mechanism": "native-default",
+          "expected": "AdaptiveImageServlet",
+          "scope": "Asset Delivery non garantie, désactivée par code hérité si policyDelegatePath dans la requête; vérifier résolution métadonnées/renditions déléguées",
+          "state": "native-default",
+          "evidenceIds": [
+            "teaser-image-model-v2",
+            "teaser-image-model-v1"
+          ]
+        },
+        {
+          "id": "teaser.instance",
+          "mechanism": "documentation",
+          "expected": [
+            "pretitle",
+            "jcr:title",
+            "jcr:description",
+            "titleType",
+            "titleFromPage",
+            "descriptionFromPage",
+            "linkURL",
+            "actionsEnabled",
+            "actions/*/link",
+            "actions/*/text",
+            "fileReference",
+            "imageFromPageImage",
+            "alt",
+            "altValueFromDAM",
+            "altValueFromPageImage",
+            "isDecorative",
+            "id",
+            "disableLazyLoading"
+          ],
+          "scope": "Propriétés natives supportées, image/CTA facultatifs; contenu hérité opt-in des fixtures",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-readme",
+            "teaser-dialog",
+            "teaser-model",
+            "teaser-model-v1",
+            "teaser-image-model"
+          ]
+        },
+        {
+          "id": "teaser.styles",
+          "mechanism": "policy",
+          "property": "cq:styleGroups",
+          "expected": "SF2.3",
+          "scope": "teaser.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "teaser-design"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "teaser.runtime",
+          "owner": "platform",
+          "description": "Vérifier headings, inheritance, delegation/effective policies, CTA, alt et rendu sans image; observer LCP/markup #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "teaser.theme",
+          "owner": "theme",
+          "description": "Style Featured/Supporting contextuel, ordre visuel sans modifier ordre sémantique, markup natif #4.",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {

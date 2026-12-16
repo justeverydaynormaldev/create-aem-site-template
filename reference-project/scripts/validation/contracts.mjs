@@ -9,6 +9,7 @@ import { validateAuthoringGovernance } from './authoring-governance.mjs';
 import { validateStyleSystem } from './style-system.mjs';
 import { validateComponentContracts } from './component-contracts.mjs';
 import { validateEditorialContracts } from './editorial-contracts.mjs';
+import { validateMediaContracts } from './media-contracts.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const type=node=>node?.properties['sling:resourceType']?.value;
@@ -128,10 +129,11 @@ export async function validateContracts(project=root) {
   validateStyleSystem(nodes,types,policies,styles,add);
   validateComponentContracts(site,nodes,components,policies,styles,add);
   validateEditorialContracts(nodes,components,policies,add);
+  validateMediaContracts(site,nodes,components,policies,add);
   return issues;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const issues=await validateContracts();
-  console.log(JSON.stringify({stage:'catalog-editorial-b1',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','Full component contracts and native asset processing pending']},null,2));
+  console.log(JSON.stringify({stage:'catalog-media-b2',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','Full component contracts and native asset processing pending']},null,2));
   process.exitCode=issues.length?1:0;
 }

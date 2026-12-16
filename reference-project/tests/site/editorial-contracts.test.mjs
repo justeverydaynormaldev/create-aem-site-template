@@ -28,5 +28,5 @@ test('RTE rejects arbitrary formatting',async t=>assert.ok(fails(await fixture(t
 test('RTE table plugin cannot disappear',async t=>assert.ok(fails(await fixture(t,p=>edit(p,policy,s=>s.replace('<table jcr:primaryType="nt:unstructured" features="*"/>','<table jcr:primaryType="nt:unstructured" features="-"/>'))))));
 test('RTE source editing is not enabled',async t=>assert.ok(fails(await fixture(t,p=>edit(p,policy,s=>s.replace('features="specialchars"','features="specialchars,sourceedit"'))))));
 test('RTE features must be scalar native strings',async t=>assert.ok(fails(await fixture(t,p=>edit(p,policy,s=>s.replace('features="bold,italic"','features="[bold,italic]"'))))));
-test('Separator default cannot become decorative',async t=>assert.ok(fails(await fixture(t,p=>edit(p,policy,s=>s.replace('isDecorative="{Boolean}false"','isDecorative="{Boolean}true"'))))));
+test('Separator default cannot become decorative',async t=>assert.ok(fails(await fixture(t,p=>edit(p,policy,s=>s.replace(/(jcr:title="separator default"[^>]*isDecorative=")\{Boolean\}false"/,'$1{Boolean}true"'))))));
 test('Button Primary fallback cannot be claimed implemented',async t=>assert.ok(fails(await fixture(t,p=>edit(p,catalog,change('button',c=>{c.configuration.find(x=>x.id==='button.primary').state='implemented'}))))));
