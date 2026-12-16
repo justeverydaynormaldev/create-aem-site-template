@@ -3,8 +3,8 @@ const v=(n,k)=>n?.properties[k]?.value;
 const present=value=>typeof value==='string'&&value.trim().length>0;
 const pageType='core/wcm/components/page/v3/page';
 export function validateErrorContent(site,nodes,types,add){
- const tenant='/content/'+site.identity.templateId,dam='/content/dam/'+site.identity.templateId;
- const wcm='/conf/'+site.identity.templateId+'/settings/wcm/templates/';
+ const tenant='/content/'+site.tenant.id,dam='/content/dam/'+site.tenant.id;
+ const wcm='/conf/'+site.tenant.id+'/settings/wcm/templates/';
  const get=p=>nodes.get(p),val=(p,k)=>v(get(p),k),rt=p=>val(p,'sling:resourceType');
  const check=(ok,path,message)=>{if(!ok)add('SF-L2-CONTENT-005',get(path)?.source??'manifests/site-foundation.json',message+' ('+path+')')};
  const page=(p,template)=>get(p)?.primaryType==='cq:Page'&&get(p+'/jcr:content')?.primaryType==='cq:PageContent'&&rt(p+'/jcr:content')===pageType&&val(p+'/jcr:content','cq:template')===wcm+template;

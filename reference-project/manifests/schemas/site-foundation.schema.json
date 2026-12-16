@@ -129,10 +129,18 @@
             "objectName"
           ],
           "additionalProperties": false
+        },
+        "strategy": {
+          "const": "tenant-root"
+        },
+        "inheritance": {
+          "const": "native"
         }
       },
       "required": [
-        "dataLayer"
+        "dataLayer",
+        "strategy",
+        "inheritance"
       ],
       "additionalProperties": false
     },
@@ -305,6 +313,59 @@
         "transversalScenarios"
       ],
       "additionalProperties": false
+    },
+    "tenant": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "idStrategy": {
+          "const": "explicit-tenant-id"
+        },
+        "configRoot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contentRoot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "damRoot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "xfRoot": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "idStrategy",
+        "configRoot",
+        "contentRoot",
+        "damRoot",
+        "xfRoot"
+      ],
+      "additionalProperties": false
+    },
+    "remapping": {
+      "type": "object",
+      "properties": {
+        "strategy": {
+          "const": "native-provisioning"
+        },
+        "crossTenantReferences": {
+          "const": false
+        }
+      },
+      "required": [
+        "strategy",
+        "crossTenantReferences"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -319,7 +380,9 @@
     "configuration",
     "templates",
     "templateTypes",
-    "showcase"
+    "showcase",
+    "tenant",
+    "remapping"
   ],
   "additionalProperties": false
 }

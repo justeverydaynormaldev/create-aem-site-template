@@ -41,7 +41,7 @@ export function validateComponentContracts(site,nodes,components,policies,styles
    assert(equal(v('clientlibs'),cfg(page,'page.clientlibs'))&&Array.isArray(v('clientlibs'))&&new Set(v('clientlibs')).size===v('clientlibs').length,'page','Clientlib declaration mismatch: '+p.id);
    assert((v('cq:styleDefaultClasses')??null)===cfg(page,'page.context')?.[p.id],'page','Page context class mismatch: '+p.id);
  }
- const config='/conf/'+site.identity.templateId+'/sling:configs/';
+ const config='/conf/'+site.tenant.id+'/sling:configs/';
  const acdl=nodes.get(config+site.configuration.dataLayer.name);
  assert(value(acdl,'enabled')===true&&cfg(page,'page.acdl')===true&&(value(acdl,'skipClientlibInclude')??false)===cfg(page,'page.acdl-native-clientlib')&&(value(acdl,'name')??'adobeDataLayer')===cfg(page,'page.acdl-name'),'page','Data Layer configuration mismatch');
  assert(!nodes.has(config+'com.adobe.cq.wcm.core.components.config.HtmlPageItemsConfig'),'page','Unexpected HtmlPageItemsConfig in foundation baseline');
