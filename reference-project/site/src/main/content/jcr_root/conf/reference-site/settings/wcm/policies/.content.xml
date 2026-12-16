@@ -6,10 +6,10 @@
                 <page jcr:primaryType="nt:unstructured">
                     <v3 jcr:primaryType="nt:unstructured">
                         <page jcr:primaryType="nt:unstructured">
-                            <promotional jcr:primaryType="nt:unstructured" jcr:title="page promotional" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--promotional" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true">
+                            <promotional jcr:primaryType="nt:unstructured" jcr:title="page promotional" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--promotional" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3]">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                             </promotional>
-                            <default jcr:primaryType="nt:unstructured" jcr:title="page default" sling:resourceType="wcm/core/components/policy/policy" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="page default" sling:resourceType="wcm/core/components/policy/policy" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3]">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                             </default>
                         </page>
@@ -45,10 +45,46 @@
                         </title>
                     </v3>
                 </title>
+                <image jcr:primaryType="nt:unstructured">
+                    <v3 jcr:primaryType="nt:unstructured">
+                        <image jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="image default" sling:resourceType="wcm/core/components/policy/policy" allowedRenditionWidths="[320,480,640,960,1280,1600,1920,2560]" jpegQuality="{Long}82" enableAssetDelivery="{Boolean}true" enableDmFeatures="{Boolean}false" disableLazyLoading="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </default>
+                        </image>
+                    </v3>
+                </image>
+                <text jcr:primaryType="nt:unstructured">
+                    <v2 jcr:primaryType="nt:unstructured">
+                        <text jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="text default" sling:resourceType="wcm/core/components/policy/policy">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <rtePlugins jcr:primaryType="nt:unstructured">
+                                    <format jcr:primaryType="nt:unstructured" features="[bold,italic]"/>
+                                    <links jcr:primaryType="nt:unstructured" features="[modifylink,unlink]"/>
+                                    <lists jcr:primaryType="nt:unstructured" features="*"/>
+                                    <paraformat jcr:primaryType="nt:unstructured" features="*">
+                                        <formats jcr:primaryType="nt:unstructured" override="{Boolean}true">
+                                            <item0 jcr:primaryType="nt:unstructured" tag="p" description="p"/>
+                                            <item1 jcr:primaryType="nt:unstructured" tag="h2" description="h2"/>
+                                            <item2 jcr:primaryType="nt:unstructured" tag="h3" description="h3"/>
+                                            <item3 jcr:primaryType="nt:unstructured" tag="h4" description="h4"/>
+                                            <item4 jcr:primaryType="nt:unstructured" tag="h5" description="h5"/>
+                                            <item5 jcr:primaryType="nt:unstructured" tag="h6" description="h6"/>
+                                            <item6 jcr:primaryType="nt:unstructured" tag="blockquote" description="blockquote"/>
+                                        </formats>
+                                    </paraformat>
+                                    <misctools jcr:primaryType="nt:unstructured" features="-"/>
+                                    <styles jcr:primaryType="nt:unstructured" features="-"/>
+                                </rtePlugins>
+                            </default>
+                        </text>
+                    </v2>
+                </text>
                 <teaser jcr:primaryType="nt:unstructured">
                     <v2 jcr:primaryType="nt:unstructured">
                         <teaser jcr:primaryType="nt:unstructured">
-                            <default jcr:primaryType="nt:unstructured" jcr:title="teaser default" sling:resourceType="wcm/core/components/policy/policy" titleType="h2" allowedHeadingElements="[h1,h2,h3,h4,h5,h6]">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="teaser default" sling:resourceType="wcm/core/components/policy/policy" titleType="h2" allowedHeadingElements="[h1,h2,h3,h4,h5,h6]" allowedRenditionWidths="[320,480,640,960,1280,1600,1920,2560]" jpegQuality="{Long}82" enableAssetDelivery="{Boolean}true" enableDmFeatures="{Boolean}false" disableLazyLoading="{Boolean}false">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                                 <cq:styleGroups jcr:primaryType="nt:unstructured">
                                     <emphasis jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Emphasis" cq:styleGroupMultiple="{Boolean}false">

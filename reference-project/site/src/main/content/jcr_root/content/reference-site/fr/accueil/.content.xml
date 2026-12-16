@@ -3,8 +3,18 @@
     <jcr:content jcr:primaryType="cq:PageContent" sling:resourceType="core/wcm/components/page/v3/page" jcr:title="Accueil" cq:template="/conf/reference-site/settings/wcm/templates/home-page">
         <root jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="simple">
             <main jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" id="main-content" roleAttribute="main">
-                <title jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Bienvenue" type="h1"/>
-                <intro jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p>Découvrez les possibilités de ce site de référence.&lt;/p>" textIsRich="{Boolean}true"/>
+                <hero jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/teaser/v2/teaser" cq:styleIds="[100070001]" jcr:title="Bienvenue" jcr:description="&lt;p>Explorez les possibilités de ce site de référence.&lt;/p>" titleType="h1" titleFromPage="{Boolean}false" descriptionFromPage="{Boolean}false" imageFromPageImage="{Boolean}false" fileReference="/content/dam/reference-site/images/shared/hero.jpg" alt="Composition abstraite de formes géométriques superposées" altValueFromDAM="{Boolean}false" isDecorative="{Boolean}false" actionsEnabled="{Boolean}true">
+                    <actions jcr:primaryType="nt:unstructured">
+                        <item0 jcr:primaryType="nt:unstructured" link="/content/reference-site/en/home" text="Explore in English"/>
+                    </actions>
+                </hero>
+                <title jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Un point de départ flexible" type="h2"/>
+                <intro jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p>Composez et adaptez vos pages avec les composants natifs.&lt;/p>" textIsRich="{Boolean}true"/>
+                <section jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid">
+                    <image jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/image/v3/image" fileReference="/content/dam/reference-site/images/shared/editorial.jpg" alt="Étude géométrique avec un cercle et des rectangles" altValueFromDAM="{Boolean}false" isDecorative="{Boolean}false" imageFromPageImage="{Boolean}false"/>
+                    <teaser-one jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/teaser/v2/teaser" jcr:title="Composer" jcr:description="&lt;p>Construisez vos pages à partir de blocs réutilisables.&lt;/p>" titleType="h2" titleFromPage="{Boolean}false" descriptionFromPage="{Boolean}false" actionsEnabled="{Boolean}false" imageFromPageImage="{Boolean}false"/>
+                    <teaser-two jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/teaser/v2/teaser" jcr:title="Personnaliser" jcr:description="&lt;p>Adaptez le contenu à vos besoins éditoriaux.&lt;/p>" titleType="h2" titleFromPage="{Boolean}false" descriptionFromPage="{Boolean}false" actionsEnabled="{Boolean}false" imageFromPageImage="{Boolean}false"/>
+                </section>
             </main>
         </root>
     </jcr:content>

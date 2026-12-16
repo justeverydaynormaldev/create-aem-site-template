@@ -6,7 +6,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/promotional",
       "contractVersion": "0.1.0",
-      "fingerprint": "a22eab5ece49049bcdd1d5c61619092beeae119f3b4ca22aab32bd416e773616",
+      "fingerprint": "edac4998fdf2a6c09e322fd4cb3da8ba5ba73a71faa1d74c5520bdfeadb773ba",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -16,7 +16,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/default",
       "contractVersion": "0.1.0",
-      "fingerprint": "09b18c8dc6fe69297c91d422c3ca1e6a16e79684eaf38793fdc810bb621c5c22",
+      "fingerprint": "4eb459fcbb56cd80d55247ad0a0a543b65b50aa9acc7a8c2024864847110466b",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -86,7 +86,7 @@
       "componentId": "teaser",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/teaser/v2/teaser/default",
       "contractVersion": "0.1.0",
-      "fingerprint": "87ce4e9aa133eb5f38f315107fca824accb5f5199df11b86d272d389072438b4",
+      "fingerprint": "0b66bcc1a7a4c55fa41751d306ed78793d21b66f932f5bfa15867a85c524e037",
       "styleRefs": [
         "teaser.featured"
       ],
@@ -99,6 +99,26 @@
       "path": "/conf/reference-site/settings/wcm/policies/cq/experience-fragments/components/xfpage/default",
       "contractVersion": "0.1.0",
       "fingerprint": "d961da076261a411e98b72b6bb8305ad0da625ee7a1c05eb4a814a6f38d60601",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "image.default",
+      "componentId": "image",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/image/v3/image/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "f9daef997ea158a0f5f08906a4f58c302d5b66f451ca01c7812252241ae1d19b",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "text.default",
+      "componentId": "text",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/text/v2/text/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "cc1c9306dd26ac2cfb7b084130659481d477db1f0c301c301ae3c341c44fb427",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"

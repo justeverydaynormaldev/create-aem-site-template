@@ -5,7 +5,12 @@
             <core jcr:primaryType="nt:unstructured">
                 <wcm jcr:primaryType="nt:unstructured">
                     <components jcr:primaryType="nt:unstructured">
-                        <title jcr:primaryType="nt:unstructured">
+                        <text jcr:primaryType="nt:unstructured">
+                                    <v2 jcr:primaryType="nt:unstructured">
+                                        <text jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/text/v2/text/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                    </v2>
+                                </text>
+                            <title jcr:primaryType="nt:unstructured">
                             <v3 jcr:primaryType="nt:unstructured">
                                 <title jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/title/v3/title/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                             </v3>
