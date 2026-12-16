@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="cq:Page">
+    <jcr:content jcr:primaryType="cq:PageContent" sling:resourceType="core/wcm/components/page/v3/page" hideInNav="{Boolean}true" cq:robotsTags="[noindex]" jcr:title="Page introuvable" jcr:description="La page demandée est introuvable." cq:template="/conf/reference-site/settings/wcm/templates/error-page">
+        <root jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="simple">
+            <main jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/container/v1/container" layout="responsiveGrid" id="main-content" roleAttribute="main" cq:styleIds="[100010003]">
+                <logo jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/image/v3/image" fileReference="/content/dam/reference-site/brand/logo.png" alt="Site de référence" altValueFromDAM="{Boolean}false" isDecorative="{Boolean}false"/>
+                <code jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p>404&lt;/p>" textIsRich="{Boolean}true" cq:styleIds="[100030002]"/>
+                <title jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/title/v3/title" jcr:title="Page introuvable" type="h1"/>
+                <message jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/text/v2/text" text="&lt;p&gt;La page a peut-être été déplacée ou retirée. Retournez à la page d’accueil pour poursuivre.&lt;/p&gt;" textIsRich="{Boolean}true"/>
+                <cta jcr:primaryType="nt:unstructured" sling:resourceType="core/wcm/components/button/v2/button" jcr:title="Retour à l’accueil" link="/content/reference-site/fr/accueil" cq:styleIds="[100060001]"/>
+            </main>
+        </root>
+    </jcr:content>
+</jcr:root>

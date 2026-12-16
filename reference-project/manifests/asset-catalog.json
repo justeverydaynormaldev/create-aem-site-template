@@ -38,6 +38,56 @@
         "distributionStatus": "project-original; public release rights review pending"
       },
       "checksum": "282bf08db247e24a327181e0aa7b5cb715db2c72d62662bd34e26d6b095c0654"
+    },
+    {
+      "id": "brand.logo",
+      "path": "brand/logo.png",
+      "category": "brand",
+      "profiles": [
+        "essential",
+        "starter"
+      ],
+      "localization": "shared",
+      "mime": "image/png",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "provenance": {
+        "origin": "Original procedural grayscale geometric mark created for Reference Site, no third-party inputs",
+        "distributionStatus": "project-original; public release rights review pending"
+      },
+      "checksum": "780a7819ea57275787619bdf5c13f0acb55601f5ccb9ad70d235472a409bf6f5"
+    },
+    {
+      "id": "document.sample-en",
+      "path": "documents/en/sample.pdf",
+      "category": "document",
+      "profiles": [
+        "starter"
+      ],
+      "localization": "en",
+      "mime": "application/pdf",
+      "provenance": {
+        "origin": "Original tagged editorial PDF created for Reference Site, no third-party content inputs",
+        "distributionStatus": "project-original; public release rights review pending"
+      },
+      "checksum": "06d48c3438e5ef5c4225eabcedc33faf189b616d7b41ff9138d3413c1606aa83"
+    },
+    {
+      "id": "document.sample-fr",
+      "path": "documents/fr/sample.pdf",
+      "category": "document",
+      "profiles": [
+        "starter"
+      ],
+      "localization": "fr",
+      "mime": "application/pdf",
+      "provenance": {
+        "origin": "Original tagged editorial PDF created for Reference Site, no third-party content inputs",
+        "distributionStatus": "project-original; public release rights review pending"
+      },
+      "checksum": "9181b213959c70fdeeef9239568d9d1e16336334fdb5a2d1c33b2acb4ca2e686"
     }
   ]
 }
