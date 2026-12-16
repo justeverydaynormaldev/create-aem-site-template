@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="nt:unstructured">
+    <core jcr:primaryType="nt:unstructured">
+        <wcm jcr:primaryType="nt:unstructured">
+            <components jcr:primaryType="nt:unstructured">
+                <page jcr:primaryType="nt:unstructured">
+                    <v3 jcr:primaryType="nt:unstructured">
+                        <page jcr:primaryType="nt:unstructured">
+                            <promotional jcr:primaryType="nt:unstructured" jcr:title="page promotional" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--promotional" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3]">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </promotional>
+                            <default jcr:primaryType="nt:unstructured" jcr:title="page default" sling:resourceType="wcm/core/components/policy/policy" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3]">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </default>
+                            <editorial jcr:primaryType="nt:unstructured" jcr:title="page editorial" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--editorial" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3]">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </editorial>
+                            <utility jcr:primaryType="nt:unstructured" jcr:title="page utility" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--utility" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3]">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </utility>
+                        </page>
+                    </v3>
+                </page>
+                <container jcr:primaryType="nt:unstructured">
+                    <v1 jcr:primaryType="nt:unstructured">
+                        <container jcr:primaryType="nt:unstructured">
+                            <root jcr:primaryType="nt:unstructured" jcr:title="container root" sling:resourceType="wcm/core/components/policy/policy" layout="simple" components="[/libs/core/wcm/components/container/v1/container,/libs/core/wcm/components/experiencefragment/v2/experiencefragment]" backgroundImageEnabled="{Boolean}false" backgroundColorEnabled="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </root>
+                            <main jcr:primaryType="nt:unstructured" jcr:title="container main" sling:resourceType="wcm/core/components/policy/policy" layout="responsiveGrid" components="[/libs/core/wcm/components/title/v3/title,/libs/core/wcm/components/text/v2/text,/libs/core/wcm/components/image/v3/image,/libs/core/wcm/components/button/v2/button,/libs/core/wcm/components/teaser/v2/teaser,/libs/core/wcm/components/separator/v1/separator,/libs/core/wcm/components/download/v2/download,/libs/core/wcm/components/embed/v2/embed,/libs/core/wcm/components/pdfviewer/v1/pdfviewer,/libs/core/wcm/components/container/v1/container,/libs/core/wcm/components/accordion/v1/accordion,/libs/core/wcm/components/tabs/v1/tabs,/libs/core/wcm/components/carousel/v1/carousel,/libs/core/wcm/components/experiencefragment/v2/experiencefragment,/libs/core/wcm/components/contentfragment/v1/contentfragment,/libs/core/wcm/components/contentfragmentlist/v2/contentfragmentlist,/libs/core/wcm/components/list/v4/list,/libs/core/wcm/components/navigation/v2/navigation,/libs/core/wcm/components/languagenavigation/v2/languagenavigation,/libs/core/wcm/components/breadcrumb/v3/breadcrumb,/libs/core/wcm/components/tableofcontents/v1/tableofcontents,/libs/core/wcm/components/form/container/v2/container]" backgroundImageEnabled="{Boolean}false" backgroundColorEnabled="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <context jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Context" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <highlight jcr:primaryType="nt:unstructured" cq:styleId="100010001" cq:styleLabel="Highlight" cq:styleClasses="section-context--highlight"/>
+                                            <supporting jcr:primaryType="nt:unstructured" cq:styleId="100010002" cq:styleLabel="Supporting" cq:styleClasses="section-context--supporting"/>
+                                        </cq:styles>
+                                    </context>
+                                    <width jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Width" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <constrained jcr:primaryType="nt:unstructured" cq:styleId="100010003" cq:styleLabel="Constrained" cq:styleClasses="container--constrained"/>
+                                            <full-width jcr:primaryType="nt:unstructured" cq:styleId="100010004" cq:styleLabel="Full Width" cq:styleClasses="container--full-width"/>
+                                        </cq:styles>
+                                    </width>
+                                </cq:styleGroups>
+                            </main>
+                            <default jcr:primaryType="nt:unstructured" jcr:title="container default" sling:resourceType="wcm/core/components/policy/policy" layout="responsiveGrid" components="[/libs/core/wcm/components/title/v3/title,/libs/core/wcm/components/text/v2/text,/libs/core/wcm/components/image/v3/image,/libs/core/wcm/components/button/v2/button,/libs/core/wcm/components/teaser/v2/teaser,/libs/core/wcm/components/separator/v1/separator,/libs/core/wcm/components/download/v2/download,/libs/core/wcm/components/embed/v2/embed,/libs/core/wcm/components/pdfviewer/v1/pdfviewer,/libs/core/wcm/components/container/v1/container,/libs/core/wcm/components/accordion/v1/accordion,/libs/core/wcm/components/tabs/v1/tabs,/libs/core/wcm/components/carousel/v1/carousel,/libs/core/wcm/components/experiencefragment/v2/experiencefragment,/libs/core/wcm/components/contentfragment/v1/contentfragment,/libs/core/wcm/components/contentfragmentlist/v2/contentfragmentlist,/libs/core/wcm/components/list/v4/list,/libs/core/wcm/components/navigation/v2/navigation,/libs/core/wcm/components/languagenavigation/v2/languagenavigation,/libs/core/wcm/components/breadcrumb/v3/breadcrumb,/libs/core/wcm/components/tableofcontents/v1/tableofcontents,/libs/core/wcm/components/form/container/v2/container]" backgroundImageEnabled="{Boolean}false" backgroundColorEnabled="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <context jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Context" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <highlight jcr:primaryType="nt:unstructured" cq:styleId="100010001" cq:styleLabel="Highlight" cq:styleClasses="section-context--highlight"/>
+                                            <supporting jcr:primaryType="nt:unstructured" cq:styleId="100010002" cq:styleLabel="Supporting" cq:styleClasses="section-context--supporting"/>
+                                        </cq:styles>
+                                    </context>
+                                    <width jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Width" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <constrained jcr:primaryType="nt:unstructured" cq:styleId="100010003" cq:styleLabel="Constrained" cq:styleClasses="container--constrained"/>
+                                            <full-width jcr:primaryType="nt:unstructured" cq:styleId="100010004" cq:styleLabel="Full Width" cq:styleClasses="container--full-width"/>
+                                        </cq:styles>
+                                    </width>
+                                </cq:styleGroups>
+                            </default>
+                            <header jcr:primaryType="nt:unstructured" jcr:title="container header" sling:resourceType="wcm/core/components/policy/policy" layout="responsiveGrid" components="[/libs/core/wcm/components/title/v3/title,/libs/core/wcm/components/text/v2/text,/libs/core/wcm/components/image/v3/image,/libs/core/wcm/components/button/v2/button,/libs/core/wcm/components/separator/v1/separator,/libs/core/wcm/components/container/v1/container,/libs/core/wcm/components/list/v4/list,/libs/core/wcm/components/navigation/v2/navigation,/libs/core/wcm/components/languagenavigation/v2/languagenavigation,/libs/core/wcm/components/breadcrumb/v3/breadcrumb]" backgroundImageEnabled="{Boolean}false" backgroundColorEnabled="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <context jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Context" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <highlight jcr:primaryType="nt:unstructured" cq:styleId="100010001" cq:styleLabel="Highlight" cq:styleClasses="section-context--highlight"/>
+                                            <supporting jcr:primaryType="nt:unstructured" cq:styleId="100010002" cq:styleLabel="Supporting" cq:styleClasses="section-context--supporting"/>
+                                        </cq:styles>
+                                    </context>
+                                    <width jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Width" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <constrained jcr:primaryType="nt:unstructured" cq:styleId="100010003" cq:styleLabel="Constrained" cq:styleClasses="container--constrained"/>
+                                            <full-width jcr:primaryType="nt:unstructured" cq:styleId="100010004" cq:styleLabel="Full Width" cq:styleClasses="container--full-width"/>
+                                        </cq:styles>
+                                    </width>
+                                </cq:styleGroups>
+                            </header>
+                            <footer jcr:primaryType="nt:unstructured" jcr:title="container footer" sling:resourceType="wcm/core/components/policy/policy" layout="responsiveGrid" components="[/libs/core/wcm/components/title/v3/title,/libs/core/wcm/components/text/v2/text,/libs/core/wcm/components/image/v3/image,/libs/core/wcm/components/button/v2/button,/libs/core/wcm/components/separator/v1/separator,/libs/core/wcm/components/download/v2/download,/libs/core/wcm/components/container/v1/container,/libs/core/wcm/components/list/v4/list,/libs/core/wcm/components/navigation/v2/navigation,/libs/core/wcm/components/languagenavigation/v2/languagenavigation]" backgroundImageEnabled="{Boolean}false" backgroundColorEnabled="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <context jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Context" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <highlight jcr:primaryType="nt:unstructured" cq:styleId="100010001" cq:styleLabel="Highlight" cq:styleClasses="section-context--highlight"/>
+                                            <supporting jcr:primaryType="nt:unstructured" cq:styleId="100010002" cq:styleLabel="Supporting" cq:styleClasses="section-context--supporting"/>
+                                        </cq:styles>
+                                    </context>
+                                    <width jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Width" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <constrained jcr:primaryType="nt:unstructured" cq:styleId="100010003" cq:styleLabel="Constrained" cq:styleClasses="container--constrained"/>
+                                            <full-width jcr:primaryType="nt:unstructured" cq:styleId="100010004" cq:styleLabel="Full Width" cq:styleClasses="container--full-width"/>
+                                        </cq:styles>
+                                    </width>
+                                </cq:styleGroups>
+                            </footer>
+                            <article jcr:primaryType="nt:unstructured" jcr:title="container article" sling:resourceType="wcm/core/components/policy/policy" layout="responsiveGrid" components="[/libs/core/wcm/components/title/v3/title,/libs/core/wcm/components/text/v2/text,/libs/core/wcm/components/image/v3/image,/libs/core/wcm/components/button/v2/button,/libs/core/wcm/components/teaser/v2/teaser,/libs/core/wcm/components/separator/v1/separator,/libs/core/wcm/components/download/v2/download,/libs/core/wcm/components/embed/v2/embed,/libs/core/wcm/components/pdfviewer/v1/pdfviewer,/libs/core/wcm/components/container/v1/container,/libs/core/wcm/components/accordion/v1/accordion,/libs/core/wcm/components/tabs/v1/tabs,/libs/core/wcm/components/carousel/v1/carousel,/libs/core/wcm/components/experiencefragment/v2/experiencefragment,/libs/core/wcm/components/contentfragment/v1/contentfragment,/libs/core/wcm/components/contentfragmentlist/v2/contentfragmentlist,/libs/core/wcm/components/list/v4/list,/libs/core/wcm/components/breadcrumb/v3/breadcrumb,/libs/core/wcm/components/tableofcontents/v1/tableofcontents,/libs/core/wcm/components/form/container/v2/container]" backgroundImageEnabled="{Boolean}false" backgroundColorEnabled="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <context jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Context" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <highlight jcr:primaryType="nt:unstructured" cq:styleId="100010001" cq:styleLabel="Highlight" cq:styleClasses="section-context--highlight"/>
+                                            <supporting jcr:primaryType="nt:unstructured" cq:styleId="100010002" cq:styleLabel="Supporting" cq:styleClasses="section-context--supporting"/>
+                                        </cq:styles>
+                                    </context>
+                                    <width jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Width" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <constrained jcr:primaryType="nt:unstructured" cq:styleId="100010003" cq:styleLabel="Constrained" cq:styleClasses="container--constrained"/>
+                                            <full-width jcr:primaryType="nt:unstructured" cq:styleId="100010004" cq:styleLabel="Full Width" cq:styleClasses="container--full-width"/>
+                                        </cq:styles>
+                                    </width>
+                                </cq:styleGroups>
+                            </article>
+                            <error jcr:primaryType="nt:unstructured" jcr:title="container error" sling:resourceType="wcm/core/components/policy/policy" layout="responsiveGrid" components="[/libs/core/wcm/components/title/v3/title,/libs/core/wcm/components/text/v2/text,/libs/core/wcm/components/image/v3/image,/libs/core/wcm/components/button/v2/button,/libs/core/wcm/components/separator/v1/separator,/libs/core/wcm/components/list/v4/list]" backgroundImageEnabled="{Boolean}false" backgroundColorEnabled="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <context jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Context" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <highlight jcr:primaryType="nt:unstructured" cq:styleId="100010001" cq:styleLabel="Highlight" cq:styleClasses="section-context--highlight"/>
+                                            <supporting jcr:primaryType="nt:unstructured" cq:styleId="100010002" cq:styleLabel="Supporting" cq:styleClasses="section-context--supporting"/>
+                                        </cq:styles>
+                                    </context>
+                                    <width jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Width" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <constrained jcr:primaryType="nt:unstructured" cq:styleId="100010003" cq:styleLabel="Constrained" cq:styleClasses="container--constrained"/>
+                                            <full-width jcr:primaryType="nt:unstructured" cq:styleId="100010004" cq:styleLabel="Full Width" cq:styleClasses="container--full-width"/>
+                                        </cq:styles>
+                                    </width>
+                                </cq:styleGroups>
+                            </error>
+                        </container>
+                    </v1>
+                </container>
+                <title jcr:primaryType="nt:unstructured">
+                    <v3 jcr:primaryType="nt:unstructured">
+                        <title jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="title default" sling:resourceType="wcm/core/components/policy/policy" type="h2" allowedTypes="[h1,h2,h3,h4,h5,h6]">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <emphasis jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Emphasis" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <featured jcr:primaryType="nt:unstructured" cq:styleId="100020001" cq:styleLabel="Featured" cq:styleClasses="title--featured"/>
+                                            <supporting jcr:primaryType="nt:unstructured" cq:styleId="100020002" cq:styleLabel="Supporting" cq:styleClasses="title--supporting"/>
+                                        </cq:styles>
+                                    </emphasis>
+                                </cq:styleGroups>
+                            </default>
+                        </title>
+                    </v3>
+                </title>
+                <image jcr:primaryType="nt:unstructured">
+                    <v3 jcr:primaryType="nt:unstructured">
+                        <image jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="image default" sling:resourceType="wcm/core/components/policy/policy" allowedRenditionWidths="[320,480,640,960,1280,1600,1920,2560]" jpegQuality="{Long}82" enableAssetDelivery="{Boolean}true" enableDmFeatures="{Boolean}false" disableLazyLoading="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <presentation jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Presentation" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <immersive jcr:primaryType="nt:unstructured" cq:styleId="100050001" cq:styleLabel="Immersive" cq:styleClasses="image--immersive"/>
+                                        </cq:styles>
+                                    </presentation>
+                                </cq:styleGroups>
+                            </default>
+                        </image>
+                    </v3>
+                </image>
+                <text jcr:primaryType="nt:unstructured">
+                    <v2 jcr:primaryType="nt:unstructured">
+                        <text jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="text default" sling:resourceType="wcm/core/components/policy/policy">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <rtePlugins jcr:primaryType="nt:unstructured">
+                                    <format jcr:primaryType="nt:unstructured" features="[bold,italic]"/>
+                                    <links jcr:primaryType="nt:unstructured" features="[modifylink,unlink]"/>
+                                    <lists jcr:primaryType="nt:unstructured" features="*"/>
+                                    <paraformat jcr:primaryType="nt:unstructured" features="*">
+                                        <formats jcr:primaryType="nt:unstructured" override="{Boolean}true">
+                                            <item0 jcr:primaryType="nt:unstructured" tag="p" description="p"/>
+                                            <item1 jcr:primaryType="nt:unstructured" tag="h2" description="h2"/>
+                                            <item2 jcr:primaryType="nt:unstructured" tag="h3" description="h3"/>
+                                            <item3 jcr:primaryType="nt:unstructured" tag="h4" description="h4"/>
+                                            <item4 jcr:primaryType="nt:unstructured" tag="h5" description="h5"/>
+                                            <item5 jcr:primaryType="nt:unstructured" tag="h6" description="h6"/>
+                                            <item6 jcr:primaryType="nt:unstructured" tag="blockquote" description="blockquote"/>
+                                        </formats>
+                                    </paraformat>
+                                    <misctools jcr:primaryType="nt:unstructured" features="-"/>
+                                    <styles jcr:primaryType="nt:unstructured" features="-"/>
+                                </rtePlugins>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <emphasis jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Emphasis" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <lead jcr:primaryType="nt:unstructured" cq:styleId="100030001" cq:styleLabel="Lead" cq:styleClasses="text--lead"/>
+                                            <supporting jcr:primaryType="nt:unstructured" cq:styleId="100030002" cq:styleLabel="Supporting" cq:styleClasses="text--supporting"/>
+                                        </cq:styles>
+                                    </emphasis>
+                                </cq:styleGroups>
+                            </default>
+                        </text>
+                    </v2>
+                </text>
+                <breadcrumb jcr:primaryType="nt:unstructured">
+                    <v3 jcr:primaryType="nt:unstructured">
+                        <breadcrumb jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="breadcrumb default" sling:resourceType="wcm/core/components/policy/policy" startLevel="{Long}2" showHidden="{Boolean}false" hideCurrent="{Boolean}false" disableShadowing="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </default>
+                        </breadcrumb>
+                    </v3>
+                </breadcrumb>
+                <teaser jcr:primaryType="nt:unstructured">
+                    <v2 jcr:primaryType="nt:unstructured">
+                        <teaser jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="teaser default" sling:resourceType="wcm/core/components/policy/policy" titleType="h2" allowedHeadingElements="[h1,h2,h3,h4,h5,h6]" allowedRenditionWidths="[320,480,640,960,1280,1600,1920,2560]" jpegQuality="{Long}82" enableAssetDelivery="{Boolean}true" enableDmFeatures="{Boolean}false" disableLazyLoading="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <emphasis jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Emphasis" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <featured jcr:primaryType="nt:unstructured" cq:styleId="100070001" cq:styleLabel="Featured" cq:styleClasses="teaser--featured"/>
+                                            <supporting jcr:primaryType="nt:unstructured" cq:styleId="100070002" cq:styleLabel="Supporting" cq:styleClasses="teaser--supporting"/>
+                                        </cq:styles>
+                                    </emphasis>
+                                </cq:styleGroups>
+                            </default>
+                        </teaser>
+                    </v2>
+                </teaser>
+                <accordion jcr:primaryType="nt:unstructured">
+                    <v1 jcr:primaryType="nt:unstructured">
+                        <accordion jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="accordion default" sling:resourceType="wcm/core/components/policy/policy" components="[/libs/core/wcm/components/title/v3/title,/libs/core/wcm/components/text/v2/text,/libs/core/wcm/components/image/v3/image,/libs/core/wcm/components/button/v2/button,/libs/core/wcm/components/teaser/v2/teaser,/libs/core/wcm/components/separator/v1/separator,/libs/core/wcm/components/download/v2/download,/libs/core/wcm/components/embed/v2/embed,/libs/core/wcm/components/pdfviewer/v1/pdfviewer,/libs/core/wcm/components/container/v1/container,/libs/core/wcm/components/experiencefragment/v2/experiencefragment,/libs/core/wcm/components/contentfragment/v1/contentfragment,/libs/core/wcm/components/contentfragmentlist/v2/contentfragmentlist,/libs/core/wcm/components/list/v4/list]" headingElement="h3" allowedHeadingElements="[h2,h3,h4,h5,h6]">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </default>
+                        </accordion>
+                    </v1>
+                </accordion>
+                <tabs jcr:primaryType="nt:unstructured">
+                    <v1 jcr:primaryType="nt:unstructured">
+                        <tabs jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="tabs default" sling:resourceType="wcm/core/components/policy/policy" components="[/libs/core/wcm/components/title/v3/title,/libs/core/wcm/components/text/v2/text,/libs/core/wcm/components/image/v3/image,/libs/core/wcm/components/button/v2/button,/libs/core/wcm/components/teaser/v2/teaser,/libs/core/wcm/components/separator/v1/separator,/libs/core/wcm/components/download/v2/download,/libs/core/wcm/components/embed/v2/embed,/libs/core/wcm/components/pdfviewer/v1/pdfviewer,/libs/core/wcm/components/container/v1/container,/libs/core/wcm/components/experiencefragment/v2/experiencefragment,/libs/core/wcm/components/contentfragment/v1/contentfragment,/libs/core/wcm/components/contentfragmentlist/v2/contentfragmentlist,/libs/core/wcm/components/list/v4/list]">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </default>
+                        </tabs>
+                    </v1>
+                </tabs>
+                <carousel jcr:primaryType="nt:unstructured">
+                    <v1 jcr:primaryType="nt:unstructured">
+                        <carousel jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="carousel default" sling:resourceType="wcm/core/components/policy/policy" components="[/libs/core/wcm/components/title/v3/title,/libs/core/wcm/components/text/v2/text,/libs/core/wcm/components/image/v3/image,/libs/core/wcm/components/button/v2/button,/libs/core/wcm/components/teaser/v2/teaser,/libs/core/wcm/components/separator/v1/separator,/libs/core/wcm/components/download/v2/download,/libs/core/wcm/components/embed/v2/embed,/libs/core/wcm/components/pdfviewer/v1/pdfviewer,/libs/core/wcm/components/container/v1/container,/libs/core/wcm/components/experiencefragment/v2/experiencefragment,/libs/core/wcm/components/contentfragment/v1/contentfragment,/libs/core/wcm/components/contentfragmentlist/v2/contentfragmentlist,/libs/core/wcm/components/list/v4/list]" autoplay="{Boolean}false" autopauseDisabled="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </default>
+                        </carousel>
+                    </v1>
+                </carousel>
+                <form jcr:primaryType="nt:unstructured">
+                    <container jcr:primaryType="nt:unstructured">
+                        <v2 jcr:primaryType="nt:unstructured">
+                            <container jcr:primaryType="nt:unstructured">
+                                <default jcr:primaryType="nt:unstructured" jcr:title="form-container default" sling:resourceType="wcm/core/components/policy/policy" components="[/libs/core/wcm/components/form/text/v2/text,/libs/core/wcm/components/form/options/v2/options,/libs/core/wcm/components/form/hidden/v2/hidden,/libs/core/wcm/components/form/button/v2/button]">
+                                    <jcr:content jcr:primaryType="nt:unstructured"/>
+                                </default>
+                            </container>
+                        </v2>
+                    </container>
+                </form>
+                <button jcr:primaryType="nt:unstructured">
+                    <v2 jcr:primaryType="nt:unstructured">
+                        <button jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="button default" sling:resourceType="wcm/core/components/policy/policy">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <intent jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Intent" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <primary jcr:primaryType="nt:unstructured" cq:styleId="100060001" cq:styleLabel="Primary" cq:styleClasses="button--primary"/>
+                                            <secondary jcr:primaryType="nt:unstructured" cq:styleId="100060002" cq:styleLabel="Secondary" cq:styleClasses="button--secondary"/>
+                                            <tertiary jcr:primaryType="nt:unstructured" cq:styleId="100060003" cq:styleLabel="Tertiary" cq:styleClasses="button--tertiary"/>
+                                        </cq:styles>
+                                    </intent>
+                                </cq:styleGroups>
+                            </default>
+                        </button>
+                    </v2>
+                </button>
+                <list jcr:primaryType="nt:unstructured">
+                    <v4 jcr:primaryType="nt:unstructured">
+                        <list jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="list default" sling:resourceType="wcm/core/components/policy/policy">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <presentation jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Presentation" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <featured jcr:primaryType="nt:unstructured" cq:styleId="100170001" cq:styleLabel="Featured" cq:styleClasses="list--featured"/>
+                                        </cq:styles>
+                                    </presentation>
+                                </cq:styleGroups>
+                            </default>
+                        </list>
+                    </v4>
+                </list>
+                <separator jcr:primaryType="nt:unstructured">
+                    <v1 jcr:primaryType="nt:unstructured">
+                        <separator jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="separator default" sling:resourceType="wcm/core/components/policy/policy">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                                <cq:styleGroups jcr:primaryType="nt:unstructured">
+                                    <emphasis jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Emphasis" cq:styleGroupMultiple="{Boolean}false">
+                                        <cq:styles jcr:primaryType="nt:unstructured">
+                                            <subtle jcr:primaryType="nt:unstructured" cq:styleId="100080001" cq:styleLabel="Subtle" cq:styleClasses="separator--subtle"/>
+                                            <strong jcr:primaryType="nt:unstructured" cq:styleId="100080002" cq:styleLabel="Strong" cq:styleClasses="separator--strong"/>
+                                        </cq:styles>
+                                    </emphasis>
+                                </cq:styleGroups>
+                            </default>
+                        </separator>
+                    </v1>
+                </separator>
+            </components>
+        </wcm>
+    </core>
+    <cq jcr:primaryType="nt:unstructured">
+        <experience-fragments jcr:primaryType="nt:unstructured">
+            <components jcr:primaryType="nt:unstructured">
+                <xfpage jcr:primaryType="nt:unstructured">
+                    <default jcr:primaryType="nt:unstructured" jcr:title="xf-page default" sling:resourceType="wcm/core/components/policy/policy">
+                        <jcr:content jcr:primaryType="nt:unstructured"/>
+                    </default>
+                </xfpage>
+            </components>
+        </experience-fragments>
+    </cq>
+</jcr:root>

@@ -1,4 +1,43 @@
 {
   "schemaVersion": 1,
-  "items": []
+  "items": [
+    {
+      "id": "image.hero",
+      "path": "images/shared/hero.jpg",
+      "category": "image",
+      "profiles": [
+        "starter"
+      ],
+      "localization": "shared",
+      "mime": "image/jpeg",
+      "dimensions": {
+        "width": 2560,
+        "height": 1440
+      },
+      "provenance": {
+        "origin": "Original procedural grayscale geometric illustration created for Reference Site, no third-party inputs",
+        "distributionStatus": "project-original; public release rights review pending"
+      },
+      "checksum": "baa4c107fcb4cfd6ccc34a4fe5338a12622f6cb075dd4103d6eaa1ddba007e53"
+    },
+    {
+      "id": "image.editorial",
+      "path": "images/shared/editorial.jpg",
+      "category": "image",
+      "profiles": [
+        "starter"
+      ],
+      "localization": "shared",
+      "mime": "image/jpeg",
+      "dimensions": {
+        "width": 1600,
+        "height": 1200
+      },
+      "provenance": {
+        "origin": "Original procedural grayscale geometric illustration created for Reference Site, no third-party inputs",
+        "distributionStatus": "project-original; public release rights review pending"
+      },
+      "checksum": "282bf08db247e24a327181e0aa7b5cb715db2c72d62662bd34e26d6b095c0654"
+    }
+  ]
 }

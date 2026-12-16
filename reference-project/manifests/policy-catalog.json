@@ -1,4 +1,295 @@
 {
   "schemaVersion": 1,
-  "items": []
+  "items": [
+    {
+      "id": "page.promotional",
+      "componentId": "page",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/promotional",
+      "contractVersion": "0.1.0",
+      "fingerprint": "edac4998fdf2a6c09e322fd4cb3da8ba5ba73a71faa1d74c5520bdfeadb773ba",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "page.default",
+      "componentId": "page",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "4eb459fcbb56cd80d55247ad0a0a543b65b50aa9acc7a8c2024864847110466b",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.root",
+      "componentId": "container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/container/v1/container/root",
+      "contractVersion": "0.1.0",
+      "fingerprint": "7865e96ffe6de654971f89c78bdbbb1028a00a20a99056990a0b22da790851e0",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.main",
+      "componentId": "container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/container/v1/container/main",
+      "contractVersion": "0.1.0",
+      "fingerprint": "9f9767d61a70db0f8617962f23e9e9b9d78b3908959551cd82688e05c12dc5e5",
+      "styleRefs": [
+        "container.highlight",
+        "container.supporting",
+        "container.constrained",
+        "container.full-width"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.default",
+      "componentId": "container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/container/v1/container/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "d6245abd39f2015f42f7e4e0108d49fa3ac6780ed1a5668ef6bbd5c7c1057178",
+      "styleRefs": [
+        "container.highlight",
+        "container.supporting",
+        "container.constrained",
+        "container.full-width"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.header",
+      "componentId": "container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/container/v1/container/header",
+      "contractVersion": "0.1.0",
+      "fingerprint": "ead0d4134fe03d822a9c5540bf5b565ab27279001a931f1d79968a2fa53985e5",
+      "styleRefs": [
+        "container.highlight",
+        "container.supporting",
+        "container.constrained",
+        "container.full-width"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.footer",
+      "componentId": "container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/container/v1/container/footer",
+      "contractVersion": "0.1.0",
+      "fingerprint": "8c81aa72a271025aa4ebdd67416a27937d078e257ebf40f31e5e0137125ed091",
+      "styleRefs": [
+        "container.highlight",
+        "container.supporting",
+        "container.constrained",
+        "container.full-width"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "title.default",
+      "componentId": "title",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/title/v3/title/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "dac0dbfc23aa3464c8d63f764ee9aa499ca307ae9ffdd6822842e9eed135a0b2",
+      "styleRefs": [
+        "title.featured",
+        "title.supporting"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "teaser.default",
+      "componentId": "teaser",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/teaser/v2/teaser/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "236011fbbd9912d11cb98d626ae7de61d818f07af3cd1e0b13d8cdac732b11ef",
+      "styleRefs": [
+        "teaser.featured",
+        "teaser.supporting"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "xf-page.default",
+      "componentId": "xf-page",
+      "path": "/conf/reference-site/settings/wcm/policies/cq/experience-fragments/components/xfpage/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "d961da076261a411e98b72b6bb8305ad0da625ee7a1c05eb4a814a6f38d60601",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "image.default",
+      "componentId": "image",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/image/v3/image/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "f01a963dd91db1d93d6bfd06342e8ccbe59b90957058efd8ef828a0edee7b8a6",
+      "styleRefs": [
+        "image.immersive"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "text.default",
+      "componentId": "text",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/text/v2/text/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "abeee9b0a6e1f1d974d55a4f7e96ae5d3726bf867489f5ff95af14cdc9f5928e",
+      "styleRefs": [
+        "text.lead",
+        "text.supporting"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "page.editorial",
+      "componentId": "page",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/editorial",
+      "contractVersion": "0.1.0",
+      "fingerprint": "e37a744a617410db89323a5bac2a08d2c75083f167aab2f1ca4ecfea12b70ac7",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "page.utility",
+      "componentId": "page",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/utility",
+      "contractVersion": "0.1.0",
+      "fingerprint": "5950eb31baee2cb3d191ad6b2a27fa9a601ed23ec10f3daa78eaa8d3b0dfdae3",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.article",
+      "componentId": "container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/container/v1/container/article",
+      "contractVersion": "0.1.0",
+      "fingerprint": "265059e1dba698be4d4d7eff380d922b94a12768a96f5951b99dbaf43daebb31",
+      "styleRefs": [
+        "container.highlight",
+        "container.supporting",
+        "container.constrained",
+        "container.full-width"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "container.error",
+      "componentId": "container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/container/v1/container/error",
+      "contractVersion": "0.1.0",
+      "fingerprint": "5810c1638b3c496523842a8ed40cf6026da10309e97d498f5bac3cdac61864b2",
+      "styleRefs": [
+        "container.highlight",
+        "container.supporting",
+        "container.constrained",
+        "container.full-width"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "breadcrumb.default",
+      "componentId": "breadcrumb",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/breadcrumb/v3/breadcrumb/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "2a492a3f37660e188696545d6d757d3e41d3d1b1e38f6119e51c8b5cfee6f289",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "accordion.default",
+      "componentId": "accordion",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/accordion/v1/accordion/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "c72adf3cc53bf1fec6140cde141fdf3ecf76fac7aa397680f6a961a23dff3df1",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "tabs.default",
+      "componentId": "tabs",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/tabs/v1/tabs/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "85bfc5d9e9b13429f3d0d48a2702d998fccd3a6b916b14bce67f3fe07f886e53",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "carousel.default",
+      "componentId": "carousel",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/carousel/v1/carousel/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "e7c33c5abeb35cc5d09b545982b7e90c8f576efdf8e8eda050d2ee999f74b3d7",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "form-container.default",
+      "componentId": "form-container",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/form/container/v2/container/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "09bb4f97f30194a41dd7c40355ea1b2261d43f01179d1f885a479d60598ab15e",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "button.default",
+      "componentId": "button",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/button/v2/button/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "fcfc8239d5da98f0ca6ae7e1f1bde6f0b03786bc0f8db5c9440a26f45c85c2b9",
+      "styleRefs": [
+        "button.primary",
+        "button.secondary",
+        "button.tertiary"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "list.default",
+      "componentId": "list",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/list/v4/list/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "d124e83a600e5b60f2bda16784ab26fe3e4b75c4cc09c6c1457ab61c314ebaf3",
+      "styleRefs": [
+        "list.featured"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "separator.default",
+      "componentId": "separator",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/separator/v1/separator/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "793892ebaa92e0528929550e94c9cd2dc423a197046358f352784c68d198ee77",
+      "styleRefs": [
+        "separator.subtle",
+        "separator.strong"
+      ],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    }
+  ]
 }

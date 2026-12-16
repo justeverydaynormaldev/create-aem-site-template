@@ -31,7 +31,10 @@
     "/content/experience-fragments/reference-site"
   ],
   "implementedScopes": [
-    "/conf/reference-site"
+    "/conf/reference-site",
+    "/content/reference-site",
+    "/content/dam/reference-site",
+    "/content/experience-fragments/reference-site"
   ],
   "configuration": {
     "dataLayer": {
@@ -41,6 +44,77 @@
       "objectName": "adobeDataLayer"
     }
   },
-  "templates": [],
-  "templateTypes": []
+  "templates": [
+    {
+      "id": "home-page",
+      "type": "standard-page",
+      "path": "/conf/reference-site/settings/wcm/templates/home-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "experience-fragments-header",
+      "type": "experience-fragments-base",
+      "path": "/conf/reference-site/settings/wcm/templates/experience-fragments-header",
+      "validation": "implemented"
+    },
+    {
+      "id": "experience-fragments-footer",
+      "type": "experience-fragments-base",
+      "path": "/conf/reference-site/settings/wcm/templates/experience-fragments-footer",
+      "validation": "implemented"
+    },
+    {
+      "id": "content-page",
+      "type": "standard-page",
+      "path": "/conf/reference-site/settings/wcm/templates/content-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "article-page",
+      "type": "standard-page",
+      "path": "/conf/reference-site/settings/wcm/templates/article-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "landing-page",
+      "type": "freeform-page",
+      "path": "/conf/reference-site/settings/wcm/templates/landing-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "error-page",
+      "type": "freeform-page",
+      "path": "/conf/reference-site/settings/wcm/templates/error-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "blank-page",
+      "type": "freeform-page",
+      "path": "/conf/reference-site/settings/wcm/templates/blank-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "experience-fragments-content",
+      "type": "experience-fragments-base",
+      "path": "/conf/reference-site/settings/wcm/templates/experience-fragments-content",
+      "validation": "implemented"
+    }
+  ],
+  "templateTypes": [
+    {
+      "id": "standard-page",
+      "path": "/conf/reference-site/settings/wcm/template-types/standard-page",
+      "validation": "implemented"
+    },
+    {
+      "id": "experience-fragments-base",
+      "path": "/conf/reference-site/settings/wcm/template-types/experience-fragments-base",
+      "validation": "implemented"
+    },
+    {
+      "id": "freeform-page",
+      "path": "/conf/reference-site/settings/wcm/template-types/freeform-page",
+      "validation": "implemented"
+    }
+  ]
 }

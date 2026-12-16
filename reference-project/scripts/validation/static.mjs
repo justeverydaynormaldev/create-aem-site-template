@@ -1,68 +1,18 @@
-import { readFile, readdir, lstat } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { join, resolve, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import Ajv from 'ajv';
-import { SaxesParser } from 'saxes';
+import { validateAssets } from './assets.mjs';
+import { parseXml, readRepositoryModel, walkFiles } from './repository-model.mjs';
+export { parseXml, parseProperty, decodeSegment } from './repository-model.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const names = ["site-foundation","component-catalog","policy-catalog","style-registry","asset-catalog","content-model-catalog"];
-const jcr = 'http://www.jcp.org/jcr/1.0';
 const configName = 'com.adobe.cq.wcm.core.components.internal.DataLayerConfig';
 const rule = (id, source, message) => ({ruleId: id, level: 'L1', status: 'failed', severity: 'error', blocking: true, source, message});
-const under = (path, scope) => path === scope || path.startsWith(scope + '/');
 const sorted = values => [...values].sort();
 const same = (a, b) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
 
-export function parseXml(text) {
-  const parser = new SaxesParser({xmlns: true});
-  const stack = [];
-  let document;
-  parser.on('doctype', () => { throw new Error('DOCTYPE forbidden'); });
-  parser.on('error', error => { throw error; });
-  parser.on('opentag', tag => {
-    const node = {name: tag.name, uri: tag.uri, local: tag.local,
-      attributes: Object.fromEntries(Object.values(tag.attributes).map(a => [a.name, a.value])), children: []};
-    if (stack.length) stack.at(-1).children.push(node);
-    else document = node;
-    stack.push(node);
-  });
-  parser.on('closetag', () => stack.pop());
-  parser.write(text).close();
-  if (!document) throw new Error('Missing XML root');
-  return document;
-}
-
-// Sous-ensemble DocView volontairement strict pour le socle. Les encodages
-// supplémentaires doivent être implémentés et testés avant leur introduction.
-export function decodeSegment(segment) {
-  if (segment === '_sling_configs') return 'sling:configs';
-  if (!/^[a-zA-Z0-9][a-zA-Z0-9.-]*$/.test(segment)) throw new Error('Unsupported DocView path segment: ' + segment);
-  return segment;
-}
-export function parseProperty(value) {
-  if (value.startsWith('{Boolean}')) {
-    const v = value.slice(9);
-    if (v !== 'true' && v !== 'false') throw new Error('Invalid Boolean');
-    return {type:'Boolean', value:v === 'true'};
-  }
-  if (value.startsWith('{Long}')) {
-    const v = value.slice(6);
-    if (!/^-?\d+$/.test(v) || !Number.isSafeInteger(Number(v))) throw new Error('Unsupported Long');
-    return {type:'Long', value:Number(v)};
-  }
-  if (value.startsWith('{') || value.startsWith('[') || value.includes('\\')) throw new Error('Unsupported typed/multivalued DocView property');
-  return {type:'String', value};
-}
-async function walk(dir, out = []) {
-  for (const entry of await readdir(dir, {withFileTypes:true})) {
-    const path = join(dir, entry.name);
-    if (entry.isSymbolicLink()) throw new Error('Symlink forbidden: ' + entry.name);
-    if (entry.isDirectory()) await walk(path, out);
-    else if (entry.isFile()) out.push(path);
-    else throw new Error('Unsupported filesystem entry');
-  }
-  return sorted(out);
-}
 export async function validate(project = root) {
   const issues = [], manifests = {};
   const add = (id, source, message) => issues.push(rule(id, source, message));
@@ -85,7 +35,8 @@ export async function validate(project = root) {
   const allowed = ['/conf/'+id,'/content/'+id,'/content/dam/'+id,'/content/experience-fragments/'+id];
   if (!same(site.allowedScopes,allowed) || new Set(site.implementedScopes).size !== site.implementedScopes.length || !site.implementedScopes.every(s=>allowed.includes(s))) add('SF-L1-SCOPE-001','manifests/site-foundation.json','Invalid scope declaration');
   const languageIds = site.localization.languages.map(l=>l.id);
-  if (new Set(languageIds).size !== languageIds.length || !languageIds.includes(site.localization.defaultLanguage)) add('SF-L1-IDENTITY-002','manifests/site-foundation.json','Invalid language configuration');
+  const locales = site.localization.languages.map(l=>l.locale.toLowerCase());
+  if (new Set(languageIds).size !== languageIds.length || new Set(locales).size !== locales.length || !languageIds.includes(site.localization.defaultLanguage) || (site.localization.profile === 'unilingual' ? languageIds.length !== 1 : languageIds.length < 2)) add('SF-L1-IDENTITY-002','manifests/site-foundation.json','Invalid language configuration');
   for (const name of names.slice(1)) {
     const items = manifests[name]?.items;
     if (!items) continue;
@@ -93,50 +44,36 @@ export async function validate(project = root) {
     if (new Set(ids).size !== ids.length) add('SF-L1-IDENTITY-003','manifests/'+name+'.json','Duplicate identifier');
   }
   for(const item of manifests['component-catalog']?.items ?? []) {
-    if (item.native.allowedComponentPath !== '/libs/'+item.native.resourceType || item.native.coreComponentsBaseline !== site.coreComponentsBaseline) add('SF-L1-CATALOG-001','manifests/component-catalog.json','Native component identity mismatch: '+item.identity.id);
+    if (item.native.allowedComponentPath !== '/libs/'+item.native.resourceType || item.native.coreComponentsBaseline !== site.coreComponentsBaseline || !item.native.resourceType.includes('/v'+item.native.componentVersion+'/')) add('SF-L1-CATALOG-001','manifests/component-catalog.json','Native component identity mismatch: '+item.identity.id);
   }
   const filter = 'site/src/main/content/META-INF/vault/filter.xml';
   let roots = [];
   try {
     const xml = parseXml(await readFile(join(project,filter),'utf8'));
-    if (xml.name !== 'workspaceFilter' || xml.attributes.version !== '1.0' || xml.children.some(n=>n.name !== 'filter' || n.children.length || Object.keys(n.attributes).some(k=>k !== 'root'))) throw new Error('Unsupported workspace filter shape');
+    if (xml.name !== 'workspaceFilter' || xml.uri || xml.text.trim() || xml.attributes.version !== '1.0' || Object.keys(xml.attributes).some(k=>k !== 'version') || xml.children.some(n=>n.name !== 'filter' || n.uri || n.text.trim() || n.children.length || Object.keys(n.attributes).some(k=>k !== 'root'))) throw new Error('Unsupported workspace filter shape');
     roots = xml.children.map(n=>n.attributes.root);
     if (roots.some(r=>!allowed.includes(r)) || !same(roots,site.implementedScopes)) throw new Error('Filter roots must exactly match implemented tenant scopes');
   } catch(error) {add('SF-L1-SCOPE-002',filter,error.message);}
-  const jcrRoot = join(project,'site/src/main/content/jcr_root');
-  const nodes = new Map();
+  // Vérifier tout le module site, et non uniquement les fichiers XML connus.
   try {
-    for (const path of await walk(jcrRoot)) {
+    for (const path of await walkFiles(join(project,'site'))) {
       const source = relative(project,path).split(sep).join('/');
-      try {
-        const parts = relative(jcrRoot,path).split(sep);
-        if (parts.pop() !== '.content.xml') throw new Error('Unsupported payload file in skeleton');
-        const nodePath = '/'+parts.map(decodeSegment).join('/');
-        if (!allowed.some(s=>under(nodePath,s)) || !roots.some(s=>under(nodePath,s))) throw new Error('Resource outside allowed and filtered scopes: '+nodePath);
-        const xml = parseXml(await readFile(path,'utf8'));
-        if (xml.uri !== jcr || xml.local !== 'root') throw new Error('Expected jcr:root');
-        const visit = (node,current) => {
-          if (nodes.has(current)) throw new Error('Duplicate resource: '+current);
-          if (!node.attributes['jcr:primaryType']) throw new Error('Missing jcr:primaryType: '+current);
-          const properties = Object.fromEntries(Object.entries(node.attributes).filter(([k])=>k!=='xmlns'&&!k.startsWith('xmlns:')).map(([k,v])=>[k,parseProperty(v)]));
-          nodes.set(current,{path:current,properties,source});
-          for(const child of node.children) {
-            if (!/^[a-zA-Z0-9][a-zA-Z0-9.-]*$/.test(child.name)) throw new Error('Unsupported nested node name: '+child.name);
-            visit(child,current+'/'+child.name);
-          }
-        };
-        visit(xml,nodePath);
-      } catch(error) {add('SF-L1-DOCVIEW-001',source,error.message);}
+      if (source !== filter && !source.startsWith('site/src/main/content/jcr_root/')) {
+        add('SF-L1-PAYLOAD-001',source,'Unexpected file in site module at skeleton stage');
+      }
     }
-  } catch(error) {add('SF-L1-DOCVIEW-001','site/src/main/content/jcr_root',error.message);}
+  } catch(error) { add('SF-L1-PAYLOAD-001','site',error.message); }
+  const {nodes,issues:modelIssues,binaries} = await readRepositoryModel(project,allowed,roots);
+  for (const issue of modelIssues) add('SF-L1-DOCVIEW-001',issue.source,issue.message);
   for(const scope of roots) if(!nodes.has(scope)) add('SF-L1-SCOPE-003',filter,'Filtered root has no declared resource: '+scope);
   const acdl = nodes.get('/conf/'+id+'/sling:configs/'+configName)?.properties;
-  if (!acdl || acdl.enabled?.type !== 'Boolean' || acdl.enabled.value !== true || site.configuration.dataLayer.enabled !== true || site.configuration.dataLayer.skipClientlibInclude !== false || site.configuration.dataLayer.objectName !== 'adobeDataLayer' || (acdl.skipClientlibInclude && (acdl.skipClientlibInclude.type !== 'Boolean' || acdl.skipClientlibInclude.value !== false)) || (acdl.name && acdl.name.value !== 'adobeDataLayer')) add('SF-L1-CONFIG-001','site/src/main/content/jcr_root','Expected native Data Layer configuration missing or inconsistent');
+  if (!acdl || acdl.enabled?.type !== 'Boolean' || acdl.enabled.multi || acdl.enabled.value !== true || site.configuration.dataLayer.enabled !== true || site.configuration.dataLayer.skipClientlibInclude !== false || site.configuration.dataLayer.objectName !== 'adobeDataLayer' || (acdl.skipClientlibInclude && (acdl.skipClientlibInclude.type !== 'Boolean' || acdl.skipClientlibInclude.multi || acdl.skipClientlibInclude.value !== false)) || (acdl.name && (acdl.name.multi || !['Undefined','String'].includes(acdl.name.type) || acdl.name.value !== 'adobeDataLayer'))) add('SF-L1-CONFIG-001','site/src/main/content/jcr_root','Expected native Data Layer configuration missing or inconsistent');
+  if(manifests['asset-catalog']) for(const issue of validateAssets(site,manifests['asset-catalog'],nodes,binaries)) add(issue.ruleId,issue.source,issue.message);
   return issues;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const issues = await validate();
-  console.log(JSON.stringify({stage:'skeleton',level:'L1',status:issues.length?'failed':'passed',issues,limitations:['DocView subset only','No package or AEM runtime validation','L2/L3 not implemented']},null,2));
+  console.log(JSON.stringify({stage:'vertical-slice-b',level:'L1',status:issues.length?'failed':'passed',issues,limitations:['Supported DocView subset only; implicit JCR types unresolved','JPEG originals supported; other binary formats, ordering-only nodes and import modes deferred','No native FileVault package or AEM runtime validation','L3 not implemented']},null,2));
   process.exitCode = issues.length ? 1 : 0;
 }

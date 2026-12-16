@@ -53,10 +53,41 @@ test('ACDL must be typed Boolean',async t=>{
 });
 test('DOCTYPE forbidden',()=>assert.throws(()=>parseXml('<!DOCTYPE root><root/>')));
 test('DocView property subset preserves types',()=>{
-  assert.deepEqual(parseProperty('{Boolean}false'),{type:'Boolean',value:false});
-  assert.deepEqual(parseProperty('{Long}82'),{type:'Long',value:82});
-  assert.deepEqual(parseProperty('82'),{type:'String',value:'82'});
+  assert.deepEqual(parseProperty('{Boolean}false'),{type:'Boolean',multi:false,explicit:true,value:false});
+  assert.deepEqual(parseProperty('{Long}82'),{type:'Long',multi:false,explicit:true,value:82});
+  assert.deepEqual(parseProperty('82'),{type:'Undefined',multi:false,explicit:false,value:'82'});
   assert.throws(()=>parseProperty('{Boolean}yes'));
-  assert.throws(()=>parseProperty('[a,b]'));
+  assert.deepEqual(parseProperty('[a,b]').value,['a','b']);
   assert.equal(decodeSegment('_sling_configs'),'sling:configs');
+});
+
+test('non-payload code rejected',async t=>{
+  const issues=await fixture(t,async p=>{
+    const d=join(p,'site/src/main/java'); await mkdir(d,{recursive:true});
+    await writeFile(join(d,'Unexpected.java'),'class Unexpected {}');
+  });
+  assert.ok(issues.some(i=>i.ruleId==='SF-L1-PAYLOAD-001'));
+});
+test('duplicate locale rejected',async t=>{
+  const issues=await fixture(t,async p=>{
+    const path=join(p,'manifests/site-foundation.json');
+    const data=JSON.parse(await readFile(path,'utf8'));
+    data.localization.languages[1].locale=data.localization.languages[0].locale;
+    await writeFile(path,JSON.stringify(data));
+  });
+  assert.ok(issues.some(i=>i.ruleId==='SF-L1-IDENTITY-002'));
+});
+test('unexpected filter text rejected',async t=>{
+  const issues=await fixture(t,p=>writeFile(join(p,filter),'<workspaceFilter version="1.0">invalid<filter root="/conf/reference-site"/></workspaceFilter>'));
+  assert.ok(issues.some(i=>i.ruleId==='SF-L1-SCOPE-002'));
+});
+test('empty filtered root rejected',async t=>{
+  const issues=await fixture(t,async p=>{
+    const path=join(p,'manifests/site-foundation.json');
+    const data=JSON.parse(await readFile(path,'utf8'));
+    await rm(join(p,'site/src/main/content/jcr_root/content/dam/reference-site'),{recursive:true});
+    await writeFile(path,JSON.stringify(data));
+    await writeFile(join(p,filter),'<workspaceFilter version="1.0"><filter root="/conf/reference-site"/><filter root="/content/reference-site"/><filter root="/content/experience-fragments/reference-site"/><filter root="/content/dam/reference-site"/></workspaceFilter>');
+  });
+  assert.ok(issues.some(i=>i.ruleId==='SF-L1-SCOPE-003'));
 });
