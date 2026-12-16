@@ -24,9 +24,296 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/page/v3/page/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "page-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/page/v3/page/README.md",
+            "result": "passed",
+            "scope": "Page configuration and SEO",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "158b1f62656efee1a6fb3216bbb693e0e8052203",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "page-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/page/v3/page/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Page policy property names",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "5dc5564551b34ab834504434bfbaeda007d1f9e7",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "page-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/page/v3/page/page.html",
+            "result": "passed",
+            "scope": "Body, language and ACDL hooks",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "473a0ee0eec438a51118e083cbbf835fe74e3d6a",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "page-skip",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/page/v3/page/body.skiptomaincontent.html",
+            "result": "passed",
+            "scope": "Skip link anchor and native clientlib",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "93408709041e5eee181fa5f8cd8552f9c6e945e9",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "page-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v3/PageImpl.java",
+            "result": "passed",
+            "scope": "Data Layer clientlib inclusion and object name",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2f15e7dab1f0001dd444b6df74cf6d606e76e624",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "page-acdl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/DataLayerConfig.java",
+            "result": "passed",
+            "scope": "CAConfig native defaults",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "aafd35fa12a5f2608e12d592575819aab234192e",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "image-clientlib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/image/v3/image/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Image category",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "50783d839404d6c191953e67fa2aa7843ece4f67",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "source-page",
+            "source": "tests/site/component-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Declarative contract and actual source artefacts",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "Execution evidence is the Foundation CI run; this entry is not a runtime certificate"
+            ]
+          },
+          {
+            "id": "runtime-page",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "AEM runtime authoring and rendering",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Deferred until beta runtime access"
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "page.promotional",
+        "page.default",
+        "page.editorial",
+        "page.utility"
+      ],
+      "authoringContexts": [],
+      "theme": {
+        "rootSelector": "body",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          "html[lang]",
+          "body[data-cmp-data-layer-enabled]",
+          "body[data-cmp-data-layer-name]",
+          ".cmp-page__skiptomaincontent",
+          ".cmp-page__skiptomaincontent-link"
+        ],
+        "limitations": [
+          "Page classes resolved by native Page model; no .cmp-page root assumed",
+          "Decoration and actual DOM verified in #6"
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "native-resource-type",
+          "id": "wcm/foundation/components/basicpage/v1/basicpage",
+          "activation": "native",
+          "description": "Native Page supertype"
+        },
+        {
+          "kind": "configuration",
+          "id": "com.adobe.cq.wcm.core.components.internal.DataLayerConfig",
+          "activation": "site-configured",
+          "description": "Tenant-local CAConfig; native ACDL"
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.page.v2.skiptomaincontent",
+          "activation": "native",
+          "description": "Native skip link CSS conditionally included by HTL"
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.image.v3",
+          "activation": "policy",
+          "description": "Current media baseline; expand by family in Phase 05"
+        }
+      ],
+      "configuration": [
+        {
+          "id": "page.skip-link",
+          "mechanism": "policy",
+          "property": "mainContentSelector",
+          "expected": "main-content",
+          "scope": "all page policies",
+          "state": "implemented",
+          "evidenceIds": [
+            "page-design",
+            "page-skip"
+          ]
+        },
+        {
+          "id": "page.alternates",
+          "mechanism": "policy",
+          "property": "renderAlternateLanguageLinks",
+          "expected": true,
+          "scope": "all page policies",
+          "state": "implemented",
+          "evidenceIds": [
+            "page-design",
+            "page-readme"
+          ]
+        },
+        {
+          "id": "page.context",
+          "mechanism": "policy",
+          "property": "cq:styleDefaultClasses",
+          "expected": {
+            "page.default": null,
+            "page.editorial": "page-context--editorial",
+            "page.promotional": "page-context--promotional",
+            "page.utility": "page-context--utility"
+          },
+          "scope": "page policy identity",
+          "state": "implemented",
+          "evidenceIds": [
+            "page-htl"
+          ]
+        },
+        {
+          "id": "page.clientlibs",
+          "mechanism": "policy",
+          "property": "clientlibs",
+          "expected": [
+            "core.wcm.components.image.v3"
+          ],
+          "scope": "current page policies; expansion by family",
+          "state": "implemented",
+          "evidenceIds": [
+            "page-design",
+            "image-clientlib"
+          ]
+        },
+        {
+          "id": "page.acdl",
+          "mechanism": "context-aware",
+          "property": "enabled",
+          "expected": true,
+          "scope": "tenant DataLayerConfig",
+          "state": "implemented",
+          "evidenceIds": [
+            "page-acdl",
+            "page-model"
+          ]
+        },
+        {
+          "id": "page.acdl-native-clientlib",
+          "mechanism": "native-default",
+          "property": "skipClientlibInclude",
+          "expected": false,
+          "scope": "tenant DataLayerConfig",
+          "state": "native-default",
+          "evidenceIds": [
+            "page-acdl"
+          ]
+        },
+        {
+          "id": "page.acdl-name",
+          "mechanism": "native-default",
+          "property": "name",
+          "expected": "adobeDataLayer",
+          "scope": "tenant DataLayerConfig",
+          "state": "native-default",
+          "evidenceIds": [
+            "page-acdl",
+            "page-model"
+          ]
+        },
+        {
+          "id": "page.seo",
+          "mechanism": "native-default",
+          "expected": "Native page metadata, canonical and alternate-language mechanisms; no forced hostname",
+          "scope": "delivery and authored content",
+          "state": "native-default",
+          "evidenceIds": [
+            "page-readme"
+          ]
+        },
+        {
+          "id": "page.html-items",
+          "mechanism": "documentation",
+          "expected": "No HtmlPageItemsConfig provisioned until explicitly required",
+          "scope": "tenant CAConfig",
+          "state": "implemented",
+          "evidenceIds": [
+            "page-readme"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "page.runtime",
+          "owner": "platform",
+          "description": "Native Core Page v3 available; real SEO, skip link and ACDL output to be verified in #6",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "page.theme",
+          "owner": "theme",
+          "description": "Theme CSS and clientlibs integration #4/#5; no duplicate native ACDL",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {
@@ -51,9 +338,290 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/container/v1/container/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "container-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/container/v1/container/README.md",
+            "result": "passed",
+            "scope": "Native layout, ID, role, policy and allowed components",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6a614cee9e9b8615763903f2621de8d4a6a0046b",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "container-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/container/v1/container/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Layout and background policy and style tab",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "12f785e3c575a04e9773a1338f065dbdd672ca3e",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "container-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/container/v1/container/container.html",
+            "result": "passed",
+            "scope": "Layout delegation",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "d485eb1394874f2a4a563aecf5f9932734013a43",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "container-simple",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/container/v1/container/simple.html",
+            "result": "passed",
+            "scope": "Simple markup",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "c0fac297838123485e152c3b41b35aa9d9186a69",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "container-responsive",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/container/v1/container/responsiveGrid.html",
+            "result": "passed",
+            "scope": "Responsive markup; does not prove column count or breakpoint values",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e77097b0f15113e3cab0414533a3dfca30df38a5",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "container-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/LayoutContainerImpl.java",
+            "result": "passed",
+            "scope": "Instance then policy layout resolution",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "9f4493f18970772d876a5e6224e43ae43fe7c3f0",
+            "limitations": [
+              "Source inspection only; no AEM runtime certification"
+            ]
+          },
+          {
+            "id": "source-container",
+            "source": "tests/site/component-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Declarative contract and actual source artefacts",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "Execution evidence is the Foundation CI run; this entry is not a runtime certificate"
+            ]
+          },
+          {
+            "id": "runtime-container",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "AEM runtime authoring and rendering",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Deferred until beta runtime access"
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "container.root",
+        "container.main",
+        "container.default",
+        "container.header",
+        "container.footer",
+        "container.article",
+        "container.error"
+      ],
+      "authoringContexts": [
+        "root",
+        "main",
+        "header",
+        "footer",
+        "article",
+        "container",
+        "panel"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-container",
+        "styleRefs": [
+          "container.highlight",
+          "container.supporting",
+          "container.constrained",
+          "container.full-width"
+        ],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-container",
+          "[role=\"main\"]",
+          "#main-content"
+        ],
+        "limitations": [
+          "Style classes are native decoration classes; exact wrapper and responsive grid markup runtime pending"
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "native-resource-type",
+          "id": "wcm/foundation/components/responsivegrid",
+          "activation": "native",
+          "description": "Native responsive grid supertype and delegated rendering"
+        },
+        {
+          "kind": "platform",
+          "id": "cq:responsive",
+          "activation": "native",
+          "description": "Native breakpoints and grid layout"
+        }
+      ],
+      "configuration": [
+        {
+          "id": "container.shell",
+          "mechanism": "policy",
+          "property": "layout",
+          "expected": "simple",
+          "scope": "container.root",
+          "state": "implemented",
+          "evidenceIds": [
+            "container-design",
+            "container-readme"
+          ]
+        },
+        {
+          "id": "container.grid",
+          "mechanism": "policy",
+          "property": "layout",
+          "expected": "responsiveGrid",
+          "scope": "all editable Container policies",
+          "state": "implemented",
+          "evidenceIds": [
+            "container-design",
+            "container-model"
+          ]
+        },
+        {
+          "id": "container.background-image",
+          "mechanism": "policy",
+          "property": "backgroundImageEnabled",
+          "expected": false,
+          "scope": "all Container policies",
+          "state": "implemented",
+          "evidenceIds": [
+            "container-design"
+          ]
+        },
+        {
+          "id": "container.background-color",
+          "mechanism": "policy",
+          "property": "backgroundColorEnabled",
+          "expected": false,
+          "scope": "all Container policies",
+          "state": "implemented",
+          "evidenceIds": [
+            "container-design"
+          ]
+        },
+        {
+          "id": "container.main-id",
+          "mechanism": "initial-content",
+          "property": "id",
+          "expected": "main-content",
+          "scope": "page structure main",
+          "state": "implemented",
+          "evidenceIds": [
+            "container-readme",
+            "container-responsive"
+          ]
+        },
+        {
+          "id": "container.main-role",
+          "mechanism": "initial-content",
+          "property": "roleAttribute",
+          "expected": "main",
+          "scope": "page structure main",
+          "state": "implemented",
+          "evidenceIds": [
+            "container-readme",
+            "container-responsive"
+          ]
+        },
+        {
+          "id": "container.breakpoints",
+          "mechanism": "initial-content",
+          "expected": {
+            "mobile": 768,
+            "tablet": 1200
+          },
+          "scope": "template structure cq:responsive/breakpoints",
+          "state": "implemented",
+          "evidenceIds": [
+            "container-responsive"
+          ]
+        },
+        {
+          "id": "container.columns",
+          "mechanism": "platform",
+          "expected": 12,
+          "scope": "responsive grid target; verify native grid and theme CSS #4/#6",
+          "state": "deferred",
+          "evidenceIds": [
+            "container-responsive"
+          ]
+        },
+        {
+          "id": "container.allowlists",
+          "mechanism": "policy",
+          "property": "components",
+          "expected": "SF2.2",
+          "scope": "all Container policies",
+          "state": "implemented",
+          "evidenceIds": [
+            "container-readme"
+          ]
+        },
+        {
+          "id": "container.styles",
+          "mechanism": "policy",
+          "property": "cq:styleGroups",
+          "expected": "SF2.3",
+          "scope": "editable Container policies only",
+          "state": "implemented",
+          "evidenceIds": [
+            "container-design"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "container.grid-runtime",
+          "owner": "platform",
+          "description": "Native responsive grid editor and 12-column behavior, actual decoration wrappers in #6",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "container.grid-theme",
+          "owner": "theme",
+          "description": "12-column responsive grid CSS and breakpoint alignment #4",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {

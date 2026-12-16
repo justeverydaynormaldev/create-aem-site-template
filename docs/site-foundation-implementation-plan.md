@@ -25,7 +25,7 @@ Chaque PR : scope précis, références SF/G1, artefacts réels, tests positifs/
 | 02 | Reference Project Skeleton | SF1, SF3.4, SF5.1, SF6.1–2 | G1.01–.04, .10 | Completed (exit approved; effective on merge #30) |
 | 03 | First Vertical Slice | SF1–SF4, SF6.1–2 | G1.01–.10, .15 | Completed (exit approved; effective on merge #32) |
 | 04 | Template & Policy Expansion | SF1, SF2 | G1.06–.08, .10 | Completed (exit approved; effective on merge #35) |
-| 05 | Component Catalog Expansion | SF3 | G1.05–.08, .15 | Planned |
+| 05 | Component Catalog Expansion | SF3 | G1.05–.08, .15 | In progress |
 | 06 | Content Foundation | SF4 | G1.09, .10, .13 | Planned |
 | 07 | Multi-tenant & Provisioning Validation | SF5, SF6.3 | G1.03, .08, .11–.14 | Planned |
 | 08 | Site Foundation Acceptance | SF6.4 | G1.01–.15 (source-level) | Planned |
@@ -139,4 +139,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise après merge #35 : Phase 05 — Component Catalog Expansion.** Phase 04 exit approuvé le 15 décembre 2026 (America/Toronto) : #33–#35, 3 types, 9 templates, 9 contextes, 24 policies, 17 intentions sélectionnables, 685 références de policy et 74 tests (CI #60 verte). CSS et rendu #4, Style Selector et résolution runtime #6; G1 non revendiqué. Phase 05 : contrats détaillés des 27 composants par famille, readiness 19/8, preuves et clientlibs natives.
+**Point de reprise : Phase 05 — Component Catalog Expansion, Batch B (Content & Media).** #35 mergée. Batch A : Page/Container détaillés (2/27), schema SF3.4 extensible, preuves versionnées, parité policies/styles/contextes et contrôles L2 de configuration. 12 colonnes à valider #4/#6; aucune certification runtime. B : Title, Text, Image, Button, Teaser, Separator, Download, Embed, PDF Viewer. C Interactive, D Reusable & Dynamic, E Navigation, F WCM Forms. Readiness 19/8 inchangée, Phase 05 In progress.
