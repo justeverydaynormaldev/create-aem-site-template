@@ -137,6 +137,32 @@
             "limitations": [
               "Deferred until beta runtime access"
             ]
+          },
+          {
+            "id": "pdf-clientlib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/pdfviewer/v1/pdfviewer/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Local native PDF Viewer site category",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "841d039bb9f30cdcc0f6b0108cc947b250fad62f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "pdf-sdk-activation",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/pdfviewer/v1/pdfviewer/clientlibs/site/js/pdfviewer.js",
+            "result": "passed",
+            "scope": "Native loader only when viewer markup is present",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "d59a518071168e674c01dce4f67138d80158d64c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
           }
         ]
       },
@@ -187,6 +213,12 @@
           "id": "core.wcm.components.image.v3",
           "activation": "policy",
           "description": "Current media baseline; expand by family in Phase 05"
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.pdfviewer.v1",
+          "activation": "policy",
+          "description": "Local site clientlib; external SDK initialization only in rendered viewer."
         }
       ],
       "configuration": [
@@ -235,13 +267,16 @@
           "mechanism": "policy",
           "property": "clientlibs",
           "expected": [
-            "core.wcm.components.image.v3"
+            "core.wcm.components.image.v3",
+            "core.wcm.components.pdfviewer.v1"
           ],
           "scope": "current page policies; expansion by family",
           "state": "implemented",
           "evidenceIds": [
             "page-design",
-            "image-clientlib"
+            "image-clientlib",
+            "pdf-clientlib",
+            "pdf-sdk-activation"
           ]
         },
         {
@@ -2629,16 +2664,313 @@
       "readiness": "out-of-the-box-candidate",
       "lifecycle": "experimental",
       "validation": {
-        "state": "specified",
+        "state": "implemented",
         "evidenceRefs": [
           {
             "id": "E01",
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/download/v2/download/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "download-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/download/v2/download/README.md",
+            "result": "passed",
+            "scope": "Native download, policy and instance fields",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2b51117312c02d654052fa5c022c2a6ece97803f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "download-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/download/v2/download/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Upload, heading and metadata policy flags",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "89161a2fe4ad46d6e7cef2f8727940a97057d6be",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "download-dialog",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/download/v2/download/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "DAM picker, title/description, label, inline opt-in",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "ea20e6a7a28182785e408ddacb9a31cdb7e84240",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "download-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/DownloadImpl.java",
+            "result": "passed",
+            "scope": "Shared v1/v2 model; DAM metadata and coredownload URL",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "ffa8ebc66a77f2420a951b805fd411cd3d99283f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "download-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/download/v2/download/download.html",
+            "result": "passed",
+            "scope": "Conditional semantic title, metadata definition list, action links",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e5019363d1dbb74d65b9c36ab339a89c7cafd42c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "download-servlet",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/servlets/DownloadServlet.java",
+            "result": "passed",
+            "scope": "Native coredownload selector, inline/attachment and HTTP conditional headers",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "3e7735a5a5cd3430a4e898c50fc25f81d92e2619",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-download",
+            "source": "tests/site/document-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Contrat/policy et invariants de baseline",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-download",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Rendu, authoring, réseau et accessibilité",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "download.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "footer",
+        "article",
+        "container",
+        "panel"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-download",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-download__title",
+          ".cmp-download__title-link",
+          ".cmp-download__description",
+          ".cmp-download__properties",
+          ".cmp-download__property--filename",
+          ".cmp-download__property--size",
+          ".cmp-download__property--format",
+          ".cmp-download__property-label",
+          ".cmp-download__property-content",
+          ".cmp-download__action",
+          ".cmp-download__action-text"
+        ],
+        "limitations": [
+          "Title, description, metadata et action conditionnels; pas de hook ACDL dans HTL v2 inspecté.",
+          "Skin neutre #4; ne pas reconstruire URL ni métadonnées dans le frontend."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "platform",
+          "id": "DAM",
+          "activation": "native",
+          "description": "Asset tenant-local; originaux et métadonnées disponibles selon traitement."
+        },
+        {
+          "kind": "platform",
+          "id": "DownloadServlet",
+          "activation": "native",
+          "description": "Livraison native coredownload; accès, Dispatcher/CDN et headers vérifiés #6."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.download.v1.editor",
+          "activation": "native",
+          "description": "Edit dialog seulement."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "download.upload",
+          "mechanism": "policy",
+          "property": "allowUpload",
+          "expected": false,
+          "scope": "download.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "download-design",
+            "download-model",
+            "download-htl"
+          ]
+        },
+        {
+          "id": "download.heading",
+          "mechanism": "policy",
+          "property": "titleType",
+          "expected": "h3",
+          "scope": "download.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "download-design",
+            "download-model",
+            "download-htl"
+          ]
+        },
+        {
+          "id": "download.display-size",
+          "mechanism": "policy",
+          "property": "displaySize",
+          "expected": true,
+          "scope": "download.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "download-design",
+            "download-model",
+            "download-htl"
+          ]
+        },
+        {
+          "id": "download.display-format",
+          "mechanism": "policy",
+          "property": "displayFormat",
+          "expected": true,
+          "scope": "download.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "download-design",
+            "download-model",
+            "download-htl"
+          ]
+        },
+        {
+          "id": "download.display-filename",
+          "mechanism": "policy",
+          "property": "displayFilename",
+          "expected": true,
+          "scope": "download.default",
+          "state": "implemented",
+          "evidenceIds": [
+            "download-design",
+            "download-model",
+            "download-htl"
+          ]
+        },
+        {
+          "id": "download.asset",
+          "mechanism": "documentation",
+          "property": "fileReference",
+          "expected": "tenant-local DAM",
+          "scope": "Pas d'upload direct ni de binaire sous le composant dans la baseline; allowUpload contrôle le dialogue, pas une ACL",
+          "state": "implemented",
+          "evidenceIds": [
+            "download-dialog",
+            "download-model",
+            "download-design"
+          ]
+        },
+        {
+          "id": "download.inline",
+          "mechanism": "native-default",
+          "property": "inline",
+          "expected": false,
+          "scope": "Attachment par défaut; inline opt-in de l'instance; aucun rewrite JS",
+          "state": "native-default",
+          "evidenceIds": [
+            "download-dialog",
+            "download-model",
+            "download-servlet"
+          ]
+        },
+        {
+          "id": "download.instance",
+          "mechanism": "documentation",
+          "expected": [
+            "fileReference",
+            "jcr:title",
+            "titleFromAsset",
+            "jcr:description",
+            "descriptionFromAsset",
+            "actionText",
+            "inline",
+            "id"
+          ],
+          "scope": "Titre/description contextuels possibles, héritage DAM natif; taille/format/nom seulement si disponibles",
+          "state": "implemented",
+          "evidenceIds": [
+            "download-dialog",
+            "download-readme",
+            "download-model"
+          ]
+        },
+        {
+          "id": "download.delivery",
+          "mechanism": "native-default",
+          "expected": "coredownload",
+          "scope": "Servlet natif, pas un endpoint custom; vérifier MIME, Content-Disposition et accès effectifs",
+          "state": "native-default",
+          "evidenceIds": [
+            "download-model",
+            "download-servlet"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "download.asset-provisioning",
+          "owner": "site",
+          "description": "PDF neutre localisé/partagé à provisionner selon SF4.4 Phase 06; pas de lien fictif dans la baseline.",
+          "verification": "deferred"
+        },
+        {
+          "id": "download.runtime",
+          "owner": "platform",
+          "description": "Vérifier sélection DAM, URL coredownload/inline, ACL/Dispatcher, headers, métadonnées, labels/localisation #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "download.theme",
+          "owner": "theme",
+          "description": "Skin neutre et définition des métadonnées #4.",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {
@@ -2656,16 +2988,277 @@
       "readiness": "site-configured",
       "lifecycle": "experimental",
       "validation": {
-        "state": "specified",
+        "state": "implemented",
         "evidenceRefs": [
           {
             "id": "E01",
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/embed/v2/embed/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "embed-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/embed/v2/embed/README.md",
+            "result": "passed",
+            "scope": "URL/Embeddable/HTML and upstream security recommendations",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "a1842627d534eb66985edab988207da95981e20c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "embed-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/embed/v2/embed/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Three disable flags and allowedEmbeddables multi-select",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "295ce045cc82b5d2476df79e7af321b76a2c485c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "embed-dialog",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/embed/v2/embed/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native type selectors and conditional dialogue",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "5d42df9a94191f17f9ee099a99d27ebd58fcf39b",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "embed-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/EmbedImpl.java",
+            "result": "passed",
+            "scope": "Shared v1/v2 model gates payload by type and effective currentStyle",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "758ea81e1671b3c7ee6a9cda5528ff52d75b133d",
+            "limitations": [
+              "Sans currentStyle, les flags ne s'appliquent pas; allowedEmbeddables n'est pas contrôlé par le modèle de rendu."
+            ]
+          },
+          {
+            "id": "embed-allowed",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/servlets/embed/AllowedEmbeddablesDataSourceServlet.java",
+            "result": "passed",
+            "scope": "Allowed embeddables datasource for authoring; empty list returns no choices",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "733424cf9c1fc7b425f2c4f7862364f75662f6c8",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "embed-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/embed/v2/embed/embed.html",
+            "result": "passed",
+            "scope": "Conditional URL processor, sanitized HTML context, dynamic embeddable inclusion and ACDL",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "0c6d361cb791d30bcc5d79a35ffc36af95b548c4",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-embed",
+            "source": "tests/site/document-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Contrat/policy et invariants de baseline",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-embed",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Rendu, authoring, réseau et accessibilité",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "embed.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "article",
+        "container",
+        "panel"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-embed",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Markup interne dépend du provider; aucun iframe/widget garanti ni styling de contenu cross-origin.",
+          "Aucun provider activé dans la baseline; policy d'authoring et de rendu conditionnelle à currentStyle, pas une frontière de sécurité."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.embed.v1.editor",
+          "activation": "native",
+          "description": "Design/edit dialogs seulement."
+        },
+        {
+          "kind": "service",
+          "id": "UrlProcessor",
+          "activation": "native",
+          "description": "Processors natifs; aucun processor ou OSGi custom."
+        },
+        {
+          "kind": "service",
+          "id": "approved-external-provider",
+          "activation": "external",
+          "description": "Intégration explicitement approuvée, HTTPS, privacy/consent et CSP gérées par le site."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "embed.url-disabled",
+          "mechanism": "policy",
+          "property": "urlDisabled",
+          "expected": true,
+          "scope": "embed.default; restrictive baseline",
+          "state": "implemented",
+          "evidenceIds": [
+            "embed-design",
+            "embed-dialog",
+            "embed-model",
+            "embed-allowed"
+          ]
+        },
+        {
+          "id": "embed.embeddables-disabled",
+          "mechanism": "policy",
+          "property": "embeddablesDisabled",
+          "expected": true,
+          "scope": "embed.default; restrictive baseline",
+          "state": "implemented",
+          "evidenceIds": [
+            "embed-design",
+            "embed-dialog",
+            "embed-model",
+            "embed-allowed"
+          ]
+        },
+        {
+          "id": "embed.html-disabled",
+          "mechanism": "policy",
+          "property": "htmlDisabled",
+          "expected": true,
+          "scope": "embed.default; restrictive baseline",
+          "state": "implemented",
+          "evidenceIds": [
+            "embed-design",
+            "embed-dialog",
+            "embed-model",
+            "embed-allowed"
+          ]
+        },
+        {
+          "id": "embed.allowed-embeddables",
+          "mechanism": "policy",
+          "property": "allowedEmbeddables",
+          "expected": [],
+          "scope": "embed.default; restrictive baseline",
+          "state": "implemented",
+          "evidenceIds": [
+            "embed-design",
+            "embed-dialog",
+            "embed-model",
+            "embed-allowed"
+          ]
+        },
+        {
+          "id": "embed.provider",
+          "mechanism": "platform",
+          "expected": "opt-in",
+          "scope": "Intégration de confiance, analyse sécurité/consent/CSP préalable, URL HTTPS; aucun provider activé ni assouplissement global",
+          "state": "deferred",
+          "evidenceIds": [
+            "embed-readme",
+            "embed-model"
+          ]
+        },
+        {
+          "id": "embed.instance",
+          "mechanism": "documentation",
+          "expected": [
+            "type",
+            "url",
+            "embeddableResourceType",
+            "html",
+            "id"
+          ],
+          "scope": "Vocabulaire natif documenté mais aucun payload/instance provisionné; HTML libre reste désactivé",
+          "state": "deferred",
+          "evidenceIds": [
+            "embed-readme",
+            "embed-dialog",
+            "embed-model"
+          ]
+        },
+        {
+          "id": "embed.security-boundary",
+          "mechanism": "documentation",
+          "expected": "not-an-ACL",
+          "scope": "Flags honorés si currentStyle; allowedEmbeddables filtre le datasource d'authoring, non le modèle de rendu. Aucun custom HTL, unsafe context ou provider inventé.",
+          "state": "implemented",
+          "evidenceIds": [
+            "embed-model",
+            "embed-allowed",
+            "embed-htl",
+            "embed-readme"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "embed.provider-approval",
+          "owner": "site",
+          "description": "Choisir provider approuvé, vérifier privacy/consent, CSP et nécessité du service avant opt-in; pas de libre HTML.",
+          "verification": "deferred"
+        },
+        {
+          "id": "embed.runtime",
+          "owner": "platform",
+          "description": "Vérifier contextes/policies effectives, refus des modes et réseau, authoring, markup et accessibilité #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "embed.theme",
+          "owner": "theme",
+          "description": "Skin neutre du wrapper, contenu provider hors contrôle CSS #4.",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {
@@ -2690,9 +3283,355 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/pdfviewer/v1/pdfviewer/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "pdf-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/pdfviewer/v1/pdfviewer/README.md",
+            "result": "passed",
+            "scope": "CAConfig, instance parameters and native clientlib",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "67ff630eed7bc781bfdba3cafb1616a1efe98f96",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "pdf-descriptor",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/pdfviewer/v1/pdfviewer/.content.xml",
+            "result": "passed",
+            "scope": "Native component descriptor; no design dialog in pinned source directory",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "c3a9a0329d9e74ccc793bb7e7521d799a57bf2d6",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "pdf-config",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/services/pdfviewer/PdfViewerCaConfig.java",
+            "result": "passed",
+            "scope": "Exact CAConfig schema and empty defaults",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "ec51be8e99f173cca78e5f3e283f6b2f43d3619f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "pdf-dialog",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/pdfviewer/v1/pdfviewer/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "DAM path selector, instance display modes and editor clientlib",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "913d4985747638704cb055f993a7e62ebc899292",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "pdf-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/PdfViewerImpl.java",
+            "result": "passed",
+            "scope": "Native CAConfig lookup, per-mode config JSON and document filename",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "612d9e298f116b570ae10caeb2511744362a8768",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "pdf-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/pdfviewer/v1/pdfviewer/pdfviewer.html",
+            "result": "passed",
+            "scope": "Viewer conditionally rendered only with client ID/document path; placeholders otherwise",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "50da9b6eb4d45d662e031673f7c242dc02f7a5c6",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "pdf-site-clientlib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/pdfviewer/v1/pdfviewer/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Native site category",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "841d039bb9f30cdcc0f6b0108cc947b250fad62f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "pdf-sdk",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/pdfviewer/v1/pdfviewer/clientlibs/site/js/pdfviewer.js",
+            "result": "passed",
+            "scope": "Local clientlib injects external SDK only on data-cmp-is=pdfviewer, passes clientId and optional reportSuiteId",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "d59a518071168e674c01dce4f67138d80158d64c",
+            "limitations": [
+              "Vérification réseau, SDK et autorisations différées #6."
+            ]
+          },
+          {
+            "id": "source-pdf-viewer",
+            "source": "tests/site/document-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Contrat/policy et invariants de baseline",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-pdf-viewer",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Rendu, authoring, réseau et accessibilité",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [],
+      "authoringContexts": [
+        "main",
+        "article",
+        "container",
+        "panel"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-pdfviewer",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-pdfviewer__content",
+          "[data-cmp-is=\"pdfviewer\"]",
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Hook data-cmp-is retiré après initialisation JS; ne pas utiliser pour skin permanent.",
+          "UI SDK externe et accessibilité PDF non maîtrisées par le thème; prévoir Download natif comme alternative éditoriale #6."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.pdfviewer.v1",
+          "activation": "policy",
+          "description": "Catégorie locale dans les Page policies; SDK injecté seulement lors de l'initialisation d'un viewer rendu."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.pdfviewer.v1.editor",
+          "activation": "native",
+          "description": "Edit dialog natif seulement."
+        },
+        {
+          "kind": "configuration",
+          "id": "com.adobe.cq.wcm.core.components.internal.services.pdfviewer.PdfViewerCaConfig",
+          "activation": "site-configured",
+          "description": "CAConfig native tenant-local liée via sling:configRef; clientId exigé, reportSuiteId optionnel."
+        },
+        {
+          "kind": "platform",
+          "id": "DAM",
+          "activation": "native",
+          "description": "PDF tenant-local, lisible par la livraison et le SDK."
+        },
+        {
+          "kind": "service",
+          "id": "Adobe PDF Embed API",
+          "activation": "external",
+          "description": "Adobe Acrobat Services View SDK; client ID enregistré pour domaine(s) autorisé(s), accès réseau, consentement et autorisations à valider."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "pdf-viewer.policy",
+          "mechanism": "documentation",
+          "expected": "none",
+          "scope": "Aucun design dialog dans ce composant au tag figé; ne pas inventer de policy/mapping",
+          "state": "not-applicable",
+          "evidenceIds": [
+            "pdf-descriptor",
+            "pdf-readme",
+            "pdf-config"
+          ]
+        },
+        {
+          "id": "pdf-viewer.clientlib",
+          "mechanism": "policy",
+          "property": "clientlibs",
+          "expected": "core.wcm.components.pdfviewer.v1",
+          "scope": "Quatre Page policies; clientlib locale, pas de script SDK forcé",
+          "state": "implemented",
+          "evidenceIds": [
+            "pdf-site-clientlib",
+            "pdf-sdk"
+          ]
+        },
+        {
+          "id": "pdf-viewer.caconfig",
+          "mechanism": "context-aware",
+          "expected": "com.adobe.cq.wcm.core.components.internal.services.pdfviewer.PdfViewerCaConfig",
+          "scope": "/conf/<tenant>/sling:configs; liaison tenant sling:configRef déjà existante; pas de config provisionnée",
+          "state": "deferred",
+          "evidenceIds": [
+            "pdf-config",
+            "pdf-model",
+            "pdf-htl"
+          ]
+        },
+        {
+          "id": "pdf-viewer.client-id",
+          "mechanism": "context-aware",
+          "property": "clientId",
+          "expected": "site-supplied",
+          "scope": "Requis pour viewer; aucune valeur, clé fictive ou credential dans le repo",
+          "state": "deferred",
+          "evidenceIds": [
+            "pdf-config",
+            "pdf-htl"
+          ]
+        },
+        {
+          "id": "pdf-viewer.analytics",
+          "mechanism": "context-aware",
+          "property": "reportSuiteId",
+          "expected": "",
+          "scope": "Optionnel; absence de suite analytics en baseline, aucune garantie sur la télémétrie SDK",
+          "state": "native-default",
+          "evidenceIds": [
+            "pdf-config",
+            "pdf-sdk"
+          ]
+        },
+        {
+          "id": "pdf-viewer.document",
+          "mechanism": "documentation",
+          "property": "documentPath",
+          "expected": "tenant-local DAM PDF",
+          "scope": "Aucun PDF viewer provisionné avant opt-in/validation du service",
+          "state": "deferred",
+          "evidenceIds": [
+            "pdf-dialog",
+            "pdf-model"
+          ]
+        },
+        {
+          "id": "pdf-viewer.modes",
+          "mechanism": "documentation",
+          "property": "type",
+          "expected": [
+            "FULL_WINDOW",
+            "SIZED_CONTAINER",
+            "IN_LINE"
+          ],
+          "scope": "Modes natifs par instance; pas de default policy",
+          "state": "deferred",
+          "evidenceIds": [
+            "pdf-dialog",
+            "pdf-model"
+          ]
+        },
+        {
+          "id": "pdf-viewer.view-modes",
+          "mechanism": "documentation",
+          "property": "defaultViewMode",
+          "expected": [
+            "FIT_PAGE",
+            "FIT_WIDTH"
+          ],
+          "scope": "Full window uniquement selon modèle; pas de policy inventée",
+          "state": "deferred",
+          "evidenceIds": [
+            "pdf-dialog",
+            "pdf-model"
+          ]
+        },
+        {
+          "id": "pdf-viewer.instance",
+          "mechanism": "documentation",
+          "expected": [
+            "documentPath",
+            "type",
+            "defaultViewMode",
+            "borderless",
+            "showAnnotationTools",
+            "showFullScreen",
+            "showLeftHandPanel",
+            "showDownloadPdf",
+            "showPrintPdf",
+            "showPageControls",
+            "dockPageControls",
+            "id"
+          ],
+          "scope": "Paramètres exposés par edit dialog; vérifier comportement par mode dans SDK, pas de droits de sécurité dérivés de showDownloadPdf/showPrintPdf",
+          "state": "deferred",
+          "evidenceIds": [
+            "pdf-dialog",
+            "pdf-model",
+            "pdf-readme"
+          ]
+        },
+        {
+          "id": "pdf-viewer.sdk",
+          "mechanism": "platform",
+          "expected": "opt-in",
+          "scope": "SDK distant chargé par clientlib native uniquement si viewer présent; pas d'appel network au build/test offline, aucun CSP assoupli",
+          "state": "deferred",
+          "evidenceIds": [
+            "pdf-sdk",
+            "pdf-htl"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "pdf-viewer.activation",
+          "owner": "site",
+          "description": "Provisionner CAConfig native avec clientId du site, config domaine/consent/CSP explicitement après approbation; reportSuiteId non requis.",
+          "verification": "deferred"
+        },
+        {
+          "id": "pdf-viewer.runtime",
+          "owner": "platform",
+          "description": "Vérifier CAConfig, PDF DAM, réseau/sdk, erreurs, instances multiples, modes, accès, UX et alternative Download #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "pdf-viewer.theme",
+          "owner": "theme",
+          "description": "Skin du conteneur et intégration clientlib; pas de réimplémentation SDK #4/#5.",
+          "verification": "deferred"
+        },
+        {
+          "id": "pdf-viewer.external",
+          "owner": "external",
+          "description": "Enregistrement Adobe PDF Embed API, domaine et service autorisés; aucun faux client ID.",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {

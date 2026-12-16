@@ -56,6 +56,6 @@ test('broken CTA target rejected',async t=>{
  assert.ok(issues.some(i=>i.ruleId==='SF-L2-REF-001'));
 });
 test('native Data Layer duplicate clientlib flagged',async t=>{
- const issues=await fixture(t,p=>edit(p,'site/src/main/content/jcr_root/conf/reference-site/settings/wcm/policies/.content.xml',s=>s.replace('clientlibs="[core.wcm.components.image.v3]"','clientlibs="[core.wcm.components.image.v3,core.wcm.components.commons.datalayer.v1]"')),validateContracts);
+ const issues=await fixture(t,p=>edit(p,'site/src/main/content/jcr_root/conf/reference-site/settings/wcm/policies/.content.xml',s=>s.replace('clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1]"','clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.commons.datalayer.v1]"')),validateContracts);
  assert.ok(issues.some(i=>i.ruleId==='SF-L2-CONFIG-001'));
 });
