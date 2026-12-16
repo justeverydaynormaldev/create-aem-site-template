@@ -8183,9 +8183,312 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/container/v2/container/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "form-container-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/container/v2/container/.content.xml",
+            "result": "passed",
+            "scope": "Native descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "9bd0069ff2ae6660868e2e9739ebbd71d28729b6",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-container-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/container/v2/container/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "c081e3581ac0461d79c7662ce7d567ee039a1a98",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-container-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/container/v2/container/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native edit dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "aebe9cfd63ab812dac7eb7db06fab5813c5e1c2f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-container-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/container/v2/container/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "f34d63b8e032ddf8cb4dd84c2658d12fe9dbddec",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-container-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/container/v2/container/container.html",
+            "result": "passed",
+            "scope": "Native markup and hooks",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "ca3731a2089d404efc87c87de5096290f39dc48e",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-container-siteLib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/container/v2/container/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Native site clientlib descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "5f862b9eded6459608285a60a94b0df49d846e65",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-container-editConfig",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/container/v2/container/_cq_editConfig.xml",
+            "result": "passed",
+            "scope": "Native edit configuration",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "9d83d78834f1f20401e688e5ffba90fc219500d4",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-container-parent",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/form/ContainerImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model for v1 and v2",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "4e35fcb5ba1df495cb92ed61bd8e534ce4232977",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-container-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/form/Container.java",
+            "result": "passed",
+            "scope": "Native model API",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "00b00f7e2c3272a42c969e26b9809a1e14ac77ba",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-container-js-list",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/container/v2/container/clientlibs/site/js.txt",
+            "result": "passed",
+            "scope": "Native clientlib JS manifest",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "09cdcf956a6ff5528b47600679955466d1cd4875",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-form-container",
+            "source": "tests/site/forms-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Native contracts, opt-in restrictions and synthetic offline fixture",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-form-container",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Effective policies, authoring, native rendering, constraints, CSRF/action and accessibility",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé; aucun formulaire opérationnel initial."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "form-container.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "article",
+        "container"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-form",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-form-error",
+          ".cmp-form-error__item",
+          "input[name=':formstart']",
+          "input[name='_charset_']"
+        ],
+        "limitations": [
+          "Native POST form; no baseline form instance, no collection.",
+          "ResponsiveGrid and native form errors; actual submission, CSRF, server validation and redirects pending #6."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.form.container.v2",
+          "activation": "deferred",
+          "description": "Native site category, only with explicit enabled forms."
+        },
+        {
+          "kind": "clientlib",
+          "id": "granite.csrf.standalone",
+          "activation": "deferred",
+          "description": "Transitive platform clientlib dependency; no duplicate direct inclusion."
+        },
+        {
+          "kind": "native-resource-type",
+          "id": "wcm/foundation/components/responsivegrid",
+          "activation": "native",
+          "description": "Native responsive grid supertype and model."
+        },
+        {
+          "kind": "service",
+          "id": "AEM WCM Forms action",
+          "activation": "site-configured",
+          "description": "Explicitly approved native action/storage/messaging; validate server-side security, privacy and retention; no default action guaranteed."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "form-container.children",
+          "mechanism": "policy",
+          "property": "components",
+          "expected": [
+            "/libs/core/wcm/components/form/text/v2/text",
+            "/libs/core/wcm/components/form/options/v2/options",
+            "/libs/core/wcm/components/form/hidden/v2/hidden",
+            "/libs/core/wcm/components/form/button/v2/button"
+          ],
+          "scope": "Strict direct native form children; not a security boundary.",
+          "state": "implemented",
+          "evidenceIds": [
+            "form-container-design",
+            "form-container-desc"
+          ]
+        },
+        {
+          "id": "form-container.action-configuration",
+          "mechanism": "documentation",
+          "expected": "explicit-site-opt-in",
+          "scope": "actionType/workflowModel/workflowTitle/redirect are instance dialog properties, not policy actions. No actions, endpoints, workflows, credentials or storage provisioned.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-container-edit",
+            "form-container-parent",
+            "form-container-htl"
+          ]
+        },
+        {
+          "id": "form-container.native-transport",
+          "mechanism": "native-default",
+          "expected": {
+            "method": "POST",
+            "enctype": "multipart/form-data",
+            "action": "current-page-url"
+          },
+          "scope": "Native form submits to page URL; actionType absence is not a kill switch.",
+          "state": "native-default",
+          "evidenceIds": [
+            "form-container-parent",
+            "form-container-htl"
+          ]
+        },
+        {
+          "id": "form-container.layout-columns",
+          "mechanism": "documentation",
+          "expected": "native-responsive-grid",
+          "scope": "Native design columns optional, no extra override; effective grid pending runtime.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-container-design",
+            "form-container-desc",
+            "form-container-htl"
+          ]
+        },
+        {
+          "id": "form-container.site-clientlibs",
+          "mechanism": "documentation",
+          "expected": [
+            "core.wcm.components.form.container.v2"
+          ],
+          "scope": "Opt-in only, native dependency granite.csrf.standalone; no direct Page baseline inclusion.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-container-siteLib",
+            "form-container-js-list"
+          ]
+        },
+        {
+          "id": "form-container.baseline-content",
+          "mechanism": "documentation",
+          "expected": "no-operational-form",
+          "scope": "No form instance in source, even without submit/action; isolated non-collecting fixture only.",
+          "state": "implemented",
+          "evidenceIds": [
+            "form-container-htl",
+            "form-container-parent"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "form-container.site-opt-in",
+          "owner": "site",
+          "description": "Approbation explicite du scénario, champs non sensibles et services/action, privacy/consent, permissions et retention; aucun formulaire initial.",
+          "verification": "deferred"
+        },
+        {
+          "id": "form-container.runtime",
+          "owner": "platform",
+          "description": "Vérifier authoring/policies, rendu et accessibilité, comportement natif, CSRF, server-side validation et action approuvée #6 avant collecte.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "form-container.theme",
+          "owner": "theme",
+          "description": "Lab offline sans collecte, skin natif #4; package #5; validation réelle #6.",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {
@@ -8210,9 +8513,309 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/text/v2/text/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "form-text-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/text/v2/text/.content.xml",
+            "result": "passed",
+            "scope": "Native descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e144955de3d12741d2371589102b821383ea61fa",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-text-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/text/v2/text/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "732fe90a637e6c4a72d452ec82b845e937377d38",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-text-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/text/v2/text/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native edit dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "4cfc422013a0a495fa09a76f3c2509b688b0fb3f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-text-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/text/v2/text/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "a621667b0b68f24eaa827c596e63e2fa3430737b",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-text-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/text/v2/text/text.html",
+            "result": "passed",
+            "scope": "Native markup and hooks",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "adc8c59e099140a183af82b35047d821484e7a15",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-text-siteLib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/text/v2/text/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Native site clientlib descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "13241f71eb5a4fb4830207cd853f538077cbda74",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-text-parent",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/form/TextImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model for v1 and v2",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "b3ccc2ea0aee19c8e1499f3febc5d6efaea8f169",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-text-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/form/Text.java",
+            "result": "passed",
+            "scope": "Native model API",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "7bd68e3c8fa8b64641db1412b9a4ddf0279e26e4",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-text-js",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/text/v2/text/clientlibs/site/js/text.js",
+            "result": "passed",
+            "scope": "Native client-side validation",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "72b8e8b1a8566b1431260d1f09453461b03b354f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-text-js-list",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/text/v2/text/clientlibs/site/js.txt",
+            "result": "passed",
+            "scope": "Native clientlib JS manifest",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "50461af2bb9ef7baa889aac81a48b8ae7140217d",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-form-text",
+            "source": "tests/site/forms-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Native contracts, opt-in restrictions and synthetic offline fixture",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-form-text",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Effective policies, authoring, native rendering, constraints, CSRF/action and accessibility",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé; aucun formulaire opérationnel initial."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [],
+      "authoringContexts": [
+        "form"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-form-text",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-form-text__text",
+          ".cmp-form-text__textarea",
+          ".cmp-form-text__help-block",
+          ".cmp-form-text__validation-message",
+          "[data-cmp-hook-form-text='input']"
+        ],
+        "limitations": [
+          "Inline validation label only when displayValidation true; native browser constraints distinct.",
+          "No custom validation JS; native category only on site opt-in, test messages, keyboard, accessible name and errors #6."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.form.text.v2",
+          "activation": "deferred",
+          "description": "Native client-side constraint/required message behavior."
+        },
+        {
+          "kind": "component",
+          "id": "form-container",
+          "activation": "native",
+          "description": "Native WCM Form child; site-configured parent."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "form-text.types",
+          "mechanism": "documentation",
+          "expected": [
+            "text",
+            "textarea",
+            "email",
+            "tel",
+            "date",
+            "time",
+            "number",
+            "password"
+          ],
+          "scope": "Types available from native dialog; password capability is not approval for credential collection.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-text-edit",
+            "form-text-htl"
+          ]
+        },
+        {
+          "id": "form-text.instance-fields",
+          "mechanism": "documentation",
+          "expected": [
+            "type",
+            "rows",
+            "jcr:title",
+            "hideTitle",
+            "name",
+            "value",
+            "id",
+            "helpMessage",
+            "usePlaceholder",
+            "constraintMessage",
+            "required",
+            "requiredMessage",
+            "readOnly"
+          ],
+          "scope": "Native label/aria-label, input/textarea, help, placeholder and authored messages; do not use prefill for sensitive data.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-text-edit",
+            "form-text-parent",
+            "form-text-htl"
+          ]
+        },
+        {
+          "id": "form-text.native-defaults",
+          "mechanism": "native-default",
+          "expected": {
+            "type": "text",
+            "rows": 2,
+            "required": false,
+            "readOnly": false,
+            "hideTitle": false,
+            "usePlaceholder": false
+          },
+          "scope": "Defaults when instance properties absent; explicit distinct names and accessible names required for future sites.",
+          "state": "native-default",
+          "evidenceIds": [
+            "form-text-parent",
+            "form-text-htl"
+          ]
+        },
+        {
+          "id": "form-text.display-validation",
+          "mechanism": "native-default",
+          "property": "displayValidation",
+          "expected": false,
+          "scope": "Native design checkbox default false; HTML constraints remain native, inline validation label is optional at site opt-in; no empty policy added.",
+          "state": "native-default",
+          "evidenceIds": [
+            "form-text-design",
+            "form-text-parent",
+            "form-text-htl",
+            "form-text-js"
+          ]
+        },
+        {
+          "id": "form-text.site-clientlibs",
+          "mechanism": "documentation",
+          "expected": [
+            "core.wcm.components.form.text.v2"
+          ],
+          "scope": "Opt-in only; native JS uses setCustomValidity and optional inline message; not server-side validation.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-text-siteLib",
+            "form-text-js",
+            "form-text-htl"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "form-text.site-opt-in",
+          "owner": "site",
+          "description": "Approbation explicite du scénario, champs non sensibles et services/action, privacy/consent, permissions et retention; aucun formulaire initial.",
+          "verification": "deferred"
+        },
+        {
+          "id": "form-text.runtime",
+          "owner": "platform",
+          "description": "Vérifier authoring/policies, rendu et accessibilité, comportement natif, CSRF, server-side validation et action approuvée #6 avant collecte.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "form-text.theme",
+          "owner": "theme",
+          "description": "Lab offline sans collecte, skin natif #4; package #5; validation réelle #6.",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {
@@ -8237,9 +8840,254 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/options/v2/options/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "form-options-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/options/v2/options/.content.xml",
+            "result": "passed",
+            "scope": "Native descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "468c1d04bfca2fded1b6be6bc14d423e92e00706",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-options-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/options/v2/options/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "7b32513fd61fff02f8ec851a765f5b935cb7f6ea",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-options-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/options/v2/options/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native edit dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "068d9801765c6b99d05c1cbb4419185ffa638654",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-options-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/options/v2/options/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "bd924ea7d7781253f5271109e877cb81359fe295",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-options-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/options/v2/options/options.html",
+            "result": "passed",
+            "scope": "Native markup and hooks",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6188cfab4bb1c8f6a3848e5ba4bf47f63bee78a7",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-options-parent",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/form/OptionsImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model for v1 and v2",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "7110e7cafe0e4389004a252fc2a4d6f8f56c413d",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-options-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/form/Options.java",
+            "result": "passed",
+            "scope": "Native model API",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e14cd309f46036d25351f53d2d1f4f8d48b2948a",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-form-options",
+            "source": "tests/site/forms-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Native contracts, opt-in restrictions and synthetic offline fixture",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-form-options",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Effective policies, authoring, native rendering, constraints, CSRF/action and accessibility",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé; aucun formulaire opérationnel initial."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [],
+      "authoringContexts": [
+        "form"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-form-options",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-form-options__legend",
+          ".cmp-form-options__label",
+          ".cmp-form-options__field-label",
+          ".cmp-form-options__field",
+          ".cmp-form-options__field-description",
+          ".cmp-form-options__help-message"
+        ],
+        "limitations": [
+          "fieldset/legend for checkbox/radio, label and select for dropdown; empty options render placeholder.",
+          "No invented clientlib or required semantics; verify multiple selection, disabled states and names #6."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "component",
+          "id": "form-container",
+          "activation": "native",
+          "description": "Native WCM Form child."
+        },
+        {
+          "kind": "service",
+          "id": "native list or datasource",
+          "activation": "site-configured",
+          "description": "Optional approved source; no custom datasource provided."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "form-options.types",
+          "mechanism": "documentation",
+          "expected": [
+            "checkbox",
+            "radio",
+            "drop-down",
+            "multi-drop-down"
+          ],
+          "scope": "Native input/fieldset/legend/select, selected and disabled flags; no invented required control.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-options-edit",
+            "form-options-api",
+            "form-options-htl"
+          ]
+        },
+        {
+          "id": "form-options.sources",
+          "mechanism": "documentation",
+          "expected": [
+            "local",
+            "list",
+            "datasource"
+          ],
+          "scope": "Local manual items for offline examples; listPath and datasourceRT only after site/platform approval and runtime verification.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-options-edit",
+            "form-options-parent"
+          ]
+        },
+        {
+          "id": "form-options.instance-fields",
+          "mechanism": "documentation",
+          "expected": [
+            "type",
+            "jcr:title",
+            "name",
+            "source",
+            "listPath",
+            "datasourceRT",
+            "items",
+            "helpMessage",
+            "id"
+          ],
+          "scope": "Native local composite items with text/value and selected/disabled boolean flags; authored labels and distinct names.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-options-edit",
+            "form-options-parent",
+            "form-options-htl"
+          ]
+        },
+        {
+          "id": "form-options.source-default",
+          "mechanism": "native-default",
+          "expected": "local",
+          "scope": "Missing/unrecognized source resolves local.",
+          "state": "native-default",
+          "evidenceIds": [
+            "form-options-parent"
+          ]
+        },
+        {
+          "id": "form-options.site-clientlibs",
+          "mechanism": "documentation",
+          "expected": [],
+          "scope": "No dedicated site category; native markup.",
+          "state": "implemented",
+          "evidenceIds": [
+            "form-options-readme",
+            "form-options-htl"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "form-options.site-opt-in",
+          "owner": "site",
+          "description": "Approbation explicite du scénario, champs non sensibles et services/action, privacy/consent, permissions et retention; aucun formulaire initial.",
+          "verification": "deferred"
+        },
+        {
+          "id": "form-options.runtime",
+          "owner": "platform",
+          "description": "Vérifier authoring/policies, rendu et accessibilité, comportement natif, CSRF, server-side validation et action approuvée #6 avant collecte.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "form-options.theme",
+          "owner": "theme",
+          "description": "Lab offline sans collecte, skin natif #4; package #5; validation réelle #6.",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {
@@ -8264,9 +9112,192 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/hidden/v2/hidden/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "form-hidden-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/hidden/v2/hidden/.content.xml",
+            "result": "passed",
+            "scope": "Native descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "bebc98ab5a9a854416898c3281d252a715a901b8",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-hidden-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/hidden/v2/hidden/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "c20335afa8cac36dfd2dd71b9557a66c7682e09e",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-hidden-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/hidden/v2/hidden/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native edit dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "4e52ead2c0e99744cb953f02be1a47a380b7e02c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-hidden-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/hidden/v2/hidden/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "3ee5d56ef8e6231c92d3aa6fd6627ac92665bc23",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-hidden-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/hidden/v2/hidden/hidden.html",
+            "result": "passed",
+            "scope": "Native markup and hooks",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "84e163fecd6c5eb5bca611b3bbd81417cb379b94",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-hidden-parent",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/form/HiddenImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model for v1 and v2",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "f93f21c800f3836fa97d5e9d83dbaee2cd561ddf",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-form-hidden",
+            "source": "tests/site/forms-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Native contracts, opt-in restrictions and synthetic offline fixture",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-form-hidden",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Effective policies, authoring, native rendering, constraints, CSRF/action and accessibility",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé; aucun formulaire opérationnel initial."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [],
+      "authoringContexts": [
+        "form"
+      ],
+      "theme": {
+        "rootSelector": "input[type=\"hidden\"]",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [],
+        "limitations": [
+          "No .cmp-form-hidden CSS class in native HTL; not a visible theme target. Never reveal hidden inputs or treat their values as trusted."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "component",
+          "id": "form-container",
+          "activation": "native",
+          "description": "Native WCM Form child."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "form-hidden.instance-fields",
+          "mechanism": "documentation",
+          "expected": [
+            "name",
+            "value",
+            "id"
+          ],
+          "scope": "Native hidden field; values visible in source and editable by client; technical non-sensitive marker only; never secrets, credentials, PII or trusted authority.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-hidden-edit",
+            "form-hidden-htl",
+            "form-hidden-parent"
+          ]
+        },
+        {
+          "id": "form-hidden.native-defaults",
+          "mechanism": "native-default",
+          "expected": {
+            "name": "hidden",
+            "value": ""
+          },
+          "scope": "Native default; use explicit unique technical names if enabled.",
+          "state": "native-default",
+          "evidenceIds": [
+            "form-hidden-parent"
+          ]
+        },
+        {
+          "id": "form-hidden.site-clientlibs",
+          "mechanism": "documentation",
+          "expected": [],
+          "scope": "No dedicated site category.",
+          "state": "implemented",
+          "evidenceIds": [
+            "form-hidden-readme",
+            "form-hidden-htl"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "form-hidden.site-opt-in",
+          "owner": "site",
+          "description": "Approbation explicite du scénario, champs non sensibles et services/action, privacy/consent, permissions et retention; aucun formulaire initial.",
+          "verification": "deferred"
+        },
+        {
+          "id": "form-hidden.runtime",
+          "owner": "platform",
+          "description": "Vérifier authoring/policies, rendu et accessibilité, comportement natif, CSRF, server-side validation et action approuvée #6 avant collecte.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "form-hidden.theme",
+          "owner": "theme",
+          "description": "Lab offline sans collecte, skin natif #4; package #5; validation réelle #6.",
+          "verification": "deferred"
+        }
+      ]
     },
     {
       "identity": {
@@ -8291,9 +9322,234 @@
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/button/v2/button/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "form-button-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/button/v2/button/.content.xml",
+            "result": "passed",
+            "scope": "Native descriptor",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "adb663302d21b374013391c3c81147569ab73e2f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-button-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/button/v2/button/README.md",
+            "result": "passed",
+            "scope": "Native component contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "154c59a932c569cc24945777c2b42a9a21b3017b",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-button-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/button/v2/button/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native edit dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "3a4ed73d307a974d73899012b9ab664cf53a7b8b",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-button-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/button/v2/button/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e5dfafb20e9bd976ed78d42b65a708bfec98dd41",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-button-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/form/button/v2/button/button.html",
+            "result": "passed",
+            "scope": "Native markup and hooks",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "3f44ceeaa908362c923350538644e248ad629805",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-button-parent",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/form/ButtonImpl.java",
+            "result": "passed",
+            "scope": "Native Sling Model for v1 and v2",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "1387265680870be6ee7890f1186d9733ec1f45bb",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "form-button-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/form/Button.java",
+            "result": "passed",
+            "scope": "Native model API",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "75d4daf2fbfe0239cc66378f297380b90bcbdb6a",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-form-button",
+            "source": "tests/site/forms-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Native contracts, opt-in restrictions and synthetic offline fixture",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-form-button",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Effective policies, authoring, native rendering, constraints, CSRF/action and accessibility",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé; aucun formulaire opérationnel initial."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [],
+      "authoringContexts": [
+        "form"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-form-button",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          "button[type='button']",
+          "button[type='submit']"
+        ],
+        "limitations": [
+          "Native button semantics; submit default; skin shared with Button but no extra Style ID or event handlers."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "component",
+          "id": "form-container",
+          "activation": "native",
+          "description": "Native WCM Form child."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "form-button.types",
+          "mechanism": "documentation",
+          "expected": [
+            "button",
+            "submit"
+          ],
+          "scope": "Native button and submit; synthetic fixture button only; submit requires authorized form action and validation.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-button-edit",
+            "form-button-parent",
+            "form-button-htl"
+          ]
+        },
+        {
+          "id": "form-button.instance-fields",
+          "mechanism": "documentation",
+          "expected": [
+            "type",
+            "jcr:title",
+            "name",
+            "value",
+            "id"
+          ],
+          "scope": "Accessible label and explicit type; name/value optional per site semantics.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-button-edit",
+            "form-button-htl"
+          ]
+        },
+        {
+          "id": "form-button.native-type",
+          "mechanism": "native-default",
+          "property": "type",
+          "expected": "submit",
+          "scope": "Native form button defaults to submit; absence of type is not inert.",
+          "state": "native-default",
+          "evidenceIds": [
+            "form-button-parent",
+            "form-button-htl"
+          ]
+        },
+        {
+          "id": "form-button.theme",
+          "mechanism": "theme",
+          "expected": "button-consistent",
+          "scope": "Share Button visual tokens and focus treatment without creating a Style ID or copying JS behavior.",
+          "state": "deferred",
+          "evidenceIds": [
+            "form-button-htl",
+            "form-button-readme"
+          ]
+        },
+        {
+          "id": "form-button.site-clientlibs",
+          "mechanism": "documentation",
+          "expected": [],
+          "scope": "No dedicated site category.",
+          "state": "implemented",
+          "evidenceIds": [
+            "form-button-readme",
+            "form-button-htl"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "form-button.site-opt-in",
+          "owner": "site",
+          "description": "Approbation explicite du scénario, champs non sensibles et services/action, privacy/consent, permissions et retention; aucun formulaire initial.",
+          "verification": "deferred"
+        },
+        {
+          "id": "form-button.runtime",
+          "owner": "platform",
+          "description": "Vérifier authoring/policies, rendu et accessibilité, comportement natif, CSRF, server-side validation et action approuvée #6 avant collecte.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "form-button.theme",
+          "owner": "theme",
+          "description": "Lab offline sans collecte, skin natif #4; package #5; validation réelle #6.",
+          "verification": "deferred"
+        }
+      ]
     }
   ]
 }

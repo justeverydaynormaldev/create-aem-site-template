@@ -1,6 +1,6 @@
 import { authoringContexts } from './authoring-governance.mjs';
-// Contrat commun, extensible par famille. Les autres entrées encore en
-// découverte ne sont pas déclarées complètes par ce contrôle.
+// Contrat commun aux 27 candidats SF3.1. Phase 05 : complétude et readiness,
+// sans certification de disponibilité ou fonctionnement runtime.
 const value=(n,k)=>n?.properties[k]?.value;
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const setEqual=(a,b)=>Array.isArray(a)&&a.length===b.length&&new Set(a).size===a.length&&b.every(x=>a.includes(x));
@@ -9,9 +9,14 @@ export function validateComponentContracts(site,nodes,components,policies,styles
  const byId=new Map(components.items.map(c=>[c.identity.id,c]));
  const stylesById=new Map(styles.items.map(s=>[s.id,s]));
  const fail=(rule,id,message)=>add(rule,'manifests/component-catalog.json',id+': '+message);
- for(const id of ['page','container','title','text','button','separator','image','teaser','download','embed','pdf-viewer','accordion','tabs','carousel','experience-fragment','content-fragment','content-fragment-list','list','navigation','language-navigation','breadcrumb','table-of-contents'])if(!byId.has(id)||!completeFields.every(k=>byId.get(id)[k]!==undefined))fail('SF-L2-COMPONENT-001',id,'Delivered component contract incomplete');
+ for(const id of ['page','container','title','text','button','separator','image','teaser','download','embed','pdf-viewer','accordion','tabs','carousel','experience-fragment','content-fragment','content-fragment-list','list','navigation','language-navigation','breadcrumb','table-of-contents','form-container','form-text','form-options','form-hidden','form-button'])if(!byId.has(id)||!completeFields.every(k=>byId.get(id)[k]!==undefined))fail('SF-L2-COMPONENT-001',id,'Delivered component contract incomplete');
+ const included=['page','container','title','text','image','button','teaser','separator','download','embed','pdf-viewer','accordion','tabs','carousel','experience-fragment','content-fragment','content-fragment-list','list','navigation','language-navigation','breadcrumb','table-of-contents','form-container','form-text','form-options','form-hidden','form-button'];
+ const configured=new Set(['embed','table-of-contents','form-container','form-text','form-options','form-hidden','form-button']);
+ if(!setEqual(components.items.map(c=>c.identity.id),included))fail('SF-L2-COMPONENT-012','phase-05','SF3.1 exactly 27 included components; Quick Search, Content AI Search, Progress Bar and Social Media Sharing remain outside baseline');
  for(const c of components.items){
    const id=c.identity.id;
+   const readiness=configured.has(id)?'site-configured':id==='pdf-viewer'?'external-service':'out-of-the-box-candidate';
+   if(c.readiness!==readiness||c.lifecycle!=='experimental')fail('SF-L2-COMPONENT-012',id,'Phase 05 classification 19/8 and experimental lifecycle must be preserved');
    if(!completeFields.some(k=>c[k]!==undefined))continue;
    if(!completeFields.every(k=>c[k]!==undefined)){fail('SF-L2-COMPONENT-001',id,'Partial detailed contract');continue}
    const owned=policies.items.filter(p=>p.componentId===id);
