@@ -6,7 +6,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/promotional",
       "contractVersion": "0.1.0",
-      "fingerprint": "5e673d6a728faccce322a71cdd2c04f35eae1b131487867f6f3a0f0159f0f923",
+      "fingerprint": "60875452307b99821727e3325bf1d9a8234040ca1f330535db89956b1f5d221d",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -16,7 +16,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/default",
       "contractVersion": "0.1.0",
-      "fingerprint": "2ec9d5d0da4e3c68cb27bf76393de014ff5bc8738621469ff0fc55db4100c2b9",
+      "fingerprint": "6c35b220f70b2e975908e353b68f05620156d8072700122aad59c88469ecf6c9",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -157,7 +157,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/editorial",
       "contractVersion": "0.1.0",
-      "fingerprint": "2f87d3ddcdc7cc0e57b53da97188f9f9abdafe1e2dcbd861ceca27f51423b388",
+      "fingerprint": "99bb67c0770e6090a9dcb53a09bd5500a9353eec1f0d123c13e0e98cb9eaeb8d",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -167,7 +167,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/utility",
       "contractVersion": "0.1.0",
-      "fingerprint": "1bdd79278caa3acb395be7d33a8ae33278434e4e47cdb7bfba566368bec6986a",
+      "fingerprint": "9c5ddf2b81ed72ccf4d55aeeb592f6954b0a7691a9a5400c44c03a9b72ecc47c",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"

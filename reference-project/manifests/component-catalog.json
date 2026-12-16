@@ -163,6 +163,45 @@
             "limitations": [
               "Inspection source uniquement; validation runtime #6."
             ]
+          },
+          {
+            "id": "accordion-siteLib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/accordion/v1/accordion/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Native accordion site category and declared dependencies",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "762cedd4c33a9d508a6a8b297c072dbbb434700c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "tabs-siteLib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tabs/v1/tabs/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Native tabs site category and declared dependencies",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e7826f4ba25d509715432ef506ddfe9fb5ce98fe",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "carousel-siteLib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/carousel/v1/carousel/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Native carousel site category and declared dependencies",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "9dd68a1884496823cbde9d681830f710b0882801",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
           }
         ]
       },
@@ -219,6 +258,24 @@
           "id": "core.wcm.components.pdfviewer.v1",
           "activation": "policy",
           "description": "Local site clientlib; external SDK initialization only in rendered viewer."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.accordion.v1",
+          "activation": "policy",
+          "description": "Native interactive site category; dependencies resolved natively."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.tabs.v1",
+          "activation": "policy",
+          "description": "Native interactive site category; dependencies resolved natively."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.carousel.v1",
+          "activation": "policy",
+          "description": "Native interactive site category; dependencies resolved natively."
         }
       ],
       "configuration": [
@@ -268,7 +325,10 @@
           "property": "clientlibs",
           "expected": [
             "core.wcm.components.image.v3",
-            "core.wcm.components.pdfviewer.v1"
+            "core.wcm.components.pdfviewer.v1",
+            "core.wcm.components.accordion.v1",
+            "core.wcm.components.tabs.v1",
+            "core.wcm.components.carousel.v1"
           ],
           "scope": "current page policies; expansion by family",
           "state": "implemented",
@@ -276,7 +336,10 @@
             "page-design",
             "image-clientlib",
             "pdf-clientlib",
-            "pdf-sdk-activation"
+            "pdf-sdk-activation",
+            "accordion-siteLib",
+            "tabs-siteLib",
+            "carousel-siteLib"
           ]
         },
         {
@@ -3649,16 +3712,460 @@
       "readiness": "out-of-the-box-candidate",
       "lifecycle": "experimental",
       "validation": {
-        "state": "specified",
+        "state": "implemented",
         "evidenceRefs": [
           {
             "id": "E01",
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/accordion/v1/accordion/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "accordion-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/accordion/v1/accordion/.content.xml",
+            "result": "passed",
+            "scope": "Native descriptor and Panel Container inheritance",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "7582cf879d80d7861510722a467b98400de3a676",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "accordion-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/accordion/v1/accordion/README.md",
+            "result": "passed",
+            "scope": "Native authoring contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "8ca8870081b2c43453a9eedd5cf19cbf1b68b3bd",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "accordion-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/accordion/v1/accordion/accordion.html",
+            "result": "passed",
+            "scope": "Native markup, ARIA, hooks and Data Layer",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e0ba0a0e076ff92e74ff4e2380c12358cf8d9b3d",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "accordion-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/accordion/v1/accordion/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design dialog and inherited allowed components",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "bfb44e162b117afa140500df8982b482220abb6f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "accordion-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/accordion/v1/accordion/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Instance fields and editor controls",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2cb5b112f2e16b2725437099e467be4936a2bc46",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "accordion-siteLib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/accordion/v1/accordion/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Native site category and declared direct dependencies",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "762cedd4c33a9d508a6a8b297c072dbbb434700c",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "accordion-siteJs",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/accordion/v1/accordion/clientlibs/site/js/accordion.js",
+            "result": "passed",
+            "scope": "Native interaction, focus, ARIA state and Data Layer",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "4f3fed4d37d06dbc5d18ba8033628c8f039873bb",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "accordion-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/AccordionImpl.java",
+            "result": "passed",
+            "scope": "Native model resolution and defaults",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "60b0b68e2964e1827b324838b6b539dea16cbfd7",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "accordion-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/Accordion.java",
+            "result": "passed",
+            "scope": "Native model interface",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "1d88c0793a02e7e5f5adde43390af46815970432",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/panelcontainer/v1/panelcontainer/.content.xml",
+            "result": "passed",
+            "scope": "Hidden native Panel Container supertype",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "3dcc8c6498fa365707f5c0e0cbc871eee366999f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/panelcontainer/v1/panelcontainer/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Inherited native Allowed Components design dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "671ebdc33e485c406fa94feae91cb86e87c7dd72",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/panelcontainer/v1/panelcontainer/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native panel editor children dialog category",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e8d2689f0bf1cdbc9b7b0126dd5614163ba5b168",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/AbstractPanelContainerImpl.java",
+            "result": "passed",
+            "scope": "Direct children, native active item resolution and fallback",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "01f0ccd4005a59e6b34888fff3f1a1cbb0452c2b",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-item",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/PanelContainerItemImpl.java",
+            "result": "passed",
+            "scope": "Native panel title and resource identity",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "289c174a9d7062e915bf0deee758d5f8077f2538",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "commons-site",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/commons/site/clientlibs/container/.content.xml",
+            "result": "passed",
+            "scope": "Transitive native container category",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6c5d5d90efb54f74715a41da580072943f185c81",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-accordion",
+            "source": "tests/site/interactive-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Contrats, policies et fixtures synthétiques",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-accordion",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Authoring, effective policies, rendu, interactions et accessibilité",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
+          },
+          {
+            "id": "panel-item-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/PanelContainerItem.java",
+            "result": "passed",
+            "scope": "Panel title property constant",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "0b15ca37e2e69ac778f49cf06214dd93b165cd43",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "accordion.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "article",
+        "container"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-accordion",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-accordion__item",
+          ".cmp-accordion__header",
+          ".cmp-accordion__button",
+          ".cmp-accordion__title",
+          ".cmp-accordion__icon",
+          ".cmp-accordion__panel",
+          ".cmp-accordion__button--expanded",
+          ".cmp-accordion__panel--expanded",
+          ".cmp-accordion__panel--hidden",
+          "[data-cmp-hook-accordion]",
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Les hooks d'initialisation ne sont pas une API de skin; préserver markup, IDs, ARIA et hooks natifs.",
+          "Aucun moteur JS ni variante artificielle; skin, focus visible, motion et Lab #4, comportement réel et authoring #6."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "native-resource-type",
+          "id": "core/wcm/components/panelcontainer/v1/panelcontainer",
+          "activation": "native",
+          "description": "Supertype masqué; ne pas exposer comme composant autonome."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.accordion.v1",
+          "activation": "policy",
+          "description": "Catégorie site native dans les quatre Page policies."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.commons.site.container",
+          "activation": "native",
+          "description": "Dépendance transitive déclarée dans le descripteur site; pas d'inclusion directe."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.commons.editor.dialog.childreneditor.v1",
+          "activation": "native",
+          "description": "Catégorie du dialogue hérité; jamais dans Page policy."
+        },
+        {
+          "kind": "platform",
+          "id": "AEM Client Library Manager",
+          "activation": "native",
+          "description": "Résolution et ordre effectifs à confirmer #6, intégration thème #4/#5."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "accordion.panel-allowlist",
+          "mechanism": "policy",
+          "property": "components",
+          "expected": [
+            "title",
+            "text",
+            "image",
+            "button",
+            "teaser",
+            "separator",
+            "download",
+            "embed",
+            "pdf-viewer",
+            "container",
+            "experience-fragment",
+            "content-fragment",
+            "content-fragment-list",
+            "list"
+          ],
+          "scope": "14 composants directs; ne pas assimiler à ACL ni enforcement récursif.",
+          "state": "implemented",
+          "evidenceIds": [
+            "panel-design",
+            "accordion-design"
+          ]
+        },
+        {
+          "id": "accordion.clientlib",
+          "mechanism": "policy",
+          "property": "clientlibs",
+          "expected": "core.wcm.components.accordion.v1",
+          "scope": "Quatre Page policies; authoring par inclusion native.",
+          "state": "implemented",
+          "evidenceIds": [
+            "accordion-siteLib"
+          ]
+        },
+        {
+          "id": "accordion.transitive-site-clientlibs",
+          "mechanism": "native-default",
+          "expected": [
+            "core.wcm.components.commons.site.container"
+          ],
+          "scope": "Dépendances directes du descripteur site natif, pas de catégorie commune forcée.",
+          "state": "native-default",
+          "evidenceIds": [
+            "accordion-siteLib"
+          ]
+        },
+        {
+          "id": "accordion.panel-title",
+          "mechanism": "documentation",
+          "expected": [
+            "cq:panelTitle",
+            "jcr:title"
+          ],
+          "scope": "Titre de panel natif, localisé; fallback jcr:title selon modèle, stockage effectif à vérifier #6.",
+          "state": "deferred",
+          "evidenceIds": [
+            "panel-item",
+            "panel-edit",
+            "panel-item-api"
+          ]
+        },
+        {
+          "id": "accordion.panel-resource",
+          "mechanism": "documentation",
+          "expected": "direct-child-resource-name",
+          "scope": "Enfants directs ordonnés; pas d'ID de panel inventé ni de wrapper custom.",
+          "state": "implemented",
+          "evidenceIds": [
+            "panel-model",
+            "panel-item"
+          ]
+        },
+        {
+          "id": "accordion.heading",
+          "mechanism": "policy",
+          "property": "headingElement",
+          "expected": "h3",
+          "scope": "Default de policy, override instance dans les niveaux autorisés.",
+          "state": "implemented",
+          "evidenceIds": [
+            "accordion-design",
+            "accordion-model"
+          ]
+        },
+        {
+          "id": "accordion.allowed-headings",
+          "mechanism": "policy",
+          "property": "allowedHeadingElements",
+          "expected": [
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6"
+          ],
+          "scope": "Choix natifs de niveau par instance.",
+          "state": "implemented",
+          "evidenceIds": [
+            "accordion-design",
+            "accordion-edit"
+          ]
+        },
+        {
+          "id": "accordion.single-expansion",
+          "mechanism": "native-default",
+          "property": "singleExpansion",
+          "expected": false,
+          "scope": "Option par instance, pas une policy; plusieurs panels permis.",
+          "state": "native-default",
+          "evidenceIds": [
+            "accordion-edit",
+            "accordion-model"
+          ]
+        },
+        {
+          "id": "accordion.expanded-items",
+          "mechanism": "native-default",
+          "property": "expandedItems",
+          "expected": [],
+          "scope": "String[] de noms enfants directs; aucun ouvert sans sélection. Baseline refuse référence obsolète, doublon ou plusieurs ouverts en single expansion.",
+          "state": "native-default",
+          "evidenceIds": [
+            "accordion-edit",
+            "accordion-model"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "accordion.runtime",
+          "owner": "platform",
+          "description": "Vérifier authoring (ajout/ordre/titres/sélection), effective policy dans tous contextes, instances multiples, deep links, clavier/focus, ARIA, ACDL et état vide #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "accordion.theme",
+          "owner": "theme",
+          "description": "Skin neutre, états actifs/masqués et focus, motion, fixtures Lab #4; pas de moteur interactif custom; vérifier clientlibs et ordre #5/#6.",
+          "verification": "deferred"
+        },
+        {
+          "id": "accordion.xf-delivery",
+          "owner": "platform",
+          "description": "Vérifier livraison XF autonome et inclus dans Page et résolution des clientlibs natives #6, sans inventer de propriété XF Page.",
+          "verification": "runtime-pending"
+        }
+      ]
     },
     {
       "identity": {
@@ -3676,16 +4183,426 @@
       "readiness": "out-of-the-box-candidate",
       "lifecycle": "experimental",
       "validation": {
-        "state": "specified",
+        "state": "implemented",
         "evidenceRefs": [
           {
             "id": "E01",
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tabs/v1/tabs/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "tabs-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tabs/v1/tabs/.content.xml",
+            "result": "passed",
+            "scope": "Native descriptor and Panel Container inheritance",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "92da00f7ca46cf917130680d734587230df15085",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "tabs-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tabs/v1/tabs/README.md",
+            "result": "passed",
+            "scope": "Native authoring contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "bfe05c7bdd226807ee280b3fad6f0487b4b56e43",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "tabs-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tabs/v1/tabs/tabs.html",
+            "result": "passed",
+            "scope": "Native markup, ARIA, hooks and Data Layer",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "3ae2fa4ab7ed1f0b6b1fdffcb25510416460e917",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "tabs-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tabs/v1/tabs/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design dialog and inherited allowed components",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "b18825e0c407f2b1cae19fc67e7bae87cca31a57",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "tabs-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tabs/v1/tabs/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Instance fields and editor controls",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "45a0b8eb8833fcdcf84fc69edea5a534fb9b9c50",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "tabs-siteLib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tabs/v1/tabs/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Native site category and declared direct dependencies",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e7826f4ba25d509715432ef506ddfe9fb5ce98fe",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "tabs-siteJs",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/tabs/v1/tabs/clientlibs/site/js/tabs.js",
+            "result": "passed",
+            "scope": "Native interaction, focus, ARIA state and Data Layer",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "eba34f8ad4f72ba5256e4a599ce3d2db2b47cb95",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "tabs-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/TabsImpl.java",
+            "result": "passed",
+            "scope": "Native model resolution and defaults",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "40351de059be9d5c5de4c083f963dd44ff7e5e78",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "tabs-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/Tabs.java",
+            "result": "passed",
+            "scope": "Native model interface",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "ee62006267ab4e663fbf3697c75e3f587ca89d36",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/panelcontainer/v1/panelcontainer/.content.xml",
+            "result": "passed",
+            "scope": "Hidden native Panel Container supertype",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "3dcc8c6498fa365707f5c0e0cbc871eee366999f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/panelcontainer/v1/panelcontainer/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Inherited native Allowed Components design dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "671ebdc33e485c406fa94feae91cb86e87c7dd72",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/panelcontainer/v1/panelcontainer/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native panel editor children dialog category",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e8d2689f0bf1cdbc9b7b0126dd5614163ba5b168",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/AbstractPanelContainerImpl.java",
+            "result": "passed",
+            "scope": "Direct children, native active item resolution and fallback",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "01f0ccd4005a59e6b34888fff3f1a1cbb0452c2b",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-item",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/PanelContainerItemImpl.java",
+            "result": "passed",
+            "scope": "Native panel title and resource identity",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "289c174a9d7062e915bf0deee758d5f8077f2538",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "commons-site",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/commons/site/clientlibs/container/.content.xml",
+            "result": "passed",
+            "scope": "Transitive native container category",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6c5d5d90efb54f74715a41da580072943f185c81",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-tabs",
+            "source": "tests/site/interactive-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Contrats, policies et fixtures synthétiques",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-tabs",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Authoring, effective policies, rendu, interactions et accessibilité",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
+          },
+          {
+            "id": "panel-item-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/PanelContainerItem.java",
+            "result": "passed",
+            "scope": "Panel title property constant",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "0b15ca37e2e69ac778f49cf06214dd93b165cd43",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "tabs.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "article",
+        "container"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-tabs",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-tabs__tablist",
+          ".cmp-tabs__tab",
+          ".cmp-tabs__tabpanel",
+          ".cmp-tabs__tab--active",
+          ".cmp-tabs__tabpanel--active",
+          "[data-cmp-hook-tabs]",
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Les hooks d'initialisation ne sont pas une API de skin; préserver markup, IDs, ARIA et hooks natifs.",
+          "Aucun moteur JS ni variante artificielle; skin, focus visible, motion et Lab #4, comportement réel et authoring #6."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "native-resource-type",
+          "id": "core/wcm/components/panelcontainer/v1/panelcontainer",
+          "activation": "native",
+          "description": "Supertype masqué; ne pas exposer comme composant autonome."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.tabs.v1",
+          "activation": "policy",
+          "description": "Catégorie site native dans les quatre Page policies."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.commons.site.container",
+          "activation": "native",
+          "description": "Dépendance transitive déclarée dans le descripteur site; pas d'inclusion directe."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.commons.editor.dialog.childreneditor.v1",
+          "activation": "native",
+          "description": "Catégorie du dialogue hérité; jamais dans Page policy."
+        },
+        {
+          "kind": "platform",
+          "id": "AEM Client Library Manager",
+          "activation": "native",
+          "description": "Résolution et ordre effectifs à confirmer #6, intégration thème #4/#5."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "tabs.panel-allowlist",
+          "mechanism": "policy",
+          "property": "components",
+          "expected": [
+            "title",
+            "text",
+            "image",
+            "button",
+            "teaser",
+            "separator",
+            "download",
+            "embed",
+            "pdf-viewer",
+            "container",
+            "experience-fragment",
+            "content-fragment",
+            "content-fragment-list",
+            "list"
+          ],
+          "scope": "14 composants directs; ne pas assimiler à ACL ni enforcement récursif.",
+          "state": "implemented",
+          "evidenceIds": [
+            "panel-design",
+            "tabs-design"
+          ]
+        },
+        {
+          "id": "tabs.clientlib",
+          "mechanism": "policy",
+          "property": "clientlibs",
+          "expected": "core.wcm.components.tabs.v1",
+          "scope": "Quatre Page policies; authoring par inclusion native.",
+          "state": "implemented",
+          "evidenceIds": [
+            "tabs-siteLib"
+          ]
+        },
+        {
+          "id": "tabs.transitive-site-clientlibs",
+          "mechanism": "native-default",
+          "expected": [
+            "core.wcm.components.commons.site.container"
+          ],
+          "scope": "Dépendances directes du descripteur site natif, pas de catégorie commune forcée.",
+          "state": "native-default",
+          "evidenceIds": [
+            "tabs-siteLib"
+          ]
+        },
+        {
+          "id": "tabs.panel-title",
+          "mechanism": "documentation",
+          "expected": [
+            "cq:panelTitle",
+            "jcr:title"
+          ],
+          "scope": "Titre de panel natif, localisé; fallback jcr:title selon modèle, stockage effectif à vérifier #6.",
+          "state": "deferred",
+          "evidenceIds": [
+            "panel-item",
+            "panel-edit",
+            "panel-item-api"
+          ]
+        },
+        {
+          "id": "tabs.panel-resource",
+          "mechanism": "documentation",
+          "expected": "direct-child-resource-name",
+          "scope": "Enfants directs ordonnés; pas d'ID de panel inventé ni de wrapper custom.",
+          "state": "implemented",
+          "evidenceIds": [
+            "panel-model",
+            "panel-item"
+          ]
+        },
+        {
+          "id": "tabs.active-item",
+          "mechanism": "native-default",
+          "property": "activeItem",
+          "expected": "first-component-child",
+          "scope": "Par instance; fallback natif si absence ou cible supprimée; baseline refuse référence authored invalide.",
+          "state": "native-default",
+          "evidenceIds": [
+            "tabs-edit",
+            "panel-model"
+          ]
+        },
+        {
+          "id": "tabs.accessibility-label",
+          "mechanism": "documentation",
+          "property": "accessibilityLabel",
+          "expected": "localized-label",
+          "scope": "Label du groupe par instance; contenu et comportement accessibles à vérifier #6.",
+          "state": "deferred",
+          "evidenceIds": [
+            "tabs-edit",
+            "tabs-htl"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "tabs.runtime",
+          "owner": "platform",
+          "description": "Vérifier authoring (ajout/ordre/titres/sélection), effective policy dans tous contextes, instances multiples, deep links, clavier/focus, ARIA, ACDL et état vide #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "tabs.theme",
+          "owner": "theme",
+          "description": "Skin neutre, états actifs/masqués et focus, motion, fixtures Lab #4; pas de moteur interactif custom; vérifier clientlibs et ordre #5/#6.",
+          "verification": "deferred"
+        },
+        {
+          "id": "tabs.xf-delivery",
+          "owner": "platform",
+          "description": "Vérifier livraison XF autonome et inclus dans Page et résolution des clientlibs natives #6, sans inventer de propriété XF Page.",
+          "verification": "runtime-pending"
+        }
+      ]
     },
     {
       "identity": {
@@ -3703,16 +4620,490 @@
       "readiness": "out-of-the-box-candidate",
       "lifecycle": "experimental",
       "validation": {
-        "state": "specified",
+        "state": "implemented",
         "evidenceRefs": [
           {
             "id": "E01",
             "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/carousel/v1/carousel/.content.xml",
             "result": "passed",
             "scope": "descriptor-presence"
+          },
+          {
+            "id": "carousel-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/carousel/v1/carousel/.content.xml",
+            "result": "passed",
+            "scope": "Native descriptor and Panel Container inheritance",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "883a6293530383094b7af56b75a34fc903fffe86",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "carousel-readme",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/carousel/v1/carousel/README.md",
+            "result": "passed",
+            "scope": "Native authoring contract",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "ea12ad1095807cde2c47dfe31a5e737388a35d09",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "carousel-htl",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/carousel/v1/carousel/carousel.html",
+            "result": "passed",
+            "scope": "Native markup, ARIA, hooks and Data Layer",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "368b4fedce50ed8f5ac3d9714a8f7d886ef72a29",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "carousel-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/carousel/v1/carousel/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native design dialog and inherited allowed components",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "6cf4f50ad2be76572f2b215296a4a501339c67cc",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "carousel-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/carousel/v1/carousel/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Instance fields and editor controls",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "ed4ce0c8e0f38ccc1fda1b2caf35a54a6cee23b8",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "carousel-siteLib",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/carousel/v1/carousel/clientlibs/site/.content.xml",
+            "result": "passed",
+            "scope": "Native site category and declared direct dependencies",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "9dd68a1884496823cbde9d681830f710b0882801",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "carousel-siteJs",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/carousel/v1/carousel/clientlibs/site/js/carousel.js",
+            "result": "passed",
+            "scope": "Native interaction, focus, ARIA state and Data Layer",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "2d077d349d3476e637c771216ba9b4c0d5cb4514",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "carousel-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/CarouselImpl.java",
+            "result": "passed",
+            "scope": "Native model resolution and defaults",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "a63f0328fd6c405c983c1f3178e451b0a9a7da04",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "carousel-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/Carousel.java",
+            "result": "passed",
+            "scope": "Native model interface",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "16711f7c30cbc2d6a6cc85411e6b7664526c04fa",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-desc",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/panelcontainer/v1/panelcontainer/.content.xml",
+            "result": "passed",
+            "scope": "Hidden native Panel Container supertype",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "3dcc8c6498fa365707f5c0e0cbc871eee366999f",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-design",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/panelcontainer/v1/panelcontainer/_cq_design_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Inherited native Allowed Components design dialog",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "671ebdc33e485c406fa94feae91cb86e87c7dd72",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-edit",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/panelcontainer/v1/panelcontainer/_cq_dialog/.content.xml",
+            "result": "passed",
+            "scope": "Native panel editor children dialog category",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "e8d2689f0bf1cdbc9b7b0126dd5614163ba5b168",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-model",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/AbstractPanelContainerImpl.java",
+            "result": "passed",
+            "scope": "Direct children, native active item resolution and fallback",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "01f0ccd4005a59e6b34888fff3f1a1cbb0452c2b",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "panel-item",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/internal/models/v1/PanelContainerItemImpl.java",
+            "result": "passed",
+            "scope": "Native panel title and resource identity",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "289c174a9d7062e915bf0deee758d5f8077f2538",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "carousel-controls",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/content/src/content/jcr_root/apps/core/wcm/components/carousel/v1/carousel/controls.html",
+            "result": "passed",
+            "scope": "Native navigation and play/pause controls",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "7c17663e5c421ed6e9813d47cae88c219a80166a",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
+          },
+          {
+            "id": "source-carousel",
+            "source": "tests/site/interactive-contracts.test.mjs",
+            "result": "not-executed",
+            "scope": "Contrats, policies et fixtures synthétiques",
+            "level": "L2",
+            "method": "automated-source-validation",
+            "limitations": [
+              "CI foundation comme preuve indépendante."
+            ]
+          },
+          {
+            "id": "runtime-carousel",
+            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "result": "not-executed",
+            "scope": "Authoring, effective policies, rendu, interactions et accessibilité",
+            "level": "L6",
+            "method": "runtime-integration",
+            "limitations": [
+              "Accès runtime bêta différé."
+            ]
+          },
+          {
+            "id": "panel-item-api",
+            "source": "https://github.com/adobe/aem-core-wcm-components/blob/core.wcm.components.reactor-2.33.0/bundles/core/src/main/java/com/adobe/cq/wcm/core/components/models/PanelContainerItem.java",
+            "result": "passed",
+            "scope": "Panel title property constant",
+            "level": "L2",
+            "method": "upstream-contract-inspection",
+            "upstreamRef": "core.wcm.components.reactor-2.33.0",
+            "blobSha": "0b15ca37e2e69ac778f49cf06214dd93b165cd43",
+            "limitations": [
+              "Inspection source uniquement; validation runtime #6."
+            ]
           }
         ]
-      }
+      },
+      "policyRefs": [
+        "carousel.default"
+      ],
+      "authoringContexts": [
+        "main",
+        "article",
+        "container"
+      ],
+      "theme": {
+        "rootSelector": ".cmp-carousel",
+        "styleRefs": [],
+        "contextAware": true,
+        "hooks": [
+          ".cmp-carousel__content",
+          ".cmp-carousel__item",
+          ".cmp-carousel__item--active",
+          ".cmp-carousel__actions",
+          ".cmp-carousel__action",
+          ".cmp-carousel__indicator",
+          ".cmp-carousel__indicator--active",
+          ".cmp-carousel__indicators",
+          "[data-cmp-hook-carousel]",
+          "[data-cmp-data-layer]"
+        ],
+        "limitations": [
+          "Les hooks d'initialisation ne sont pas une API de skin; préserver markup, IDs, ARIA et hooks natifs.",
+          "Aucun moteur JS ni variante artificielle; skin, focus visible, motion et Lab #4, comportement réel et authoring #6."
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "native-resource-type",
+          "id": "core/wcm/components/panelcontainer/v1/panelcontainer",
+          "activation": "native",
+          "description": "Supertype masqué; ne pas exposer comme composant autonome."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.carousel.v1",
+          "activation": "policy",
+          "description": "Catégorie site native dans les quatre Page policies."
+        },
+        {
+          "kind": "clientlib",
+          "id": "core.wcm.components.commons.editor.dialog.childreneditor.v1",
+          "activation": "native",
+          "description": "Catégorie du dialogue hérité; jamais dans Page policy."
+        },
+        {
+          "kind": "platform",
+          "id": "AEM Client Library Manager",
+          "activation": "native",
+          "description": "Résolution et ordre effectifs à confirmer #6, intégration thème #4/#5."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "carousel.panel-allowlist",
+          "mechanism": "policy",
+          "property": "components",
+          "expected": [
+            "title",
+            "text",
+            "image",
+            "button",
+            "teaser",
+            "separator",
+            "download",
+            "embed",
+            "pdf-viewer",
+            "container",
+            "experience-fragment",
+            "content-fragment",
+            "content-fragment-list",
+            "list"
+          ],
+          "scope": "14 composants directs; ne pas assimiler à ACL ni enforcement récursif.",
+          "state": "implemented",
+          "evidenceIds": [
+            "panel-design",
+            "carousel-design"
+          ]
+        },
+        {
+          "id": "carousel.clientlib",
+          "mechanism": "policy",
+          "property": "clientlibs",
+          "expected": "core.wcm.components.carousel.v1",
+          "scope": "Quatre Page policies; authoring par inclusion native.",
+          "state": "implemented",
+          "evidenceIds": [
+            "carousel-siteLib"
+          ]
+        },
+        {
+          "id": "carousel.transitive-site-clientlibs",
+          "mechanism": "native-default",
+          "expected": [],
+          "scope": "Dépendances directes du descripteur site natif, pas de catégorie commune forcée.",
+          "state": "native-default",
+          "evidenceIds": [
+            "carousel-siteLib"
+          ]
+        },
+        {
+          "id": "carousel.panel-title",
+          "mechanism": "documentation",
+          "expected": [
+            "cq:panelTitle",
+            "jcr:title"
+          ],
+          "scope": "Titre de panel natif, localisé; fallback jcr:title selon modèle, stockage effectif à vérifier #6.",
+          "state": "deferred",
+          "evidenceIds": [
+            "panel-item",
+            "panel-edit",
+            "panel-item-api"
+          ]
+        },
+        {
+          "id": "carousel.panel-resource",
+          "mechanism": "documentation",
+          "expected": "direct-child-resource-name",
+          "scope": "Enfants directs ordonnés; pas d'ID de panel inventé ni de wrapper custom.",
+          "state": "implemented",
+          "evidenceIds": [
+            "panel-model",
+            "panel-item"
+          ]
+        },
+        {
+          "id": "carousel.active-item",
+          "mechanism": "native-default",
+          "property": "activeItem",
+          "expected": "first-component-child",
+          "scope": "Par instance; fallback natif si absence ou cible supprimée; baseline refuse référence authored invalide.",
+          "state": "native-default",
+          "evidenceIds": [
+            "carousel-edit",
+            "panel-model"
+          ]
+        },
+        {
+          "id": "carousel.accessibility-label",
+          "mechanism": "documentation",
+          "property": "accessibilityLabel",
+          "expected": "localized-label",
+          "scope": "Label du groupe par instance; contenu et comportement accessibles à vérifier #6.",
+          "state": "deferred",
+          "evidenceIds": [
+            "carousel-edit",
+            "carousel-htl"
+          ]
+        },
+        {
+          "id": "carousel.autoplay",
+          "mechanism": "policy",
+          "property": "autoplay",
+          "expected": false,
+          "scope": "Default policy explicite; opt-in instance natif.",
+          "state": "implemented",
+          "evidenceIds": [
+            "carousel-design",
+            "carousel-model"
+          ]
+        },
+        {
+          "id": "carousel.autopause-disabled",
+          "mechanism": "policy",
+          "property": "autopauseDisabled",
+          "expected": false,
+          "scope": "Conserver pause native; instance configurable par dialogue.",
+          "state": "implemented",
+          "evidenceIds": [
+            "carousel-design",
+            "carousel-model",
+            "carousel-siteJs"
+          ]
+        },
+        {
+          "id": "carousel.delay",
+          "mechanism": "native-default",
+          "property": "delay",
+          "expected": 5000,
+          "scope": "Millisecondes; instance > policy > default natif; dialogue 0–600000.",
+          "state": "native-default",
+          "evidenceIds": [
+            "carousel-model",
+            "carousel-edit"
+          ]
+        },
+        {
+          "id": "carousel.controls-prepended",
+          "mechanism": "native-default",
+          "property": "controlsPrepended",
+          "expected": false,
+          "scope": "Policy-only, default natif; contrôles non préfixés.",
+          "state": "native-default",
+          "evidenceIds": [
+            "carousel-design",
+            "carousel-model",
+            "carousel-controls"
+          ]
+        },
+        {
+          "id": "carousel.accessibility-controls",
+          "mechanism": "documentation",
+          "expected": [
+            "accessibilityPrevious",
+            "accessibilityNext",
+            "accessibilityPlay",
+            "accessibilityPause",
+            "accessibilityTablist",
+            "accessibilityAutoItemTitles"
+          ],
+          "scope": "Options natives; libellés contextualisés et localisés, aucune duplication du moteur.",
+          "state": "deferred",
+          "evidenceIds": [
+            "carousel-edit",
+            "carousel-htl",
+            "carousel-controls"
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "carousel.runtime",
+          "owner": "platform",
+          "description": "Vérifier authoring (ajout/ordre/titres/sélection), effective policy dans tous contextes, instances multiples, deep links, clavier/focus, ARIA, ACDL et état vide #6.",
+          "verification": "runtime-pending"
+        },
+        {
+          "id": "carousel.theme",
+          "owner": "theme",
+          "description": "Skin neutre, états actifs/masqués et focus, motion, fixtures Lab #4; pas de moteur interactif custom; vérifier clientlibs et ordre #5/#6.",
+          "verification": "deferred"
+        },
+        {
+          "id": "carousel.xf-delivery",
+          "owner": "platform",
+          "description": "Vérifier livraison XF autonome et inclus dans Page et résolution des clientlibs natives #6, sans inventer de propriété XF Page.",
+          "verification": "runtime-pending"
+        }
+      ]
     },
     {
       "identity": {
