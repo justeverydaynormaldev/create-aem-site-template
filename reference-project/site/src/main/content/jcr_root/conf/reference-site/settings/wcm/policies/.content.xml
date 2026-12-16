@@ -6,16 +6,16 @@
                 <page jcr:primaryType="nt:unstructured">
                     <v3 jcr:primaryType="nt:unstructured">
                         <page jcr:primaryType="nt:unstructured">
-                            <promotional jcr:primaryType="nt:unstructured" jcr:title="page promotional" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--promotional" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1]">
+                            <promotional jcr:primaryType="nt:unstructured" jcr:title="page promotional" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--promotional" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1,core.wcm.components.breadcrumb.v2]">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                             </promotional>
-                            <default jcr:primaryType="nt:unstructured" jcr:title="page default" sling:resourceType="wcm/core/components/policy/policy" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1]">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="page default" sling:resourceType="wcm/core/components/policy/policy" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1,core.wcm.components.breadcrumb.v2]">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                             </default>
-                            <editorial jcr:primaryType="nt:unstructured" jcr:title="page editorial" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--editorial" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1]">
+                            <editorial jcr:primaryType="nt:unstructured" jcr:title="page editorial" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--editorial" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1,core.wcm.components.breadcrumb.v2]">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                             </editorial>
-                            <utility jcr:primaryType="nt:unstructured" jcr:title="page utility" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--utility" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1]">
+                            <utility jcr:primaryType="nt:unstructured" jcr:title="page utility" sling:resourceType="wcm/core/components/policy/policy" cq:styleDefaultClasses="page-context--utility" mainContentSelector="main-content" renderAlternateLanguageLinks="{Boolean}true" clientlibs="[core.wcm.components.image.v3,core.wcm.components.pdfviewer.v1,core.wcm.components.accordion.v1,core.wcm.components.tabs.v1,core.wcm.components.carousel.v1,core.wcm.components.breadcrumb.v2]">
                                 <jcr:content jcr:primaryType="nt:unstructured"/>
                             </utility>
                         </page>
@@ -203,6 +203,33 @@
                         </text>
                     </v2>
                 </text>
+                <navigation jcr:primaryType="nt:unstructured">
+                    <v2 jcr:primaryType="nt:unstructured">
+                        <navigation jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="navigation default" sling:resourceType="wcm/core/components/policy/policy" structureDepth="{Long}2" structureStart="{Long}1" collectAllPages="{Boolean}false" disableShadowing="{Boolean}false">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </default>
+                        </navigation>
+                    </v2>
+                </navigation>
+                <languagenavigation jcr:primaryType="nt:unstructured">
+                    <v2 jcr:primaryType="nt:unstructured">
+                        <languagenavigation jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="language-navigation default" sling:resourceType="wcm/core/components/policy/policy" navigationRoot="/content/reference-site" structureDepth="{Long}1">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </default>
+                        </languagenavigation>
+                    </v2>
+                </languagenavigation>
+                <tableofcontents jcr:primaryType="nt:unstructured">
+                    <v1 jcr:primaryType="nt:unstructured">
+                        <tableofcontents jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" jcr:title="table-of-contents default" sling:resourceType="wcm/core/components/policy/policy" restrictListType="norestriction" restrictStartLevel="norestriction" restrictStopLevel="norestriction" ignoreClasses="{String}[cmp-experiencefragment--header,cmp-experiencefragment--footer]">
+                                <jcr:content jcr:primaryType="nt:unstructured"/>
+                            </default>
+                        </tableofcontents>
+                    </v1>
+                </tableofcontents>
                 <breadcrumb jcr:primaryType="nt:unstructured">
                     <v3 jcr:primaryType="nt:unstructured">
                         <breadcrumb jcr:primaryType="nt:unstructured">

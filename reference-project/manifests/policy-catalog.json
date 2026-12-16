@@ -6,7 +6,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/promotional",
       "contractVersion": "0.1.0",
-      "fingerprint": "60875452307b99821727e3325bf1d9a8234040ca1f330535db89956b1f5d221d",
+      "fingerprint": "9c3904f0fd5d5bbb1248d1125cf2a0e51072f59e6f8e0771cc3487792e65c83c",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -16,7 +16,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/default",
       "contractVersion": "0.1.0",
-      "fingerprint": "6c35b220f70b2e975908e353b68f05620156d8072700122aad59c88469ecf6c9",
+      "fingerprint": "b8dfcbeb75e3a4b8cac973c2e34435c48d7b03146c9e85242376c29d7e16e2bf",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -157,7 +157,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/editorial",
       "contractVersion": "0.1.0",
-      "fingerprint": "99bb67c0770e6090a9dcb53a09bd5500a9353eec1f0d123c13e0e98cb9eaeb8d",
+      "fingerprint": "023132f20451f862fbcb7440f472f29b2bb13a5499b58ceae10b5b6a4ff30ee1",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -167,7 +167,7 @@
       "componentId": "page",
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/page/v3/page/utility",
       "contractVersion": "0.1.0",
-      "fingerprint": "9c5ddf2b81ed72ccf4d55aeeb592f6954b0a7691a9a5400c44c03a9b72ecc47c",
+      "fingerprint": "8ba484d1d5fd730d92cb143a1be8517158c6473de5b8737231a7c8b2881b294d",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"
@@ -307,6 +307,36 @@
       "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/embed/v2/embed/default",
       "contractVersion": "0.1.0",
       "fingerprint": "e25704489f1aadb25a65a0191a98448916c87fb8368c189d7ba69a3e37f977dc",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "navigation.default",
+      "componentId": "navigation",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/navigation/v2/navigation/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "92646cf609a39009b92932b952cc72c58a5f6cdc3b105c9c0c23eb233c8cf324",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "language-navigation.default",
+      "componentId": "language-navigation",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/languagenavigation/v2/languagenavigation/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "31001c02582b9e43a18b938a85b2ccf4c2db61993ec5dc7317f071ac1faaefb5",
+      "styleRefs": [],
+      "lifecycle": "experimental",
+      "validation": "implemented"
+    },
+    {
+      "id": "table-of-contents.default",
+      "componentId": "table-of-contents",
+      "path": "/conf/reference-site/settings/wcm/policies/core/wcm/components/tableofcontents/v1/tableofcontents/default",
+      "contractVersion": "0.1.0",
+      "fingerprint": "30c4f4da3387002dad478060cecd4a4fc3d531f5e19daa19321aea463e2de04e",
       "styleRefs": [],
       "lifecycle": "experimental",
       "validation": "implemented"

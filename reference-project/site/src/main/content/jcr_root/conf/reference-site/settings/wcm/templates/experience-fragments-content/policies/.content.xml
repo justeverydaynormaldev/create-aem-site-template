@@ -108,6 +108,21 @@
                                                         <embed jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/embed/v2/embed/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                                                     </v2>
                                                 </embed>
+                                                <navigation jcr:primaryType="nt:unstructured">
+                                                    <v2 jcr:primaryType="nt:unstructured">
+                                                        <navigation jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/navigation/v2/navigation/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v2>
+                                                </navigation>
+                                                <languagenavigation jcr:primaryType="nt:unstructured">
+                                                    <v2 jcr:primaryType="nt:unstructured">
+                                                        <languagenavigation jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/languagenavigation/v2/languagenavigation/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v2>
+                                                </languagenavigation>
+                                                <tableofcontents jcr:primaryType="nt:unstructured">
+                                                    <v1 jcr:primaryType="nt:unstructured">
+                                                        <tableofcontents jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/tableofcontents/v1/tableofcontents/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                                                    </v1>
+                                                </tableofcontents>
                                             </components>
                                         </wcm>
                                     </core>
@@ -337,6 +352,21 @@
                                 <embed jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/embed/v2/embed/default" sling:resourceType="wcm/core/components/policies/mapping"/>
                             </v2>
                         </embed>
+                        <navigation jcr:primaryType="nt:unstructured">
+                            <v2 jcr:primaryType="nt:unstructured">
+                                <navigation jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/navigation/v2/navigation/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                            </v2>
+                        </navigation>
+                        <languagenavigation jcr:primaryType="nt:unstructured">
+                            <v2 jcr:primaryType="nt:unstructured">
+                                <languagenavigation jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/languagenavigation/v2/languagenavigation/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                            </v2>
+                        </languagenavigation>
+                        <tableofcontents jcr:primaryType="nt:unstructured">
+                            <v1 jcr:primaryType="nt:unstructured">
+                                <tableofcontents jcr:primaryType="nt:unstructured" cq:policy="core/wcm/components/tableofcontents/v1/tableofcontents/default" sling:resourceType="wcm/core/components/policies/mapping"/>
+                            </v1>
+                        </tableofcontents>
                     </components>
                 </wcm>
             </core>
