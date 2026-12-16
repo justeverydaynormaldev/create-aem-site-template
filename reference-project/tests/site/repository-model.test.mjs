@@ -93,3 +93,9 @@ test('incomplete or mixed content is not silently accepted',async t=>{
   assert.equal(result.nodes.size,0);
   assert.equal(result.issues.length,1);
 });
+
+test('duplicate decoded property names rejected',async t=>{
+  const result=await repositoryFixture(t,{'conf/reference-site/.content.xml':header+'<child jcr:primaryType="nt:unstructured" title="a" _x0074_itle="b"/></jcr:root>'});
+  assert.equal(result.nodes.size,0);
+  assert.ok(result.issues.some(i=>i.message.includes('Duplicate decoded property name')));
+});

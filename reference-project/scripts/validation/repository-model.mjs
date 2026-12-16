@@ -66,8 +66,10 @@ export function parseXml(text) {
   parser.on('error', error => { throw error; });
   parser.on('opentag', tag => {
     const bindings = {...(stack.at(-1)?.bindings ?? {}), ...tag.ns};
+    const entries = Object.values(tag.attributes).filter(a=>a.uri!==xmlns).map(a=>[qualified(a.uri,a.local),a.value]);
+    if (new Set(entries.map(([name])=>name)).size !== entries.length) throw new Error('Duplicate decoded property name');
     const node = {name:tag.name, uri:tag.uri, local:tag.local, bindings,
-      attributes:Object.fromEntries(Object.values(tag.attributes).filter(a=>a.uri!==xmlns).map(a=>[qualified(a.uri,a.local),a.value])),
+      attributes:Object.fromEntries(entries),
       children:[], text:''};
     if (stack.length) stack.at(-1).children.push(node);
     else document = node;
