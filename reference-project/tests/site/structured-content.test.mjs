@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readRepositoryModel } from '../../scripts/validation/repository-model.mjs';
 import { validateContracts } from '../../scripts/validation/contracts.mjs';
-import { contentModelFingerprint, validateStructuredContent } from '../../scripts/validation/structured-content.mjs';
+import { contentModelFingerprint } from '../../scripts/validation/structured-content.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const jcr='site/src/main/content/jcr_root/';
 const modelPath='/conf/reference-site/settings/dam/cfm/models/content-item';
@@ -71,10 +71,10 @@ test('other native authored instances may select Compose, different fields and l
 test('CF List title sort and limit verified against actual model',async t=>assert.ok(fail(await fixture(t,p=>inject(p,'en',showcase('en').replace('maxItems="{Long}12"','maxItems="{Long}10"'))),'SF-L2-CF-005')));
 async function graph(){
  const load=async name=>JSON.parse(await readFile(join(root,'manifests',name+'.json'),'utf8'));
- const [site,models,assets,components]=await Promise.all(['site-foundation','content-model-catalog','asset-catalog','component-catalog'].map(load));
+ const [site,models]=await Promise.all(['site-foundation','content-model-catalog'].map(load));
  const {nodes,issues}=await readRepositoryModel(root,site.allowedScopes,site.implementedScopes);
  assert.deepEqual(issues,[]);
- return {site,models,assets,nodes,types:new Map(components.items.map(c=>[c.identity.id,c.native.resourceType]))};
+ return {models,nodes};
 }
 test('fingerprint stable for property ordering but changes for field order',async()=>{
  const {nodes,models}=await graph(),expected=models.items[0].fingerprint;
@@ -94,12 +94,4 @@ test('fingerprint survives exact tenant identity substitution',async()=>{
   mapped.set(newPath,copy);
  }
  assert.equal(contentModelFingerprint(mapped,modelPath.replace('/reference-site/','/alpha/'),'alpha'),models.items[0].fingerprint);
-});
-test('isolated Essential selection preserves CF capability without model or allowed path references',async()=>{
- const {site,models,assets,nodes,types}=await graph();
- site.contentProfile='essential';models.items=[];
- for(const p of [...nodes.keys()])if(p===modelPath||p.startsWith(modelPath+'/')||p.startsWith('/content/dam/reference-site/fragments/en')||p.startsWith('/content/dam/reference-site/fragments/fr'))nodes.delete(p);
- const issues=[];
- validateStructuredContent(site,models,assets,nodes,types,(ruleId,source,message)=>issues.push({ruleId,source,message}));
- assert.deepEqual(issues,[]);
 });

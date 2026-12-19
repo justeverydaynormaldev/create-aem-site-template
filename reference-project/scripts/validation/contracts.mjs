@@ -53,6 +53,12 @@ export async function validateContracts(project=root) {
   const load=async name=>JSON.parse(await readFile(join(project,'manifests',name+'.json'),'utf8'));
   const [site,components,policies,styles,assets,models]=await Promise.all(['site-foundation','component-catalog','policy-catalog','style-registry','asset-catalog','content-model-catalog'].map(load));
   const {nodes}=await readRepositoryModel(project,site.allowedScopes,site.implementedScopes);
+  return validateContractGraph(site,nodes,components,policies,styles,assets,models);
+}
+
+// Même L2 pour les artefacts réels et les fixtures normalisées de dépendances.
+// La validation de fichiers/schemas et de binaires demeure une responsabilité L1.
+export function validateContractGraph(site,nodes,components,policies,styles,assets,models) {
   const issues=[];
   const add=(ruleId,source,message)=>issues.push({ruleId,level:'L2',status:'failed',severity:'error',blocking:true,source,message});
   const conf='/conf/'+site.tenant.id;

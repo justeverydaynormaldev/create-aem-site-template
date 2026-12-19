@@ -27,7 +27,7 @@ Chaque PR : scope précis, références SF/G1, artefacts réels, tests positifs/
 | 04 | Template & Policy Expansion | SF1, SF2 | G1.06–.08, .10 | Completed (exit approved; effective on merge #35) |
 | 05 | Component Catalog Expansion | SF3 | G1.05–.08, .15 | Completed (exit approved, merged #43; CI #82 passed) |
 | 06 | Content Foundation | SF4 | G1.09, .10, .13 | Completed (Exit Review approved, merged #48; CI #93 passed) |
-| 07 | Multi-tenant & Provisioning Validation | SF5, SF6.3 | G1.03, .08, .11–.14 | In progress (Batch A merged; Batch B for review) |
+| 07 | Multi-tenant & Provisioning Validation | SF5, SF6.3 | G1.03, .08, .11–.14 | In progress (Batches A/B merged; Batch C for review) |
 | 08 | Site Foundation Acceptance | SF6.4 | G1.01–.15 (source-level) | Planned |
 
 Les références G1 ci-dessus indiquent les contributions, pas une certification complète au terme d'une phase isolée. Une phase peut nécessiter plusieurs PR. L'inventaire cible et les critères exacts sont définis dans le contrat normatif.
@@ -165,6 +165,29 @@ Contrôles source/cible/combined via inventaire reclassifié et oracle indépend
 
 Commandes : `npm run validate:site:provisioning` (incluse dans `validate:site`), `node --test tests/site/provisioning-simulation.test.mjs`; résultats L3 `passed-reference-profile` et zéro issue; INV-01 à .07, .09 et .10 PASS sur la simulation, INV-08 partial-reference-profile (dépendances existantes Starter EN/FR uniquement). Digest combiné SHA-256 `841b00c543dcc1eed212c5e057fc6a05789f978c0fcd6b2b01f836c60a1d9112`. Fixtures indépendantes avec chemins et comptes attendus (15 tests ciblés). Validation locale : foundation PASS, 8/8 Python, L1/L2/inventaire et L3 reference-profile PASS, 378/378 Node (+15; 36,8 s local), git diff --check PASS. La validation est obligatoire dans Foundation CI, label de l'étape précisé, job/check/timeout inchangés. Les profils supportés, logique delivery, runtime, assemblage, générateur et matrix E2E restent distincts; aucun G1 complet.
 
+#### Batch C — Supported Profile Dependency Validation (19 décembre 2026)
+
+Base de reprise : [`5c49141bbbb7`](https://github.com/justeverydaynormaldev/create-aem-site-template/commit/5c49141bbbb74988a918aa049aa0225c2af09cbf), [Foundation CI #104 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/50501392054), #20 clôturée. SF4.1–6, SF5.2, SF6.3 / G1.13. Extraction du contrôle L2 sur graphe normalisé (`validateContractGraph`), consommé sans changement de règles par la validation des fichiers et par les fixtures. Le moteur L3, le payload DocView, les six manifestes/schemas et le workflow CI sont inchangés.
+
+La suite `tests/site/profile-dependencies.test.mjs` utilise le graphe des artefacts réels et des modifications bornées aux cas EN/FR approuvés (aucune sérialisation, API de génération, modification des sources ni dépendance supplémentaire). Oracle d'inventaire explicite indépendant des modifications de fixture. Les 9 combinaisons acceptées contrôlent les six schemas, validations L1 assets, L2 existantes et inventaire sémantique (références/locators), conservation des 3 types, 9 templates, 27 composants, 29 policies et 17 styles. Les 3 combinaisons Essential + Showcase sont rejetées avant clonage; le contrôle fail-fast sur fichiers de Batch D reste présent. Trois fixtures partielles antérieures sont remplacées par cette couverture de dépendances intégrée.
+
+| Langues | Profil | Showcase | Pages éditoriales | 404 | XF masters | Médias | CF | Modèles | Pages Showcase |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| EN ou FR | Essential | non | 1 | 1 | 2 | 1 | 0 | 0 | 0 |
+| EN/FR | Essential | non | 2 | 2 | 4 | 1 | 0 | 0 | 0 |
+| EN ou FR | Starter | non | 2 | 1 | 3 | 4 | 2 | 1 | 0 |
+| EN/FR | Starter | non | 4 | 2 | 6 | 5 | 4 | 1 | 0 |
+| EN ou FR | Starter | oui | 2 | 1 | 3 | 4 | 2 | 1 | 12 |
+| EN/FR | Starter | oui | 4 | 2 | 6 | 5 | 4 | 1 | 24 |
+
+Checks sur le binding default language (dont les quatre shells standard FR), redirections, navigation, Home Essential sans CTA ni média d'exemple, DAM, CF et Allowed Models, branches absentes et fuite Showcase. Deux simulations représentatives supplémentaires (Essential FR sans Showcase, Starter EN avec Showcase) vérifient le graphe source et Alpha/Bravo avec les mêmes règles et oracles; source inchangée. Sept mutations négatives détectées : shell pointant vers une langue absente, lien About Essential, switcher unilingue, original PDF absent, Allowed Models résiduel, Showcase exclu mais présent, CF sélectionné absent.
+
+La commande `node --test tests/site/profile-dependencies.test.mjs` (21 tests) fait partie de `npm test`, obligatoire dans Foundation CI. Cette suite constitue la preuve INV-08/G1.13 au niveau des fixtures source : ne pas requalifier le rapport JSON Batch B (`partial-reference-profile`, limité au payload intégral reference-source). Aucun changement de stratégie de sélection/distribution, aucun initializer. La génération effective reste #8, packaging sélectif #5, matrice E2E complète #9, provisioning et runtime #6.
+
+Validation locale de la PR : Foundation PASS, Python 3/3, L1/L2/inventaire et L3 reference-profile PASS, 21/21 tests ciblés, 396/396 tests Node (+18 net, Node 24.24.0 / npm 11.21.3; CI utilise Node 22), git diff --check PASS. Le résultat CI PR doit être vérifié séparément sur le head exact.
+
+Statut : Batch C proposé pour revue; clôture conditionnée au merge et à la CI post-merge. Après acceptation, reprendre le Delivery Integration Guide et ses fixtures SF5.3/4 (G1.14); Phase 07 et #3 restent ouvertes.
+
 ### 08 — Site Foundation Acceptance
 
 Objectif : satisfaire la Definition of Done #3 et consolider G1 source-level.
@@ -195,4 +218,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise : Phase 07 — Batch C (Supported Profile Dependency Validation), après persistance de la Product Rebaseline et alignement d'identité #20.** Batch B mergé via [PR #50](https://github.com/justeverydaynormaldev/create-aem-site-template/pull/50), commit `ac238df2a839f35530ef52eee5dfd8715c19ee78`, [CI post-merge #97 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/49771828656). Phase 06 officiellement clôturée (#48/#93); Batch A mergé (#49/#95); Batch B simule le vrai Reference Project EN/FR Starter avec neuf invariants L3 vérifiés, INV-08 partiel. Batch C : fixtures ciblées Unilingual FR/EN, Multilingual EN/FR × Essential/Starter × option Showcase, 9 combinaisons supportées/3 fail-fast, cohérence des dépendances (pas de génération effective #8). Ensuite Delivery Integration Guide et fixtures SF5.3/4. Phase 07 non clôturée; #3 DoD et Phase 08 restent à venir. Aucun initializer, provisioner, runtime, ACL/HTTP réel ni G1 global certifié. #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.
+**Point de reprise : Phase 07 — Batch C (Supported Profile Dependency Validation), en revue; Delivery Integration Guide après intégration vérifiée.** Batch B mergé via [PR #50](https://github.com/justeverydaynormaldev/create-aem-site-template/pull/50), commit `ac238df2a839f35530ef52eee5dfd8715c19ee78`, [CI post-merge #97 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/49771828656). Phase 06 officiellement clôturée (#48/#93); Batch A mergé (#49/#95); Batch B simule le vrai Reference Project EN/FR Starter avec neuf invariants L3 vérifiés, INV-08 partiel. Batch C : fixtures ciblées Unilingual FR/EN, Multilingual EN/FR × Essential/Starter × option Showcase, 9 combinaisons supportées/3 fail-fast, cohérence des dépendances (pas de génération effective #8). Ensuite Delivery Integration Guide et fixtures SF5.3/4. Phase 07 non clôturée; #3 DoD et Phase 08 restent à venir. Aucun initializer, provisioner, runtime, ACL/HTTP réel ni G1 global certifié. #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.
