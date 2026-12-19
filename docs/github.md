@@ -4,7 +4,7 @@ Trunk-based : branches courtes, Issues et PR liées (Closes #n), squash merge, s
 
 ## Repository existant
 
-Le repository privé est créé. Ne pas relancer de création. Le bootstrap suivant est un outil de fondation historique, ciblé sur l'identité privée actuelle; ne pas le relancer sans évaluation, ni le réutiliser après renommage/passage public sans réévaluation (#20). Depuis un clone dédié, si nécessaire et explicitement autorisé :
+Le repository privé existant a été renommé en `create-aem-site-template`. Ne pas relancer de création. Le bootstrap est un outil de fondation historique, ciblé sur l'ancienne identité; il ne doit plus être exécuté et son retrait est prévu dans #20. Commande historique (ne pas exécuter) :
 
 ```bash
 gh auth status
@@ -17,20 +17,20 @@ Le script vérifie compte, visibilité et remote, configure les settings, crée 
 
 [Project #1](https://github.com/users/justeverydaynormaldev/projects/1) est fourni par le mainteneur. Vérifier visibilité privée et association au repository; le connecteur ne permet pas de confirmer ces settings.
 
-Dans le Project : Workflows → Auto-add to project (si disponible), repository cible, filtre `is:issue is:open`; activer le workflow. Ajouter aussi les Issues déjà créées, car l'auto-add n'est pas nécessairement rétroactif. Utiliser les workflows natifs pour passer les Issues fermées et PR mergées à Done, et rouvertes à Todo. Vues Table (Backlog), Board (Status), Roadmap au besoin.
+Configuration validée par le mainteneur le 19 décembre 2026 : Project privé Create AEM Site Template, associé au repository renommé. Cinq workflows actifs : Auto-add to project (filtre `is:issue is:open`), Item added to project (Todo), Item closed (Done), Item reopened (Todo), Pull request linked to issue (In Progress). Les autres sont désactivés, notamment Pull request merged et Auto-add sub-issues. Statuts Todo / In Progress / Done; Sub-issues progress natif; une vue Board. Aucun mécanisme de synchronisation personnalisé. Le statut Done correspond à la clôture effective de l'issue; une PR mergée ne suffit pas. Le comportement effectif des workflows modifiés sera confirmé lors du delivery.
 
 Alternative CLI explicite, avec scope project :
 
 ```bash
 gh auth refresh -s project
-gh project link 1 --owner justeverydaynormaldev --repo aem-site-template-archetype
-gh issue list --repo justeverydaynormaldev/aem-site-template-archetype --state open --limit 100 --json url --jq '.[].url' |
+gh project link 1 --owner justeverydaynormaldev --repo create-aem-site-template
+gh issue list --repo justeverydaynormaldev/create-aem-site-template --state open --limit 100 --json url --jq '.[].url' |
 while IFS= read -r url; do
   gh project item-add 1 --owner justeverydaynormaldev --url "$url"
 done
 ```
 
-Ne pas recréer un Project. Vérifier la liste réelle et la visibilité avant d'ajouter des éléments.
+Ne pas recréer un Project. Ces commandes sont documentées à titre de référence uniquement; vérifier la liste réelle et la visibilité avant tout ajout explicitement autorisé.
 
 ## Rulesets et sécurité
 
@@ -44,7 +44,7 @@ L'interface GitHub confirme que les Rulesets ne seront pas enforced avec la conf
 
 Capture du mainteneur : Dependency graph, Dependabot alerts, security updates et grouped security updates activés. Version updates via .github/dependabot.yml (GitHub Actions), runner GitHub standard. Malware alerts désactivées à la capture; activation recommandée, non bloquante. Automatic dependency submission désactivée, à réévaluer avec Maven/NPM; aucune règle auto-triage. Secret Scanning, Push Protection et Code Scanning non affichés dans la configuration fournie : ne pas revendiquer de couverture. Réévaluer CodeQL avec le langage et le plan appropriés. Aucun secret dans Git.
 
-La PR #14 a été mergée avec succès; sa branche de travail n'existe plus et le CI post-merge #10 est vert. La suppression automatique est configurée par le bootstrap; le connecteur ne permet pas de lire directement ce setting.
+La PR #14 a été mergée avec succès; sa branche de travail n'existe plus et le CI post-merge #10 est vert. La suppression automatique des branches après merge est activée (métadonnées GitHub vérifiées le 19 décembre 2026).
 
 ## Delivery et publication
 

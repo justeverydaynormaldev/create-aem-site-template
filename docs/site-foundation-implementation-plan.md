@@ -2,13 +2,13 @@
 
 Statut : plan approuvé dans SF6.4 le 15 décembre 2026, versionné au Design Checkpoint #4. Exécution engagée après merge du checkpoint; les preuves et limitations des increments réalisés sont consignées ci-dessous. La Product Rebaseline du 19 décembre 2026 préserve SF1–SF6 et privilégie le refactoring incrémental ([Vision](vision.md), [Roadmap](roadmap.md)).
 
-Source normative : [Site Foundation — 28 décisions SF1–SF6](site-foundation.md). Ce plan organise leur implémentation, sans remplacer les contrats ni inventer de décisions. Lire aussi [Reference Project](reference-project.md), [D6 — Offline-first](adr/0002-offline-first-validation.md), [D7 — NPM Initializer](adr/0003-npm-initializer.md) et les instructions Copilot du repo. [Issue #3](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/3).
+Source normative : [Site Foundation — 28 décisions SF1–SF6](site-foundation.md). Ce plan organise leur implémentation, sans remplacer les contrats ni inventer de décisions. Lire aussi [Reference Project](reference-project.md), [D6 — Offline-first](adr/0002-offline-first-validation.md), [D7 — NPM Initializer](adr/0003-npm-initializer.md) et les instructions Copilot du repo. [Issue #3](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/3).
 
 ## Definition of Ready
 
 - [x] D1–D7 et SF1–SF6 approuvés par le mainteneur.
 - [x] Les 28 décisions sont consolidées dans la PR de checkpoint et le présent plan est versionné.
-- [x] Checkpoint #4 mergé ([PR #24](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/24)), CI PR et post-merge vertes.
+- [x] Checkpoint #4 mergé ([PR #24](https://github.com/justeverydaynormaldev/create-aem-site-template/pull/24)), CI PR et post-merge vertes.
 - [x] Phase 01 reprise sur une branche dédiée à #3, après vérification du repo.
 
 ## Principes d'exécution
@@ -99,14 +99,14 @@ Sortie : inventaire cible SF4 réalisé, contenu cohérent et personnalisable, a
 
 #### Exit Review — Phase 06 (16 décembre 2026)
 
-Périmètre : Reference Project source, contrat SF4.1–SF4.6 et critères de sortie Phase 06. Baseline revue : commit squash de #47 [`72404d519d0a41e507fd12d9d37e368ed5b89a27`](https://github.com/justeverydaynormaldev/aem-site-template-archetype/commit/72404d519d0a41e507fd12d9d37e368ed5b89a27), 234 blobs Git locaux identiques à la baseline GitHub. Revue de clôture proposée au mainteneur; aucune clôture effective avant approbation, merge et CI verte de la PR documentaire.
+Périmètre : Reference Project source, contrat SF4.1–SF4.6 et critères de sortie Phase 06. Baseline revue : commit squash de #47 [`72404d519d0a41e507fd12d9d37e368ed5b89a27`](https://github.com/justeverydaynormaldev/create-aem-site-template/commit/72404d519d0a41e507fd12d9d37e368ed5b89a27), 234 blobs Git locaux identiques à la baseline GitHub. Revue de clôture proposée au mainteneur; aucune clôture effective avant approbation, merge et CI verte de la PR documentaire.
 
 | Batch | PR | CI PR | CI post-merge |
 | --- | --- | --- | --- |
-| A — Starter Editorial & XF | [#44](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/44) | [#84 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49713407085) | [#85 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49758246016) |
-| B — Asset Foundation & Error Content | [#45](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/45) | [#86 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49759648265) | [#87 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49760226217) |
-| C — Structured Content | [#46](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/46) | [#88 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49761818443) | [#89 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49762316728) |
-| D — AEM Component Showcase | [#47](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/47) | [#90 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49763516726) | [#91 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49764250788) |
+| A — Starter Editorial & XF | [#44](https://github.com/justeverydaynormaldev/create-aem-site-template/pull/44) | [#84 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/49713407085) | [#85 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/49758246016) |
+| B — Asset Foundation & Error Content | [#45](https://github.com/justeverydaynormaldev/create-aem-site-template/pull/45) | [#86 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/49759648265) | [#87 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/49760226217) |
+| C — Structured Content | [#46](https://github.com/justeverydaynormaldev/create-aem-site-template/pull/46) | [#88 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/49761818443) | [#89 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/49762316728) |
+| D — AEM Component Showcase | [#47](https://github.com/justeverydaynormaldev/create-aem-site-template/pull/47) | [#90 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/49763516726) | [#91 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/49764250788) |
 
 Inventaire réel (census XML et binaires indépendant des manifestes, rapprochement des chemins et checksums) :
 
@@ -135,7 +135,7 @@ Handoffs conservés :
 - #6 : Quick Site Creation, import/authoring, XF localization, DAM processing, CF model editor / query / render, PDF/Embed/TOC/Forms opt-in, HTTP 404 réel, sitemap, permissions et publication.
 - #10 : revue de droits avant publication publique (originaux de projet avec provenance, revue de release encore pending; aucune certification PDF/UA), readiness bêta/stable. Aucun déploiement implicite.
 
-**Closeout officiel Phase 06 (16 décembre 2026)** : approbation explicite du mainteneur, PR #48 squash mergée sur [eb8187b5da16](https://github.com/justeverydaynormaldev/aem-site-template-archetype/commit/eb8187b5da16c5d29c673c7cbd74445b1ae64b62), CI PR #92 et CI post-merge #93 PASS (run 49765987992). Checklist #3 mise à jour; GO Phase 07. Aucun changement aux limitations de l'Exit Review.
+**Closeout officiel Phase 06 (16 décembre 2026)** : approbation explicite du mainteneur, PR #48 squash mergée sur [eb8187b5da16](https://github.com/justeverydaynormaldev/create-aem-site-template/commit/eb8187b5da16c5d29c673c7cbd74445b1ae64b62), CI PR #92 et CI post-merge #93 PASS (run 49765987992). Checklist #3 mise à jour; GO Phase 07. Aucun changement aux limitations de l'Exit Review.
 
 ### 07 — Multi-tenant & Provisioning Validation
 
@@ -155,7 +155,7 @@ Source-level uniquement, SF5.1–2 / SF6.3 et préparation G1.03, .08, .11–.14
 
 Preflight obligatoire dans `npm run validate:site`, commande autonome `npm run validate:site:inventory`, détails avec `npm run validate:site:inventory -- --details`. Payload inchangé : 3 850 nœuds, 5 binaires; 3 014 valeurs classifiées, 305 à remapper (dont l'identité tenant) et 2 709 à préserver (dont 890 mappings policy relatifs et 5 paths DAM relatifs). Préservation contextuelle du scaffolding CFM, config de datatypes /mnt/overlay et template technique XF; contrôle des cibles obligatoires, types et frontières. Les textes éditoriaux et la provenance restent des littéraux, pas de remapping arbitraire ou prise en charge générique des liens HTML/UUID. Les tests ciblés couvrent notamment un Template ID distinct sans modification du payload, les cibles absentes, cross-tenant, préfixes voisins, réservations, types/cardinalité, URL externe et déterminisme sans mutation. Les cas de dossiers, collisions, cycles XF et remapping réellement simulés (INV-01–10) restent Batch B et profils/Delivery Guide restent à faire. Validation locale : foundation PASS, 8/8 Python, L1/L2 + inventaire PASS, 363/363 Node (+14), git diff --check PASS. Le preflight apporte des preuves partielles d'INV-04/.05/.06/.09/.10 sur la source seulement; aucun invariant L3 n'est déclaré passé.
 
-**Batch A clôturé** : PR #49 squash mergée ([cdc7f47b2a2b](https://github.com/justeverydaynormaldev/aem-site-template-archetype/commit/cdc7f47b2a2beed223d095183ff7cac469068070)), CI PR #94 et post-merge #95 PASS (run 49768392412). Job Foundation #95 2 min 52 s; timeout 5 min conservé.
+**Batch A clôturé** : PR #49 squash mergée ([cdc7f47b2a2b](https://github.com/justeverydaynormaldev/create-aem-site-template/commit/cdc7f47b2a2beed223d095183ff7cac469068070)), CI PR #94 et post-merge #95 PASS (run 49768392412). Job Foundation #95 2 min 52 s; timeout 5 min conservé.
 
 #### Batch B — Deterministic Alpha/Bravo Provisioning Simulation (16 décembre 2026)
 
@@ -195,4 +195,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise : Phase 07 — Batch C (Supported Profile Dependency Validation), après persistance de la Product Rebaseline et alignement d'identité #20.** Batch B mergé via [PR #50](https://github.com/justeverydaynormaldev/aem-site-template-archetype/pull/50), commit `ac238df2a839f35530ef52eee5dfd8715c19ee78`, [CI post-merge #97 PASS](https://github.com/justeverydaynormaldev/aem-site-template-archetype/actions/runs/49771828656). Phase 06 officiellement clôturée (#48/#93); Batch A mergé (#49/#95); Batch B simule le vrai Reference Project EN/FR Starter avec neuf invariants L3 vérifiés, INV-08 partiel. Batch C : fixtures ciblées Unilingual FR/EN, Multilingual EN/FR × Essential/Starter × option Showcase, 9 combinaisons supportées/3 fail-fast, cohérence des dépendances (pas de génération effective #8). Ensuite Delivery Integration Guide et fixtures SF5.3/4. Phase 07 non clôturée; #3 DoD et Phase 08 restent à venir. Aucun initializer, provisioner, runtime, ACL/HTTP réel ni G1 global certifié. #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.
+**Point de reprise : Phase 07 — Batch C (Supported Profile Dependency Validation), après persistance de la Product Rebaseline et alignement d'identité #20.** Batch B mergé via [PR #50](https://github.com/justeverydaynormaldev/create-aem-site-template/pull/50), commit `ac238df2a839f35530ef52eee5dfd8715c19ee78`, [CI post-merge #97 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/49771828656). Phase 06 officiellement clôturée (#48/#93); Batch A mergé (#49/#95); Batch B simule le vrai Reference Project EN/FR Starter avec neuf invariants L3 vérifiés, INV-08 partiel. Batch C : fixtures ciblées Unilingual FR/EN, Multilingual EN/FR × Essential/Starter × option Showcase, 9 combinaisons supportées/3 fail-fast, cohérence des dépendances (pas de génération effective #8). Ensuite Delivery Integration Guide et fixtures SF5.3/4. Phase 07 non clôturée; #3 DoD et Phase 08 restent à venir. Aucun initializer, provisioner, runtime, ACL/HTTP réel ni G1 global certifié. #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.

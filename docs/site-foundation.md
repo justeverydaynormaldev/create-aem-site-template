@@ -1,6 +1,6 @@
 # Site Foundation — Design & Implementation Contract (Issue #3)
 
-Statut : Design Checkpoint #4 — Final Site Foundation Design, SF1–SF6, 28/28 décisions approuvées par le mainteneur lors des sessions des 14–15 décembre 2026 (America/Toronto). Conception terminée; implémentation à entreprendre après merge du checkpoint. Ce document consolide les décisions, pas une preuve d'implémentation. Aucun test runtime ni packaging effectué dans ce checkpoint. [Issue #3](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/3).
+Statut : Design Checkpoint #4 — Final Site Foundation Design, SF1–SF6, 28/28 décisions approuvées par le mainteneur lors des sessions des 14–15 décembre 2026 (America/Toronto). Conception terminée; implémentation à entreprendre après merge du checkpoint. Ce document consolide les décisions, pas une preuve d'implémentation. Aucun test runtime ni packaging effectué dans ce checkpoint. [Issue #3](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/3).
 
 Contrats parents : [Reference Project, D1–D5](reference-project.md), [ADR-0001](adr/0001-architecture.md), [ADR-0002, D6](adr/0002-offline-first-validation.md). Ce document spécialise ces orientations; ne pas dupliquer leur vision. Les exemples de sérialisation et les valeurs cibles ci-dessous ne constituent pas des propriétés Adobe vérifiées. En cas d'écart entre une proposition et le contrat natif, documenter l'écart, soumettre la décision au mainteneur et ne pas inventer de configuration.
 
@@ -473,7 +473,7 @@ Tester les validateurs par fixtures positives et négatives indépendantes : XML
 
 ### SF6.1a — Continuous Quality Feedback
 
-Non-blocking does not mean ignored. Les findings advisory explicitement admissibles alimentent le backlog du repository mainteneur, sans modifier les Quality Gates ni introduire d'automatisation GitHub dans les projets générés. Les rapports de validation demeurent autonomes et distribuables; le Quality Issue Reporter est repository-only. Suivi d'implémentation approuvé dans [#9](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/9#issuecomment-7735735779). Applicable à terme à L1–L6, pas seulement #3.
+Non-blocking does not mean ignored. Les findings advisory explicitement admissibles alimentent le backlog du repository mainteneur, sans modifier les Quality Gates ni introduire d'automatisation GitHub dans les projets générés. Les rapports de validation demeurent autonomes et distribuables; le Quality Issue Reporter est repository-only. Suivi d'implémentation approuvé dans [#9](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/9#issuecomment-7735735779). Applicable à terme à L1–L6, pas seulement #3.
 
 Politique déclarative par règle : ruleId, severity, blocking=false, tracking=issue pour finding admissible (noms de champs à formaliser). Advisory test failure, dérive de compatibilité significative, nouvelle capacité/version upstream à investiguer, dépréciation ou amélioration de couverture optionnelle peuvent être suivis. Erreur obligatoire = bloque, pas de conversion en dette; recommandations mineures, info, deferred et not-applicable ne créent pas d'issue. La disponibilité d'une nouvelle baseline upstream n'implique ni upgrade ni changement automatique de contrat; incompatibilité avec baseline revendiquée obligatoire = bloquante.
 

@@ -1,6 +1,6 @@
 # ADR-0003 — D7 : NPM Project Initializer
 
-Statut : orientation acceptée par le mainteneur le 2026-12-15; intégration documentaire soumise à revue. Suivi : [#20](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/20).
+Statut : orientation acceptée par le mainteneur le 2026-12-15; ADR intégré. Suivi : [#20](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/20).
 
 ## Contexte
 Le produit est le projet autonome de Site Template / Site Theme AEM, non le générateur. La conception D1–D6 et le Reference Project restent applicables. Le générateur n'étant pas encore implémenté, il est opportun d'aligner sa technologie avec l'écosystème Node.js/npm déjà utilisé par le produit cible. Le terme archetype décrivait le modèle de génération, pas une contrainte du contrat Adobe.
@@ -20,6 +20,6 @@ La migration d'identité et l'inventaire des références sont suivis dans #20. 
 
 ## Clarification Product Rebaseline — 19 décembre 2026
 
-D7 demeure applicable. Préserver la valeur du Reference Project et les contrats approuvés; refactorer/simplifier et supprimer les vestiges actifs de l'ancienne orientation plutôt que les conserver par principe. Le repository et l'historique légitime sont conservés; une éventuelle réécriture pour confidentialité exige un audit et une approbation distincte. #20 prépare le renommage après persistance de la baseline. Le parcours E2E commence par Starter EN/FR puis couvre les profils approuvés; aucun initializer prématuré. La publication du repository avant validation runtime suit le [Public Readiness Gate](../roadmap.md#public-readiness-gate--10); aucune publication npm/release/déploiement implicite. La version stable v0.1.0 reste un prototype. Voir [Vision](../vision.md) et [Roadmap](../roadmap.md).
+D7 demeure applicable. Préserver la valeur du Reference Project et les contrats approuvés; refactorer/simplifier et supprimer les vestiges actifs de l'ancienne orientation plutôt que les conserver par principe. Le repository et l'historique légitime sont conservés; une éventuelle réécriture pour confidentialité exige un audit et une approbation distincte. #20 suit le renommage effectué après persistance de la baseline et l'alignement des références. Le parcours E2E commence par Starter EN/FR puis couvre les profils approuvés; aucun initializer prématuré. La publication du repository avant validation runtime suit le [Public Readiness Gate](../roadmap.md#public-readiness-gate--10); aucune publication npm/release/déploiement implicite. La version stable v0.1.0 reste un prototype. Voir [Vision](../vision.md) et [Roadmap](../roadmap.md).
 
 Les choix JavaScript/TypeScript, version Node, librairies CLI, stratégie précise de templating et packaging sont à arbitrer dans #8. Le nom npm et le mode de distribution restent à vérifier; aucune disponibilité ni publication revendiquée.
