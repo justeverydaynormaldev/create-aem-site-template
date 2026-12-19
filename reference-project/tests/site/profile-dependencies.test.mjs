@@ -40,7 +40,12 @@ const cases=[
 function fixture(language,profile,includeShowcase){
  const manifests=structuredClone(source.manifests),site=manifests['site-foundation'];
  site.contentProfile=profile;site.includeShowcase=includeShowcase;site.showcase.contentMode='distribution';
- const include=showcaseSelection(site); // avant clonage des nœuds
+ const languages=language==='en-fr'?['en','fr']:[language];
+ if(languages.length===1){
+  site.localization.profile='unilingual';site.localization.defaultLanguage=language;
+  site.localization.languages=site.localization.languages.filter(l=>l.id===language);
+ }
+ const include=showcaseSelection(site); // sélection linguistique effective, avant clonage des nœuds
  const nodes=structuredClone(source.nodes),binaries=new Map([...source.binaries].map(([p,b])=>[p,{...structuredClone(b),bytes:Buffer.from(b.bytes)}]));
  const remove=p=>{
   for(const path of nodes.keys())if(under(path,p))nodes.delete(path);
@@ -49,11 +54,8 @@ function fixture(language,profile,includeShowcase){
   if(parent)parent.inlineChildren=parent.inlineChildren.filter(n=>n!==p.split('/').at(-1));
  };
  const set=(p,k,v)=>{assert.ok(nodes.get(p)?.properties[k],p+' '+k);nodes.get(p).properties[k].value=v;};
- const languages=language==='en-fr'?['en','fr']:[language];
  if(languages.length===1){
   const excluded=language==='en'?'fr':'en';
-  site.localization.profile='unilingual';site.localization.defaultLanguage=language;
-  site.localization.languages=site.localization.languages.filter(l=>l.id===language);
   for(const root of [content,xf,dam+'/documents',dam+'/fragments'])remove(root+'/'+excluded);
   set(content+'/jcr:content','cq:redirectTarget',content+'/'+language);
   // Quatre définitions standard partagent le shell de la langue par défaut.
