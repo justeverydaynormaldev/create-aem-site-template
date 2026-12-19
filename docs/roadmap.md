@@ -1,18 +1,47 @@
 # Roadmap
 
-Les Issues et Milestones GitHub sont le backlog opérationnel; ce document décrit les jalons. Voir [D6 — Offline-first](adr/0002-offline-first-validation.md) et [D7 — NPM Project Initializer](adr/0003-npm-initializer.md).
+Les Issues et Milestones GitHub constituent le backlog opérationnel; ce document décrit les jalons et leur séquencement. Product Rebaseline approuvée le 19 décembre 2026. Voir [Vision](vision.md), [D6 — Offline-first](adr/0002-offline-first-validation.md) et [D7 — NPM Project Initializer](adr/0003-npm-initializer.md).
 
 | Jalon | Scope | Critère de sortie |
 | --- | --- | --- |
-| v0.0.1 — Repository Foundation | Vision, gouvernance, CI minimale, backlog | Configuration vérifiée, limites du plan documentées |
-| v0.1.0-beta.1 — Beta (cible de prerelease) | Reference Project, tooling, initializer npm et validation offline | G1/G2/G3/G5/G6 verts; audit licence, historique, secrets et redistribution; hypothèses runtime documentées; approbation explicite de visibilité publique et release |
-| v0.1.0 — MVP stable | Runtime AEM, feedback bêta, corrections | G4 validé pour le scope revendiqué, écarts bloquants résolus, régressions et approbation de release |
-| Après MVP | Variants, thèmes mutualisés, extensions de distribution CLI, exploration Design-to-Theme / Figma | Décisions fondées sur les besoins et POC; aucun impact sur les gates MVP |
+| v0.0.1 — Repository Foundation | Vision, gouvernance, CI minimale, backlog | Configuration vérifiée, limites du plan documentées; acquis historiques préservés |
+| Offline E2E (checkpoint interne) | Projet autonome généré, personnalisé, buildé et packagé | Scénario représentatif réussi, preuves reproductibles; aucun runtime AEM revendiqué |
+| Public Readiness | Couverture offline du MVP, audit et expérience publique | G1/G2/G3/G5/G6 verts; revue et approbation explicite avant changement de visibilité |
+| v0.1.0-beta.1 — Prototype bêta | Prototype validé offline, repository public après approbation | Prerelease GitHub autorisée distinctement, limites runtime explicites |
+| v0.1.0 — Prototype stable | Runtime AEM, feedback bêta, corrections | G4 validé sur scope revendiqué, écarts bloquants résolus, régressions et approbation de release |
+| Après MVP | Variants, thèmes mutualisés, extensions de distribution CLI, exploration Design-to-Theme / Figma | Décisions fondées sur besoins et POC; aucun impact sur les gates MVP |
 
-Ordre : fondations GitHub (#1) → conception (#2) → Site Foundation (#3) → Theme Foundation (#4) → build/packaging (#5) → tooling autonome (#7) → générateur (#8) → CI end-to-end (#9) → revue readiness et bêta (#10) → validation runtime (#6) → feedback/corrections → release stable (#10).
+Stable désigne le prototype fonctionnel dans son périmètre validé; ni Production-ready, ni certification Adobe, ni engagement de support. Ne pas annoncer comme démontrées les capacités conditionnelles.
 
-Le pivot d'identité et de technologie de génération est suivi dans [#20](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/20), en parallèle des fondations #3–#7 et avant l'implémentation de #8. La commande npm cible et le packaging local de l'initializer font partie du MVP; la publication au registre reste soumise à une décision et une autorisation explicites, distinctes de la release GitHub.
+## Convergence incrémentale
 
-Les tests offline sont intégrés au fil de l'implémentation. #6 n'est pas un prérequis de #8. Les POC migration, routing et MSM conservent leur statut non démontré. Le milestone GitHub v0.1.0 reste le jalon global jusqu'à éventuelle séparation native de la bêta; aucune date ni release implicite.
+Les acquis techniques et décisions D1–D7/SF1–SF6 sont la base; refactorer et retirer les vestiges au fil des increments, sans protéger artificiellement les fichiers, tests ou mécanismes devenus inutiles. Toute modification de contrat approuvé requiert arbitrage explicite. Pas de nouveau backlog ni de phases artificielles.
+
+| Ordre | Issues existantes | Résultat attendu |
+| --- | --- | --- |
+| Baseline Alignment | #20; évaluation proportionnée #51 | Vision, roadmap et backlog alignés; préparer renommage et inventaire des références. Aucun mode autonome activé implicitement. |
+| Site Foundation Completion | #3 | Reprendre Phase 07 Batch C, Delivery Integration Guide, Phase 08 Acceptance; G1 source-level, non package-level. |
+| Theme & Packaging Vertical Slice | #4 + #5 | Skin et Lab représentatifs reliés tôt au build Adobe natif; puis couverture approuvée, accessibilité, responsive et Live Development natif; Reference Project validé offline. |
+| Standalone Developer Experience | #7 | CI, Dependabot, documentation, tooling GitHub/Copilot autonomes. |
+| NPM Initializer | #8 | Après validation offline du Reference Project, CLI déterministe, modes interactif/non interactif communs, tarball local, aucun registre requis. |
+| Offline E2E Validation | #9 | Premier résultat fonctionnel et élargissement aux profils approuvés; réexécution des gates offline. |
+| Public Readiness et bêta | #10 | Audit, approbations séparées, passage public vérifié avant runtime AEM, prerelease autorisée. |
+| Runtime, feedback et stable | #6 puis #10 | Runtime autorisé, validation G4, corrections et release prototype stable après accord. |
+
+Le pivot #20 conserve le repository, l'historique légitime, les Issues, PR, milestones et Project. Renommage à exécuter explicitement après persistance de la baseline; alignement de toutes références actives et vérification CI. L'évaluation #51 vise à réduire la friction de delivery par un mode AUTONOMOUS_PHASE borné, review, CI et Exit Review, avec fallback manuel. Aucune modification de gouvernance ni orchestration centralisée sans décision distincte; ne pas en faire un prérequis technique du runtime ou du produit.
+
+### Premier scénario Offline E2E
+
+Lancer le package npm local issu de `npm pack` avec une identité valide et le profil Starter bilingue EN/FR de référence; générer dans un dossier externe; modifier les tokens et observer le Lab; installer les dépendances, exécuter les tests, builder via les outils Adobe et obtenir le ZIP Site Template validé ainsi que les sources du thème autonomes. Rejouer en environnement propre et comparer les fichiers sources et résultats (la reproductibilité binaire du ZIP reste à démontrer séparément). Refuser les paramètres invalides et l'écrasement; vérifier absence de dépendance au repo parent. Ce checkpoint ne réduit pas le scope approuvé : élargir aux profils supportés, couvrir les gates G1/G2/G3/G5/G6 avant la bêta. Aucun check live public bloquant ni preuve de runtime implicite.
+
+## Public Readiness Gate — #10
+
+Avant exposition publique : vérifier qualité et cohérence du produit et des documents (README utile, démarrage reproductible, limites explicites, documentation francophone adaptée à l'audience), inventaire des vestiges actifs et suppression justifiée. Auditer le contenu courant et l'historique, branches/tags, Issues/PR/commentaires, logs Actions et artefacts; confidentialité des informations personnelles/professionnelles et des référentiels privés; secrets et permissions. Décider licence et contrôler droits/notices des dépendances, assets, fixtures et contenu distribué. Si un risque d'exposition subsiste, suspendre; traiter les secrets, et ne réécrire l'historique que si nécessaire après approbation explicite et plan de vérification. Aucun nettoyage cosmétique destructif de l'historique.
+
+Review humaine et autorisation explicite distincte du passage public, puis vérifier visibilité, protections et Rulesets effectivement enforced, CI/reviews, sécurité, permissions, Project et intégrations selon capacités réelles. Le repository public ne doit pas dépendre de référentiels privés. Le passage public précède #6; aucune release GitHub, publication npm ou opération AEM n'est autorisée implicitement. Le choix de licence, le nom npm disponible, la distribution et l'accès AEM restent à confirmer.
+
+## Limites et backlog
+
+G4 n'est pas un prérequis de #8; G1 source-level n'est pas G1 complet. Les POC migration, routing et MSM restent non démontrés. Le milestone GitHub v0.1.0 reste le jalon global jusqu'à décision sur une séparation native; aucune date ni release implicite.
 
 Extension post-MVP : explorer le projet compagnon autonome [Design-to-Theme](vision.md#extension-de-vision--design-to-theme-post-mvp). Séquence indicative : contrat commun et fixtures → compilateur déterministe offline → générateur de Design Kit et export Figma → validation visuelle et runtime → intégration optionnelle à l'initializer et au projet généré. Aucun milestone, date, dépendance MVP ou création de repository n'est implicitement autorisé.

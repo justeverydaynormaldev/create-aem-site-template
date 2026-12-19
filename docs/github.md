@@ -4,7 +4,7 @@ Trunk-based : branches courtes, Issues et PR liées (Closes #n), squash merge, s
 
 ## Repository existant
 
-Le repository privé est créé. Ne pas relancer de création. Depuis un clone dédié, exécuter explicitement :
+Le repository privé est créé. Ne pas relancer de création. Le bootstrap suivant est un outil de fondation historique, ciblé sur l'identité privée actuelle; ne pas le relancer sans évaluation, ni le réutiliser après renommage/passage public sans réévaluation (#20). Depuis un clone dédié, si nécessaire et explicitement autorisé :
 
 ```bash
 gh auth status
@@ -38,13 +38,19 @@ Après le premier CI vert, Settings → Rules → Rulesets, importer github/main
 
 ### Limitation actuelle : repository privé
 
-L'interface GitHub confirme que les Rulesets ne seront pas enforced avec la configuration actuelle. Ne pas créer un Ruleset inopérant ni changer de plan/visibilité pour ce MVP. Conserver github/main-ruleset.json comme configuration cible. Aucun contrôle serveur n'est revendiqué. Chaque changement significatif passe par une branche et une PR liée à une Issue; vérifier le CI foundation et la résolution des conversations avant squash merge autorisé par le mainteneur. Aucun push direct sur main ni force push. Réévaluer l'enforcement lors d'un changement de plan ou de visibilité décidé explicitement.
+L'interface GitHub confirme que les Rulesets ne seront pas enforced avec la configuration actuelle. Ne pas créer un Ruleset inopérant ni changer de plan/visibilité pour contourner la limite. Le passage public prévu par la baseline produit répond à un objectif de distribution/validation, pas à ce contournement; il requiert le Public Readiness Gate (#10) et une autorisation explicite. Conserver github/main-ruleset.json comme configuration cible. Aucun contrôle serveur n'est revendiqué. Chaque changement significatif passe par une branche et une PR liée à une Issue; vérifier le CI foundation et la résolution des conversations avant squash merge autorisé par le mainteneur. Aucun push direct sur main ni force push. Réévaluer l'enforcement lors d'un changement de plan ou de visibilité décidé explicitement. Après passage public, vérifier l'état des Rulesets, l'interdiction de force-push/suppression main, les checks obligatoires réellement appliqués, les conversations, permissions, pratiques de review et protections de sécurité; ne pas revendiquer de protection non vérifiée.
 
 ### Sécurité vérifiée en phase 0
 
 Capture du mainteneur : Dependency graph, Dependabot alerts, security updates et grouped security updates activés. Version updates via .github/dependabot.yml (GitHub Actions), runner GitHub standard. Malware alerts désactivées à la capture; activation recommandée, non bloquante. Automatic dependency submission désactivée, à réévaluer avec Maven/NPM; aucune règle auto-triage. Secret Scanning, Push Protection et Code Scanning non affichés dans la configuration fournie : ne pas revendiquer de couverture. Réévaluer CodeQL avec le langage et le plan appropriés. Aucun secret dans Git.
 
 La PR #14 a été mergée avec succès; sa branche de travail n'existe plus et le CI post-merge #10 est vert. La suppression automatique est configurée par le bootstrap; le connecteur ne permet pas de lire directement ce setting.
+
+## Delivery et publication
+
+Appliquer l'approche [Refactoring-first et convergence](vision.md) : PR ciblées, validations comportementales proportionnées, suppression des vestiges et revue de preuves. Évaluer #51 en priorité de manière bornée (AUTONOMOUS_PHASE, fallback manuel, revue, CI pré/post-merge, arrêts sur décision/risque/Exit Review), sans modifier la gouvernance actuelle ni activer un mode par cette baseline. Pas d'orchestrateur central.
+
+Le [Public Readiness Gate](roadmap.md#public-readiness-gate--10) précède l'exposition publique puis la validation runtime AEM. Auditer notamment historique, Issues, PR, logs Actions, artefacts, secrets, droits et références confidentielles. Le Project privé et les référentiels privés restent indépendants; ne pas les rendre publics implicitement. Visibilité du repository, release GitHub, publication npm et déploiement AEM requièrent des accords distincts.
 
 ## Automatisation et releases
 

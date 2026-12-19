@@ -4,7 +4,7 @@
 
 ## 1. Produit et périmètre
 
-Le Reference Project est un vrai projet de Site Template, original, autonome, fonctionnel et prêt à personnaliser. L'archetype le générera ensuite en remplaçant uniquement les paramètres d'identité autorisés. Aucun clone, fork, pin, patch ou téléchargement du Standard Site Template. L'IA est facultative; elle ne participe ni à la génération déterministe ni au build.
+Le Reference Project est un vrai projet de Site Template, original, autonome, fonctionnel et prêt à personnaliser. L'initializer npm le générera ensuite en remplaçant uniquement les paramètres d'identité autorisés. Aucun clone, fork, pin, patch ou téléchargement du Standard Site Template. L'IA est facultative; elle ne participe ni à la génération déterministe ni au build.
 
 Cible : AEMaaCS Sites traditionnel, Page Editor, Quick Site Creation et livraison Publish. Adobe recommande EDS pour les nouveaux projets dans sa documentation Front-End Pipeline; EDS est volontairement hors périmètre. AEM 6.5, Forms, commerce, recherche, variantes multiples et thèmes partagés sont hors MVP. Le contrat multi-tenant, les pages d'erreur site-locales, le provisioning paramétrable et l'évolutivité des définitions font partie de la conception; leur périmètre d'implémentation reste à arbitrer. Aucun backend custom, HTL custom, clientlib de thème spécifique, dépendance runtime au générateur ou réimplémentation des interactions Core.
 
@@ -82,7 +82,7 @@ my-site-template/
 └── README.md
 ```
 
-Dans le repository de l'archetype, placer ce projet sous reference-project/ (proposition). Ce sous-répertoire est le futur input du générateur, mais ne doit contenir aucune dépendance aux scripts, workflows ou chemins parents. Ne pas y initialiser un Git imbriqué. Le tester également après copie dans un dossier externe au repo. Les dossiers files/, DAM et XF ne contiennent que les ressources réellement nécessaires; ne pas créer de nœud global ni de contenu vide inutile. Les previews doivent être originales, représentatives et identifiées comme telles; pas de screenshots fictifs prétendant montrer AEM.
+Dans le repository de l'initializer, le projet source est sous reference-project/. Ce sous-répertoire est le futur input du générateur, mais ne doit contenir aucune dépendance aux scripts, workflows ou chemins parents. Ne pas y initialiser un Git imbriqué. Le tester également après copie dans un dossier externe au repo. Les dossiers files/, DAM et XF ne contiennent que les ressources réellement nécessaires; ne pas créer de nœud global ni de contenu vide inutile. Les previews doivent être originales, représentatives et identifiées comme telles; pas de screenshots fictifs prétendant montrer AEM.
 
 ## 4. Site Foundation — Issue #3 (revue D1)
 
@@ -228,6 +228,8 @@ Exemple : un Teaser Featured peut passer automatiquement d'une composition empil
 
 ### Critères d'acceptation
 
+Le premier increment #4/#5 relie un skin et un Lab représentatifs au build/packaging natif pour tester tôt le contrat d'intégration. Étendre ensuite à toutes les capacités et critères approuvés; ce checkpoint n'est pas une réduction du MVP.
+
 - Même configuration de composant à toutes les largeurs pertinentes de viewport et de conteneur; adaptation mobile-first sans styles ni contenu spécifiques à un appareil configurés par l'auteur.
 - Même configuration Teaser Featured dans les contextes promotionnel et éditorial : rendu distinct sans modification de propriétés, cq:styleIds ou références.
 - Template client réutilisant un contexte existant ou aucun contexte spécialisé : fallback cohérent.
@@ -289,7 +291,7 @@ Les sources du thème téléchargées via le Site Panel doivent conserver le REA
 
 | Niveau | Responsabilité |
 | --- | --- |
-| Archetype | Génération déterministe d'un projet à partir d'une référence versionnée et de paramètres déclaratifs. |
+| NPM Project Initializer | Génération déterministe d'un projet à partir d'une référence versionnée et de paramètres déclaratifs. |
 | Site Template Project | Projet autonome : templates, policies, catalogue natif, thème, build et tooling librement modifiables. |
 | AEM Site | Provisioning natif via Quick Site Creation, identité du site, contenu, domaine et exploitation. |
 
@@ -343,12 +345,12 @@ Dériver les valeurs quand elles sont déterminables sans ambiguïté; fournir d
 ### Interface CLI proposée
 
 ```bash
-aem-site-template-archetype init
-aem-site-template-archetype validate --config archetype.yml
-aem-site-template-archetype generate --config archetype.yml --output ./corporate-site-template
+create-aem-site-template init
+create-aem-site-template validate --config site-template.yml
+create-aem-site-template generate --config site-template.yml --output ./corporate-site-template
 ```
 
-Le mode interactif et le mode déclaratif utilisent le même schéma et le même moteur; la validation ne génère ni ne modifie de projet. Le mode déclaratif fonctionne sans interaction. Le langage, la distribution et les versions précises du CLI restent à décider en #8/#10. Aucune publication implicite.
+Exemples indicatifs, non implémentés; interface et flags à arbitrer dans #8. D7 cible `npm create aem-site-template@<version>` après distribution autorisée, avec validation préalable du tarball local. Le mode interactif et le mode déclaratif utilisent le même schéma et le même moteur; la validation ne génère ni ne modifie de projet. Le mode déclaratif fonctionne sans interaction. Le langage, la distribution et les versions précises du CLI restent à décider en #8/#10. Aucune publication implicite.
 
 ### Deterministic Generation
 
@@ -356,15 +358,15 @@ Reference Project versionné + configuration normalisée + version du générate
 
 ### Provenance et adoption future
 
-Proposer .archetype/metadata.json avec nom/version de l'archetype, version du schéma de configuration, versions initiales Site Foundation et Theme Foundation. Ajouter une référence immuable/empreinte du Reference Project si nécessaire pour comparer les baselines. Aucune donnée secrète ni dépendance runtime; la provenance décrit l'origine, pas l'état courant des définitions personnalisées. Aucun mécanisme d'auto-update central. Les améliorations futures peuvent être adoptées explicitement via le Lifecycle Management, avec audit des usages et modifications locales.
+Proposer un fichier de métadonnées de provenance (chemin et format à arbitrer dans #8, sans vestige de naming ancien) avec nom/version de l'initializer, version du schéma de configuration, versions initiales Site Foundation et Theme Foundation. Ajouter une référence immuable/empreinte du Reference Project si nécessaire pour comparer les baselines. Aucune donnée secrète ni dépendance runtime; la provenance décrit l'origine, pas l'état courant des définitions personnalisées. Aucun mécanisme d'auto-update central. Les améliorations futures peuvent être adoptées explicitement via le Lifecycle Management, avec audit des usages et modifications locales.
 
-Trois cycles indépendants : archetype → projet Site Template → site provisionné / thème autonome. Une nouvelle version de ZIP ne migre pas un site existant. Une version de thème compatible ne doit pas modifier les pages, templates et policies. Les changements incompatibles nécessitent une migration explicite. Pas de promesse de mutualisation des thèmes ni de rollback tant que #6/#11 ne l'ont pas démontrée.
+Trois cycles indépendants : initializer → projet Site Template → site provisionné / thème autonome. Une nouvelle version de ZIP ne migre pas un site existant. Une version de thème compatible ne doit pas modifier les pages, templates et policies. Les changements incompatibles nécessitent une migration explicite. Pas de promesse de mutualisation des thèmes ni de rollback tant que #6/#11 ne l'ont pas démontrée.
 
 ## 9. GitHub Native First — Issue #7
 
 Le projet généré possède sa propre CI (PR/push main, lint, tests, build natif, contrôle du ZIP, upload artifact), Dependabot pour les manifestes npm racine/theme, Maven site et GitHub Actions, Issue Forms, PR Template, notes automatiques, workflow de release déclenché explicitement par tag et validant les artefacts. Permissions minimales, Actions épinglées, pas de secrets ni de déploiement. Aucune publication automatique sur npm ou AEM. La distribution effective et la licence relèvent de #10.
 
-Settings, Rulesets, Projects et sécurité : documentation/CLI facultative et explicitement déclenchée, jamais de mutation de compte lors du scaffolding. Vérifier le plan et ne pas revendiquer un contrôle indisponible. Les workflows ne référencent pas le repository de l'archetype.
+Settings, Rulesets, Projects et sécurité : documentation/CLI facultative et explicitement déclenchée, jamais de mutation de compte lors du scaffolding. Vérifier le plan et ne pas revendiquer un contrôle indisponible. Les workflows ne référencent pas le repository de l'initializer.
 
 Le projet embarque des instructions Copilot, un agent Site Template et des skills ciblées (Site Foundation, Core skinning, tokens, packaging/QA). Le thème autonome embarque un agent Theme et les compétences frontend utiles. Pas de duplication des consignes; spécialiser selon le contexte, pas de droits de déploiement.
 
@@ -381,7 +383,7 @@ Voir [ADR-0002](adr/0002-offline-first-validation.md) : développement offline-f
 | G5 — Tooling | CI et artefacts du projet généré, config GitHub consommée nativement, docs d'utilisation; tester les instructions Copilot sans rendre l'IA obligatoire. |
 | G6 — Generator | Après validation offline du reference-project, génération déterministe, paramètres valides, projet autonome en dossier externe, aucun accès réseau au Standard Site Template. |
 
-G1/G2/G3/G5/G6 bloquent la première bêta; G4 est différé jusqu'à l'accès AEM après publication explicitement autorisée de la bêta et bloque la release stable. Une CI verte ne prouve pas G4. Consigner versions, provenance, résultats, limites et hypothèses. Ne pas bloquer #3–#9 pour absence de runtime; ne pas prétendre au support runtime avant preuve. Les écarts bêta peuvent être structurants. Les checks live des sites publics ne bloquent pas le CI.
+G1/G2/G3/G5/G6 bloquent la première bêta; G4 est différé jusqu'à l'accès AEM après publication explicitement autorisée de la bêta et bloque la release stable du prototype (non Production-ready). Une CI verte ne prouve pas G4. Consigner versions, provenance, résultats, limites et hypothèses. Ne pas bloquer #3–#9 pour absence de runtime; ne pas prétendre au support runtime avant preuve. Les écarts bêta peuvent être structurants. Les checks live des sites publics ne bloquent pas le CI.
 
 ## 11. Décisions d'implémentation et validations restantes
 

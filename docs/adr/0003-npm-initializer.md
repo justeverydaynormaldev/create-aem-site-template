@@ -18,4 +18,8 @@ Maven Archetype : conventions de templating établies et familiarité AEM, mais 
 ## Conséquences et séquencement
 La migration d'identité et l'inventaire des références sont suivis dans #20. Les fondations #3–#7 continuent sans attendre l'implémentation CLI. #8 implémente l'initializer après validation offline du Reference Project; #9 valide le tarball local, la CLI et les gates existants; #10 cadre publication npm distincte de release GitHub. #6 reste différée à la bêta et bloque la release stable pour le scope revendiqué. Aucun renommage, publication, déploiement ou changement de visibilité implicite par cet ADR.
 
+## Clarification Product Rebaseline — 19 décembre 2026
+
+D7 demeure applicable. Préserver la valeur du Reference Project et les contrats approuvés; refactorer/simplifier et supprimer les vestiges actifs de l'ancienne orientation plutôt que les conserver par principe. Le repository et l'historique légitime sont conservés; une éventuelle réécriture pour confidentialité exige un audit et une approbation distincte. #20 prépare le renommage après persistance de la baseline. Le parcours E2E commence par Starter EN/FR puis couvre les profils approuvés; aucun initializer prématuré. La publication du repository avant validation runtime suit le [Public Readiness Gate](../roadmap.md#public-readiness-gate--10); aucune publication npm/release/déploiement implicite. La version stable v0.1.0 reste un prototype. Voir [Vision](../vision.md) et [Roadmap](../roadmap.md).
+
 Les choix JavaScript/TypeScript, version Node, librairies CLI, stratégie précise de templating et packaging sont à arbitrer dans #8. Le nom npm et le mode de distribution restent à vérifier; aucune disponibilité ni publication revendiquée.
