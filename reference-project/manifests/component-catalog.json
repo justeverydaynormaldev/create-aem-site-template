@@ -119,12 +119,13 @@
           {
             "id": "source-page",
             "source": "tests/site/component-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Declarative contract and actual source artefacts",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "Execution evidence is the Foundation CI run; this entry is not a runtime certificate"
+              "Execution evidence is the Foundation CI run; this entry is not a runtime certificate",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -552,12 +553,13 @@
           {
             "id": "source-container",
             "source": "tests/site/component-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Declarative contract and actual source artefacts",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "Execution evidence is the Foundation CI run; this entry is not a runtime certificate"
+              "Execution evidence is the Foundation CI run; this entry is not a runtime certificate",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -891,12 +893,13 @@
           {
             "id": "source-title",
             "source": "tests/site/editorial-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Source-level catalogue/policy consistency",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "Foundation CI is independent execution evidence"
+              "Foundation CI is independent execution evidence",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -1178,12 +1181,13 @@
           {
             "id": "source-text",
             "source": "tests/site/editorial-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Source-level catalogue/policy consistency",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "Foundation CI is independent execution evidence"
+              "Foundation CI is independent execution evidence",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -1504,12 +1508,13 @@
           {
             "id": "source-image",
             "source": "tests/site/media-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Cohérence contrat/policy/fixtures",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "La CI foundation constitue la preuve indépendante d'exécution."
+              "La CI foundation constitue la preuve indépendante d'exécution.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -1965,12 +1970,13 @@
           {
             "id": "source-button",
             "source": "tests/site/editorial-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Source-level catalogue/policy consistency",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "Foundation CI is independent execution evidence"
+              "Foundation CI is independent execution evidence",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -2400,12 +2406,13 @@
           {
             "id": "source-teaser",
             "source": "tests/site/media-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Cohérence contrat/policy/fixtures",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "La CI foundation constitue la preuve indépendante d'exécution."
+              "La CI foundation constitue la preuve indépendante d'exécution.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -2950,12 +2957,13 @@
           {
             "id": "source-separator",
             "source": "tests/site/editorial-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Source-level catalogue/policy consistency",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "Foundation CI is independent execution evidence"
+              "Foundation CI is independent execution evidence",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -3194,12 +3202,13 @@
           {
             "id": "source-download",
             "source": "tests/site/document-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Contrat/policy et invariants de baseline",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -3531,12 +3540,13 @@
           {
             "id": "source-embed",
             "source": "tests/site/document-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Contrat/policy et invariants de baseline",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -3863,12 +3873,13 @@
           {
             "id": "source-pdf-viewer",
             "source": "tests/site/document-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Contrat/policy et invariants de baseline",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -4346,12 +4357,13 @@
           {
             "id": "source-accordion",
             "source": "tests/site/interactive-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Contrats, policies et fixtures synthétiques",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -4845,12 +4857,13 @@
           {
             "id": "source-tabs",
             "source": "tests/site/interactive-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Contrats, policies et fixtures synthétiques",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -5310,12 +5323,13 @@
           {
             "id": "source-carousel",
             "source": "tests/site/interactive-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Contrats, policies et fixtures synthétiques",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -5748,12 +5762,13 @@
           {
             "id": "source-experience-fragment",
             "source": "tests/site/reusable-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Contrats, policies et fixtures synthétiques",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -6147,12 +6162,13 @@
           {
             "id": "source-content-fragment",
             "source": "tests/site/reusable-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Contrats, policies et fixtures synthétiques",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -6540,12 +6556,13 @@
           {
             "id": "source-content-fragment-list",
             "source": "tests/site/reusable-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Contrats, policies et fixtures synthétiques",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -6970,12 +6987,13 @@
           {
             "id": "source-list",
             "source": "tests/site/reusable-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Contrats, policies et fixtures synthétiques",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -7494,12 +7512,13 @@
           {
             "id": "source-navigation",
             "source": "tests/site/navigation-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Policy, instances, references, fixtures source",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -7849,12 +7868,13 @@
           {
             "id": "source-language-navigation",
             "source": "tests/site/navigation-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Policy, instances, references, fixtures source",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -8190,12 +8210,13 @@
           {
             "id": "source-breadcrumb",
             "source": "tests/site/navigation-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Policy, instances, references, fixtures source",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -8537,12 +8558,13 @@
           {
             "id": "source-table-of-contents",
             "source": "tests/site/navigation-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Policy, instances, references, fixtures source",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -8945,12 +8967,13 @@
           {
             "id": "source-form-container",
             "source": "tests/site/forms-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Native contracts, opt-in restrictions and synthetic offline fixture",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -9294,12 +9317,13 @@
           {
             "id": "source-form-text",
             "source": "tests/site/forms-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Native contracts, opt-in restrictions and synthetic offline fixture",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -9601,12 +9625,13 @@
           {
             "id": "source-form-options",
             "source": "tests/site/forms-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Native contracts, opt-in restrictions and synthetic offline fixture",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -9879,12 +9904,13 @@
           {
             "id": "source-form-hidden",
             "source": "tests/site/forms-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Native contracts, opt-in restrictions and synthetic offline fixture",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {
@@ -10121,12 +10147,13 @@
           {
             "id": "source-form-button",
             "source": "tests/site/forms-contracts.test.mjs",
-            "result": "not-executed",
+            "result": "passed",
             "scope": "Native contracts, opt-in restrictions and synthetic offline fixture",
             "level": "L2",
             "method": "automated-source-validation",
             "limitations": [
-              "CI foundation comme preuve indépendante."
+              "CI foundation comme preuve indépendante.",
+              "Snapshot source-level du Reference Project (CI Foundation #113, baseline 12c80aa10685); réexécuter les validations sur tout projet généré ou modifié. Aucune certification runtime."
             ]
           },
           {

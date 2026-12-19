@@ -28,7 +28,7 @@ Chaque PR : scope précis, références SF/G1, artefacts réels, tests positifs/
 | 05 | Component Catalog Expansion | SF3 | G1.05–.08, .15 | Completed (exit approved, merged #43; CI #82 passed) |
 | 06 | Content Foundation | SF4 | G1.09, .10, .13 | Completed (Exit Review approved, merged #48; CI #93 passed) |
 | 07 | Multi-tenant & Provisioning Validation | SF5, SF6.3 | G1.03, .08, .11–.14 | Completed (Exit Review approved, Batches A–D merged/validated; effective after closeout merge and CI) |
-| 08 | Site Foundation Acceptance | SF6.4 | G1.01–.15 (source-level) | Planned |
+| 08 | Site Foundation Acceptance | SF6.4 | G1.01–.15 (source-level) | In progress (Final Acceptance Review pending) |
 
 Les références G1 ci-dessus indiquent les contributions, pas une certification complète au terme d'une phase isolée. Une phase peut nécessiter plusieurs PR. L'inventaire cible et les critères exacts sont définis dans le contrat normatif.
 
@@ -219,6 +219,12 @@ Objectif : satisfaire la Definition of Done #3 et consolider G1 source-level.
 
 Sortie : Site Foundation source-level validée, prête à intégrer la Theme Foundation; G1 package-level à compléter #5 et integrated verification #9. Aucun déploiement/release implicite.
 
+#### Phase 08 — Source-level Acceptance (19 décembre 2026)
+
+Base de reprise : [`12c80aa10685`](https://github.com/justeverydaynormaldev/create-aem-site-template/commit/12c80aa10685c6c4ec0f11b42d416fdd1f6c5cbe), [CI post-merge #113 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/50534617055), Phase 07 clôturée (#59). [Dossier d'acceptation source-level](evidence/site-foundation-source-acceptance.md) : trace G1.01–15 → SF/artefacts/règles/tests/preuves, réexécutions reproductibles dont copie externe, intégrité du payload, limites, contrôles différés et handoffs explicites. Correction de l'accueil historique du Reference Project et consolidation des 27 preuves L2 dans le catalogue (snapshot; aucun changement de validation.state, readiness, lifecycle ou preuves L6). Aucun nouveau code, test, manifeste, workflow, dépendance ou build.
+
+**Final Acceptance Review en attente** : preuves source-level satisfaites sous réserve de review/CI pré et post-merge, intégrité de la PR d'acceptation et handoffs liés dans les issues destinataires. Le dossier et #3 consignent résultats et limites. Aucun G1 complet ni G4 certifié. Ne pas clôturer #3 ou amorcer Theme Foundation sans approbation explicite du mainteneur.
+
 ## Handoffs et exclusions
 
 | Issue | Responsabilité |
@@ -226,7 +232,7 @@ Sortie : Site Foundation source-level validée, prête à intégrer la Theme Fou
 | #4 | Theme Foundation, Offline Lab, L4, G2; Live Development natif prévu par D3/D6 |
 | #5 | Build Adobe natif, FileVault package-level pour G1, G3 et ZIP sélectif |
 | #7 | Tooling GitHub/Copilot autonome, G5 |
-| #20 | Migration identité NPM D7, avant #8, sans renommage non autorisé |
+| #20 | Migration identité NPM D7 clôturée le 19 décembre 2026; nommage/distribution npm, licence et droits aux gates #8/#9/#10, aucune publication implicite |
 | #8 | Initializer déterministe, profils effectifs, G6 |
 | #9 | E2E offline, matrice et réexécution des gates; SF6.1a Quality Issue Reporter uniquement mainteneur (voir suivi dans #9) |
 | #6 | Runtime L6/G4 après accès bêta : import, provisioning, authoring, rendu, publication, thème, delivery et permissions selon scope revendiqué |
@@ -238,4 +244,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise : Phase 08 — Site Foundation Acceptance (Planned, non amorcée).** Phase 07 Exit Review approuvée; Batches A (#49/#95), B (#50/#97), C (#56/#107, closeout #57/#109) et D (#58/#111) intégrés et validés. Closeout effectif après merge/CI de cette PR, preuve dans #3. Ne pas amorcer Phase 08 sans instruction distincte; #3 et sa DoD restent ouvertes. Aucun initializer, provisioner, runtime, ACL/HTTP réel ni G1 global certifié. #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.
+**Point de reprise : Phase 08 — Final Acceptance Review (approbation requise après intégration vérifiée).** Phase 07 clôturée (#59/#113). Voir le [dossier d'acceptation source-level](evidence/site-foundation-source-acceptance.md) et #3 pour les preuves et transferts; #3 et sa DoD restent ouvertes. Ne pas amorcer Theme Foundation sans instruction distincte. Aucun initializer, provisioner, runtime, ACL/HTTP réel ni G1 global certifié. #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.
