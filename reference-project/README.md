@@ -1,22 +1,30 @@
-# Reference Site — Site Template en construction
+# Reference Site — Site Template (Site Foundation)
 
-Phase 07, Batch D (issue #3). Projet autonome, Node.js 22+, aucun accès AEM ni dépendance au générateur. Le package est privé et non publiable. Les métadonnées npm et conventions de version 0.1.0 sont initiales, pas une release.
+Phase 08 — Site Foundation Acceptance (en attente d'acceptation finale du mainteneur). Projet source autonome, Node.js 22+, sans accès AEM ni dépendance au futur initializer. Le package est privé et non publiable; 0.1.0 est une identité de contrat pré-release, pas une release.
+
+## Baseline source-level et validation
+
+Depuis la racine de ce projet (également après copie dans un dossier externe, sans repository parent) :
 
 ```bash
 npm ci
-npm test
 npm run validate:site
+npm test
 ```
 
-Le script retourne un rapport JSON et un exit code non nul en cas d'erreur. Les six manifestes et schemas draft-07 initialisent les contrats déclaratifs. Les 27 composants restent experimental; les onze utilisés par cet incrément sont implemented, les autres specified, seuls leurs descripteurs ont été inspectés upstream; 19 candidats OOTB et 8 conditionnels. Les catalogues sans artefacts restent vides, pas de fingerprint inventé.
+Les quatre commandes applicables composées par `validate:site` sont `validate:site:static` (L1), `validate:site:contracts` (L2), `validate:site:inventory` (inventaire sémantique L2) et `validate:site:provisioning` (simulation L3 reference-profile). Rapports JSON et exit code non nul sur écart bloquant; `npm test` exécute aussi les fixtures positives/négatives des profils et du Delivery Contract. Installation initiale depuis le registre npm avec lockfile; aucune requête réseau des tests ni besoin d'AEM, de scripts du repository parent ou du Standard Site Template. Même suite dans Foundation CI; l'outil de création des médias du mainteneur n'est pas requis (les originaux sont versionnés).
 
-Quatre scopes livrés et filtrés : /conf/reference-site, /content/reference-site, /content/experience-fragments/reference-site, /content/dam/reference-site. Binding ACDL/tenant-root présent. Pas de POM ni de package AEM utilisable avant #5.
+- Six manifestes et six schemas draft-07; 3 Template Types, 9 Editable Templates, 29 policies, 890 mappings, 17 Style IDs et 27 Developer Contracts Core Components 2.33.0.
+- 19 out-of-the-box candidates, 7 site-configured et 1 external-service; 20 `implemented` et 7 `specified` (PDF Viewer, TOC, cinq Forms), tous `experimental`. Les preuves L2 automatisées sont des snapshots source-level liés à la baseline et à la CI; elles ne remplacent pas les tests à réexécuter. Les preuves L6 restent non exécutées.
+- Reference-source Starter EN/FR : 4 pages éditoriales, 2 erreurs 404, 6 XF masters, 5 originaux DAM, 4 CF et 1 modèle, plus 24 pages Showcase dans la source (exclues par défaut des distributions). Aucun formulaire/TOC/PDF Viewer actif sans prérequis.
+- Quatre scopes FileVault tenant-local : `/conf/reference-site`, `/content/reference-site`, `/content/experience-fragments/reference-site`, `/content/dam/reference-site`. ACDL natif/tenant-root, aucun proxy, backend, HTL, code OSGi ou configuration réseau déployable.
+- L3 simule Alpha/Bravo sur le graphe réel : 9 invariants PASS, INV-08 partiel dans le rapport autonome et complété par 21 tests dédiés profils (9 combinaisons supportées et 3 rejets fail-fast); 22 fixtures G1.14 et [Delivery Integration Guide](docs/delivery-integration-guide.md). Ces preuves ne génèrent ni ZIP, ni site ni infrastructure.
 
-Le modèle DocView est isolé dans scripts/validation/repository-model.mjs : XML namespace-aware, DTD refusée, noms qualifiés canoniques, encodage de noms et propriétés multivaluées/échappées, provenance et ordre des enfants inline. Les types implicites restent Undefined (pas d'inférence JCR), Boolean et Long sont contrôlés, les Long hors plage sûre JS sont conservés exactement, les autres types explicites supportés sont préservés lexicalement. Les originaux JPEG DAM et leurs companions original.dir sont supportés dans un périmètre strict. Les namespaces inconnus, autres références binaires, autres formes spéciales .dir/.binary, ordering-only nodes et formats non supportés échouent explicitement; compléter avant introduction des artefacts concernés. L'ordre global entre fichiers séparés n'est pas certifié. Le contrôle des types de nœuds et de la sémantique JCR relève du validateur natif. Ajv valide les schemas, saxes parse XML; aucune réimplémentation de JCR. L2 initial : références locales, templates, policies, fingerprints, styles, types natifs et présence des XF localisés. Pas de L3, validation native FileVault package-level, résolution effective des policies ou certification G1.
+Le modèle DocView (`scripts/validation/repository-model.mjs`) préserve namespaces, types explicites, cardinalité, provenance, ordre inline et binaires JPEG/PNG/PDF dans le sous-ensemble supporté. Ajv valide les schemas, saxes parse XML. Types JCR implicites, node types, ordre inter-fichiers, import modes et assemblage natif restent à vérifier; aucun parseur JCR exhaustif. Ni G1 complet, ni résolution effective des policies, ACL, authoring/rendu, publication, HTTP ou G4 certifiés. Build FileVault et ZIP #5, runtime #6, générateur #8, matrice intégrée #9; thème/Lab #4. Aucune activation des POC optionnels.
 
-Versions npm verrouillées et intégrités issues des métadonnées de lockfiles publics (npm/cli blob 28828eb12989b60e8b300e9f52223de6ad8894fa, Core Components 2.33.0 content/package-lock.json blob 14f2781e9ab970e073c903a00e0009834f8779b2, jsdom commit 9ee247c02ae693a29eff4ecd1f610b313d62790b); uniquement métadonnées de résolution, aucune dépendance à ces repos au build. CI exécute les mêmes commandes. L'installation initiale nécessite npm registry; les tests ne font pas d'appel réseau.
+## Historique des increments et preuves natives
 
-Prochain batch : Content & Media.
+Les sections ci-dessous conservent les preuves, résultats et limites tels que consignés à chaque batch. Les formulations « prochain batch », portées partielles et chiffres intermédiaires sont historiques; la baseline actuelle est celle décrite ci-dessus.
 
 ### Références de sérialisation
 
