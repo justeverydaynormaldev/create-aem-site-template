@@ -11,7 +11,7 @@ def validate(root=ROOT):
                 'docs/provisioning.md', 'docs/adr/0001-architecture.md', 'SECURITY.md',
                 'CONTRIBUTING.md', '.github/workflows/ci.yml', '.github/dependabot.yml',
                 '.github/release.yml', '.github/copilot-instructions.md',
-                '.github/pull_request_template.md', '.github/agents/archetype-maintainer.agent.md',
+                '.github/pull_request_template.md', '.github/agents/initializer-maintainer.agent.md',
                 '.github/skills/native-first/SKILL.md']
     for path in required:
         if not (root / path).is_file():

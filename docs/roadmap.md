@@ -19,7 +19,7 @@ Les acquis techniques et décisions D1–D7/SF1–SF6 sont la base; refactorer e
 
 | Ordre | Issues existantes | Résultat attendu |
 | --- | --- | --- |
-| Baseline Alignment | #20; évaluation proportionnée #51 | Vision, roadmap et backlog alignés; préparer renommage et inventaire des références. Aucun mode autonome activé implicitement. |
+| Baseline Alignment | #20; évaluation proportionnée #51 | Vision, roadmap et backlog alignés; renommage effectué; finaliser l'alignement des références et l'acceptation. Aucun mode autonome activé implicitement. |
 | Site Foundation Completion | #3 | Reprendre Phase 07 Batch C, Delivery Integration Guide, Phase 08 Acceptance; G1 source-level, non package-level. |
 | Theme & Packaging Vertical Slice | #4 + #5 | Skin et Lab représentatifs reliés tôt au build Adobe natif; puis couverture approuvée, accessibilité, responsive et Live Development natif; Reference Project validé offline. |
 | Standalone Developer Experience | #7 | CI, Dependabot, documentation, tooling GitHub/Copilot autonomes. |
@@ -28,7 +28,7 @@ Les acquis techniques et décisions D1–D7/SF1–SF6 sont la base; refactorer e
 | Public Readiness et bêta | #10 | Audit, approbations séparées, passage public vérifié avant runtime AEM, prerelease autorisée. |
 | Runtime, feedback et stable | #6 puis #10 | Runtime autorisé, validation G4, corrections et release prototype stable après accord. |
 
-Le pivot #20 conserve le repository, l'historique légitime, les Issues, PR, milestones et Project. Renommage à exécuter explicitement après persistance de la baseline; alignement de toutes références actives et vérification CI. L'évaluation #51 vise à réduire la friction de delivery par un mode AUTONOMOUS_PHASE borné, review, CI et Exit Review, avec fallback manuel. Aucune modification de gouvernance ni orchestration centralisée sans décision distincte; ne pas en faire un prérequis technique du runtime ou du produit.
+Le pivot #20 conserve le repository, l'historique légitime, les Issues, PR, milestones et Project. Renommage du repository existant effectué après persistance de la baseline; finaliser l'alignement des références actives et vérifier la CI avant acceptation de #20. L'évaluation #51 vise à réduire la friction de delivery par un mode AUTONOMOUS_PHASE borné, review, CI et Exit Review, avec fallback manuel. Aucune modification de gouvernance ni orchestration centralisée sans décision distincte; ne pas en faire un prérequis technique du runtime ou du produit.
 
 ### Premier scénario Offline E2E
 

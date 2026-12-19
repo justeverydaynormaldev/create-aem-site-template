@@ -129,7 +129,7 @@
           },
           {
             "id": "runtime-page",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "AEM runtime authoring and rendering",
             "level": "L6",
@@ -562,7 +562,7 @@
           },
           {
             "id": "runtime-container",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "AEM runtime authoring and rendering",
             "level": "L6",
@@ -901,7 +901,7 @@
           },
           {
             "id": "runtime-title",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Native authoring, rendering and accessibility",
             "level": "L6",
@@ -1188,7 +1188,7 @@
           },
           {
             "id": "runtime-text",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Native authoring, rendering and accessibility",
             "level": "L6",
@@ -1514,7 +1514,7 @@
           },
           {
             "id": "runtime-image",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Authoring, livraison native, markup, accessibilité, XF",
             "level": "L6",
@@ -1975,7 +1975,7 @@
           },
           {
             "id": "runtime-button",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Native authoring, rendering and accessibility",
             "level": "L6",
@@ -2410,7 +2410,7 @@
           },
           {
             "id": "runtime-teaser",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Authoring, livraison native, markup, accessibilité, XF",
             "level": "L6",
@@ -2960,7 +2960,7 @@
           },
           {
             "id": "runtime-separator",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Native authoring, rendering and accessibility",
             "level": "L6",
@@ -3204,7 +3204,7 @@
           },
           {
             "id": "runtime-download",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Rendu, authoring, réseau et accessibilité",
             "level": "L6",
@@ -3541,7 +3541,7 @@
           },
           {
             "id": "runtime-embed",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Rendu, authoring, réseau et accessibilité",
             "level": "L6",
@@ -3873,7 +3873,7 @@
           },
           {
             "id": "runtime-pdf-viewer",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Rendu, authoring, réseau et accessibilité",
             "level": "L6",
@@ -4356,7 +4356,7 @@
           },
           {
             "id": "runtime-accordion",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Authoring, effective policies, rendu, interactions et accessibilité",
             "level": "L6",
@@ -4855,7 +4855,7 @@
           },
           {
             "id": "runtime-tabs",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Authoring, effective policies, rendu, interactions et accessibilité",
             "level": "L6",
@@ -5320,7 +5320,7 @@
           },
           {
             "id": "runtime-carousel",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Authoring, effective policies, rendu, interactions et accessibilité",
             "level": "L6",
@@ -5758,7 +5758,7 @@
           },
           {
             "id": "runtime-experience-fragment",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Rendu, résolution effective, authoring, publication et accessibilité",
             "level": "L6",
@@ -6157,7 +6157,7 @@
           },
           {
             "id": "runtime-content-fragment",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Rendu, résolution effective, authoring, publication et accessibilité",
             "level": "L6",
@@ -6550,7 +6550,7 @@
           },
           {
             "id": "runtime-content-fragment-list",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Rendu, résolution effective, authoring, publication et accessibilité",
             "level": "L6",
@@ -6980,7 +6980,7 @@
           },
           {
             "id": "runtime-list",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Rendu, résolution effective, authoring, publication et accessibilité",
             "level": "L6",
@@ -7504,7 +7504,7 @@
           },
           {
             "id": "runtime-navigation",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Effective policies, authoring, liens, résolution, accessibilité et publication",
             "level": "L6",
@@ -7859,7 +7859,7 @@
           },
           {
             "id": "runtime-language-navigation",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Effective policies, authoring, liens, résolution, accessibilité et publication",
             "level": "L6",
@@ -8200,7 +8200,7 @@
           },
           {
             "id": "runtime-breadcrumb",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Effective policies, authoring, liens, résolution, accessibilité et publication",
             "level": "L6",
@@ -8547,7 +8547,7 @@
           },
           {
             "id": "runtime-table-of-contents",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Effective policies, authoring, liens, résolution, accessibilité et publication",
             "level": "L6",
@@ -8955,7 +8955,7 @@
           },
           {
             "id": "runtime-form-container",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Effective policies, authoring, native rendering, constraints, CSRF/action and accessibility",
             "level": "L6",
@@ -9304,7 +9304,7 @@
           },
           {
             "id": "runtime-form-text",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Effective policies, authoring, native rendering, constraints, CSRF/action and accessibility",
             "level": "L6",
@@ -9611,7 +9611,7 @@
           },
           {
             "id": "runtime-form-options",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Effective policies, authoring, native rendering, constraints, CSRF/action and accessibility",
             "level": "L6",
@@ -9889,7 +9889,7 @@
           },
           {
             "id": "runtime-form-hidden",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Effective policies, authoring, native rendering, constraints, CSRF/action and accessibility",
             "level": "L6",
@@ -10131,7 +10131,7 @@
           },
           {
             "id": "runtime-form-button",
-            "source": "https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/6",
+            "source": "https://github.com/justeverydaynormaldev/create-aem-site-template/issues/6",
             "result": "not-executed",
             "scope": "Effective policies, authoring, native rendering, constraints, CSRF/action and accessibility",
             "level": "L6",
