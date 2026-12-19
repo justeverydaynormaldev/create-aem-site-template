@@ -1,10 +1,19 @@
 # Vision produit
 
 ## Mission
-Fournir un archetype native-first, GitHub-powered et AI-ready pour construire des AEM Site Templates autonomes, standardisés et maintenables.
+Fournir `create-aem-site-template`, un NPM Project Initializer native-first, GitHub-powered et AI-ready permettant de créer des projets autonomes de Site Templates et Site Themes natifs AEM, standardisés, maintenables et prêts à personnaliser. Le produit principal est le projet généré; l'initializer constitue uniquement son mécanisme d'initialisation.
+
+## Product Rebaseline — 19 décembre 2026
+
+Orientation approuvée par le mainteneur : poursuivre le repository existant et préserver D1–D7 et SF1–SF6 jusqu'à réévaluation explicite. Préserver la valeur de l'existant, et non l'existant lui-même. Réutiliser ce qui est pertinent, refactorer ce qui est perfectible, simplifier ce qui est disproportionné, consolider les redondances et supprimer ce qui est obsolète ou dont la valeur n'est plus démontrée. Le refactoring fait partie de chaque increment; pas de Clean Slate ni de phase de nettoyage autonome. Préserver la couverture utile des comportements et les preuves pertinentes, pas un nombre de tests ou de fichiers.
+
+Viser une solution cohérente, sans vestiges actifs de l'ancienne orientation : naming, fichiers, code, tests, documentation, CI, backlog et instructions agents. Aucun mécanisme de compatibilité pour un initializer jamais distribué, aucun couplage à des référentiels privés de méthodologie ou d'identité. Conserver l'historique légitime des décisions et apprentissages; toute réécriture pour nécessité de confidentialité reste soumise à audit et approbation spécifique.
+
+Converger vers un premier parcours complet offline, puis élargir la couverture au scope approuvé avant exposition publique et validation runtime. La qualité du produit, la lisibilité du code, la documentation francophone accessible, l'intégrité intellectuelle, la confidentialité, la sécurité et la simplicité priment sur la sophistication. La publication publique doit refléter une posture humble et transparente, sans promesses non démontrées. Voir [Roadmap](roadmap.md).
 
 ## Principes non négociables
 
+- Outcome-first, Core-first, Simplicity-first : partir du besoin et du plus petit increment cohérent, challenger la complexité et valider les résultats observables.
 - Native First : AEMaaCS Sites Page Editor, Quick Site Creation, Core Components et Site Themes natifs; pas d'EDS ni de framework de substitution.
 - Zero Custom Backend : pas de Java, Sling Models, servlet, HTL custom ni reconstruction DOM; références directes aux Core Components natifs et configuration native; aucun proxy spécifique au site, aucun package /apps.
 - Independent by Design : aucune dépendance au Standard Site Template Adobe. Référence uniquement; conserver les notices si une réutilisation de code tiers est décidée.
@@ -22,11 +31,15 @@ Fournir un archetype native-first, GitHub-powered et AI-ready pour construire de
 
 ## Hors scope initial
 
-Génération depuis une URL, brief de design, vibe coding automatisé, framework central, matrix builder complexe, déploiement AEM automatique, publication npm, marketplace. Le POC Shared Site Theme de la Factory reste une recherche indépendante.
+Génération depuis une URL, brief de design, vibe coding automatisé, framework central, matrix builder complexe, déploiement AEM automatique, publication npm, marketplace. Shared Site Themes, Theme Variants avancés, moteur automatisé d'upgrade/migration et orchestration de type Site Factory restent hors MVP. Les POC MSM, routing et migration demeurent conditionnels, non certifiés.
 
 ## Produit généré (cible à valider)
 
-Structure native site/, theme/, package.json, configuration FileVault, README et scripts; outils de build officiels Adobe, architecture tokens/skin, tests, CI et configuration GitHub, instructions et skills Copilot spécifiques. Le projet compile dès génération, sans IA. Vite, Sass et TypeScript vanilla retenus sous réserve du contrat de build réel; langage du générateur et distribution restent ouverts jusqu'à validation du projet de référence.
+Structure native site/, theme/, package.json, configuration FileVault, README et scripts; outils de build officiels Adobe, architecture tokens/skin, tests, CI et configuration GitHub, instructions et skills Copilot spécifiques. Le projet compile dès génération, sans IA. Vite, Sass et TypeScript vanilla retenus sous réserve du contrat de build réel; langage et détails CLI restent à arbitrer après validation du projet de référence, dans #8; distribution soumise à autorisation distincte.
+
+## Maturité du prototype
+
+`v0.1.0-beta.1` : prototype validé offline, G1/G2/G3/G5/G6 requis; G4 différé. `v0.1.0` : prototype fonctionnel stable dans le périmètre effectivement validé sur runtime AEM, après G4 et correction des écarts bloquants. « Stable » ne signifie ni Production-ready, ni certification Adobe, ni engagement de support. Le caractère de prototype doit être visible dans les contenus publics et notes de release.
 
 ## Extension de vision — Design-to-Theme (post-MVP)
 

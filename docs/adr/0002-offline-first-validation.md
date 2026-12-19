@@ -52,6 +52,10 @@ Specified → Implemented → Offline Validated → Runtime Validated. Distingue
 
 Phase privée : #3 → #4 → #5 → #7 → #8 → #9 (tests incrémentaux). #6 n'est pas une dépendance du générateur. Phase bêta proposée : revue readiness, licence, audit du code/historique/secrets/fixtures et droits de redistribution, approbation explicite du passage en public et de la prerelease v0.1.0-beta.1; aucune publication implicite. Puis #6 et feedback bêta, triage par gravité, correctifs et enrichissement des tests offline lorsqu'un écart est reproductible. #10 couvre la préparation de la bêta puis la release stable v0.1.0 après G4 et approbation. Aucune date imposée; le plan de publication et l'accès AEM restent des dépendances externes.
 
+## Clarification Product Rebaseline — 19 décembre 2026
+
+D6 et tous les quality gates restent applicables. Le parcours offline E2E représentatif n'est pas une réduction de scope. La [Public Readiness Review](../roadmap.md#public-readiness-gate--10) et la transition publique autorisée, puis vérifiée, précèdent #6; décision distincte de la release GitHub et de la distribution npm. La cible v0.1.0-beta.1 est un prototype validé offline, v0.1.0 un prototype stable dans le scope effectivement validé sur runtime AEM, non Production-ready ni certifié Adobe. Aucun changement de validation G4.
+
 ## Conséquences
 
 Le projet continue sans runtime. La confiance offline est documentée sans confusion avec une certification AEM. Le développement et les validations ne supposent pas un accès à un environnement client ni à un AEM SDK. Les noms des outils et structures de fixtures sont des propositions, à implémenter progressivement dans les Issues existantes. Les validations live publiques ne se substituent jamais à l'import de notre propre ZIP.

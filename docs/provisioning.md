@@ -2,6 +2,8 @@
 
 Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/justeverydaynormaldev/aem-site-template-archetype/issues/1). Le Project opérationnel est [AEM Site Template Archetype #1](https://github.com/users/justeverydaynormaldev/projects/1).
 
+Cette checklist conserve les preuves de la Repository Foundation historique. La baseline et le séquencement actuels sont dans [Vision](vision.md) et [Roadmap](roadmap.md). Aucun nouveau provisioning de repository/Project.
+
 ## Phase 1 — Initialisation
 
 - [x] Repository privé créé : justeverydaynormaldev/aem-site-template-archetype.
@@ -34,8 +36,8 @@ Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/ju
 - [x] Orientations D1–D5 revues, D2–D5 acceptées; [conception du Reference Project](reference-project.md) documentée (Issue #2). Le merge de la PR #16 clôture la revue de conception, pas les validations runtime ni les POC.
 - [ ] Implémenter et valider Site Foundation, Theme Foundation et packaging.
 - [ ] Implémenter le tooling autonome, le générateur et les quality gates offline (voir [D6](adr/0002-offline-first-validation.md)).
-- [ ] Revue beta readiness : preuves offline, licence, droits des fixtures, audit historique/secrets, limites runtime; passage en public et prerelease uniquement après accord explicite.
+- [ ] Public Readiness Gate (#10) : preuves offline, qualité et cohérence, licence/droits, audit contenu/historique/Issues/PR/logs/artefacts/secrets/confidentialité, limites runtime. Passage public autorisé et vérifié (sécurité, enforcement, CI, intégrations) avant #6; prerelease distinctement autorisée.
 - [ ] Valider le runtime AEM en sandbox autorisé pendant la bêta (#6), traiter les écarts et compléter les tests.
-- [ ] Préparer la release stable après validation runtime et accord explicite.
+- [ ] Préparer la release stable v0.1.0, explicitement qualifiée de prototype fonctionnel, après G4 et accord explicite.
 
 Le connecteur GitHub ne fournit pas d'opérations Projects, settings, milestones, création de labels ou Rulesets. Ne pas confondre configuration versionnée et configuration appliquée. Aucune modification à la Factory.

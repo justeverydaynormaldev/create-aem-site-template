@@ -1,31 +1,34 @@
-# AEM Site Template Archetype
+# create-aem-site-template
 
-> Repository Foundation v0.0.1 terminée. MVP v0.1.0 en conception; aucun générateur ni Site Template opérationnel à ce stade.
+> **Prototype en développement.** Repository Foundation v0.0.1 achevée; Site Foundation en validation source-level. Aucun initializer opérationnel, build complet ni runtime AEM validé à ce stade. Le renommage du repository existant reste à effectuer.
 
-Archetype déterministe pour initialiser des projets autonomes de Site Templates et Site Themes natifs AEM, prêts à développer, builder et livrer. **AEM Native First · GitHub Native First · AI-ready, not AI-driven.**
+NPM Project Initializer déterministe pour créer des projets autonomes de Site Templates et Site Themes natifs AEM, prêts à personnaliser, builder et livrer. **AEM Native First · GitHub Native First · AI-ready, not AI-driven.**
 
 ## Vision
 
-Le produit est le projet généré : structure, conventions, outils et quality gates intégrés. Le générateur intervient uniquement à l'initialisation. Le projet généré ne dépend ni de l'archetype ni d'un orchestrateur central pour évoluer.
+Le produit est le projet généré : structure, conventions, outils et quality gates intégrés. L'initializer intervient uniquement à l'initialisation. Le projet généré ne dépend ni de l'initializer ni d'un orchestrateur central pour évoluer.
 
 Le Standard Site Template Adobe est une référence d'architecture, jamais une dépendance, un fork ou une source à télécharger au build. Notre implémentation est originale; les contrats des builders Adobe et les Core Components natifs restent la cible. Aucun design de marque imposé, aucune génération de design par IA.
 
-[Reference Project — conception](docs/reference-project.md) · [Vision](docs/vision.md) · [Roadmap](docs/roadmap.md) · [ADR](docs/adr/0001-architecture.md) · [Gouvernance GitHub](docs/github.md) · [Checklist de provisioning](docs/provisioning.md) · [GitHub Project](https://github.com/users/justeverydaynormaldev/projects/1).
+L'évolution privilégie la valeur de l'existant : réutiliser, refactorer, simplifier et retirer les vestiges sans reconstruire inutilement. La première cible est un parcours fonctionnel de bout en bout hors AEM, puis la validation de la couverture du prototype et du runtime autorisé.
 
-## Validation locale
+[Vision](docs/vision.md) · [Roadmap et jalons](docs/roadmap.md) · [Reference Project](docs/reference-project.md) · [D7 — NPM Initializer](docs/adr/0003-npm-initializer.md) · [Gouvernance GitHub](docs/github.md) · [Checklist de provisioning](docs/provisioning.md).
+
+## Validation actuelle
 
 ```bash
 python3 scripts/check_foundation.py
 python3 -m unittest discover -s tests
+cd reference-project
+npm ci
+npm run validate:site
+npm test
 ```
 
-Le repository existe déjà. Pour compléter sa configuration, suivre la checklist et le guide GitHub. Aucune publication npm ni déploiement AEM; licence à décider avant distribution.
+Ces commandes valident les fondations et les contrats source-level disponibles, pas un package Adobe ni le runtime AEM.
 
-## Definition of Done — v0.0.1
+## Maturité et distribution
 
-- Repository privé, CI et gouvernance GitHub vérifiées.
-- Vision, ADR, conventions, backlog et milestones documentés.
-- Project lié et protections main configurées si le plan le permet.
-- Aucun générateur ni promesse de compatibilité runtime AEM.
+La cible `v0.1.0-beta.1` est un prototype validé offline; `v0.1.0` désignera un prototype fonctionnel stable dans son périmètre effectivement validé sur AEM, sans promesse de certification Adobe, de support ou de maturité Production-ready.
 
-Le MVP commence par la conception et l'implémentation manuelle du **Reference Project**, avant l'automatisation de sa génération.
+Le repository reste privé jusqu'à une Public Readiness Review concluante et une autorisation explicite. Visibilité publique, release GitHub, distribution npm et déploiement AEM sont des décisions distinctes. Licence et droits de redistribution à valider avant exposition publique. Voir la [roadmap](docs/roadmap.md).
