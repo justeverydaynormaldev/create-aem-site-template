@@ -2,7 +2,7 @@
 
 Source de suivi : ce document et [l'Issue de fondation #1](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/1). Le Project opérationnel est [Create AEM Site Template #1](https://github.com/users/justeverydaynormaldev/projects/1).
 
-Cette checklist conserve les preuves de la Repository Foundation historique, alors réalisée sous le nom `aem-site-template-archetype`. Le repository et le Project existants ont été renommés en `create-aem-site-template` et Create AEM Site Template respectivement; voir [Gouvernance GitHub](github.md) pour leur configuration actuelle. La baseline et le séquencement actuels sont dans [Vision](vision.md) et [Roadmap](roadmap.md). Aucun nouveau provisioning de repository/Project.
+Cette checklist conserve les preuves de la Repository Foundation historique, alors réalisée sous le nom `aem-site-template-archetype`. Le repository et le Project existants ont été renommés en `create-aem-site-template` et Create AEM Site Template respectivement; voir [Gouvernance GitHub](github.md) pour leur configuration actuelle. La baseline et le séquencement actuels sont dans [Vision](vision.md) et [Roadmap](roadmap.md). Aucun nouveau provisioning de repository/Project. Les preuves de création, labels, milestones et issues ci-dessous sont historiques; le bootstrap et ses données redondantes sont retirés dans #20. Le backlog opérationnel et les métadonnées restent dans GitHub, et `github/main-ruleset.json` demeure la configuration cible.
 
 ## Phase 1 — Initialisation
 

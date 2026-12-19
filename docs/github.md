@@ -4,14 +4,7 @@ Trunk-based : branches courtes, Issues et PR liées (Closes #n), squash merge, s
 
 ## Repository existant
 
-Le repository privé existant a été renommé en `create-aem-site-template`. Ne pas relancer de création. Le bootstrap est un outil de fondation historique, ciblé sur l'ancienne identité; il ne doit plus être exécuté et son retrait est prévu dans #20. Commande historique (ne pas exécuter) :
-
-```bash
-gh auth status
-python3 scripts/bootstrap_github.py --configure
-```
-
-Le script vérifie compte, visibilité et remote, configure les settings, crée les labels/milestones manquants et complète les Issues existantes correspondant au backlog (ajout de labels sans retrait, milestone uniquement si absent). Les titres et contenus existants ne sont pas écrasés. Il ne modifie pas les Projects ni les Rulesets.
+Le repository privé existant a été renommé en `create-aem-site-template`. Ne pas relancer de création. Le bootstrap de la Repository Foundation et ses données déclaratives de labels, milestones et issues ont été retirés (#20) : ils ont rempli leur objectif initial. GitHub (Issues, Milestones, Labels et Project natifs) est désormais la source de vérité opérationnelle. Effectuer les ajustements ponctuels autorisés via les mécanismes natifs, sans reconstituer un backlog parallèle ni un outil de synchronisation.
 
 ## Project natif
 
@@ -56,7 +49,7 @@ Le [Public Readiness Gate](roadmap.md#public-readiness-gate--10) précède l'exp
 
 CI de phase 0 sur PR/push main; Dependabot surveille GitHub Actions. Ajouter npm et Maven lorsque les manifestes existent. .github/release.yml configure les notes automatiques, mais ne crée aucune release. Build/release workflows au MVP; aucune publication implicite. Les projets générés possèdent leurs propres workflows.
 
-.github/ contient la configuration consommée automatiquement; github/ contient les données à appliquer via CLI/UI. [Checklist](provisioning.md).
+.github/ contient la configuration consommée automatiquement; `github/main-ruleset.json` conserve la configuration cible des protections, à appliquer uniquement lorsqu'elle est autorisée et effectivement supportée. [Checklist](provisioning.md).
 
 ## Références
 - https://cli.github.com/manual/gh_project
