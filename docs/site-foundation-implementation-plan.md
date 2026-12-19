@@ -27,7 +27,7 @@ Chaque PR : scope précis, références SF/G1, artefacts réels, tests positifs/
 | 04 | Template & Policy Expansion | SF1, SF2 | G1.06–.08, .10 | Completed (exit approved; effective on merge #35) |
 | 05 | Component Catalog Expansion | SF3 | G1.05–.08, .15 | Completed (exit approved, merged #43; CI #82 passed) |
 | 06 | Content Foundation | SF4 | G1.09, .10, .13 | Completed (Exit Review approved, merged #48; CI #93 passed) |
-| 07 | Multi-tenant & Provisioning Validation | SF5, SF6.3 | G1.03, .08, .11–.14 | In progress (Batches A/B/C merged; Batch D in review) |
+| 07 | Multi-tenant & Provisioning Validation | SF5, SF6.3 | G1.03, .08, .11–.14 | Completed (Exit Review approved, Batches A–D merged/validated; effective after closeout merge and CI) |
 | 08 | Site Foundation Acceptance | SF6.4 | G1.01–.15 (source-level) | Planned |
 
 Les références G1 ci-dessus indiquent les contributions, pas une certification complète au terme d'une phase isolée. Une phase peut nécessiter plusieurs PR. L'inventaire cible et les critères exacts sont définis dans le contrat normatif.
@@ -198,7 +198,15 @@ Travaux différés : POC MSM/multi-market, vanity domain-scoped, delivery géné
 
 Validation locale : Foundation PASS, Python 3/3, L1/L2/inventaire et L3 reference-profile PASS (zéro issue), 43/43 tests ciblés C/D, 418/418 Node (+22; 38,4 s local), `git diff --check` PASS.
 
-**Batch D en revue** : intégration conditionnelle à la review, aux quality gates et à la vérification post-merge; Phase 07 Exit Review requiert l'approbation du mainteneur. Phase 08 et #3 ne sont pas clôturées.
+**Batch D intégré et vérifié (19 décembre 2026)** : [PR #58](https://github.com/justeverydaynormaldev/create-aem-site-template/pull/58) squash mergée ([`49a9c48abeac`](https://github.com/justeverydaynormaldev/create-aem-site-template/commit/49a9c48abeacddd39ac63831be484d745d186377)); review Copilot favorable, aucun finding actionable ni conversation ouverte. [CI PR #110 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/50528959285), [CI post-merge #111 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/50529487971) : Foundation, Python 3/3, L1–L3 reference-profile sans issue, Node 418/418 dont 21/21 INV-08 et 22/22 G1.14, aucun skip/échec. Arbre Git `b750b751689147d62f63c7127ad80098b8be4657` identique au head revu et à l'arbre local; branche supprimée. La CI pré-merge s'est rapprochée du timeout 5 min (tests Node 243,1 s; post-merge 140,3 s), seuil inchangé.
+
+#### Phase 07 Exit Review — closeout approuvé (19 décembre 2026)
+
+Approbation explicite du mainteneur. Les quatre Batches A–D sont intégrés et vérifiés; leurs preuves satisfont les critères de sortie applicables à SF5/SF6.3 au niveau source-level. G1.03/.08 : validations L1/L2 et inventaire sémantique; G1.11/.12 : simulateur sur le vrai Reference Project, Alpha/Bravo indépendants, 3 850 nœuds et 5 binaires chacun (7 700/10 combinés), 3 014 valeurs classifiées par tenant dont 305 remappées et 2 709 préservées; neuf invariants L3 PASS, INV-08 partiel dans le rapport autonome par construction. Batch C complète INV-08/G1.13 via neuf combinaisons supportées et trois rejets fail-fast, 21 tests obligatoires. Batch D apporte G1.14 via 22 tests ciblés et le guide produit/plateforme, sans infrastructure ajoutée. Digest combiné L3 post-merge #111 : `2d3da45bce65784c95df10726265a3e5f08dae4c8669ece7821ed9f6aabc896c` (conventions déclaratives ajoutées, payload inchangé).
+
+Bilan : 418/418 tests Node sur #111 (+69 nets depuis les 349 tests de sortie Phase 06), 3/3 Python, L1/L2/inventaire et L3 reference-profile sans issue. Aucun écart obligatoire identifié au périmètre Phase 07. Le rapport L3 ne certifie pas la génération ni le runtime; POC MSM/multi-market, vanity domain-scoped, delivery générique et migration restent distincts. G1 global non certifié, contrôles package-level #5, runtime #6, initializer #8 et matrice #9 différés. Aucun changement de gouvernance ou de quality gate.
+
+Décision : **Phase 07 closeout approuvé, effectif après intégration vérifiée de cette PR documentaire**. La preuve du merge et de la CI de closeout est consignée dans #3; aucune autre PR de preuve nécessaire. Phase 08 reste Planned, non amorcée; #3 et sa Definition of Done restent ouvertes. Amorce de Phase 08 sur instruction distincte du mainteneur.
 
 ### 08 — Site Foundation Acceptance
 
@@ -230,4 +238,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise : Phase 07 — Batch D en revue; Exit Review après intégration vérifiée.** Phase 06 officiellement clôturée (#48/#93); Batches A (#49/#95), B (#50/#97) et C (#56/#107) intégrés et validés. Batch B simule le vrai Reference Project EN/FR Starter avec neuf invariants L3 vérifiés, INV-08 partial-reference-profile; Batch C complète les preuves INV-08/G1.13 par les fixtures source-level des 9 combinaisons supportées/3 fail-fast. Phase 07 non clôturée; #3 DoD et Phase 08 restent à venir. Aucun initializer, provisioner, runtime, ACL/HTTP réel ni G1 global certifié. #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.
+**Point de reprise : Phase 08 — Site Foundation Acceptance (Planned, non amorcée).** Phase 07 Exit Review approuvée; Batches A (#49/#95), B (#50/#97), C (#56/#107, closeout #57/#109) et D (#58/#111) intégrés et validés. Closeout effectif après merge/CI de cette PR, preuve dans #3. Ne pas amorcer Phase 08 sans instruction distincte; #3 et sa DoD restent ouvertes. Aucun initializer, provisioner, runtime, ACL/HTTP réel ni G1 global certifié. #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.
