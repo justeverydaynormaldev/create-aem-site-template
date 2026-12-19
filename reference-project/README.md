@@ -1,6 +1,6 @@
 # Reference Site — Site Template en construction
 
-Phase 07, batch B (issue #3). Projet autonome, Node.js 22+, aucun accès AEM ni dépendance au générateur. Le package est privé et non publiable. Les métadonnées npm et conventions de version 0.1.0 sont initiales, pas une release.
+Phase 07, Batch D (issue #3). Projet autonome, Node.js 22+, aucun accès AEM ni dépendance au générateur. Le package est privé et non publiable. Les métadonnées npm et conventions de version 0.1.0 sont initiales, pas une release.
 
 ```bash
 npm ci
@@ -229,4 +229,13 @@ npm test
 
 INV-08/G1.13 : 9 combinaisons admissibles EN/FR unilingues ou bilingue (Essential/Starter, Showcase réservé à Starter) avec inventaires attendus explicites, 3 rejets Essential + Showcase, 2 simulations Alpha/Bravo de profils représentatifs et 7 mutations négatives ciblées. Les fixtures normalisées modifient uniquement une copie de test du graphe réel; aucune génération ou écriture de fichiers de profil. Les capacités techniques (3 types, 9 templates, 27 composants, policies et styles) sont conservées; les références à des langues ou contenus absents, les bindings shell/default, les médias, modèles CF et Allowed Models sont vérifiés. La source reference-source reste inchangée.
 
-Le rapport autonome `validate:site:provisioning` conserve volontairement `passed-reference-profile` / INV-08 `partial-reference-profile` : il ne teste que Batch B. Le résultat de Batch C se lit séparément dans les tests nommés INV-08, obligatoires dans la même Foundation CI. Ensemble, ils apportent les preuves source-level de cohérence des dépendances, sans revendiquer de distribution matérialisée, génération complète #8, validation de package #5, matrice E2E #9 ou runtime #6. Le Delivery Integration Guide (G1.14) reste à livrer.
+Le rapport autonome `validate:site:provisioning` conserve volontairement `passed-reference-profile` / INV-08 `partial-reference-profile` : il ne teste que Batch B. Le résultat de Batch C se lit séparément dans les tests nommés INV-08, obligatoires dans la même Foundation CI. Ensemble, ils apportent les preuves source-level de cohérence des dépendances, sans revendiquer de distribution matérialisée, génération complète #8, validation de package #5, matrice E2E #9 ou runtime #6. Le Delivery Integration Guide (G1.14) est traité séparément en Batch D.
+
+
+## Phase 07 D — Delivery Integration Guide (SF5.3/SF5.4, G1.14)
+
+Le [Delivery Integration Guide](docs/delivery-integration-guide.md) décrit le contrat produit/plateforme : binding de domaines, URLs et mapping bidirectionnel, SEO, routes techniques, cache, sécurité, erreurs HTTP, onboarding et limites. Les conventions statiques de delivery sont déclarées dans `manifests/site-foundation.json` et validées par son schema; les hostnames et la configuration de delivery restent externes au produit.
+
+`node --test tests/site/delivery-contract.test.mjs` (22 tests ciblés, inclus dans `npm test` et Foundation CI) réutilise les fixtures de profils et le simulateur L3 sur les artefacts réels : Alpha Starter EN/FR et Bravo Starter FR, sans Showcase. Les résultats littéraux attendus couvrent bindings/collisions, redirects, mappings et références, routes techniques explicites et DAM, refus cross-tenant, cache et 404 localisée. Les chemins techniques sont illustratifs; le harness est un oracle de test in-memory, pas un moteur de routing, de sécurité ou de génération de configuration. Les profils et les sources restent inchangés.
+
+Aucun nouveau workflow, package, provisioner, runtime, backend ou payload AEM. L3 `passed-reference-profile` reste limité au rapport Batch B, complété par les suites de tests C et D. Validation réelle #6, assemblage #5, génération #8 et matrice #9 restent distincts; POC MSM/multi-market, vanity domain-scoped et delivery générique non certifiés. Aucun G1 global ni G4 certifié.

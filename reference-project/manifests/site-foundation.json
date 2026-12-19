@@ -298,6 +298,14 @@
     "damRoot": "/content/dam/reference-site",
     "xfRoot": "/content/experience-fragments/reference-site"
   },
+  "delivery": {
+    "scheme": "https",
+    "languagePrefix": "required",
+    "homepage": "language-root",
+    "pageExtension": ".html",
+    "rootRedirectStatus": 302,
+    "canonicalRedirectStatus": 301
+  },
   "remapping": {
     "strategy": "native-provisioning",
     "crossTenantReferences": false
