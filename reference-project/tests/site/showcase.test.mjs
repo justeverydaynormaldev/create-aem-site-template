@@ -5,8 +5,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateContracts } from '../../scripts/validation/contracts.mjs';
-import { readRepositoryModel } from '../../scripts/validation/repository-model.mjs';
-import { showcaseSelection, validateShowcase } from '../../scripts/validation/showcase.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const jcr='site/src/main/content/jcr_root/content/reference-site/';
 const siteFile='manifests/site-foundation.json',catalog='manifests/component-catalog.json';
@@ -24,16 +22,8 @@ async function edit(p,file,from,to){
 }
 async function json(p,file,fn){await edit(p,file,s=>{const d=JSON.parse(s);fn(d);return JSON.stringify(d)})}
 const load=async name=>JSON.parse(await readFile(join(root,'manifests',name+'.json'),'utf8'));
-const graph=async()=>{
- const [site,components,styles]=await Promise.all(['site-foundation','component-catalog','style-registry'].map(load));
- const {nodes}=await readRepositoryModel(root,site.allowedScopes,site.implementedScopes);
- return {site,nodes,components,styles};
-};
-const selectIssues=({site,nodes,components,styles})=>{
- const issues=[];validateShowcase(site,nodes,components,styles,(ruleId,source,message)=>issues.push({ruleId,source,message}));return issues;
-};
 test('real source graph: bilingual Showcase, 27 catalog components, 9 templates, 54 scenarios and 24 pages',async()=>{
- const {site,components}=await graph();
+ const [site,components]=await Promise.all(['site-foundation','component-catalog'].map(load));
  assert.equal(site.includeShowcase,false);assert.equal(site.showcase.contentMode,'reference-source');
  assert.equal(site.showcase.pages.length*site.localization.languages.length,24);
  assert.equal(components.items.length,27);
@@ -41,17 +31,6 @@ test('real source graph: bilingual Showcase, 27 catalog components, 9 templates,
  assert.equal(components.items.filter(c=>c.showcaseScenarios.every(s=>s.mode==='conditional')).length,8);
  assert.equal(site.showcase.templateExamples.length,9);
  assert.deepEqual(await validateContracts(),[]);
-});
-test('MVP matrix: three linguistic variants x two profiles x Showcase on/off: 9 supported, 3 fail fast',async()=>{
- const base=await load('site-foundation');let supported=0,rejected=0;
- for(const languages of [base.localization.languages,[base.localization.languages[0]],[base.localization.languages[1]]]){
-  for(const profile of ['essential','starter'])for(const include of [false,true]){
-   const s=structuredClone(base);s.showcase.contentMode='distribution';s.contentProfile=profile;s.includeShowcase=include;s.localization.languages=languages;
-   if(profile==='essential'&&include){assert.throws(()=>showcaseSelection(s),/Essential \+ Showcase is unsupported/);rejected++}
-   else{assert.equal(showcaseSelection(s),include);supported++}
-  }
- }
- assert.equal(supported,9);assert.equal(rejected,3);
 });
 test('Essential + Showcase is rejected before reading payload',async t=>{
  const issues=await fixture(t,async p=>{
@@ -68,19 +47,6 @@ test('Starter distribution excluded means no Showcase subtree',async t=>assert.d
 test('Starter distribution explicitly included retains source examples',async t=>assert.deepEqual(await fixture(t,p=>json(p,siteFile,d=>{d.showcase.contentMode='distribution';d.includeShowcase=true})),[]));
 test('excluded distribution rejects leaked source subtree',async t=>assert.ok(has(await fixture(t,p=>json(p,siteFile,d=>d.showcase.contentMode='distribution')),'SF-L2-SHOWCASE-001')));
 test('reference source cannot masquerade as selected distribution',async t=>assert.ok(has(await fixture(t,p=>json(p,siteFile,d=>d.includeShowcase=true)),'SF-L1-SHOWCASE-001')));
-test('unilingual selected Showcase fixtures remove other language and switcher',async()=>{
- for(const lang of ['en','fr']){
-  const g=await graph();g.site.showcase.contentMode='distribution';g.site.includeShowcase=true;
-  g.site.localization.languages=g.site.localization.languages.filter(l=>l.id===lang);
-  g.site.localization.defaultLanguage=lang;g.site.localization.profile='unilingual';
-  for(const p of [...g.nodes.keys()]){
-   if(p.startsWith('/content/reference-site/'+(lang==='en'?'fr':'en')+'/showcase')||p.endsWith('/showcase/navigation/jcr:content/root/main/languages'))g.nodes.delete(p);
-  }
-  const meta=g.nodes.get('/content/reference-site/'+lang+'/showcase/navigation/jcr:content/root/main');
-  meta.inlineChildren=meta.inlineChildren.filter(n=>n!=='languages');
-  assert.deepEqual(selectIssues(g),[]);
- }
-});
 const cases=[
  ['hidden subtree parent','SF-L2-SHOWCASE-001',page('en'),'hideInNav="{Boolean}true"','hideInNav="{Boolean}false"'],
  ['hidden child','SF-L2-SHOWCASE-001',page('fr','foundations'),'hideInNav="{Boolean}true"','hideInNav="{Boolean}false"'],

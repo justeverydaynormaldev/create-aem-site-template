@@ -216,3 +216,17 @@ node --test tests/site/provisioning-simulation.test.mjs
 La commande est obligatoire dans `npm run validate:site`, rapporte les digests SHA-256, inventaires, invariants et erreurs bloquantes. Oracle distinct, vérification de toutes les propriétés et des manifestes à l'aide des locators et reclassification des destinations : 305 remaps par tenant, 2 709 préservations, cibles, types/cardinalité/ordre, provenance, ressources natives et binaires. Détection de collisions (y compris existants), références résiduelles/cross-tenant et cycles XF. Mutation indépendante d'une policy, d'un binaire et d'un manifeste Alpha avec preuve d'immutabilité source/Bravo; rejeu avec ordre inversé. Fingerprints stables : normalisation ciblée du binding exact navigationRoot Language Navigation (un seul fingerprint pré-release ajusté, pas de changement de policy); modèle CF normalisé comme précédemment. Aucun mécanisme d'upgrade ou d'écriture JCR.
 
 **Résultat L3 limité au Reference Project** : INV-01–07, INV-09–10 PASS; INV-08 partial-reference-profile. Les fixtures profils et Delivery Guide restent à compléter en Phase 07; génération réelle #8, matrice end-to-end #9, runtime #6. Cette preuve n'est pas une certification des ACL, de Quick Site Creation, du Sling Resolver/Dispatcher ou du provisioning natif.
+
+
+## Phase 07 C — Supported Profile Dependency Validation (SF6.3)
+
+Batch B mergé (#50, CI post-merge #97); migration #20 clôturée. La suite de dépendances réutilise le modèle normalisé, les six schemas, les validations d'assets, les mêmes contrats L2 (`validateContractGraph`), l'inventaire sémantique et le simulateur existant.
+
+```bash
+node --test tests/site/profile-dependencies.test.mjs
+npm test
+```
+
+INV-08/G1.13 : 9 combinaisons admissibles EN/FR unilingues ou bilingue (Essential/Starter, Showcase réservé à Starter) avec inventaires attendus explicites, 3 rejets Essential + Showcase, 2 simulations Alpha/Bravo de profils représentatifs et 7 mutations négatives ciblées. Les fixtures normalisées modifient uniquement une copie de test du graphe réel; aucune génération ou écriture de fichiers de profil. Les capacités techniques (3 types, 9 templates, 27 composants, policies et styles) sont conservées; les références à des langues ou contenus absents, les bindings shell/default, les médias, modèles CF et Allowed Models sont vérifiés. La source reference-source reste inchangée.
+
+Le rapport autonome `validate:site:provisioning` conserve volontairement `passed-reference-profile` / INV-08 `partial-reference-profile` : il ne teste que Batch B. Le résultat de Batch C se lit séparément dans les tests nommés INV-08, obligatoires dans la même Foundation CI. Ensemble, ils apportent les preuves source-level de cohérence des dépendances, sans revendiquer de distribution matérialisée, génération complète #8, validation de package #5, matrice E2E #9 ou runtime #6. Le Delivery Integration Guide (G1.14) reste à livrer.
