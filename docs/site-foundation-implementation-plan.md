@@ -27,7 +27,7 @@ Chaque PR : scope précis, références SF/G1, artefacts réels, tests positifs/
 | 04 | Template & Policy Expansion | SF1, SF2 | G1.06–.08, .10 | Completed (exit approved; effective on merge #35) |
 | 05 | Component Catalog Expansion | SF3 | G1.05–.08, .15 | Completed (exit approved, merged #43; CI #82 passed) |
 | 06 | Content Foundation | SF4 | G1.09, .10, .13 | Completed (Exit Review approved, merged #48; CI #93 passed) |
-| 07 | Multi-tenant & Provisioning Validation | SF5, SF6.3 | G1.03, .08, .11–.14 | In progress (Batches A/B/C merged; Delivery Integration Guide pending) |
+| 07 | Multi-tenant & Provisioning Validation | SF5, SF6.3 | G1.03, .08, .11–.14 | In progress (Batches A/B/C merged; Batch D in review) |
 | 08 | Site Foundation Acceptance | SF6.4 | G1.01–.15 (source-level) | Planned |
 
 Les références G1 ci-dessus indiquent les contributions, pas une certification complète au terme d'une phase isolée. Une phase peut nécessiter plusieurs PR. L'inventaire cible et les critères exacts sont définis dans le contrat normatif.
@@ -188,6 +188,18 @@ Validation locale de la PR : Foundation PASS, Python 3/3, L1/L2/inventaire et L3
 
 **Batch C clôturé (19 décembre 2026)** : approbation du mainteneur, [PR #56](https://github.com/justeverydaynormaldev/create-aem-site-template/pull/56) squash mergée ([`e1a20584dd37`](https://github.com/justeverydaynormaldev/create-aem-site-template/commit/e1a20584dd3710a86afcb44c4c273387116cba5f)), CI PR #106 et [CI post-merge #107 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/50526311935) : Foundation, Python 3/3, L1–L3 reference-profile, 396/396 Node dont 21/21 INV-08. Arbre Git `d9cc495db2b9fe5b9498212c47bdc58c560fe307` identique au head approuvé et à l'arbre local; branche de travail supprimée. Preuves limitées au source-level. Le Delivery Integration Guide et ses fixtures SF5.3/4 (G1.14) restent à réaliser; Phase 07 et #3 restent ouvertes.
 
+#### Batch D — Delivery Integration Guide (19 décembre 2026)
+
+Base de reprise : [`6c754a8a5f63`](https://github.com/justeverydaynormaldev/create-aem-site-template/commit/6c754a8a5f63536f7098100935afe7a517d2ddb5), [Foundation CI #109 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/50527289643), closeout Batch C approuvé. SF5.3/SF5.4 / G1.14. Le [Delivery Integration Guide](../reference-project/docs/delivery-integration-guide.md) décrit les données/conventions, Domain Registry plateforme, mapping bidirectionnel, SEO, routing, cache/invalidation, sécurité, erreurs, onboarding et limites de responsabilité. Le bloc déclaratif `delivery` complète le manifeste/schema Site Foundation existant (aucun hostname, secret, paramètre opérationnel ou septième manifeste).
+
+22 tests ciblés G1.14 (`node --test tests/site/delivery-contract.test.mjs`, inclus dans `npm test`) : réutilisation de la fixture de sélection Batch C et du simulateur L3 sur Alpha EN/FR et Bravo FR Starter sans Showcase; attentes littérales positives/négatives, validation du binding, collisions, normalisations, mapping entrant/sortant, références, routes techniques/DAM, isolation logique du cache et erreurs. Exception explicite pour la page éditoriale `errors/404`. La fixture n'émule ni un serveur ni un moteur de résolution ou de sécurité; aucun nouveau package, dépendance, workflow, payload, provisioner ou infrastructure. Le rapport `passed-reference-profile` / INV-08 `partial-reference-profile` conserve sa portée Batch B; les suites C/D apportent des preuves distinctes.
+
+Travaux différés : POC MSM/multi-market, vanity domain-scoped, delivery générique et migration/rollback distincts; #5 package-level, #6 runtime (ACL, Quick Site Creation, publication, routing/SEO/cache réels, HTTP, sécurité), #8 génération effective, #9 matrice intégrée. Aucun G1 global ni G4 certifié.
+
+Validation locale : Foundation PASS, Python 3/3, L1/L2/inventaire et L3 reference-profile PASS (zéro issue), 43/43 tests ciblés C/D, 418/418 Node (+22; 38,4 s local), `git diff --check` PASS.
+
+**Batch D en revue** : intégration conditionnelle à la review, aux quality gates et à la vérification post-merge; Phase 07 Exit Review requiert l'approbation du mainteneur. Phase 08 et #3 ne sont pas clôturées.
+
 ### 08 — Site Foundation Acceptance
 
 Objectif : satisfaire la Definition of Done #3 et consolider G1 source-level.
@@ -218,4 +230,4 @@ Aucun runtime ni SDK exigé pour #3. Aucune automatisation migration/rollback, a
 
 Le plan est le suivi opérationnel versionné de #3. Mettre à jour les états Planned / In progress / Completed uniquement avec preuve (PR mergée, résultats, limites et point de reprise). Pas de création systématique de sous-issues. Ne pas dupliquer les décisions dans les PR ou commentaires : référencer ce plan et le contrat. Respecter branche courte, CI foundation, revue, conversations résolues et squash merge uniquement après autorisation du mainteneur. Aucun push direct main ni contournement CI.
 
-**Point de reprise : Phase 07 — Delivery Integration Guide et fixtures SF5.3/4 (G1.14).** Phase 06 officiellement clôturée (#48/#93); Batches A (#49/#95), B (#50/#97) et C (#56/#107) intégrés et validés. Batch B simule le vrai Reference Project EN/FR Starter avec neuf invariants L3 vérifiés, INV-08 partial-reference-profile; Batch C complète les preuves INV-08/G1.13 par les fixtures source-level des 9 combinaisons supportées/3 fail-fast. Phase 07 non clôturée; #3 DoD et Phase 08 restent à venir. Aucun initializer, provisioner, runtime, ACL/HTTP réel ni G1 global certifié. #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.
+**Point de reprise : Phase 07 — Batch D en revue; Exit Review après intégration vérifiée.** Phase 06 officiellement clôturée (#48/#93); Batches A (#49/#95), B (#50/#97) et C (#56/#107) intégrés et validés. Batch B simule le vrai Reference Project EN/FR Starter avec neuf invariants L3 vérifiés, INV-08 partial-reference-profile; Batch C complète les preuves INV-08/G1.13 par les fixtures source-level des 9 combinaisons supportées/3 fail-fast. Phase 07 non clôturée; #3 DoD et Phase 08 restent à venir. Aucun initializer, provisioner, runtime, ACL/HTTP réel ni G1 global certifié. #4/#5/#6/#8/#9/#10 conservent leurs responsabilités.

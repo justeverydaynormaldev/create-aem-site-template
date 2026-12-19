@@ -351,6 +351,22 @@
       ],
       "additionalProperties": false
     },
+    "delivery": {
+      "type": "object",
+      "properties": {
+        "scheme": {"const": "https"},
+        "languagePrefix": {"const": "required"},
+        "homepage": {"const": "language-root"},
+        "pageExtension": {"const": ".html"},
+        "rootRedirectStatus": {"const": 302},
+        "canonicalRedirectStatus": {"const": 301}
+      },
+      "required": [
+        "scheme", "languagePrefix", "homepage", "pageExtension",
+        "rootRedirectStatus", "canonicalRedirectStatus"
+      ],
+      "additionalProperties": false
+    },
     "remapping": {
       "type": "object",
       "properties": {
@@ -382,6 +398,7 @@
     "templateTypes",
     "showcase",
     "tenant",
+    "delivery",
     "remapping"
   ],
   "additionalProperties": false
