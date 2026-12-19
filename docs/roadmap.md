@@ -20,7 +20,7 @@ Les acquis techniques et décisions D1–D7/SF1–SF6 sont la base; refactorer e
 | Ordre | Issues existantes | Résultat attendu |
 | --- | --- | --- |
 | Baseline Alignment | #20; évaluation proportionnée #51 | Vision, roadmap et backlog alignés; renommage effectué; finaliser l'alignement des références et l'acceptation. Aucun mode autonome activé implicitement. |
-| Site Foundation Completion | #3 | Reprendre Phase 07 Batch C, Delivery Integration Guide, Phase 08 Acceptance; G1 source-level, non package-level. |
+| Site Foundation Completion | #3 | Acceptation source-level approuvée le 19 décembre 2026 ([preuves](evidence/site-foundation-source-acceptance.md)); clôture effective après merge/CI du closeout et fermeture #3. G1 package-level reste à valider #5/#9. |
 | Theme & Packaging Vertical Slice | #4 + #5 | Skin et Lab représentatifs reliés tôt au build Adobe natif; puis couverture approuvée, accessibilité, responsive et Live Development natif; Reference Project validé offline. |
 | Standalone Developer Experience | #7 | CI, Dependabot, documentation, tooling GitHub/Copilot autonomes. |
 | NPM Initializer | #8 | Après validation offline du Reference Project, CLI déterministe, modes interactif/non interactif communs, tarball local, aucun registre requis. |

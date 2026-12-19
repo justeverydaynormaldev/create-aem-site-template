@@ -1,6 +1,6 @@
 # Reference Site — Site Template (Site Foundation)
 
-Phase 08 — Site Foundation Acceptance (en attente d'acceptation finale du mainteneur). Projet source autonome, Node.js 22+, sans accès AEM ni dépendance au futur initializer. Le package est privé et non publiable; 0.1.0 est une identité de contrat pré-release, pas une release.
+Site Foundation — acceptation source-level approuvée par le mainteneur (19 décembre 2026). Projet source autonome, Node.js 22+, sans accès AEM ni dépendance au futur initializer. Le package est privé et non publiable; 0.1.0 est une identité de contrat pré-release, pas une release.
 
 ## Baseline source-level et validation
 

@@ -1,6 +1,6 @@
 # Site Foundation — Source-level Acceptance
 
-Phase 08 / [#3](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/3) · 19 décembre 2026 · **Final Acceptance Review proposée, approbation du mainteneur requise**.
+Phase 08 / [#3](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/3) · 19 décembre 2026 · **Final Acceptance Review approuvée par le mainteneur; clôture effective après intégration du closeout et fermeture #3**.
 
 ## 1. Périmètre et baseline
 
@@ -30,7 +30,7 @@ Les chemins de manifeste, `site/`, `scripts/validation/` et `tests/site/` du tab
 | G1.14 / L3 — Delivery Contract | SF5.3/4/SF6.3, bloc delivery, [guide](../../reference-project/docs/delivery-integration-guide.md), deux profils simulés | SF-L3-DELIVERY-001..003 via `delivery-contract.test.mjs` (22 tests G1.14 : binding, routing/mapping, références, cache, erreurs, refus) | Batch D #58/#111 réexécuté, attentes littérales et graphe réel. Aucun HTTP, CDN, Dispatcher, Sling, SEO/rendu, cache ou enforcement réel #6; POC vanity/market distincts. |
 | G1.15 / L1–L3 — preuve/reproductibilité | SF6.1/2/4, lockfile, `.nvmrc`, README, manifestes/evidenceRefs, plan et CI | Commandes existantes §3, archive Git indépendante, SHA du tree et digest L3; `npm test` incluant fixtures négatives, Foundation/Python | Exécutions locales et CI versionnées, même inventaire, résultats et limites; #9 réexécute gates sur projets générés. La preuve source n'est pas le build ni G1 complet. |
 
-Statut des 15 critères : **preuves source-level satisfaites** (G1 global non certifié), sous réserve de l'intégration et CI vérifiées de la PR d'acceptation. Les contrôles différés ne sont pas classés « passed ». Les états de maturité et les limitations des rapports restent inchangés.
+Statut des 15 critères : **preuves source-level satisfaites** (G1 global non certifié), intégration et CI de la PR #60 vérifiées (#114/#115). Les contrôles différés ne sont pas classés « passed ». Les états de maturité et les limitations des rapports restent inchangés.
 
 ## 3. Réexécution, autonomie et intégrité
 
@@ -51,11 +51,11 @@ Candidat : subtree Reference Project `0ce3950d93c9cf6d7779c8b4f13869f29da65aee`.
 
 Audit borné des fichiers suivis : 209 fichiers dans Reference Project (143 site, 25 tests, 22 scripts, 12 manifestes/schemas, 7 docs/racine npm/config); 137 DocView, 1 filter, 5 originaux, aucun proxy/Java/HTL/bundle/POM, aucun backend ou runtime de delivery. Pas de nom de fichier de credentials ni de marqueur de clé privée/token GitHub/AWS/npm/credentials URL dans ces blobs (contrôle ciblé, pas un scanner exhaustif ni un audit d'historique). #10 conserve l'audit Public Readiness, secrets, licence, droits et confidentialité; pas de prétention de sécurité globale. Les assets sont originaux selon provenance et checksum vérifiés; pas de décision de redistribution.
 
-La preuve PR/CI post-merge et la parité de l'arbre distant seront consignées dans #3 après vérification; l'acceptation finale mainteneur reste distincte.
+Intégration de l'acceptance evidence : [PR #60](https://github.com/justeverydaynormaldev/create-aem-site-template/pull/60), review Copilot favorable, zéro finding actionable/conversation ouverte; [CI #114 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/50541154127), squash merge [`2ab311a6b309`](https://github.com/justeverydaynormaldev/create-aem-site-template/commit/2ab311a6b309ba2ed8b0316b9f241a1f5a48e484), [CI post-merge #115 PASS](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/50541666341) : Foundation, Python 3/3, L1/L2/inventaire, L3 reference-profile sans issue, 418/418 Node (21 INV-08, 22 G1.14; aucun skip/échec), digest L3 candidat identique. Arbre Git `45f325cd93fc81a03797bbc4d70f18bd62cc92ec` strictement égal au head revu et à l'arbre local, branche supprimée. Preuves consignées dans #3; approbation mainteneur reçue le 19 décembre 2026.
 
 ## 4. Handoffs vérifiés — aucun chantier amorcé
 
-Les issues suivantes existent et demeurent ouvertes; leurs objectifs ont été vérifiés contre le contrat et la Product Rebaseline. Ces transferts sont des contrôles déjà prévus, pas une extension de scope. Référencer ce dossier dans les issues destinataires après intégration.
+Les issues suivantes existent et demeurent ouvertes; leurs objectifs ont été vérifiés contre le contrat et la Product Rebaseline. Ces transferts sont des contrôles déjà prévus, pas une extension de scope. Les handoffs #5, #6, #8 et #9 sont explicitement liés dans leurs descriptions, relecture GitHub confirmée; aucun chantier amorcé.
 
 | Destination | Contrôles et responsabilité transférés | Gate / statut |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ Les issues suivantes existent et demeurent ouvertes; leurs objectifs ont été v
 | Reference Project autonome, FileVault original, templates/types, policies/styles, 27 Core directs | Conforme au périmètre source (cf. §2–3). |
 | Starter bilingue, XF/DAM/CF, 404, Showcase, six manifestes/schemas, Multi-tenant et Delivery Integration Guide, aucun proxy/HTL/backend | Conforme source; conditional prerequisites préservés. |
 | L1–L3 et fixtures positives/négatives, isolation/remapping, preuves upstream, traçabilité G1.01–15 | Vérifiés au niveau source; aucune erreur obligatoire identifiée. |
-| Documentation développeur, validation reproductible, CI applicable, limites | Documentation consolidée; intégration PR et post-merge à confirmer avant recommandation finale. |
-| Handoffs package, intégré et runtime, accord mainteneur | Handoffs définis et destination vérifiée; preuve de lien/CI dans #3, **approbation finale requise**. |
+| Documentation développeur, validation reproductible, CI applicable, limites | Documentation consolidée, intégration #60 et CI #114/#115 vérifiées. Handoff explicite et limites conservées. |
+| Handoffs package, intégré et runtime, accord mainteneur | Handoffs liés et vérifiés #5/#6/#8/#9, accord explicite du mainteneur reçu; 5e critère satisfait, checklist finalisée après CI post-merge du closeout. |
 
-Recommandation après review, CI et vérification d'intégration : accepter la Site Foundation **source-level seulement**. Aucune clôture #3 ni amorce Theme Foundation dans cette tranche. G1 complet, G2–G6 et release ne sont pas certifiés par cette Review.
+**Décision — acceptation finale approuvée, source-level seulement.** Aucun écart obligatoire ouvert; DoD satisfaite au périmètre approuvé. Persistance documentaire du closeout, review/CI pré et post-merge, parité d'arbre et clôture effective de #3 avec checklist 5/5 restent la séquence de clôture; preuve finale dans #3. Aucune amorce Theme Foundation ou autre chantier. G1 complet, G2–G6, package Adobe, runtime et release ne sont pas certifiés par cette Review.
