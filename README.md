@@ -1,6 +1,6 @@
 # create-aem-site-template
 
-> **Prototype en développement.** Repository Foundation v0.0.1 achevée; Site Foundation : acceptation source-level approuvée ([dossier d'acceptation](docs/evidence/site-foundation-source-acceptance.md)); validations package-level et runtime différées. Aucun initializer opérationnel, build complet ni runtime AEM validé à ce stade. Le repository existant a été renommé en `create-aem-site-template`, sans recréation.
+> **Prototype en développement.** Repository Foundation v0.0.1 achevée; Site Foundation : acceptation source-level approuvée ([dossier d'acceptation](docs/evidence/site-foundation-source-acceptance.md)); validations package-level et runtime différées. Theme & Packaging : première tranche native ([guide du Reference Project](reference-project/docs/native-vertical-slice.md)); acceptation intégrale G1/G2/G3 et runtime AEM différés. Aucun initializer opérationnel. Le repository existant a été renommé en `create-aem-site-template`, sans recréation.
 
 NPM Project Initializer déterministe pour créer des projets autonomes de Site Templates et Site Themes natifs AEM, prêts à personnaliser, builder et livrer. **AEM Native First · GitHub Native First · AI-ready, not AI-driven.**
 
@@ -25,7 +25,7 @@ npm run validate:site
 npm test
 ```
 
-Ces commandes valident les fondations et les contrats source-level disponibles, pas un package Adobe ni le runtime AEM.
+Ces commandes valident les fondations et les contrats source-level disponibles. Pour le Lab et le ZIP Adobe de la slice Starter EN/FR, voir le [guide](reference-project/docs/native-vertical-slice.md). Aucune validation runtime AEM.
 
 ## Maturité et distribution
 

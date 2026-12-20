@@ -1,0 +1,18 @@
+{
+  "name": "reference-site-theme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "vite build",
+    "watch": "vite build --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@adobe/aem-site-theme-builder": "6.0.1",
+    "sass": "1.97.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

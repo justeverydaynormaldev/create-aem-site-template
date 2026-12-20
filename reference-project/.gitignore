@@ -1,3 +1,7 @@
 node_modules/
 reports/
 site/target/
+
+dist/
+/test-results/
+/playwright-report/

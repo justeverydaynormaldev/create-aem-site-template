@@ -10,14 +10,35 @@
   },
   "scripts": {
     "validate:site:static": "node scripts/validation/static.mjs",
-    "test": "node --test",
+    "test": "node --test tests/site/*.test.mjs",
     "validate:site": "npm run validate:site:static && npm run validate:site:contracts && npm run validate:site:inventory && npm run validate:site:provisioning",
     "validate:site:contracts": "node scripts/validation/contracts.mjs",
     "validate:site:inventory": "node scripts/validation/reference-inventory.mjs",
-    "validate:site:provisioning": "node scripts/validation/provisioning-simulation.mjs"
+    "validate:site:provisioning": "node scripts/validation/provisioning-simulation.mjs",
+    "build": "node scripts/build-package.mjs",
+    "build:theme": "npm --prefix theme run build",
+    "lab": "node lab/server.mjs",
+    "test:lab": "playwright test"
   },
   "devDependencies": {
     "ajv": "8.20.0",
-    "saxes": "6.0.0"
+    "saxes": "6.0.0",
+    "@adobe/aem-site-template-builder": "2.3.2",
+    "@playwright/test": "1.66.1",
+    "@axe-core/playwright": "4.14.1",
+    "adm-zip": "0.6.1"
+  },
+  "siteTemplate": {
+    "title": "Reference Site",
+    "createdBy": "Everyday Normal Dev",
+    "useCases": [
+      "Original native AEM starter"
+    ],
+    "openItem": "{Path}/en/home"
+  },
+  "overrides": {
+    "@adobe/aem-site-template-builder": {
+      "adm-zip": "0.6.1"
+    }
   }
 }

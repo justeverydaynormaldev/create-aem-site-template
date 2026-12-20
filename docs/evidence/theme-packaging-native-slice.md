@@ -1,0 +1,21 @@
+# Batch A — Native Vertical Slice : dossier de preuves
+
+Design & Execution Plan approuvé le 19 décembre 2026, [PR #62](https://github.com/justeverydaynormaldev/create-aem-site-template/pull/62), squash `f1f3cf76ff90`, tree `524c9a130e2e3e52e4d546644499f1f7b29d6e21`. CI PR #118 PASS, review Copilot favorable sans finding ni thread ouvert. Baseline source `bb8de0b5b94a`, CI #117. [Plan](../theme-packaging-implementation-plan.md) et [guide autonome](../../reference-project/docs/native-vertical-slice.md).
+
+## Preuves locales relatives à la tranche
+
+| Vérification | Résultat |
+| --- | --- |
+| Foundation | Python 3/3; L1/L2/inventaire et L3 reference-profile PASS, digest `bab9277349a505074ae7fd49690a205e74ee1d31d6e53f9056294df2b71bf814` inchangé; Node 418/418, zéro fail/skip. Aucun fichier JCR, asset, manifest/catalogue de la Site Foundation modifié. |
+| Theme | Vite 7.3.8, Sass 1.97.3, TS 5.9.3; npm ci racine/thème, typecheck et build PASS, css/theme.css 4175 octets, js/theme.js 30 octets (entrée sans comportement custom). |
+| Lab | Playwright 1.66.1 + axe-core 4.14.1 : 5/5, EN/FR light/dark, 360/1200px et conteneur 320px, intégrité du Hero, ordre clavier/skip link, absence de débordement ou erreur browser, zéro finding axe sur fixtures. Chromium headless npm local car binaire système absent et CDN Playwright bloqué dans l'environnement; CI installe Chromium officiel. |
+| Tokens | Changement temporaire du token action de #315b4a à #184773, rebuild et CTA browser rgb(24,71,115); restauration et réexécution du build. Rebuild indépendant modifié des sources extraites avec assertion CSS. |
+| FileVault | Maven 3.9.12 / Java 21 local (CI cible Java 17); FileVault 1.4.0 + AEM CND 2026.06.0 validation-only. 12 validateurs actifs, aucune violation sur build final. 4 parents organisationnels natifs reconnus sans ajout de filtre. |
+| Adobe packaging | Builder 2.3.2, package versionné produit; `site.zip`, `theme.zip`, `theme-sources.zip`, package.json; Starter EN/FR sans Showcase. Sélection validée contre oracle existant, digest graphe stagé `aba58426fb4fcb08ad27b9d5330816a514e4cdb8a75bba9dd2d30ca021ad6fb4`. Parité byte-for-byte des 118 fichiers JCR (dont les 5 originaux), filter et metadata; 4 scopes, aucun payload Lab; 17 fichiers de sources autorisées, 2 artefacts compilés. npm ci/typecheck/build autonome après extraction : PASS, parité SHA-256 CSS/JS, lockfiles et source intacts. |
+| Dépendances | Template Builder 2.3.2 et Theme Builder 6.0.1 publiés. Audit a révélé des advisories high sur adm-zip <=0.6.0 (dev tooling). Épinglage 0.6.1 et override du builder, réexécution complète du ZIP PASS; 0 high/critical npm, 3 moderate chacun (builder, shelljs, glob, aucun fix upstream disponible); staging fixe/privé, fichiers explicitement autorisés, pas d'archive externe arbitraire. Réévaluer lors des versions et #10. |
+
+Artefact local, **non publié** : `reference-site-0.1.0.zip` 104020 octets, SHA-256 `360b67d5a698a26d02176c5a9e96020b21aecb2f20dc0857844360406bf84cd9`. CSS `6815bb3b68ac15b8eb05e29dacbcabe93d733286a6dc51359a6192378f387040`; JS `c4796e7a20fd2842b8bfcbbabc1d54a0d246521402dd03f9840da40b4942efd7`, identiques entre Lab local, ZIP et sources extraites rebuildées. Le digest ZIP dépend des metadata/timestamps; aucune reproductibilité binaire revendiquée. La CI est étendue de manière ciblée (Node 22, Java 17, theme build, Chromium/axe, builder et parité dist, upload temporaire 7 jours du ZIP + rapport avec SHA du commit). L'état CI pré/post-merge est à vérifier sur GitHub, pas déduit des tests locaux.
+
+## Limites et décision attendue
+
+Skin représentatif seulement (Page/Container/Title/Text/Image/Button/Teaser/Navigation/Language Navigation), pas couverture finale G2. Aucune nouvelle dépendance au Standard Site Template ni code runtime. Le CND AEM est un snapshot auxiliaire de validation, pas une garantie de node types du runtime cible. Live Development natif D3, lint et couverture exhaustive relèvent de Batch B; package-level G1/G3 complet, profils non-default et contrôles restants relèvent de Batch C; #7, #8, #9, #6 et #10 restent inchangés. Les gates complètes du produit ne sont pas acceptées. Arrêt à Vertical Slice Review après intégration si CI/review conformes; #4/#5 restent ouvertes, Batch B non amorcé.
