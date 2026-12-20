@@ -30,6 +30,14 @@ Source upstream vérifiée : `download.html` du tag `core.wcm.components.reactor
 
 Le GET des PDF locaux est limité à une vérification HTTP/MIME et à la signature `%PDF-`. Il ne valide ni `Content-Disposition`, ni headers conditionnels, ni ACL, ni Dispatcher, ni comportement du DownloadServlet.
 
+## Skin pilote Core Separator v1
+
+Source normative vérifiée : `separator.html` du tag `core.wcm.components.reactor-2.33.0`, blob `1350b802ea3fccb337cb43b97efd235890953e22`, référencé dans le catalogue. Le HTL conserve le `<hr class="cmp-separator__horizontal-rule">`; `role="none"` et `aria-hidden="true"` sont ajoutés uniquement lorsque le modèle natif `separator.decorative` est vrai. La policy `separator.default` fixe `isDecorative=false`; une instance peut être décorative.
+
+Les fixtures originales EN/FR couvrent `separator.default`, `separator.subtle` (`separator--subtle`) et `separator.strong` (`separator--strong`). Une deuxième instance subtile porte les attributs natifs décoratifs afin de vérifier que la classe visuelle ne détermine pas la sémantique. Les styles réutilisent les tokens `--border`, `--muted`, `--ink` et `--space-3`, sans JavaScript Core simulé.
+
+Ces fixtures vérifient le contrat source et le CSS compilé dans le Lab; elles ne démontrent ni le HTML HTL rendu, ni l'authoring, ni l'accessibilité runtime AEM. La validation runtime reste différée à l'issue #6.
+
 ## Audit baseline/head du pilote
 
 Comparaison auditable sur le SHA baseline `01a54a18efb387832b12c7a807c4a29be4758ff0` et le head pilote `8c72f61834e69348fe93f0795fd8bf4cff27684a` :

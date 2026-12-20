@@ -39,3 +39,22 @@ Le skin neutre de `.cmp-download*` réutilise les tokens, couleurs, rayons et é
 Le Lab contient des fixtures EN/FR complètes, partielles et minimales. Elles sont des simulations HTML originales fondées sur les hooks HTL Core Download v2 2.33.0; les liens pointent vers des PDF locaux nommés `download.local-pdf`. Cette couverture ne reproduit pas le DownloadServlet, les headers HTTP, les permissions ou l'authoring AEM et ne constitue pas une preuve runtime.
 
 Les hooks sont vérifiés sans ajout d'attribut semantique inventé : `.cmp-download__title`, `.cmp-download__title-link`, `.cmp-download__description`, `.cmp-download__properties`, les trois `.cmp-download__property--*`, `.cmp-download__property-label`, `.cmp-download__property-content`, `.cmp-download__action` et `.cmp-download__action-text`. Le HTL upstream crée le titre, la description et les propriétés de façon conditionnelle, puis l'action si URL et libellé sont présents. Il n'ajoute pas d'attribut HTML `download` sur le lien. Le fixture minimal ne doit donc pas être interprété comme un filename AEM absent : il représente uniquement une présentation locale sans propriétés ni action.
+
+## Pilote Batch B — Core Separator v1
+
+Le skin neutre ajoute les variantes default (trait solide d'un pixel), subtle (trait discontinu, token `--muted`) et strong (trait solide de trois pixels, token `--ink`). Les fixtures EN/FR couvrent les classes et hooks existants, avec un Separator meaningful et un Separator decorative portant les mêmes styles subtils. La distinction suit le HTL Core 2.33.0 : `role="none"` et `aria-hidden="true"` seulement pour l'instance décorative; le style visuel ne détermine pas `isDecorative`.
+
+Les tests Offline Lab vérifient la sémantique HTML observable, les trois variantes en light/dark, les viewports 320/360/1200px et les contextes editorial/promotional. Ces essais utilisent des fixtures originales et le CSS compilé partagé; ils ne constituent pas une preuve de rendu, d'authoring ou d'accessibilité runtime AEM. Aucune source JCR, policy, identité de composant, style ID ni dépendance n'est modifiée.
+
+### Résultats de validation locale — 20 décembre 2026
+
+| Gate | Résultat observé |
+|---|---|
+| `npm run validate:site` | L1, L2 et L3 réussis; L3 reste une simulation du profil de référence, avec INV-08 partiel et les limites signalées par le validateur. |
+| `npm test` | 418 tests Node réussis. |
+| `npm run build:theme` et `npm --prefix theme run typecheck` | Build Theme et typecheck réussis. |
+| `npx playwright test tests/lab/slice.spec.mjs --grep='Core Separator'` | 4 tests réussis : EN/FR, clair/sombre. |
+| `npm run test:lab` | 17 tests réussis, Separator et régressions Lab inclus. |
+| `GITHUB_SHA=$(git rev-parse HEAD) npm run build` | Packaging Adobe natif réussi; FileVault a validé le package. 118 fichiers site, 2 fichiers dist Theme et 17 sources Theme; Lab exclu du payload, dist vérifié, rebuild autonome et personnalisation de token réussis; lockfiles inchangés. Rapport du commit `54a971be26bc9081c5fe636e4ab04ea8c3c505a9`, ZIP local `sha256:de0dc3b77b176d689a8e5acd282901f4c98488b5d2496fc756d6fda3f3a429a1`. |
+
+Cette exécution locale utilisait Node 24.22.1 et npm 11.19.1, au lieu de npm 10.x déclaré par le projet; npm a signalé trois avis modérés dans les dépendances existantes, sans changement de dépendance ni de lockfile. Maven a aussi signalé l'indisponibilité réseau des métadonnées Apache Nexus; la construction FileVault s'est néanmoins terminée avec `BUILD SUCCESS`. Ces validations restent hors runtime AEM; la reproductibilité binaire du ZIP n'est pas revendiquée.
