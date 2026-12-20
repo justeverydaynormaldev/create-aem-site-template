@@ -93,6 +93,80 @@ test('ressource compilée du Theme accessible, autres fichiers exclus',async({pa
 
 for (const locale of ['en','fr']) {
   for (const colorScheme of ['light','dark']) {
+    test(locale+' '+colorScheme+' — Core Separator sémantique et styles',async ({page})=>{
+      await page.emulateMedia({colorScheme});
+      await page.setViewportSize({width:320,height:780});
+      await page.goto('/fixture/'+locale+'?context=editorial');
+
+      const defaultRule=page.locator('#separator-default .cmp-separator__horizontal-rule');
+      const subtleRule=page.locator('#separator-subtle .cmp-separator__horizontal-rule');
+      const decorativeSubtleRule=page.locator('#separator-subtle-decorative .cmp-separator__horizontal-rule');
+      const strongRule=page.locator('#separator-strong .cmp-separator__horizontal-rule');
+
+      await expect(defaultRule).toHaveJSProperty('tagName','HR');
+      await expect(defaultRule).toHaveAttribute('class','cmp-separator__horizontal-rule');
+      await expect(defaultRule).not.toHaveAttribute('role',/.+/);
+      await expect(defaultRule).not.toHaveAttribute('aria-hidden',/.+/);
+      await expect(subtleRule).not.toHaveAttribute('aria-hidden',/.+/);
+      await expect(decorativeSubtleRule).toHaveAttribute('role','none');
+      await expect(decorativeSubtleRule).toHaveAttribute('aria-hidden','true');
+      await expect(strongRule).not.toHaveAttribute('aria-hidden',/.+/);
+      await expect(page.getByRole('separator')).toHaveCount(3);
+
+      const ruleStyle=rule=>rule.evaluate(el=>{
+        const style=getComputedStyle(el);
+        return {
+          width:style.borderBlockStartWidth,
+          line:style.borderBlockStartStyle,
+          color:style.borderBlockStartColor
+        };
+      });
+      const defaultStyle=await ruleStyle(defaultRule);
+      const subtleStyle=await ruleStyle(subtleRule);
+      const strongStyle=await ruleStyle(strongRule);
+      expect(defaultStyle).toMatchObject({width:'1px',line:'solid'});
+      expect(subtleStyle).toMatchObject({width:'1px',line:'dashed'});
+      expect(strongStyle).toMatchObject({width:'3px',line:'solid'});
+      const tokenColors=await page.locator('html').evaluate(el=>{
+        const style=getComputedStyle(el);
+        const resolve=color=>{
+          const probe=document.createElement('span');
+          probe.style.color=color;
+          document.body.append(probe);
+          const value=getComputedStyle(probe).color;
+          probe.remove();
+          return value;
+        };
+        return {
+          border:resolve(style.getPropertyValue('--border')),
+          muted:resolve(style.getPropertyValue('--muted')),
+          ink:resolve(style.getPropertyValue('--ink'))
+        };
+      });
+      expect(defaultStyle.color).toBe(tokenColors.border);
+      expect(subtleStyle.color).toBe(tokenColors.muted);
+      expect(strongStyle.color).toBe(tokenColors.ink);
+      expect(new Set([defaultStyle.color,subtleStyle.color,strongStyle.color]).size).toBe(3);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+      expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+
+      for(const width of [360,1200]){
+        await page.setViewportSize({width,height:900});
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+        await expect(defaultRule).toBeVisible();
+        await expect(subtleRule).toBeVisible();
+        await expect(strongRule).toBeVisible();
+      }
+
+      await page.goto('/fixture/'+locale+'?context=promotional');
+      await expect(page.locator('#separator-subtle .cmp-separator__horizontal-rule')).toHaveCSS('border-block-start-style','dashed');
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1200);
+    });
+  }
+}
+
+for (const locale of ['en','fr']) {
+  for (const colorScheme of ['light','dark']) {
     test(locale+' '+colorScheme+' — Core Download skin ciblé',async ({page})=>{
       await page.emulateMedia({colorScheme});
       await page.setViewportSize({width:320,height:780});

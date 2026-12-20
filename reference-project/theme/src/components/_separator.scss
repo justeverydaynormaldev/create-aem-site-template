@@ -1,0 +1,25 @@
+.cmp-separator {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-block: var(--space-3);
+}
+
+.cmp-separator__horizontal-rule {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin: 0;
+  border: 0;
+  border-block-start: 1px solid var(--border);
+}
+
+.separator--subtle .cmp-separator__horizontal-rule,
+.cmp-separator.separator--subtle .cmp-separator__horizontal-rule {
+  border-block-start-style: dashed;
+  border-block-start-color: var(--muted);
+}
+
+.separator--strong .cmp-separator__horizontal-rule,
+.cmp-separator.separator--strong .cmp-separator__horizontal-rule {
+  border-block-start-width: 3px;
+  border-block-start-color: var(--ink);
+}
