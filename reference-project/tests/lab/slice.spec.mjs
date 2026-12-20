@@ -90,3 +90,62 @@ test('ressource compilée du Theme accessible, autres fichiers exclus',async({pa
     expect((await request.get('/dist/resources/package.json')).status()).toBe(404);
   }finally{await rm(probe,{force:true});for(const {path} of formats) await rm(path,{force:true});}
 });
+
+for (const locale of ['en','fr']) {
+  for (const colorScheme of ['light','dark']) {
+    test(locale+' '+colorScheme+' — Core Download skin ciblé',async ({page})=>{
+      await page.emulateMedia({colorScheme});
+      await page.setViewportSize({width:320,height:780});
+      await page.goto('/fixture/'+locale+'?context=editorial');
+
+      await expect(page.locator('#download-complete .cmp-download__title')).toBeVisible();
+      await expect(page.locator('#download-complete .cmp-download__properties .cmp-download__property')).toHaveCount(3);
+      await expect(page.locator('#download-partial .cmp-download__properties .cmp-download__property')).toHaveCount(1);
+      await expect(page.locator('#download-minimal .cmp-download__properties')).toHaveCount(0);
+      await expect(page.locator('#download-minimal .cmp-download__action')).toHaveCount(0);
+
+      const action=page.locator('#download-complete .cmp-download__action');
+      await action.focus();
+      await expect(action).toBeFocused();
+      expect(await action.evaluate(el=>getComputedStyle(el).outlineStyle)).not.toBe('none');
+      await action.hover();
+      await expect(action).toHaveCSS('text-decoration-line','underline');
+      expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+      await page.setViewportSize({width:360,height:780});
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+      await page.setViewportSize({width:1200,height:900});
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1200);
+      await expect(action).toBeVisible();
+    });
+  }
+}
+
+test('navigation clavier réelle atteint l’action Download avec Tab et Shift+Tab',async ({page})=>{
+  await page.setViewportSize({width:360,height:780});
+  await page.goto('/fixture/en');
+  const action=page.locator('#download-complete .cmp-download__action');
+  let reached=false;
+  for(let index=0; index<30; index++){
+    await page.keyboard.press('Tab');
+    reached=await action.evaluate(el=>el===document.activeElement);
+    if(reached) break;
+  }
+  expect(reached).toBeTruthy();
+  await expect(action).toBeFocused();
+  expect(await action.evaluate(el=>getComputedStyle(el).outlineStyle)).not.toBe('none');
+  expect(await action.evaluate(el=>getComputedStyle(el).outlineWidth)).not.toBe('0px');
+  await page.keyboard.press('Shift+Tab');
+  await expect(action).not.toBeFocused();
+});
+
+test('PDF locaux Download répondent en PDF sans prétendre être le DownloadServlet',async ({request})=>{
+  for(const locale of ['en','fr']){
+    const response=await request.get('/assets/download-'+locale+'.pdf');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('application/pdf');
+    const body=await response.body();
+    expect(body.subarray(0,5).toString('ascii')).toBe('%PDF-');
+  }
+});
