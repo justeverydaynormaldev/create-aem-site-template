@@ -49,16 +49,17 @@ jobs:
         working-directory: reference-project
         run: npm run test:lab
       - name: Native Adobe Starter package and standalone theme
+        id: native-package
         working-directory: reference-project
         run: |
           mvn --version
           npm run build
-          node --input-type=module -e "import {readFileSync} from 'node:fs'; import {createHash} from 'node:crypto'; import assert from 'node:assert/strict'; const report=JSON.parse(readFileSync('dist/package-report.json')); for(const [path,key] of [['css/theme.css','themeCssSha256'],['js/theme.js','themeJsSha256']]) assert.equal(createHash('sha256').update(readFileSync('theme/dist/'+path)).digest('hex'),report[key]);"
+          node --input-type=module -e "import {readFileSync,appendFileSync} from 'node:fs'; import {createHash} from 'node:crypto'; import assert from 'node:assert/strict'; const report=JSON.parse(readFileSync('dist/package-report.json')); for(const [path,key] of [['css/theme.css','themeCssSha256'],['js/theme.js','themeJsSha256']]) assert.equal(createHash('sha256').update(readFileSync('theme/dist/'+path)).digest('hex'),report[key]); const pkg=JSON.parse(readFileSync('package.json')); assert.equal(report.artifact,pkg.name+'-'+pkg.version+'.zip'); assert.equal(createHash('sha256').update(readFileSync('dist/'+report.artifact)).digest('hex'),report.sha256); appendFileSync(process.env.GITHUB_OUTPUT,'artifact_path=reference-project/dist/'+report.artifact+'\n');"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: reference-site-native-slice
           path: |
-            reference-project/dist/reference-site-0.1.0.zip
+            ${{ steps.native-package.outputs.artifact_path }}
             reference-project/dist/package-report.json
           if-no-files-found: error
           retention-days: 7

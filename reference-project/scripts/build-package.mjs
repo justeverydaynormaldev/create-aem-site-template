@@ -46,6 +46,7 @@ const compare = (actual,expected,label)=>assert.deepEqual([...actual].sort(),[..
 
 assert.deepEqual(process.argv.slice(2),[],'Batch A supports default Starter EN/FR only; profile selection expands in Batch C.');
 const stage=await mkdtemp(join(tmpdir(),'reference-site-package-'));
+let extracted;
 try{
   const pkg=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
   const source=await loadReferenceSource(root);
@@ -70,6 +71,8 @@ try{
   assert.deepEqual(await validateContracts(stage),[]);
   const stagedSource=await loadReferenceSource(stage);
   assert.equal(graphDigest(stagedSource),graphDigest(expected),'Staged graph must match existing profile oracle');
+  const expectedPayload=await files(join(stage,'site/src/main/content/jcr_root'));
+  const expectedFilter=sha(await readFile(join(stage,'site/src/main/content/META-INF/vault/filter.xml')));
   await mkdir(join(stage,'theme'));
   for(const path of themePaths){
     const sourcePath=join(root,'theme',path), target=join(stage,'theme',path);
@@ -95,9 +98,8 @@ try{
   assert.deepEqual(JSON.parse(outer.get('package.json')),pkg);
   const content=safeEntries(new AdmZip(outer.get('site.zip')));
   const payload=new Map([...content].filter(([k])=>k.startsWith('jcr_root/')));
-  const expectedPayload=await files(join(stage,'site/src/main/content/jcr_root'));
   compare(fingerprint(payload),new Map([...expectedPayload].map(([k,v])=>['jcr_root/'+k,v])),'FileVault payload parity');
-  assert.equal(sha(content.get('META-INF/vault/filter.xml')),sha(await readFile(join(stage,'site/src/main/content/META-INF/vault/filter.xml'))));
+  assert.equal(sha(content.get('META-INF/vault/filter.xml')),expectedFilter);
   assert.match(content.get('META-INF/vault/properties.xml').toString(),/<entry key="packageType">content<\/entry>/);
   const compiled=safeEntries(new AdmZip(outer.get('theme.zip')));
   assert.ok(compiled.get('css/theme.css')?.length && compiled.get('js/theme.js')?.length);
@@ -105,8 +107,9 @@ try{
   compare(fingerprint(compiled),await files(join(stage,'theme/dist')),'Theme dist parity');
   const sources=safeEntries(new AdmZip(outer.get('theme-sources.zip')));
   compare(fingerprint(sources),allow,'Theme sources allowlist');
-  const extracted=join(stage,'standalone-theme');
-  await mkdir(extracted);
+  // Éliminer le staging avant la recompilation : aucun import ne peut s'y résoudre.
+  await rm(stage,{recursive:true,force:true});
+  extracted=await mkdtemp(join(tmpdir(),'reference-site-standalone-theme-'));
   for(const [path,bytes] of sources){const target=join(extracted,path);assert.ok(resolve(target).startsWith(extracted+sep));await mkdir(join(target,'..'),{recursive:true});await writeFile(target,bytes);}
   npm(['ci'],extracted);
   npm(['run','typecheck'],extracted);
@@ -131,4 +134,4 @@ try{
   const report={commit:process.env.GITHUB_SHA||null,artifact:name,sha256:sha(zip),bytes:zip.length,siteFiles:payload.size,themeFiles:compiled.size,themeCssSha256:sha(compiled.get('css/theme.css')),themeJsSha256:sha(compiled.get('js/theme.js')),themeSourceFiles:sources.size,scopes:selected.allowedScopes,showcase:false,profile:'starter EN/FR',graphDigest:graphDigest(stagedSource),standaloneTheme:'passed',tokenCustomization:'passed',lockfiles:'unchanged',limitations:['No AEM import/runtime','Only Starter EN/FR without Showcase materialized; full profiles Batch C/#8/#9','Binary ZIP reproducibility not claimed']};
   await writeFile(join(output,'package-report.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));
-}finally{await rm(stage,{recursive:true,force:true});}
+}finally{await rm(stage,{recursive:true,force:true});if(extracted) await rm(extracted,{recursive:true,force:true});}

@@ -1,6 +1,7 @@
 import {createServer} from 'node:http';
-import {readFile} from 'node:fs/promises';
+import {readFile,lstat,realpath} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {extname,dirname} from 'node:path';
 
 const root = new URL('../', import.meta.url);
 const files = {
@@ -25,7 +26,16 @@ const server = createServer(async (request, response) => {
       response.end(request.method === 'HEAD' ? undefined : html.replace('class="page-context--promotional"', 'class="'+cls+'"').replace(/href="\/fixture\/(en|fr)"/g, (_,language)=>'href="/fixture/'+language+'?context='+context+'"'));
       return;
     }
-    const file = Object.hasOwn(files,url.pathname) ? files[url.pathname] : null;
+    let file = Object.hasOwn(files,url.pathname) ? files[url.pathname] : null;
+    // Sorties Vite aplaties sous resources/ uniquement; aucun accès au reste du disque.
+    const resource=/^\/dist\/resources\/([a-zA-Z0-9][a-zA-Z0-9_.-]*)$/.exec(url.pathname);
+    if(resource){
+      const types={'.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.gif':'image/gif','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2'};
+      const type=types[extname(resource[1]).toLowerCase()];
+      const path='theme/dist/resources/'+resource[1];
+      const absolute=fileURLToPath(new URL(path,root));
+      if(type && (await lstat(absolute)).isFile() && dirname(await realpath(absolute)) === fileURLToPath(new URL('theme/dist/resources',root))) file=[path,type];
+    }
     if (!file) { response.writeHead(404).end();return; }
     const data = await readFile(fileURLToPath(new URL(file[0],root)));
     response.writeHead(200,{'Content-Type':file[1],'Cache-Control':'no-store'});

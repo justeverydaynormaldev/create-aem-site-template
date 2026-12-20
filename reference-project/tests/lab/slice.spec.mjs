@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {mkdir,writeFile,rm} from 'node:fs/promises';
 
 for (const locale of ['en','fr']) {
   for (const colorScheme of ['light','dark']) {
@@ -11,6 +12,8 @@ for (const locale of ['en','fr']) {
       await page.setViewportSize({width:360,height:780});
       await page.goto('/fixture/'+locale);
       await expect(page.locator('h1')).toBeVisible();
+      await expect(page.locator('.cmp-languagenavigation__item--active > a')).toHaveAttribute('hreflang',locale);
+      await expect(page.locator('.cmp-languagenavigation__item--active > a')).toHaveCSS('font-weight','700');
       await expect(page.locator('.cmp-image__image')).toHaveJSProperty('complete',true);
       expect(await page.locator('.cmp-image__image').evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
@@ -62,4 +65,20 @@ test('navigation de langue conserve le contexte; largeur sans rechargement',asyn
   await expect(frame.locator('body')).toHaveAttribute('data-session','preserved');
   await expect(frame.locator('h1')).toHaveText('Bienvenue');
   await expect(frame.locator('body')).toHaveClass('page-context--editorial');
+});
+
+test('ressource compilée du Theme accessible, autres fichiers exclus',async({page,request})=>{
+  const dir=new URL('../../theme/dist/resources/',import.meta.url);
+  const probe=new URL('lab-test-resource-'+process.pid+'.svg',dir);
+  await mkdir(dir,{recursive:true});
+  try{
+    await writeFile(probe,'<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8"/></svg>',{flag:'wx'});
+    await page.goto('/fixture/en');
+    const response=await request.get('/dist/resources/'+probe.pathname.split('/').at(-1));
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()['content-type']).toBe('image/svg+xml');
+    await page.locator('body').evaluate((body,src)=>{const img=new Image();img.id='resource-probe';img.src=src;body.append(img);},'/dist/resources/'+probe.pathname.split('/').at(-1));
+    await expect(page.locator('#resource-probe')).toHaveJSProperty('naturalWidth',8);
+    expect((await request.get('/dist/resources/package.json')).status()).toBe(404);
+  }finally{await rm(probe,{force:true});}
 });

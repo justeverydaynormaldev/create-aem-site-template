@@ -6,4 +6,5 @@
   padding: 0;
 }
 :where(.cmp-navigation__item-link, .cmp-languagenavigation__item-link) { display: inline-block; padding-block: var(--space-1); }
-:where(.cmp-navigation, .cmp-languagenavigation) [aria-current='page'] { font-weight: 700; }
+:where(.cmp-navigation) [aria-current='page'],
+:where(.cmp-languagenavigation__item--active) > .cmp-languagenavigation__item-link { font-weight: 700; }

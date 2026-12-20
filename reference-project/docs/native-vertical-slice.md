@@ -13,7 +13,7 @@ npm run build:theme
 npm run lab
 ```
 
-Ouvrir http://127.0.0.1:4173. Choisir EN/FR, contexte et espace; la préférence de couleur du navigateur fixe Light/Dark. Modifier les tokens dans theme/src/tokens, relancer le build ou le watch du thème et recharger le Lab. Les mêmes CSS/JS sont consommés par le Lab et le ZIP Adobe. Les fixtures utilisent le Hero/les hooks du catalogue; voir lab/fixtures/README.md. Aucune reproduction de Core JS.
+Ouvrir http://127.0.0.1:4173. Choisir EN/FR, contexte et espace; la préférence de couleur du navigateur fixe Light/Dark. Modifier les tokens dans theme/src/tokens, relancer le build ou le watch du thème et recharger le Lab. Les mêmes CSS/JS sont consommés par le Lab et le ZIP Adobe. Le Lab sert aussi les images et polices compilées à nom simple sous dist/resources, sans accès à des chemins arbitraires. Les fixtures utilisent le Hero/les hooks du catalogue; voir lab/fixtures/README.md. Aucune reproduction de Core JS.
 
 ```sh
 npm run validate:site
@@ -24,7 +24,7 @@ npm run test:lab
 npm run build
 ```
 
-Le build natif assemble dans un répertoire temporaire une sélection bornée à Starter EN/FR sans Showcase (source inchangée), valide la sélection contre l'oracle de profils existant, puis appelle le vrai Adobe Template Builder, qui exécute npm install/build et mvn clean install. Résultat : dist/reference-site-0.1.0.zip et package-report.json (SHA-256, provenance CI, limites). Le ZIP contient site.zip, theme.zip, theme-sources.zip, package.json. Les sources du thème sont réinstallées et rebuildées en dehors du projet et comparées aux octets compilés; une personnalisation de token est recompilée dans cette copie. Le build refuse toute option de profil hors de cette tranche; généralisation #5 Batch C/#8/#9. Aucun ZIP builder custom, ni distribution npm.
+Le build natif assemble dans un répertoire temporaire une sélection bornée à Starter EN/FR sans Showcase (source inchangée), valide la sélection contre l'oracle de profils existant, puis appelle le vrai Adobe Template Builder, qui exécute npm install/build et mvn clean install. Résultat : dist/reference-site-0.1.0.zip et package-report.json (SHA-256, provenance CI, limites). Le ZIP contient site.zip, theme.zip, theme-sources.zip, package.json. Le staging est supprimé; les sources du thème sont réinstallées et rebuildées dans un autre répertoire temporaire indépendant, en dehors du projet et comparées aux octets compilés; une personnalisation de token est recompilée dans cette copie. Le build refuse toute option de profil hors de cette tranche; généralisation #5 Batch C/#8/#9. Aucun ZIP builder custom, ni distribution npm.
 
 FileVault 1.4.0 valide avec le CND AEM 2026.06.0 de biz.netcentric.aem (dépendance de plugin uniquement, approche documentée par Adobe AEM Project Archetype); ce snapshot n'est pas le registre exact du runtime cible. Les quatre racines organisationnelles déclarées comme validRoots sont les parents natifs, pas des nouveaux filtres. La vérification inspecte les archives locales produites, allowlist explicite par fichier des sources du Theme, parité des fichiers JCR/binaires, filtre, metadata, scope et exclusion Showcase/Lab/secrets. Pas d'import réel.
 
