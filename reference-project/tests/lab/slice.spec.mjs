@@ -242,6 +242,17 @@ for (const locale of ['en','fr']) {
       await expect(carousels.nth(1).locator('.cmp-carousel__item--active')).toHaveAttribute('aria-label',/2 of 2|2 sur 2/);
       expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
 
+      await page.addStyleTag({content:`
+        .cmp-accordion__button { display:block; text-align:left; }
+        .cmp-tabs__tab { border-bottom:1px solid transparent; padding:.5rem 1rem; cursor:pointer; }
+        .cmp-carousel__indicators { display:flex; flex-wrap:wrap; justify-content:center; margin:0; padding:0; list-style:none; }
+        .cmp-carousel__indicator { width:10px; height:10px; margin:0 7px; font-size:0; text-indent:-3000px; background-color:rgba(0,0,0,.5); }
+      `});
+      await expect(single.locator('.cmp-accordion__button').first()).toHaveCSS('display','flex');
+      await expect(tabs.locator('.cmp-tabs__tab--active')).toHaveCSS('border-bottom-width','3px');
+      await expect(carousels.first().locator('.cmp-carousel__indicators')).toHaveCSS('gap','8px');
+      await expect(carousels.first().locator('.cmp-carousel__indicator--active')).toHaveCSS('width','16px');
+
       const accordionButton=single.locator('.cmp-accordion__button').first();
       const activeTab=tabs.locator('.cmp-tabs__tab--active');
       const carouselButton=carousels.first().locator('.cmp-carousel__action--previous');
