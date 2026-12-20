@@ -2,6 +2,15 @@ import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {mkdir,writeFile,rm} from 'node:fs/promises';
 
+async function tabTo(page,target){
+  let reached=false;
+  for(let index=0;index<80;index++){
+    await page.keyboard.press('Tab');
+    if(await target.evaluate(el=>el===document.activeElement)){reached=true;break;}
+  }
+  expect(reached).toBeTruthy();
+}
+
 for (const locale of ['en','fr']) {
   for (const colorScheme of ['light','dark']) {
     test(locale+' '+colorScheme+' — responsive, assets et accessibilité',async ({page})=>{
@@ -223,3 +232,104 @@ test('PDF locaux Download répondent en PDF sans prétendre être le DownloadSer
     expect(body.subarray(0,5).toString('ascii')).toBe('%PDF-');
   }
 });
+
+for(const locale of ['en','fr']){
+  for(const colorScheme of ['light','dark']){
+    test(locale+' '+colorScheme+' — Breadcrumb v3 et TOC post-filtre statique',async({page})=>{
+      await page.emulateMedia({colorScheme});
+      for(const context of ['promotional','editorial','default']){
+        await page.goto('/fixture/'+locale+'?context='+context);
+        const breadcrumb=page.locator('#breadcrumb-sample');
+        await expect(breadcrumb).toHaveAttribute('class','cmp-breadcrumb');
+        await expect(breadcrumb).toHaveAttribute('role','navigation');
+        await expect(breadcrumb).toHaveAttribute('aria-label',locale==='fr'?'Fil d’Ariane':'Breadcrumb');
+        const breadcrumbList=breadcrumb.locator('.cmp-breadcrumb__list');
+        await expect(breadcrumbList).toHaveJSProperty('tagName','OL');
+        expect(await breadcrumbList.evaluate(el=>el.hasAttribute('itemscope'))).toBeTruthy();
+        await expect(breadcrumbList).toHaveAttribute('itemtype','http://schema.org/BreadcrumbList');
+        const breadcrumbItems=breadcrumbList.locator(':scope > li');
+        await expect(breadcrumbItems).toHaveCount(5);
+        for(let index=0;index<5;index++){
+          const item=breadcrumbItems.nth(index);
+          await expect(item).toHaveAttribute('itemprop','itemListElement');
+          await expect(item).toHaveAttribute('itemtype','http://schema.org/ListItem');
+          await expect(item.locator('meta[itemprop="position"]')).toHaveAttribute('content',String(index+1));
+          await expect(item.locator('[itemprop="name"]')).toHaveCount(1);
+        }
+        const unavailable=breadcrumbItems.nth(2);
+        await expect(unavailable.locator('a')).toHaveCount(0);
+        await expect(unavailable).not.toHaveAttribute('aria-current',/.+/);
+        const active=breadcrumb.locator('.cmp-breadcrumb__item--active');
+        await expect(active).toHaveAttribute('aria-current','page');
+        await expect(active.locator('a')).toHaveCount(0);
+        const firstBreadcrumbLink=breadcrumb.locator('.cmp-breadcrumb__item-link').first();
+        await expect(firstBreadcrumbLink).toHaveAttribute('itemprop','item');
+        await expect(firstBreadcrumbLink).toHaveAttribute('lang',locale);
+        await expect(firstBreadcrumbLink).toHaveAttribute('hreflang',locale);
+        await expect(firstBreadcrumbLink).toHaveAttribute('href','#main-content');
+
+        const sampleHeadings=page.locator('h2.toc-b1-sample, h3.toc-b1-sample');
+        await expect(sampleHeadings).toHaveCount(3);
+        for(const [id,listTag] of [['toc-bulleted-sample','UL'],['toc-numbered-sample','OL']]){
+          const output=page.locator('#'+id);
+          await expect(output).toHaveAttribute('class','cmp-toc__content');
+          expect(await output.evaluate(el=>[...el.attributes].map(attr=>attr.name).sort())).toEqual(['class','id']);
+          await expect(output.locator(':scope > '+listTag.toLowerCase())).toHaveCount(1);
+          const nested=output.locator(':scope > '+listTag.toLowerCase()+' > li > '+listTag.toLowerCase());
+          await expect(nested).toHaveCount(1);
+          await expect(nested.locator(':scope > li')).toHaveCount(2);
+          const links=await output.locator('a').all();
+          expect(links).toHaveLength(3);
+          for(const link of links){
+            const href=await link.getAttribute('href');
+            expect(href).toMatch(/^#[a-z][a-z0-9-]*$/);
+            await expect(page.locator(href)).toHaveCount(1);
+            await expect(page.locator(href)).toHaveClass(/toc-b1-sample/);
+          }
+          for(const node of await output.locator('ul, ol, li, a').all())
+            await expect(node).not.toHaveAttribute('class',/.+/);
+        }
+        const placeholder=page.locator('#toc-filter-disabled');
+        await expect(placeholder).toHaveAttribute('class','cmp-toc__placeholder');
+        await expect(placeholder).toHaveAttribute('data-cmp-toc-start-level','h2');
+        await expect(placeholder).toHaveAttribute('data-cmp-toc-stop-level','h3');
+        await expect(placeholder).toHaveAttribute('data-cmp-toc-include-classes','toc-b1-sample');
+        await expect(placeholder.locator('ul, ol')).toHaveCount(0);
+        expect(await placeholder.evaluate(el=>el.textContent.trim())).toBe('');
+
+        for(const width of [320,360,1200]){
+          await page.setViewportSize({width,height:900});
+          expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+          await expect(breadcrumb).toBeVisible();
+          await expect(page.locator('#toc-bulleted-sample')).toBeVisible();
+          await expect(page.locator('#toc-numbered-sample')).toBeVisible();
+        }
+        expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+      }
+
+      const breadcrumbLink=page.locator('#breadcrumb-sample .cmp-breadcrumb__item-link').first();
+      await tabTo(page,breadcrumbLink);
+      await expect(breadcrumbLink).toBeFocused();
+      await expect(breadcrumbLink).toHaveCSS('outline-style','solid');
+      await expect(breadcrumbLink).toHaveCSS('outline-width','3px');
+      await page.keyboard.press('Shift+Tab');
+      await expect(breadcrumbLink).not.toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(breadcrumbLink).toBeFocused();
+      await breadcrumbLink.click();
+      await expect(page).toHaveURL(/#main-content$/);
+
+      const tocLink=page.locator('#toc-bulleted-sample a[href="#breadcrumb-hierarchy"]');
+      await tabTo(page,tocLink);
+      await expect(tocLink).toBeFocused();
+      await expect(tocLink).toHaveCSS('outline-width','3px');
+      await page.keyboard.press('Shift+Tab');
+      await expect(tocLink).not.toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(tocLink).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(/#breadcrumb-hierarchy$/);
+      await expect(page.locator('#breadcrumb-hierarchy')).toBeInViewport();
+    });
+  }
+}
