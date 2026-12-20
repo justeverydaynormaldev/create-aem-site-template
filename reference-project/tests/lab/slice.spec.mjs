@@ -42,7 +42,7 @@ for(const locale of ['en','fr']){
         expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
       }
       for(const link of [page.locator('#list-featured a'),page.locator('#list-teaser .cmp-teaser__action-link')]){
-        await link.focus();
+        await tabTo(page,link);
         await expect(link).toBeFocused();
         await expect(link).toHaveCSS('outline-width','3px');
         await page.keyboard.press('Enter');
