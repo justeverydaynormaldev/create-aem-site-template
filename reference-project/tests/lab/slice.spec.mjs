@@ -121,3 +121,31 @@ for (const locale of ['en','fr']) {
     });
   }
 }
+
+test('navigation clavier réelle atteint l’action Download avec Tab et Shift+Tab',async ({page})=>{
+  await page.setViewportSize({width:360,height:780});
+  await page.goto('/fixture/en');
+  const action=page.locator('#download-complete .cmp-download__action');
+  let reached=false;
+  for(let index=0; index<30; index++){
+    await page.keyboard.press('Tab');
+    reached=await action.evaluate(el=>el===document.activeElement);
+    if(reached) break;
+  }
+  expect(reached).toBeTruthy();
+  await expect(action).toBeFocused();
+  expect(await action.evaluate(el=>getComputedStyle(el).outlineStyle)).not.toBe('none');
+  expect(await action.evaluate(el=>getComputedStyle(el).outlineWidth)).not.toBe('0px');
+  await page.keyboard.press('Shift+Tab');
+  await expect(action).not.toBeFocused();
+});
+
+test('PDF locaux Download répondent en PDF sans prétendre être le DownloadServlet',async ({request})=>{
+  for(const locale of ['en','fr']){
+    const response=await request.get('/assets/download-'+locale+'.pdf');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('application/pdf');
+    const body=await response.body();
+    expect(body.subarray(0,5).toString('ascii')).toBe('%PDF-');
+  }
+});
