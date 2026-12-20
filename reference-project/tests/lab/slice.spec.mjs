@@ -176,6 +176,98 @@ for (const locale of ['en','fr']) {
 
 for (const locale of ['en','fr']) {
   for (const colorScheme of ['light','dark']) {
+    test(locale+' '+colorScheme+' — Core Accordion, Tabs et Carousel hors ligne',async ({page})=>{
+      await page.emulateMedia({colorScheme,reducedMotion:'reduce'});
+      await page.setViewportSize({width:320,height:900});
+      await page.goto('/fixture/'+locale+'?context=editorial');
+
+      const ids=await page.locator('[id]').evaluateAll(nodes=>nodes.map(node=>node.id));
+      expect(new Set(ids).size).toBe(ids.length);
+
+      const single=page.locator('#accordion-single-'+locale);
+      const multiple=page.locator('#accordion-multiple-'+locale);
+      await expect(single.locator('.cmp-accordion__item')).toHaveCount(2);
+      await expect(single.locator('.cmp-accordion__panel--expanded')).toHaveCount(1);
+      await expect(single.locator('.cmp-accordion__panel--hidden')).toHaveCount(1);
+      await expect(single.locator('.cmp-accordion__panel--expanded')).toBeVisible();
+      await expect(single.locator('.cmp-accordion__panel--hidden')).not.toBeVisible();
+      await expect(single).toHaveAttribute('data-cmp-single-expansion','true');
+      await expect(multiple.locator('.cmp-accordion__panel--expanded')).toHaveCount(2);
+      await expect(multiple).not.toHaveAttribute('data-cmp-single-expansion',/.+/);
+      for(const button of await page.locator('.cmp-accordion__button').all()){
+        const panelId=await button.getAttribute('aria-controls');
+        const panel=page.locator('#'+panelId);
+        await expect(panel).toHaveCount(1);
+        await expect(panel).toHaveAttribute('aria-labelledby',await button.getAttribute('id'));
+        await expect(button).toHaveAttribute('aria-expanded',String((await panel.getAttribute('aria-hidden'))==='false'));
+      }
+
+      const tabs=page.locator('#tabs-'+locale);
+      await expect(tabs.locator('[role="tablist"]')).toHaveAttribute('aria-label',/.+/);
+      await expect(tabs.locator('[role="tab"]')).toHaveCount(2);
+      await expect(tabs.locator('.cmp-tabs__tab--active')).toHaveAttribute('aria-selected','true');
+      await expect(tabs.locator('.cmp-tabs__tab--active')).toHaveAttribute('tabindex','0');
+      await expect(tabs.locator('.cmp-tabs__tabpanel--active')).toBeVisible();
+      await expect(tabs.locator('.cmp-tabs__tabpanel:not(.cmp-tabs__tabpanel--active)')).not.toBeVisible();
+      for(const tab of await tabs.locator('[role="tab"]').all()){
+        const panelId=await tab.getAttribute('aria-controls');
+        const panel=page.locator('#'+panelId);
+        await expect(panel).toHaveCount(1);
+        await expect(panel).toHaveAttribute('aria-labelledby',await tab.getAttribute('id'));
+      }
+
+      const carousels=page.locator('.cmp-carousel');
+      await expect(carousels).toHaveCount(2);
+      for(let index=0;index<2;index++){
+        const carousel=carousels.nth(index);
+        await expect(carousel).toHaveAttribute('role','group');
+        await expect(carousel).toHaveAttribute('aria-roledescription','carousel');
+        await expect(carousel).not.toHaveAttribute('data-cmp-autoplay',/.+/);
+        await expect(carousel).not.toHaveAttribute('data-cmp-autopause-disabled',/.+/);
+        await expect(carousel.locator('.cmp-carousel__action--previous')).toBeVisible();
+        await expect(carousel.locator('.cmp-carousel__action--next')).toBeVisible();
+        await expect(carousel.locator('.cmp-carousel__action--pause, .cmp-carousel__action--play')).toHaveCount(0);
+        await expect(carousel.locator('.cmp-carousel__item--active')).toHaveCount(1);
+        await expect(carousel.locator('.cmp-carousel__item--active')).toBeVisible();
+        await expect(carousel.locator('.cmp-carousel__item:not(.cmp-carousel__item--active)')).not.toBeVisible();
+        await expect(carousel.locator('.cmp-carousel__indicator--active')).toHaveCount(1);
+        for(const indicator of await carousel.locator('[data-cmp-hook-carousel="indicator"]').all()){
+          const panelId=await indicator.getAttribute('aria-controls');
+          const panel=page.locator('#'+panelId);
+          await expect(panel).toHaveCount(1);
+          await expect(panel).toHaveAttribute('aria-labelledby',await indicator.getAttribute('id'));
+        }
+      }
+      await expect(carousels.nth(0).locator('.cmp-carousel__item--active')).toHaveAttribute('aria-label',/1 of 2|1 sur 2/);
+      await expect(carousels.nth(1).locator('.cmp-carousel__item--active')).toHaveAttribute('aria-label',/2 of 2|2 sur 2/);
+      expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+
+      const accordionButton=single.locator('.cmp-accordion__button').first();
+      const activeTab=tabs.locator('.cmp-tabs__tab--active');
+      const carouselButton=carousels.first().locator('.cmp-carousel__action--previous');
+      for(const control of [accordionButton,activeTab,carouselButton]){
+        await tabTo(page,control);
+        await expect(control).toBeFocused();
+        await expect(control).toHaveCSS('outline-style','solid');
+        await expect(control).toHaveCSS('outline-width','3px');
+        expect(await control.evaluate(el=>getComputedStyle(el).transitionDuration)).toBe('0s');
+      }
+
+      for(const context of ['default','editorial','promotional']){
+        await page.goto('/fixture/'+locale+'?context='+context);
+        for(const width of [320,360,1200]){
+          await page.setViewportSize({width,height:900});
+          expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+          for(const component of await page.locator('.cmp-accordion, .cmp-tabs, .cmp-carousel').all())
+            expect(await component.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBeTruthy();
+        }
+      }
+    });
+  }
+}
+
+for (const locale of ['en','fr']) {
+  for (const colorScheme of ['light','dark']) {
     test(locale+' '+colorScheme+' — Core Download skin ciblé',async ({page})=>{
       await page.emulateMedia({colorScheme});
       await page.setViewportSize({width:320,height:780});

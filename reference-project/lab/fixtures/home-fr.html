@@ -53,6 +53,68 @@
 <h3 id="breadcrumb-hierarchy" class="toc-b1-sample">Hiérarchie du fil d’Ariane</h3>
 <h3 id="toc-list-types" class="toc-b1-sample">Types de listes de la table des matières</h3>
 </section>
+<section aria-labelledby="interactive-samples"><h2 id="interactive-samples">Accordéon, onglets et carrousel — instantanés hors ligne</h2>
+<p>Instantanés statiques du balisage natif uniquement. Les clientlibs Core ne sont pas chargées : ces contrôles ne changent pas d’état.</p>
+<h3>Accordéon</h3>
+<div id="accordion-single-fr" class="cmp-accordion" data-cmp-is="accordion" data-cmp-single-expansion="true">
+<div id="accordion-single-fr-item-one" class="cmp-accordion__item" data-cmp-hook-accordion="item" data-cmp-expanded="true">
+<h3 class="cmp-accordion__header"><button id="accordion-single-fr-item-one-button" class="cmp-accordion__button cmp-accordion__button--expanded" type="button" aria-controls="accordion-single-fr-item-one-panel" aria-expanded="true" data-cmp-hook-accordion="button"><span class="cmp-accordion__title">Section développée</span><span class="cmp-accordion__icon"></span></button></h3>
+<div id="accordion-single-fr-item-one-panel" class="cmp-accordion__panel cmp-accordion__panel--expanded" data-cmp-hook-accordion="panel" role="region" aria-labelledby="accordion-single-fr-item-one-button" aria-hidden="false"><p>Ce panneau est représenté à l’état développé.</p></div>
+</div>
+<div id="accordion-single-fr-item-two" class="cmp-accordion__item" data-cmp-hook-accordion="item" data-cmp-expanded="false">
+<h3 class="cmp-accordion__header"><button id="accordion-single-fr-item-two-button" class="cmp-accordion__button" type="button" aria-controls="accordion-single-fr-item-two-panel" aria-expanded="false" data-cmp-hook-accordion="button"><span class="cmp-accordion__title">Section réduite</span><span class="cmp-accordion__icon"></span></button></h3>
+<div id="accordion-single-fr-item-two-panel" class="cmp-accordion__panel cmp-accordion__panel--hidden" data-cmp-hook-accordion="panel" role="region" aria-labelledby="accordion-single-fr-item-two-button" aria-hidden="true"><p>Ce panneau est représenté à l’état réduit.</p></div>
+</div>
+</div>
+<div id="accordion-multiple-fr" class="cmp-accordion" data-cmp-is="accordion">
+<div id="accordion-multiple-fr-item-one" class="cmp-accordion__item" data-cmp-hook-accordion="item" data-cmp-expanded="true">
+<h3 class="cmp-accordion__header"><button id="accordion-multiple-fr-item-one-button" class="cmp-accordion__button cmp-accordion__button--expanded" type="button" aria-controls="accordion-multiple-fr-item-one-panel" aria-expanded="true" data-cmp-hook-accordion="button"><span class="cmp-accordion__title">Première section développée indépendamment</span><span class="cmp-accordion__icon"></span></button></h3>
+<div id="accordion-multiple-fr-item-one-panel" class="cmp-accordion__panel cmp-accordion__panel--expanded" data-cmp-hook-accordion="panel" role="region" aria-labelledby="accordion-multiple-fr-item-one-button" aria-hidden="false"><p>L’état d’expansion appartient à cette instance d’accordéon.</p></div>
+</div>
+<div id="accordion-multiple-fr-item-two" class="cmp-accordion__item" data-cmp-hook-accordion="item" data-cmp-expanded="true">
+<h3 class="cmp-accordion__header"><button id="accordion-multiple-fr-item-two-button" class="cmp-accordion__button cmp-accordion__button--expanded" type="button" aria-controls="accordion-multiple-fr-item-two-panel" aria-expanded="true" data-cmp-hook-accordion="button"><span class="cmp-accordion__title">Deuxième section développée indépendamment</span><span class="cmp-accordion__icon"></span></button></h3>
+<div id="accordion-multiple-fr-item-two-panel" class="cmp-accordion__panel cmp-accordion__panel--expanded" data-cmp-hook-accordion="panel" role="region" aria-labelledby="accordion-multiple-fr-item-two-button" aria-hidden="false"><p>Plusieurs expansions sont représentées sans interaction simulée.</p></div>
+</div>
+</div>
+<h3>Onglets</h3>
+<div id="tabs-fr" class="cmp-tabs" data-cmp-is="tabs">
+<ol class="cmp-tabs__tablist" role="tablist" aria-label="Sections d’exemple" aria-multiselectable="false">
+<li id="tabs-fr-one-tab" class="cmp-tabs__tab cmp-tabs__tab--active" role="tab" aria-controls="tabs-fr-one-tabpanel" aria-selected="true" tabindex="0" data-cmp-hook-tabs="tab">Vue d’ensemble</li>
+<li id="tabs-fr-two-tab" class="cmp-tabs__tab" role="tab" aria-controls="tabs-fr-two-tabpanel" aria-selected="false" tabindex="-1" data-cmp-hook-tabs="tab">Un libellé d’onglet très long pour un espace étroit</li>
+</ol>
+<div id="tabs-fr-one-tabpanel" class="cmp-tabs__tabpanel cmp-tabs__tabpanel--active" role="tabpanel" aria-labelledby="tabs-fr-one-tab" aria-hidden="false" tabindex="0" data-cmp-hook-tabs="tabpanel"><p>Le panneau sélectionné est visible.</p></div>
+<div id="tabs-fr-two-tabpanel" class="cmp-tabs__tabpanel" role="tabpanel" aria-labelledby="tabs-fr-two-tab" aria-hidden="true" tabindex="0" data-cmp-hook-tabs="tabpanel"><p>Le panneau inactif est masqué.</p></div>
+</div>
+<h3>Carrousels</h3>
+<div id="carousel-fr-one" class="cmp-carousel" role="group" aria-label="Exemples à la une" aria-live="polite" aria-roledescription="carousel" data-cmp-is="carousel">
+<div class="cmp-carousel__content" aria-atomic="false" aria-live="polite">
+<div id="carousel-fr-one-item-one-tabpanel" class="cmp-carousel__item cmp-carousel__item--active" role="tabpanel" aria-labelledby="carousel-fr-one-item-one-tab" aria-roledescription="slide" aria-label="Diapositive 1 sur 2" data-cmp-hook-carousel="item"><p>Premier carrousel : élément actif.</p></div>
+<div id="carousel-fr-one-item-two-tabpanel" class="cmp-carousel__item" role="tabpanel" aria-labelledby="carousel-fr-one-item-two-tab" aria-roledescription="slide" aria-label="Diapositive 2 sur 2" aria-hidden="true" data-cmp-hook-carousel="item"><p>Premier carrousel : élément inactif.</p></div>
+<div class="cmp-carousel__actions">
+<button class="cmp-carousel__action cmp-carousel__action--previous" type="button" aria-label="Précédent" data-cmp-hook-carousel="previous"><span class="cmp-carousel__action-icon"></span><span class="cmp-carousel__action-text">Précédent</span></button>
+<button class="cmp-carousel__action cmp-carousel__action--next" type="button" aria-label="Suivant" data-cmp-hook-carousel="next"><span class="cmp-carousel__action-icon"></span><span class="cmp-carousel__action-text">Suivant</span></button>
+</div>
+<ol class="cmp-carousel__indicators" role="tablist" aria-label="Choisir une diapositive" data-cmp-hook-carousel="indicators">
+<li id="carousel-fr-one-item-one-tab" class="cmp-carousel__indicator cmp-carousel__indicator--active" role="tab" aria-controls="carousel-fr-one-item-one-tabpanel" aria-label="Diapositive 1" aria-selected="true" tabindex="0" data-cmp-hook-carousel="indicator">Diapositive 1</li>
+<li id="carousel-fr-one-item-two-tab" class="cmp-carousel__indicator" role="tab" aria-controls="carousel-fr-one-item-two-tabpanel" aria-label="Diapositive 2" aria-selected="false" tabindex="-1" data-cmp-hook-carousel="indicator">Diapositive 2</li>
+</ol>
+</div>
+</div>
+<div id="carousel-fr-two" class="cmp-carousel" role="group" aria-label="Autres exemples" aria-live="polite" aria-roledescription="carousel" data-cmp-is="carousel">
+<div class="cmp-carousel__content" aria-atomic="false" aria-live="polite">
+<div id="carousel-fr-two-item-one-tabpanel" class="cmp-carousel__item" role="tabpanel" aria-labelledby="carousel-fr-two-item-one-tab" aria-roledescription="slide" aria-label="Diapositive 1 sur 2" aria-hidden="true" data-cmp-hook-carousel="item"><p>Deuxième carrousel : élément inactif.</p></div>
+<div id="carousel-fr-two-item-two-tabpanel" class="cmp-carousel__item cmp-carousel__item--active" role="tabpanel" aria-labelledby="carousel-fr-two-item-two-tab" aria-roledescription="slide" aria-label="Diapositive 2 sur 2" data-cmp-hook-carousel="item"><p>Deuxième carrousel : élément actif.</p></div>
+<div class="cmp-carousel__actions">
+<button class="cmp-carousel__action cmp-carousel__action--previous" type="button" aria-label="Précédent" data-cmp-hook-carousel="previous"><span class="cmp-carousel__action-icon"></span><span class="cmp-carousel__action-text">Précédent</span></button>
+<button class="cmp-carousel__action cmp-carousel__action--next" type="button" aria-label="Suivant" data-cmp-hook-carousel="next"><span class="cmp-carousel__action-icon"></span><span class="cmp-carousel__action-text">Suivant</span></button>
+</div>
+<ol class="cmp-carousel__indicators" role="tablist" aria-label="Choisir une diapositive" data-cmp-hook-carousel="indicators">
+<li id="carousel-fr-two-item-one-tab" class="cmp-carousel__indicator" role="tab" aria-controls="carousel-fr-two-item-one-tabpanel" aria-label="Diapositive 1" aria-selected="false" tabindex="-1" data-cmp-hook-carousel="indicator">Diapositive 1</li>
+<li id="carousel-fr-two-item-two-tab" class="cmp-carousel__indicator cmp-carousel__indicator--active" role="tab" aria-controls="carousel-fr-two-item-two-tabpanel" aria-label="Diapositive 2" aria-selected="true" tabindex="0" data-cmp-hook-carousel="indicator">Diapositive 2</li>
+</ol>
+</div>
+</div>
+</section>
 </main>
 <footer><div class="cmp-container"><p>Reference Site — Offline Lab</p></div></footer>
 </body></html>
