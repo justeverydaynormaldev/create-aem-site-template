@@ -6,7 +6,8 @@
   "description": "Projet de référence AEM Site Template — socle de développement.",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "npm": "10.x"
   },
   "scripts": {
     "validate:site:static": "node scripts/validation/static.mjs",
@@ -40,5 +41,6 @@
     "@adobe/aem-site-template-builder": {
       "adm-zip": "0.6.1"
     }
-  }
+  },
+  "packageManager": "npm@10.9.4"
 }

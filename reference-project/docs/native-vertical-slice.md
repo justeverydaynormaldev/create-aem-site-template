@@ -4,7 +4,7 @@ Batch A des issues #4/#5. Le Lab et le thème sont des sources de développement
 
 ## Démarrage
 
-Node 22 (Vite 7 exige au moins 22.12 sur cette ligne), npm, Java 17, Maven 3.9; Chromium Playwright pour les tests browser.
+Node 22 (Vite 7 exige au moins 22.12 sur cette ligne), npm 10.9.4 (version de référence verrouillée, le builder appelle npm install), Java 17, Maven 3.9; Chromium Playwright pour les tests browser.
 
 ```sh
 npm ci
