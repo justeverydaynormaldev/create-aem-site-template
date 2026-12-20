@@ -9,7 +9,7 @@ permissions:
 jobs:
   foundation:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate foundation
@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: reference-project/.nvmrc
+      - name: Align npm version for native builder
+        run: npm install --global npm@10.9.4
       - name: Install reference project dependencies
         working-directory: reference-project
         run: npm ci
@@ -28,3 +30,36 @@ jobs:
       - name: Reference project tests
         working-directory: reference-project
         run: npm test
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install theme dependencies
+        working-directory: reference-project
+        run: npm ci --prefix theme
+      - name: Build and typecheck theme
+        working-directory: reference-project
+        run: |
+          npm --prefix theme run typecheck
+          npm run build:theme
+      - name: Install Chromium for offline Lab
+        working-directory: reference-project
+        run: npx playwright install --with-deps chromium
+      - name: Offline Lab responsive and accessibility
+        working-directory: reference-project
+        run: npm run test:lab
+      - name: Native Adobe Starter package and standalone theme
+        id: native-package
+        working-directory: reference-project
+        run: |
+          mvn --version
+          npm run build
+          node scripts/verify-package-report.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: reference-site-native-slice
+          path: |
+            ${{ steps.native-package.outputs.artifact_path }}
+            reference-project/dist/package-report.json
+          if-no-files-found: error
+          retention-days: 7

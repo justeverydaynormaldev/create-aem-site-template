@@ -1,6 +1,8 @@
-# Reference Site — Site Template (Site Foundation)
+# Reference Site — Site Template
 
-Site Foundation — acceptation source-level approuvée par le mainteneur (19 décembre 2026). Projet source autonome, Node.js 22+, sans accès AEM ni dépendance au futur initializer. Le package est privé et non publiable; 0.1.0 est une identité de contrat pré-release, pas une release.
+**Native Vertical Slice — Batch A :** [guide de build et Offline Lab](docs/native-vertical-slice.md). Skin représentatif, packaging Starter EN/FR; pas de validation runtime.
+
+Site Foundation — acceptation source-level approuvée par le mainteneur (19 décembre 2026). Projet source autonome, Node.js 22.12+, sans accès AEM ni dépendance au futur initializer. Le package est privé et non publiable; 0.1.0 est une identité de contrat pré-release, pas une release.
 
 ## Baseline source-level et validation
 

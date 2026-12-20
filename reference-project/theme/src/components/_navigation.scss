@@ -1,0 +1,10 @@
+:where(.cmp-navigation__group, .cmp-languagenavigation__group) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+:where(.cmp-navigation__item-link, .cmp-languagenavigation__item-link) { display: inline-block; padding-block: var(--space-1); }
+:where(.cmp-navigation) [aria-current='page'],
+:where(.cmp-languagenavigation__item--active) > .cmp-languagenavigation__item-link { font-weight: 700; }

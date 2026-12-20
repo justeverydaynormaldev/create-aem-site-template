@@ -62,8 +62,8 @@ export async function validate(project = root) {
   try {
     for (const path of await walkFiles(join(project,'site'))) {
       const source = relative(project,path).split(sep).join('/');
-      if (source !== filter && !source.startsWith('site/src/main/content/jcr_root/')) {
-        add('SF-L1-PAYLOAD-001',source,'Unexpected file in site module at skeleton stage');
+      if (source !== filter && source !== 'site/pom.xml' && !source.startsWith('site/target/') && !source.startsWith('site/src/main/content/jcr_root/')) {
+        add('SF-L1-PAYLOAD-001',source,'Unexpected source file in site module');
       }
     }
   } catch(error) { add('SF-L1-PAYLOAD-001','site',error.message); }

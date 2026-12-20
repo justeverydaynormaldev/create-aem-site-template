@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light;
+  --surface: var(--brand-paper);
+  --surface-emphasis: #e5ece5;
+  --ink: var(--brand-ink);
+  --muted: var(--brand-muted);
+  --action: var(--brand-accent);
+  --action-text: #fff;
+  --focus: #1463a3;
+  --border: #72817a;
+  --featured-title: var(--type-heading);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: #202a27;
+    --surface-emphasis: #303f37;
+    --ink: #f5f5f0;
+    --muted: #c2d0c7;
+    --action: var(--brand-accent-light);
+    --action-text: #182820;
+    --focus: #9ccdf5;
+    --border: #9aaea0;
+  }
+}

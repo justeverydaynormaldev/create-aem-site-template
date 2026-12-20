@@ -1,0 +1,8 @@
+.cmp-container { min-inline-size: 0; }
+.container--constrained > .cmp-container { max-inline-size: 72rem; margin-inline: auto; }
+.container--full-width > .cmp-container { max-inline-size: none; }
+:where(main.cmp-container, .cmp-container[role='main']) {
+  padding: var(--space-3);
+  max-inline-size: 80rem;
+  margin-inline: auto;
+}

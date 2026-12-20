@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>dev.everydaynormal.reference</groupId>
+  <artifactId>reference-site.site</artifactId>
+  <version>0.1.0</version>
+  <packaging>content-package</packaging>
+  <name>Reference Site</name>
+  <properties><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.jackrabbit</groupId>
+        <artifactId>filevault-package-maven-plugin</artifactId>
+        <version>1.4.0</version>
+        <extensions>true</extensions>
+        <configuration>
+          <group>dev.everydaynormal.reference</group>
+          <name>reference-site.site</name>
+          <packageType>content</packageType>
+          <!-- AEM CND utilisé uniquement pour la validation offline, pas dans le payload. -->
+          <validatorsSettings>
+            <!-- Parents organisationnels natifs, pas des filtres à installer. -->
+            <jackrabbit-filter>
+              <options><validRoots>/conf,/content,/content/dam,/content/experience-fragments</validRoots></options>
+            </jackrabbit-filter>
+            <jackrabbit-nodetypes>
+              <options><cnds>tccl:aem.cnd</cnds></options>
+            </jackrabbit-nodetypes>
+          </validatorsSettings>
+          <properties><cloudManagerTarget>none</cloudManagerTarget></properties>
+        </configuration>
+        <dependencies>
+          <dependency>
+            <groupId>biz.netcentric.aem</groupId>
+            <artifactId>aem-nodetypes</artifactId>
+            <version>2026.06.0</version>
+          </dependency>
+        </dependencies>
+      </plugin>
+    </plugins>
+  </build>
+</project>

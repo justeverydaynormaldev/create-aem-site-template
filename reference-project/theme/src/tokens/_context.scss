@@ -1,0 +1,8 @@
+.page-context--promotional {
+  --featured-title: var(--type-display);
+}
+.page-context--editorial {
+  --featured-title: var(--type-heading);
+}
+.section-context--highlight { background: var(--surface-emphasis); }
+.section-context--supporting { color: var(--muted); }
