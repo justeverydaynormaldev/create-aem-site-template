@@ -46,3 +46,20 @@ test('contrôles du Lab sélectionnent la même fixture dans un espace étroit',
   await expect(page.frameLocator('iframe').locator('body')).toHaveClass('page-context--editorial');
   expect(await page.locator('iframe').evaluate(el=>el.clientWidth)).toBeLessThanOrEqual(360);
 });
+
+test('navigation de langue conserve le contexte; largeur sans rechargement',async({page})=>{
+  await page.goto('/');
+  await page.locator('#context').selectOption('editorial');
+  const frame=page.frameLocator('iframe');
+  await expect(frame.locator('body')).toHaveClass('page-context--editorial');
+  await frame.locator('a[hreflang="fr"]').click();
+  await expect(frame.locator('h1')).toHaveText('Bienvenue');
+  await expect(frame.locator('body')).toHaveClass('page-context--editorial');
+  await expect(page.locator('#locale')).toHaveValue('fr');
+  await expect(page.locator('#context')).toHaveValue('editorial');
+  await frame.locator('body').evaluate(el=>{el.dataset.session='preserved';});
+  await page.locator('#width').selectOption('360px');
+  await expect(frame.locator('body')).toHaveAttribute('data-session','preserved');
+  await expect(frame.locator('h1')).toHaveText('Bienvenue');
+  await expect(frame.locator('body')).toHaveClass('page-context--editorial');
+});

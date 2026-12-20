@@ -1,6 +1,6 @@
 // Batch A : sélectionner uniquement le Starter EN/FR existant; aucun générateur.
 import assert from 'node:assert/strict';
-import {cp, mkdtemp, mkdir, readFile, writeFile, rm, copyFile} from 'node:fs/promises';
+import {cp, mkdtemp, mkdir, readFile, writeFile, rm, copyFile, lstat} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join, relative, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -15,10 +15,19 @@ import {buildProfileFixture} from '../tests/fixtures/profile-graph.mjs';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
 const sha = b => createHash('sha256').update(b).digest('hex');
-const themePaths = ['.gitignore','.env.example','README.md','package.json','package-lock.json','tsconfig.json','vite.config.ts','src'];
+// Fichiers distribués explicitement : ni secrets locaux ni fichiers arbitraires sous src.
+const themePaths = [
+  '.gitignore','.env.example','README.md','package.json','package-lock.json','tsconfig.json','vite.config.ts',
+  'src/theme.ts','src/theme.scss','src/components/_content.scss','src/components/_navigation.scss','src/components/_teaser.scss',
+  'src/foundations/_base.scss','src/layout/_container.scss','src/tokens/_context.scss','src/tokens/_primitives.scss','src/tokens/_semantic.scss'
+];
 const run = (command,args,cwd) => {
   const result=spawnSync(command,args,{cwd,stdio:'inherit',shell:false});
   if(result.error || result.status!==0) throw Error(command+' failed: '+(result.error||result.status));
+};
+const npm = (args,cwd) => {
+  assert.ok(process.env.npm_execpath,'Run npm run build to supply npm_execpath');
+  run(process.execPath,[process.env.npm_execpath,...args],cwd);
 };
 const files = async dir => new Map(await Promise.all((await walkFiles(dir)).map(async p=>[relative(dir,p).split(sep).join('/'),sha(await readFile(p))])));
 const safeEntries = zip => {
@@ -62,14 +71,19 @@ try{
   const stagedSource=await loadReferenceSource(stage);
   assert.equal(graphDigest(stagedSource),graphDigest(expected),'Staged graph must match existing profile oracle');
   await mkdir(join(stage,'theme'));
-  for(const path of themePaths) await cp(join(root,'theme',path),join(stage,'theme',path),{recursive:true,errorOnExist:true});
+  for(const path of themePaths){
+    const sourcePath=join(root,'theme',path), target=join(stage,'theme',path);
+    assert.ok((await lstat(sourcePath)).isFile(),'Theme source must be a regular file: '+path);
+    await mkdir(join(target,'..'),{recursive:true});
+    await copyFile(sourcePath,target);
+  }
   await copyFile(join(root,'package.json'),join(stage,'package.json'));
   for(const dir of ['previews','files']) await mkdir(join(stage,dir));
   const allow=await files(join(stage,'theme'));
   const lock=await readFile(join(stage,'theme/package-lock.json'));
   const themeManifest=await readFile(join(stage,'theme/package.json'));
   const rootLock=await readFile(join(root,'package-lock.json'));
-  run('npm',['ci'],join(stage,'theme'));
+  npm(['ci'],join(stage,'theme'));
   run(process.execPath,[join(root,'node_modules/@adobe/aem-site-template-builder/bin/index.js')],stage);
   assert.deepEqual(await readFile(join(stage,'theme/package-lock.json')),lock,'Theme lockfile changed during Adobe build');
   assert.deepEqual(await readFile(join(stage,'theme/package.json')),themeManifest,'Theme manifest changed during Adobe build');
@@ -94,18 +108,22 @@ try{
   const extracted=join(stage,'standalone-theme');
   await mkdir(extracted);
   for(const [path,bytes] of sources){const target=join(extracted,path);assert.ok(resolve(target).startsWith(extracted+sep));await mkdir(join(target,'..'),{recursive:true});await writeFile(target,bytes);}
-  run('npm',['ci'],extracted);
-  run('npm',['run','typecheck'],extracted);
-  run('npm',['run','build'],extracted);
+  npm(['ci'],extracted);
+  npm(['run','typecheck'],extracted);
+  npm(['run','build'],extracted);
   compare(await files(join(extracted,'dist')),fingerprint(compiled),'Standalone theme build');
   // Prouver que l'artefact est réellement personnalisable sans changer le JCR.
   const tokenPath=join(extracted,'src/tokens/_primitives.scss');
   const tokenSource=await readFile(tokenPath,'utf8');
-  assert.ok(tokenSource.includes('--brand-accent: #315b4a'));
-  await writeFile(tokenPath,tokenSource.replace('--brand-accent: #315b4a','--brand-accent: #184773'));
-  run('npm',['run','build'],extracted);
+  const tokenPattern=/--brand-accent\s*:\s*([^;]+);/;
+  const current=compiled.get('css/theme.css').toString().match(tokenPattern)?.[1].trim();
+  assert.ok(current && tokenPattern.test(tokenSource),'Theme must expose the accent token');
+  const replacement=current.toLowerCase()==='#184773'?'#315b4a':'#184773';
+  await writeFile(tokenPath,tokenSource.replace(tokenPattern,'--brand-accent: '+replacement+';'));
+  npm(['run','build'],extracted);
   const changedCss=await readFile(join(extracted,'dist/css/theme.css'),'utf8');
-  assert.ok(changedCss.includes('#184773') && sha(changedCss)!==sha(compiled.get('css/theme.css')),'Token customization must reach compiled CSS');
+  assert.equal(changedCss.match(tokenPattern)?.[1].trim(),replacement,'Token customization must reach compiled CSS');
+  assert.notEqual(sha(changedCss),sha(compiled.get('css/theme.css')));
   assert.equal(graphDigest(await loadReferenceSource(root)),before,'Source graph changed');
   const output=join(root,'dist');
   await mkdir(output,{recursive:true});

@@ -22,7 +22,7 @@ const server = createServer(async (request, response) => {
       const html = await readFile(new URL('lab/fixtures/home-'+fixture[1]+'.html', root), 'utf8');
       const cls = context === 'default' ? '' : 'page-context--'+context;
       response.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
-      response.end(request.method === 'HEAD' ? undefined : html.replace('class="page-context--promotional"', 'class="'+cls+'"'));
+      response.end(request.method === 'HEAD' ? undefined : html.replace('class="page-context--promotional"', 'class="'+cls+'"').replace(/href="\/fixture\/(en|fr)"/g, (_,language)=>'href="/fixture/'+language+'?context='+context+'"'));
       return;
     }
     const file = Object.hasOwn(files,url.pathname) ? files[url.pathname] : null;

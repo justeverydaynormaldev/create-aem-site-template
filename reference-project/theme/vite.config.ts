@@ -12,7 +12,6 @@ export default defineConfig({
       fileName: () => 'js/theme.js',
       cssFileName: 'theme'
     },
-    assetsInlineLimit: 0,
     // La sortie Adobe est stable; aucune URL absolue.
     rollupOptions: {output: {assetFileNames: asset => asset.names.includes('theme.css') ? 'css/theme.css' : 'resources/[name][extname]'}}
   }

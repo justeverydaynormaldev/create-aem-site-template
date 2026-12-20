@@ -4,7 +4,7 @@ Batch A des issues #4/#5. Le Lab et le thème sont des sources de développement
 
 ## Démarrage
 
-Node 22 (Vite 7 exige au moins 22.12 sur cette ligne), npm 10.9.4 (version de référence verrouillée, le builder appelle npm install), Java 17, Maven 3.9; Chromium Playwright pour les tests browser.
+Node 22.12+ (CI Node 22), npm 10.9.4 (version de référence verrouillée, le builder appelle npm install), Java 17, Maven 3.9; Chromium Playwright pour les tests browser.
 
 ```sh
 npm ci
@@ -26,7 +26,7 @@ npm run build
 
 Le build natif assemble dans un répertoire temporaire une sélection bornée à Starter EN/FR sans Showcase (source inchangée), valide la sélection contre l'oracle de profils existant, puis appelle le vrai Adobe Template Builder, qui exécute npm install/build et mvn clean install. Résultat : dist/reference-site-0.1.0.zip et package-report.json (SHA-256, provenance CI, limites). Le ZIP contient site.zip, theme.zip, theme-sources.zip, package.json. Les sources du thème sont réinstallées et rebuildées en dehors du projet et comparées aux octets compilés; une personnalisation de token est recompilée dans cette copie. Le build refuse toute option de profil hors de cette tranche; généralisation #5 Batch C/#8/#9. Aucun ZIP builder custom, ni distribution npm.
 
-FileVault 1.4.0 valide avec le CND AEM 2026.06.0 de biz.netcentric.aem (dépendance de plugin uniquement, approche documentée par Adobe AEM Project Archetype); ce snapshot n'est pas le registre exact du runtime cible. Les quatre racines organisationnelles déclarées comme validRoots sont les parents natifs, pas des nouveaux filtres. La vérification inspecte les archives locales produites, parité des fichiers JCR/binaires, filtre, metadata, scope et exclusion Showcase/Lab/secrets. Pas d'import réel.
+FileVault 1.4.0 valide avec le CND AEM 2026.06.0 de biz.netcentric.aem (dépendance de plugin uniquement, approche documentée par Adobe AEM Project Archetype); ce snapshot n'est pas le registre exact du runtime cible. Les quatre racines organisationnelles déclarées comme validRoots sont les parents natifs, pas des nouveaux filtres. La vérification inspecte les archives locales produites, allowlist explicite par fichier des sources du Theme, parité des fichiers JCR/binaires, filtre, metadata, scope et exclusion Showcase/Lab/secrets. Pas d'import réel.
 
 ## Limites
 
