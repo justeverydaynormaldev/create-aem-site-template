@@ -122,3 +122,22 @@ Environnement : Node.js `v22.23.5`, npm `10.9.9` (dans la plage déclarée npm 1
 | `npm audit --json` dans `reference-project` et `reference-project/theme` | 3 advisories moderate, 0 high/critical dans chaque arbre (code 1 dû aux avis). Même chaîne héritée builders Adobe → `shelljs@0.8.5` → `glob@7.2.3`, `GHSA-c6wh-w8c3-cv3g`; aucune dépendance ajoutée ou mise à jour. |
 
 Les premières tentatives du build/test Lab n’ont pas atteint leurs assertions, faute des exécutables locaux `vite`/`playwright` et du navigateur headless Playwright. `npm ci` depuis les lockfiles, le build Theme et `playwright install chromium` ont rétabli l’environnement; les commandes finales ci-dessus passent. Aucun projet généré séparé, runtime AEM ou test G4/#6 n’a été exécuté. Le CI #144 PASS concernait uniquement le commit `Initial plan`, pas ce livrable; le statut CI du head final est rapporté séparément après son déclenchement.
+
+## Batch B.3 — List, XF et fragments de contenu
+
+Work item [#76](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/76), sous #4/#5. Le skin utilise `_content.scss` et les tokens existants; XF réutilise le skin de ses enfants et CF List celui des articles CF. La [provenance des fixtures](../lab/fixtures/README.md) détaille les HTL Core 2.33.0, les scénarios statiques et leurs limites. Aucun contrat, JCR, policy, Style ID, clientlib ou dépendance n'a été changé. La limite Carousel acceptée en B.2 demeure.
+
+### Résultats locaux — 20 décembre 2026
+
+Code testé : `40321446b5c92d22ac626f1b347f4e75e9694c8e` (le présent ajout documentaire est postérieur). Node `22.23.5`, npm `10.9.9`, Python `3.12.3`, Java `17.0.21.1`, Maven `3.10.2`, Vite `7.3.8`, TypeScript `5.9.3`, Playwright `1.66.1`, axe-core `4.14.1`, Chromium `161.0.8219.4` (build Playwright `1260`). Les commandes npm ont utilisé le Node 22 de `/opt/hostedtoolcache/node/22.23.5/x64/bin`.
+
+| Commande | Résultat observé |
+|---|---|
+| `python3 scripts/check_foundation.py` et `python3 -m unittest discover -s tests` | PASS, 3 tests Python. |
+| `npm --prefix reference-project run validate:site` | PASS L1–L3; INV-08 reste partiel sur le profil de référence. |
+| `npm --prefix reference-project test` | PASS, 418/418 tests Node, aucun échec ni skip. |
+| `npm --prefix reference-project/theme run typecheck` et `npm --prefix reference-project run build:theme` | PASS; CSS 10,09 kB, JS 0,03 kB. |
+| `npm --prefix reference-project run test:lab` | PASS, 29 tests Playwright/axe; EN/FR, light/dark, trois contextes et 320/360/1200px. |
+| `GITHUB_SHA=$(git rev-parse HEAD) npm --prefix reference-project run build` puis `node reference-project/scripts/verify-package-report.mjs` | PASS sur le SHA indiqué : FileVault `BUILD SUCCESS`, parité dist/ZIP/rapport, Lab exclu, rebuild autonome et personnalisation de token réussis; lockfiles inchangés. ZIP 104805 octets, SHA-256 `6d10b1466c0ac553821b59517a96252bad736dd4eead85b7d4eecea6b2ce892e`; 118 fichiers site, 2 fichiers Theme compilés et 17 sources Theme. Reproductibilité binaire non revendiquée. Maven signale une résolution DNS impossible pour les métadonnées Apache Nexus sans bloquer le build. |
+
+La première tentative ciblée Lab n'a pas démarré Chromium avant son installation. Une exécution complète a ensuite perdu son serveur à cause d'une intervention concurrente et échoué sur une connexion refusée; la relance complète sans concurrence passe. Une inspection manuelle de la fixture française a également vérifié la structure accessible; aucune opération AEM n'a été effectuée. Les `npm ci` depuis les lockfiles ont signalé les trois avis modérés hérités déjà documentés, sans changement de dépendance. Le runtime AEM, les requêtes et la résolution de contenu restent différés à #6; aucune simulation n'est une preuve runtime.
