@@ -58,3 +58,42 @@ Les tests Offline Lab vérifient la sémantique HTML observable, les trois varia
 | `GITHUB_SHA=$(git rev-parse HEAD) npm run build` | Packaging Adobe natif réussi; FileVault a validé le package. 118 fichiers site, 2 fichiers dist Theme et 17 sources Theme; Lab exclu du payload, dist vérifié, rebuild autonome et personnalisation de token réussis; lockfiles inchangés. Rapport du commit `54a971be26bc9081c5fe636e4ab04ea8c3c505a9`, ZIP local `sha256:de0dc3b77b176d689a8e5acd282901f4c98488b5d2496fc756d6fda3f3a429a1`. |
 
 Cette exécution locale utilisait Node 24.22.1 et npm 11.19.1, au lieu de npm 10.x déclaré par le projet; npm a signalé trois avis modérés dans les dépendances existantes, sans changement de dépendance ni de lockfile. Maven a aussi signalé l'indisponibilité réseau des métadonnées Apache Nexus; la construction FileVault s'est néanmoins terminée avec `BUILD SUCCESS`. Ces validations restent hors runtime AEM; la reproductibilité binaire du ZIP n'est pas revendiquée.
+
+## Batch B.1 — Breadcrumb et Table of Contents : résultats locaux
+
+Work item GitHub [#70](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/70), sous #4/#5; aucune formulation de clôture automatique n'est ajoutée ici.
+
+Base vérifiée : main `408e5abbc2efb9214b705d4840d5e39fff8208c0` (après Batch B Separator). Aucun SHA de head final n'est indiqué. Lors de ces validations locales, les changements n'étaient pas commités. En particulier, le rapport de packaging local final contient `"commit": null` (`GITHUB_SHA` retiré volontairement); le ZIP n'est donc pas attribué à un SHA source immuable.
+
+Environnement réellement utilisé :
+
+| Outil | Version observée | Déclaration/usage |
+|---|---:|---|
+| Node.js | `v22.23.5` | La version `v24.22.1` initiale a été évitée via `/opt/hostedtoolcache/node/22.23.5/x64/bin`; conforme à Node 22 et au minimum `>=22.12.0`. |
+| npm | `10.9.4` | Utilisé via `npx npm@10.9.4`; conforme à `npm 10.x` et à `packageManager: npm@10.9.4`. Le npm présent avec Node 22 est `10.9.9`. |
+| Python | `3.12.3` | Gates Foundation racine. |
+| Java / Maven | `17.0.21.1` / `3.10.2` | Build FileVault local; aucun runtime AEM. |
+| Vite / TypeScript | `7.3.8` / `5.9.3` | Build Theme et typecheck issus des lockfiles existants. |
+| Playwright / axe-core | `1.66.1` / `4.14.1` | Versions des dépendances lockées. Chromium Playwright `161.0.8219.4` (build `1260`), installé avec `playwright install chromium`. |
+
+Pour les commandes npm ci-dessous, le préfixe réellement utilisé est `PATH=/opt/hostedtoolcache/node/22.23.5/x64/bin:$PATH npx --yes npm@10.9.4`; pour le packaging, le même préfixe suit `env -u GITHUB_SHA`.
+
+| Commande réellement exécutée | Résultat |
+|---|---|
+| `python3 scripts/check_foundation.py` | PASS — fichiers de gouvernance et Ruleset cible valides. |
+| `python3 -m unittest discover -s tests` | PASS — 3 tests. |
+| `npx --yes npm@10.9.4 ci --prefix reference-project` et `npx --yes npm@10.9.4 ci --prefix reference-project/theme` | PASS — installations depuis les lockfiles, aucun lockfile modifié. |
+| `npx --yes npm@10.9.4 --prefix reference-project run validate:site` | PASS L1 statique, L2 contrats/inventaire et L3 `passed-reference-profile`; INV-08 reste partiel selon le contrat existant. |
+| `npx --yes npm@10.9.4 --prefix reference-project test` | PASS — 418/418 tests, zéro échec/skip. |
+| `npx --yes npm@10.9.4 --prefix reference-project/theme run typecheck` | PASS. |
+| `npx --yes npm@10.9.4 --prefix reference-project/theme run build` | PASS — `dist/css/theme.css` 6.33 kB; `dist/js/theme.js` 0.03 kB. |
+| `npx --yes npm@10.9.4 exec --prefix reference-project -- playwright install chromium` | PASS — Chromium Playwright installé localement; rien n'est ajouté au dépôt. |
+| `npx --yes npm@10.9.4 --prefix reference-project run test:lab` | PASS — 21/21 tests Playwright/axe, dont les assertions B.1; EN/FR, light/dark, trois contextes et largeurs 320/360/1200px. Le premier lancement sans navigateur installé a échoué avant exécution; après installation du navigateur requis, la suite entière passe. |
+| `env -u GITHUB_SHA npx --yes npm@10.9.4 --prefix reference-project run build` | PASS — builder Adobe 2.3.2, Theme Builder 6.0.1, FileVault 1.4.0; package natif construit et validé par les 12 validateurs FileVault. Maven signale l'indisponibilité DNS de métadonnées Apache Nexus, sans empêcher `BUILD SUCCESS`. |
+| `node reference-project/scripts/verify-package-report.mjs` | PASS — dist Lab/ZIP/rapport en parité exacte. Package local Starter EN/FR sans Showcase : 118 fichiers site, 2 fichiers compilés Theme, 17 sources Theme; Lab absent du payload. Rebuild autonome des sources extraites, personnalisation de token et lockfiles inchangés : PASS. ZIP `reference-site-0.1.0.zip`, 103498 octets, SHA-256 `ca2af2075e417631c742909fb20074ace54ec5fc9dd9fed4000d80156d3902c8`; reproductibilité binaire non revendiquée. |
+| `npx --yes npm@10.9.4 --prefix reference-project audit --json` et même commande sous `theme` | Résultat diagnostic : 3 moderate, 0 high/critical dans chaque arbre; code de sortie `1` dû aux avis. Chaîne observée et déjà documentée comme héritée : builders Adobe → `shelljs@0.8.5` → `glob@7.2.3` (`GHSA-c6wh-w8c3-cv3g`); `fixAvailable=false`. Aucun package ou lockfile changé, donc aucun risque introduit par dépendance de ce lot; les avis ne sont pas corrigés ici. |
+| `git diff --check` | PASS — aucune erreur whitespace. |
+
+Contrôle manuel temporaire du Lab (sans serveur persistant) : lancement par `LAB_PORT=4188 PATH=/opt/hostedtoolcache/node/22.23.5/x64/bin:$PATH node reference-project/lab/server.mjs`, visite de `http://127.0.0.1:4188/`, puis arrêt du serveur après inspection. À 1440px, le document interne mesurait 1408px et `scrollWidth` était aussi 1408px; la hiérarchie Breadcrumb et les deux listes TOC étaient visibles. En sélectionnant manuellement Français, Éditorial et l'espace 360px : l'iframe et le document interne mesuraient 360px, `scrollWidth` restait 360px, Breadcrumb et TOC avaient chacun une largeur/scrollWidth de 312px et les niveaux Breadcrumb longs revenaient à la ligne. Les ancres des deux listes statiques résolvaient chacune vers un titre existant; la sortie unordered utilisait `ul` imbriqués, la sortie numbered `ol` imbriqués; le placeholder natif ne contenait aucune liste. Une capture locale temporaire a confirmé visuellement le wrapping et les deux styles de liste; elle n'est pas un artefact AEM et n'est pas ajoutée au ZIP.
+
+Le rapport `package-report.json` a été vérifié avec `commit: null`; il prouve uniquement la construction locale sur l'arbre de travail et les contrôles exécutés, pas une provenance commitée. La génération npm n'a pas été modifiée ni exécutée; aucun projet généré séparé n'est validé. Le ZIP et les sources sont ceux du Reference Project et de son build Adobe natif, pas un déploiement. Aucune configuration F01 n'est activée : les listes TOC sont des exemples HTML figés avec l'hypothèse de policy `includeClasses` alternative documentée dans [la provenance des fixtures](../lab/fixtures/README.md), et non la policy `table-of-contents.default`. Aucun test de filtre Servlet, de résolution réelle des IDs, d'authoring, ACDL, policy effective, import AEM ou runtime n'a eu lieu. Couverture complète G2, G1/G3 de Batch C, G4 runtime et autres composants de Batch B restent hors preuve de ce lot.

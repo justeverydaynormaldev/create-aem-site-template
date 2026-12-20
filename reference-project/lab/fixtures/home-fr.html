@@ -9,6 +9,15 @@
 <main id="main-content" class="cmp-container">
 <div class="teaser teaser--featured"><div class="cmp-teaser"><div class="cmp-teaser__content"><h1 class="cmp-teaser__title">Bienvenue</h1><div class="cmp-teaser__description"><p>Explorez les possibilités de ce site de référence.</p></div><div class="cmp-teaser__action-container"><a class="cmp-teaser__action-link" href="#about">À propos de ce site</a></div></div><div class="cmp-teaser__image"><div class="cmp-image"><img class="cmp-image__image" src="/assets/hero.jpg" alt="Composition abstraite de formes géométriques superposées"></div></div></div></div>
 <section id="about" class="container"><div class="cmp-container"><div class="title"><div class="cmp-title"><h2 class="cmp-title__text">Un point de départ flexible</h2></div></div><div class="text"><div class="cmp-text"><p>Composez et adaptez vos pages avec les composants natifs.</p></div></div><div class="button button--secondary"><a class="cmp-button" href="#main-content"><span class="cmp-button__text">Bienvenue</span></a></div></div></section>
+<nav id="breadcrumb-sample" class="cmp-breadcrumb" aria-label="Fil d’Ariane" role="navigation">
+<ol class="cmp-breadcrumb__list" itemscope itemtype="http://schema.org/BreadcrumbList">
+<li class="cmp-breadcrumb__item" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a class="cmp-breadcrumb__item-link" href="#main-content" itemprop="item" lang="fr" hreflang="fr"><span itemprop="name">Accueil</span></a><meta itemprop="position" content="1"></li>
+<li class="cmp-breadcrumb__item" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a class="cmp-breadcrumb__item-link" href="#about" itemprop="item" lang="fr" hreflang="fr"><span itemprop="name">Référence</span></a><meta itemprop="position" content="2"></li>
+<li class="cmp-breadcrumb__item" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><span itemprop="name">Un chemin parent long dont le lien natif est indisponible dans cette fixture</span><meta itemprop="position" content="3"></li>
+<li class="cmp-breadcrumb__item" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a class="cmp-breadcrumb__item-link" href="#documents" itemprop="item" lang="fr" hreflang="fr"><span itemprop="name">Documents des composants</span></a><meta itemprop="position" content="4"></li>
+<li class="cmp-breadcrumb__item cmp-breadcrumb__item--active" aria-current="page" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><span itemprop="name">Bienvenue</span><meta itemprop="position" content="5"></li>
+</ol>
+</nav>
 <section aria-labelledby="separators"><h2 id="separators">Séparateurs — simulation hors ligne</h2>
 <div id="separator-default" class="separator"><div class="cmp-separator"><hr class="cmp-separator__horizontal-rule"></div></div>
 <div id="separator-subtle" class="separator separator--subtle"><div class="cmp-separator"><hr class="cmp-separator__horizontal-rule"></div></div>
@@ -33,6 +42,16 @@
 <div class="download"><div id="download-minimal" class="cmp-download">
 <h3 class="cmp-download__title">Document sans lien ni métadonnées affichées</h3>
 </div></div>
+</section>
+<section aria-labelledby="navigation-samples">
+<h2 id="navigation-samples" class="toc-b1-sample">Exemples de navigation</h2>
+<p>Extraits statiques post-filtre; la sélection native includeClasses est <code>toc-b1-sample</code>. Le Lab ne génère pas ces listes.</p>
+<div id="toc-bulleted-sample" class="cmp-toc__content"><ul><li><a href="#navigation-samples">Exemples de navigation</a><ul><li><a href="#breadcrumb-hierarchy">Hiérarchie du fil d’Ariane</a></li><li><a href="#toc-list-types">Types de listes de la table des matières</a></li></ul></li></ul></div>
+<div id="toc-numbered-sample" class="cmp-toc__content"><ol><li><a href="#navigation-samples">Exemples de navigation</a><ol><li><a href="#breadcrumb-hierarchy">Hiérarchie du fil d’Ariane</a></li><li><a href="#toc-list-types">Types de listes de la table des matières</a></li></ol></li></ol></div>
+<p>Placeholder natif TOC seulement; le filtre reste désactivé dans cette fixture hors ligne.</p>
+<div id="toc-filter-disabled" class="cmp-toc__placeholder" data-cmp-toc-list-type="bulleted" data-cmp-toc-start-level="h2" data-cmp-toc-stop-level="h3" data-cmp-toc-include-classes="toc-b1-sample"></div>
+<h3 id="breadcrumb-hierarchy" class="toc-b1-sample">Hiérarchie du fil d’Ariane</h3>
+<h3 id="toc-list-types" class="toc-b1-sample">Types de listes de la table des matières</h3>
 </section>
 </main>
 <footer><div class="cmp-container"><p>Reference Site — Offline Lab</p></div></footer>
