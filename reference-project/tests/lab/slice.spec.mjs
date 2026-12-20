@@ -70,6 +70,7 @@ test('navigation de langue conserve le contexte; largeur sans rechargement',asyn
 test('ressource compilée du Theme accessible, autres fichiers exclus',async({page,request})=>{
   const dir=new URL('../../theme/dist/resources/',import.meta.url);
   const probe=new URL('lab-test-resource-'+process.pid+'.svg',dir);
+  const formats=[['avif','image/avif'],['ttf','font/ttf']].map(([ext,type])=>({path:new URL('lab-test-resource-'+process.pid+'.'+ext,dir),type}));
   await mkdir(dir,{recursive:true});
   try{
     await writeFile(probe,'<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8"/></svg>',{flag:'wx'});
@@ -79,6 +80,13 @@ test('ressource compilée du Theme accessible, autres fichiers exclus',async({pa
     expect(response.headers()['content-type']).toBe('image/svg+xml');
     await page.locator('body').evaluate((body,src)=>{const img=new Image();img.id='resource-probe';img.src=src;body.append(img);},'/dist/resources/'+probe.pathname.split('/').at(-1));
     await expect(page.locator('#resource-probe')).toHaveJSProperty('naturalWidth',8);
+    for(const {path,type} of formats){
+      // Contrat HTTP/MIME uniquement; ces octets synthétiques ne sont pas des assets décodables.
+      await writeFile(path,'mime probe',{flag:'wx'});
+      const res=await request.get('/dist/resources/'+path.pathname.split('/').at(-1));
+      expect(res.ok()).toBeTruthy();
+      expect(res.headers()['content-type']).toBe(type);
+    }
     expect((await request.get('/dist/resources/package.json')).status()).toBe(404);
-  }finally{await rm(probe,{force:true});}
+  }finally{await rm(probe,{force:true});for(const {path} of formats) await rm(path,{force:true});}
 });

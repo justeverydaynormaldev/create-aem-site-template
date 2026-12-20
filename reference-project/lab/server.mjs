@@ -30,7 +30,12 @@ const server = createServer(async (request, response) => {
     // Sorties Vite aplaties sous resources/ uniquement; aucun accès au reste du disque.
     const resource=/^\/dist\/resources\/([a-zA-Z0-9][a-zA-Z0-9_.-]*)$/.exec(url.pathname);
     if(resource){
-      const types={'.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.gif':'image/gif','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2'};
+      const types={
+        '.jpg':'image/jpeg','.jpeg':'image/jpeg','.jfif':'image/jpeg','.pjpeg':'image/jpeg','.pjp':'image/jpeg',
+        '.png':'image/png','.apng':'image/apng','.bmp':'image/bmp','.gif':'image/gif','.svg':'image/svg+xml',
+        '.webp':'image/webp','.avif':'image/avif','.ico':'image/x-icon','.cur':'image/x-icon','.jxl':'image/jxl',
+        '.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf','.otf':'font/otf','.eot':'application/vnd.ms-fontobject'
+      };
       const type=types[extname(resource[1]).toLowerCase()];
       const path='theme/dist/resources/'+resource[1];
       const absolute=fileURLToPath(new URL(path,root));

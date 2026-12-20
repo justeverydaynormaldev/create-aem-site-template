@@ -131,7 +131,7 @@ try{
   const output=join(root,'dist');
   await mkdir(output,{recursive:true});
   await writeFile(join(output,name),zip);
-  const report={commit:process.env.GITHUB_SHA||null,artifact:name,sha256:sha(zip),bytes:zip.length,siteFiles:payload.size,themeFiles:compiled.size,themeCssSha256:sha(compiled.get('css/theme.css')),themeJsSha256:sha(compiled.get('js/theme.js')),themeSourceFiles:sources.size,scopes:selected.allowedScopes,showcase:false,profile:'starter EN/FR',graphDigest:graphDigest(stagedSource),standaloneTheme:'passed',tokenCustomization:'passed',lockfiles:'unchanged',limitations:['No AEM import/runtime','Only Starter EN/FR without Showcase materialized; full profiles Batch C/#8/#9','Binary ZIP reproducibility not claimed']};
+  const report={commit:process.env.GITHUB_SHA||null,artifact:name,sha256:sha(zip),bytes:zip.length,siteFiles:payload.size,themeFiles:compiled.size,themeFilesSha256:Object.fromEntries(fingerprint(compiled)),themeCssSha256:sha(compiled.get('css/theme.css')),themeJsSha256:sha(compiled.get('js/theme.js')),themeSourceFiles:sources.size,scopes:selected.allowedScopes,showcase:false,profile:'starter EN/FR',graphDigest:graphDigest(stagedSource),standaloneTheme:'passed',tokenCustomization:'passed',lockfiles:'unchanged',limitations:['No AEM import/runtime','Only Starter EN/FR without Showcase materialized; full profiles Batch C/#8/#9','Binary ZIP reproducibility not claimed']};
   await writeFile(join(output,'package-report.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));
 }finally{await rm(stage,{recursive:true,force:true});if(extracted) await rm(extracted,{recursive:true,force:true});}

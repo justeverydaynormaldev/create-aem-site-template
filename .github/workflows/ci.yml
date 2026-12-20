@@ -54,7 +54,7 @@ jobs:
         run: |
           mvn --version
           npm run build
-          node --input-type=module -e "import {readFileSync,appendFileSync} from 'node:fs'; import {createHash} from 'node:crypto'; import assert from 'node:assert/strict'; const report=JSON.parse(readFileSync('dist/package-report.json')); for(const [path,key] of [['css/theme.css','themeCssSha256'],['js/theme.js','themeJsSha256']]) assert.equal(createHash('sha256').update(readFileSync('theme/dist/'+path)).digest('hex'),report[key]); const pkg=JSON.parse(readFileSync('package.json')); assert.equal(report.artifact,pkg.name+'-'+pkg.version+'.zip'); assert.equal(createHash('sha256').update(readFileSync('dist/'+report.artifact)).digest('hex'),report.sha256); appendFileSync(process.env.GITHUB_OUTPUT,'artifact_path=reference-project/dist/'+report.artifact+'\n');"
+          node scripts/verify-package-report.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: reference-site-native-slice
