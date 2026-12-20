@@ -194,12 +194,24 @@ for (const locale of ['en','fr']) {
       await expect(single).toHaveAttribute('data-cmp-single-expansion','true');
       await expect(multiple.locator('.cmp-accordion__panel--expanded')).toHaveCount(2);
       await expect(multiple).not.toHaveAttribute('data-cmp-single-expansion',/.+/);
-      for(const button of await page.locator('.cmp-accordion__button').all()){
+      for(const item of await page.locator('.cmp-accordion__item').all()){
+        const button=item.locator('.cmp-accordion__button');
         const panelId=await button.getAttribute('aria-controls');
         const panel=page.locator('#'+panelId);
+        const expanded=await button.evaluate(el=>el.classList.contains('cmp-accordion__button--expanded'));
+        expect(await item.evaluate(el=>el.hasAttribute('data-cmp-expanded'))).toBe(expanded);
+        if(expanded) await expect(item).toHaveAttribute('data-cmp-expanded','true');
+        await expect(button).toHaveAttribute('aria-expanded',String(expanded));
         await expect(panel).toHaveCount(1);
         await expect(panel).toHaveAttribute('aria-labelledby',await button.getAttribute('id'));
-        await expect(button).toHaveAttribute('aria-expanded',String((await panel.getAttribute('aria-hidden'))==='false'));
+        await expect(panel).toHaveAttribute('aria-hidden',String(!expanded));
+        if(expanded){
+          await expect(panel).toHaveClass(/cmp-accordion__panel--expanded/);
+          await expect(panel).toBeVisible();
+        }else{
+          await expect(panel).toHaveClass(/cmp-accordion__panel--hidden/);
+          await expect(panel).not.toBeVisible();
+        }
       }
 
       const tabs=page.locator('#tabs-'+locale);
