@@ -27,11 +27,15 @@ Ne pas recréer un Project. Ces commandes sont documentées à titre de référe
 
 ## Rulesets et sécurité
 
-Après le premier CI vert, Settings → Rules → Rulesets, importer github/main-ruleset.json ou appliquer les règles équivalentes. Vérifier le nom réel du check foundation avant de rendre obligatoire. PR requise, force-push/suppression main interdits, résolution des conversations, zéro approbation obligatoire pour mainteneur solo. Les Rulesets privés dépendent du plan; ne pas rendre le repo public pour contourner une restriction.
+Le ruleset [Protect main](https://github.com/justeverydaynormaldev/create-aem-site-template/rules/30031599) est actif depuis le 20 décembre 2026 sur le repository privé, après souscription GitHub Pro explicitement approuvée. La configuration versionnée `github/main-ruleset.json` reflète les règles actives vérifiées via l'API GitHub.
 
-### Limitation actuelle : repository privé
+### Protections effectives
 
-L'interface GitHub confirme que les Rulesets ne seront pas enforced avec la configuration actuelle. Ne pas créer un Ruleset inopérant ni changer de plan/visibilité pour contourner la limite. Le passage public prévu par la baseline produit répond à un objectif de distribution/validation, pas à ce contournement; il requiert le Public Readiness Gate (#10) et une autorisation explicite. Conserver github/main-ruleset.json comme configuration cible. Aucun contrôle serveur n'est revendiqué. Chaque changement significatif passe par une branche et une PR liée à une Issue; vérifier le CI foundation et la résolution des conversations avant squash merge autorisé par le mainteneur. Aucun push direct sur main ni force push. Réévaluer l'enforcement lors d'un changement de plan ou de visibilité décidé explicitement. Après passage public, vérifier l'état des Rulesets, l'interdiction de force-push/suppression main, les checks obligatoires réellement appliqués, les conversations, permissions, pratiques de review et protections de sécurité; ne pas revendiquer de protection non vérifiée.
+PR obligatoire, suppression et force-push de main interdits, résolution des conversations obligatoire, squash uniquement, check `foundation` obligatoire provenant de GitHub Actions (integration ID 15368), branche à jour obligatoire. Zéro approbation obligatoire pour le mainteneur solo. Liste de bypass vide; l'API indique `main.protected: true` et `current_user_can_bypass: never` pour l'identité connectée.
+
+Le mainteneur conserve la décision de merge; zéro approbation obligatoire ne garantit pas une autorisation humaine techniquement enforced. Un administrateur peut modifier le ruleset. La source du check ne garantit pas l'intégrité du workflow lui-même. Maintenir l'approbation des workflows Copilot et des workflows sur les PR d'automation jusqu'à décision explicite distincte. Aucun changement de visibilité implicite; le Public Readiness Gate (#10) reste obligatoire.
+
+Vérifier le CI pré/post-merge, les conversations et l'autorisation du mainteneur pour chaque PR. Ne pas tester les protections par contournement. Réévaluer les permissions effectives et les protections lors de tout changement de configuration.
 
 ### Sécurité vérifiée en phase 0
 
