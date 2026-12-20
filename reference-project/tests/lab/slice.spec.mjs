@@ -2,6 +2,56 @@ import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {mkdir,writeFile,rm} from 'node:fs/promises';
 
+for(const locale of ['en','fr']){
+  for(const colorScheme of ['light','dark']){
+    test(locale+' '+colorScheme+' — contenu réutilisable offline',async({page})=>{
+      await page.emulateMedia({colorScheme});
+      for(const context of ['promotional','editorial','default']){
+        await page.goto('/fixture/'+locale+'?context='+context);
+        const simple=page.locator('#list-default');
+        const featured=page.locator('#list-featured');
+        const delegated=page.locator('#list-teaser');
+        await expect(simple.locator(':scope > li')).toHaveCount(2);
+        await expect(simple.locator(':scope > li').first().locator('a > .cmp-list__item-date')).toHaveCount(1);
+        await expect(simple.locator(':scope > li').first().locator(':scope > .cmp-list__item-description')).toHaveCount(1);
+        await expect(simple.locator(':scope > li').last().locator('a, .cmp-list__item-date, .cmp-list__item-description')).toHaveCount(0);
+        await expect(page.locator('#list-empty > li')).toHaveCount(0);
+        await expect(page.locator('#reusable-placeholders > .cq-placeholder')).toHaveCount(4);
+        await expect(page.locator('#reusable-placeholders > [hidden]')).toHaveCount(1);
+        await expect(featured.locator(':scope > li > a > .cmp-list__item-title')).toHaveCSS('font-weight','700');
+        await expect(featured.locator(':scope > li')).toHaveCSS('border-inline-start-width','3px');
+        await expect(delegated.locator(':scope > li')).toHaveCSS('border-inline-start-width','0px');
+        await expect(delegated.locator(':scope > li .cmp-teaser__action-link')).toHaveCount(1);
+        await expect(delegated.locator('.cmp-list__item-title')).toHaveCount(0);
+        await expect(page.locator('#xf-sample .cmp-title__text')).toBeVisible();
+        await expect(page.locator('#xf-sample .cmp-text p')).toBeVisible();
+        await expect(page.locator('#cf-multi > dl > div > dt')).toHaveCount(2);
+        await expect(page.locator('#cf-multi > dl > div > dd')).toHaveCount(2);
+        await expect(page.locator('#cf-single > div.cmp-contentfragment__elements p')).toHaveCount(1);
+        await expect(page.locator('#cf-single dl')).toHaveCount(0);
+        await expect(page.locator('#cf-list > article')).toHaveCount(2);
+        await expect(page.locator('#cf-list > article > dl > div > dt')).toHaveCount(2);
+        await expect(page.locator('#cf-list > article > dl > div > dd')).toHaveCount(2);
+        for(const width of [320,360,1200]){
+          await page.setViewportSize({width,height:900});
+          expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+          for(const node of await page.locator('#list-default, #list-featured, #list-teaser, #cf-multi, #cf-single, #cf-list').all()){
+            expect(await node.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+          }
+        }
+        expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+      }
+      for(const link of [page.locator('#list-featured a'),page.locator('#list-teaser .cmp-teaser__action-link')]){
+        await link.focus();
+        await expect(link).toBeFocused();
+        await expect(link).toHaveCSS('outline-width','3px');
+        await page.keyboard.press('Enter');
+        await expect(page).toHaveURL(/#reusable-heading$/);
+      }
+    });
+  }
+}
+
 async function tabTo(page,target){
   let reached=false;
   for(let index=0;index<80;index++){
@@ -31,19 +81,19 @@ for (const locale of ['en','fr']) {
       await expect(page.locator('.cmp-page__skiptomaincontent-link')).toBeFocused();
       expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
       await page.setViewportSize({width:1200,height:900});
-      const teaser=page.locator('.cmp-teaser');
+      const teaser=page.locator('.cmp-teaser').first();
       expect(await teaser.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2);
       const text=await teaser.innerHTML();
       const font=await page.locator('h1').evaluate(el=>getComputedStyle(el).fontSize);
       await page.goto('/fixture/'+locale+'?context=editorial');
-      expect(await page.locator('.cmp-teaser').innerHTML()).toBe(text);
+      expect(await page.locator('.cmp-teaser').first().innerHTML()).toBe(text);
       expect(await page.locator('h1').evaluate(el=>getComputedStyle(el).fontSize)).not.toBe(font);
-      expect(await page.locator('.cmp-teaser').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
+      expect(await page.locator('.cmp-teaser').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
       await page.goto('/fixture/'+locale+'?context=default');
-      expect(await page.locator('.cmp-teaser').innerHTML()).toBe(text);
+      expect(await page.locator('.cmp-teaser').first().innerHTML()).toBe(text);
       await page.goto('/fixture/'+locale);
       await page.locator('.teaser--featured').evaluate(el=>el.style.width='320px');
-      expect(await page.locator('.cmp-teaser').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
+      expect(await page.locator('.cmp-teaser').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
       expect(errors).toEqual([]);
       expect(failures).toEqual([]);
     });
