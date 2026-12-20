@@ -1,3 +1,11 @@
 # Provenance des fixtures HTML
 
 Fixtures originales dérivées de la composition source Starter EN/FR (`site/src/main/content/jcr_root/content/reference-site/{en/home,fr/accueil}/.content.xml`), du catalogue et des scénarios `teaser.hero`, `teaser.context-variations`, `container.grid`, `navigation.language-root`, `language-navigation.multilingual`. Version de contrat Core Components 2.33.0, hooks et intentions vérifiables dans les six manifestes, preuves upstream versionnées dans le catalogue; markup représentatif, pas une capture de rendu AEM. Asset hero original existant servi directement; texte et destinations de lien localisés, CTA dirigé vers une ancre de fixture pour éviter des URLs AEM non disponibles. Les wrappers de décoration sont représentatifs; le header/footer est une composition minimale des hooks natifs, pas un rendu XF réel. Aucun script Core simulé, pas de collecte ni d'appel externe. Le serveur change uniquement la classe du body pour tester le contexte; aucune variation du composant. Empreintes Git des fixtures versionnées; #6 vérifiera le rendu réel.
+
+## Skin pilote Core Download v2
+
+Les fixtures EN/FR ajoutées pour le pilote Batch B utilisent uniquement les hooks documentés du Core Download v2 : `.cmp-download`, `.cmp-download__title`, `.cmp-download__title-link`, `.cmp-download__description`, `.cmp-download__properties`, `.cmp-download__property` et ses variantes `--filename/--size/--format`, `.cmp-download__property-label`, `.cmp-download__property-content`, `.cmp-download__action` et `.cmp-download__action-text`.
+
+`download-complete` présente toutes les métadonnées; `download-partial` ne présente que le nom de fichier avec un titre et un nom longs; `download-minimal` omet les métadonnées et l’action. Ces variantes vérifient les conditions du HTL inspecté sans créer de conteneurs factices ni de JavaScript custom.
+
+Les liens utilisent `/assets/download-en.pdf` ou `/assets/download-fr.pdf`, c'est-à-dire des PDF locaux existants sous `download.local-pdf`. Ils sont explicitement une destination de simulation hors ligne. Ils ne prouvent ni `coredownload`, ni URL HTTP, ni Content-Disposition, ni ACL, ni headers conditionnels, ni authoring AEM. Leur présence ne certifie pas un rendu ni un comportement runtime.

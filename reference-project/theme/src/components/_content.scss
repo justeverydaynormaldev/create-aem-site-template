@@ -22,14 +22,16 @@
 .cmp-button:hover, .cmp-teaser__action-link:hover, .cmp-download__action:hover { text-decoration: underline; }
 .button--secondary .cmp-button { background: transparent; color: var(--action); }
 .button--tertiary .cmp-button { background: transparent; color: var(--action); border-color: transparent; text-decoration: underline; }
-.cmp-download { min-inline-size: 0; }
+.cmp-download { min-inline-size: 0; max-inline-size: 100%; }
 .cmp-download__title { font-size: var(--type-heading); margin-block: 0 var(--space-1); }
-.cmp-download__description { margin-block: var(--space-1); }
+.cmp-download__title-link { font: inherit; }
+.cmp-download__description { margin-block: var(--space-1); overflow-wrap: anywhere; }
 .cmp-download__properties {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: var(--space-2);
   margin-block: var(--space-2);
+  padding: 0;
 }
 .cmp-download__property { min-inline-size: 0; overflow-wrap: anywhere; }
 .cmp-download__property-label { font-weight: 700; }

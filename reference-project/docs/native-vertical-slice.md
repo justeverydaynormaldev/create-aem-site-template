@@ -31,3 +31,9 @@ FileVault 1.4.0 valide avec le CND AEM 2026.06.0 de biz.netcentric.aem (dépenda
 ## Limites
 
 Le JS est un point d'entrée sans comportement custom, la fixture Hero charge un original DAM local; aucune ressource de thème autonome supplémentaire n'est nécessaire à cette tranche. Les cas complets de responsive, accessibilité, interactions Core, sources/authoring et Live Development restent à qualifier dans le scope approuvé. G1 package-level intégral/G2/G3 complets restent ouverts; G4 #6, G5 #7, G6 #8/#9. La reproductibilité binaire de l'archive n'est pas revendiquée. Les assets et fixtures ne constituent pas un site AEM rendu; pas de promesse de compatibilité runtime.
+
+## Pilote Batch B — Core Download
+
+Le skin neutre de `.cmp-download*` réutilise les tokens, couleurs, rayons et états de focus du thème. Il compose les propriétés native en grille adaptative, enveloppe les textes longs et laisse l'action comme lien natif avec état `hover` et `:focus-visible`. Aucun Style ID n'est ajouté à la policy `download.default`.
+
+Le Lab contient des fixtures EN/FR complètes, partielles et minimales. Elles sont des simulations HTML originales fondées sur les hooks HTL Core Download v2 2.33.0; les liens pointent vers des PDF locaux nommés `download.local-pdf`. Cette couverture ne reproduit pas le DownloadServlet, les headers HTTP, les permissions ou l'authoring AEM et ne constitue pas une preuve runtime.
