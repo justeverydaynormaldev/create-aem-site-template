@@ -148,6 +148,10 @@ Après review indépendante, les fixtures séparèrent les instances selon les o
 
 Remediation validée sur le head `6f6b94062daa564228a2f22b30ce2d5bacf80458` : Node `22.23.5`, npm `10.9.9`, Playwright `1.66.1`, axe-core `4.14.1`, Chromium `161.0.8219.4`; `validate:site`, 418 tests Node, 29 tests Lab, typecheck Theme et package Adobe passent. Package `reference-site-0.1.0.zip`, 104804 octets, SHA-256 `80db3468a3b3885c0253170172cc283f7ac4869a9e03fc9846be87a481a09fbd`; rebuild autonome, personnalisation de token, parité dist/ZIP/rapport et lockfiles inchangés passent. Aucun runtime AEM exécuté.
 
+## Batch B.5 — formulaires hors ligne
+
+Work item [#80](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/80), sous #4/#5 : les cinq contrats Form Container, Text, Options, Hidden et Button rejoignent les 22 contrats déjà illustrés, soit 27/27 couverts par skin ou hooks offline. Cette couverture ne change pas leur statut `site-configured` ni ne constitue une qualification runtime. Le skin utilise les tokens et `_content.scss` existants; aucun Style ID, policy, contenu JCR, clientlib ou service n'est ajouté. Le harnais non-form EN/FR, ses écarts délibérés du HTL réel et les prérequis de sécurité et d'accessibilité sont détaillés dans [la provenance](../lab/fixtures/README.md). Aucun JS de validation ou soumission ni formulaire opérationnel n'est livré dans le Lab; #6 reste nécessaire.
+
 ## Batch B.4 — preuves locales Embed et PDF Viewer
 
 Validation du code et des fixtures au commit `b59cf49b54887ac058091b62a5e116b683eca45a`; le commit documentaire ultérieur ne modifie pas le payload testé. Node `22.23.5`, npm `10.9.9`, Python `3.12.3`, Java `17.0.21.1`, Maven `3.10.2`, Playwright `1.66.1`, axe-core `4.14.1`, Chromium système `158.0.8127.0` (`CHROMIUM_PATH=/usr/bin/chromium`). Aucun changement de dépendance ni de lockfile.
