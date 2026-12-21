@@ -55,6 +55,10 @@ for(const locale of ['en','fr']){
         expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
       }
       const action=page.locator('#pdf-alternative .cmp-download__action');
+      const alternative=page.locator('#pdf-alternative');
+      await expect(alternative.locator(':scope > h3.cmp-download__title')).toHaveCount(1);
+      await expect(alternative.locator(':scope > h3.cmp-download__title > a.cmp-download__title-link')).toHaveAttribute('href','/assets/download-'+locale+'.pdf');
+      await expect(alternative.locator(':scope > div.cmp-download__description > p')).toHaveCount(1);
       await expect(action).toHaveAttribute('href','/assets/download-'+locale+'.pdf');
       const response=await request.get('/assets/download-'+locale+'.pdf');
       expect(response.status()).toBe(200);
