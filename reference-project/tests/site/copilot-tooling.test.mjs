@@ -43,10 +43,19 @@ test('Copilot guidance is local, optional and explicitly packaged for the standa
  for(const command of ['npm ci','npm run typecheck','npm run build','npm run watch'])assert.ok(instructions.includes(command));
  const themeReadme=await read('theme/README.md');
  for(const command of ['npm ci','npm run typecheck','npm run build','npm run watch'])assert.ok(themeReadme.includes(command));
+ for(const contract of [
+  'Core Components 2.33.0',
+  'Site Theme Builder 6.0.1',
+  'TLS désactivé',
+  'binding loopback non explicite',
+  'transfert des requêtes non substituées',
+  `Ces risques n'ont pas été testés par exposition réseau`,
+  `L'activation sécurisée et la qualification runtime sont différées`
+ ])assert.ok(themeReadme.includes(contract),`Theme README must preserve ${contract}`);
  assert.match(instructions,/D3 ADAPT/);
  assert.match(instructions,/runtime/);
  for(const path of [
-  'docs/native-vertical-slice.md','docs/delivery-integration-guide.md','README.md','.nvmrc',
+  'docs/native-vertical-slice.md','docs/delivery-integration-guide.md','README.md','.nvmrc','manifests/site-foundation.json',
   'theme/src/tokens/_primitives.scss','theme/src/tokens/_semantic.scss','theme/src/tokens/_context.scss',
   'theme/src/components/','theme/.env.example'
  ])assert.ok((await stat(join(root,path))).isFile()||(await stat(join(root,path))).isDirectory(),`${path} must resolve locally`);

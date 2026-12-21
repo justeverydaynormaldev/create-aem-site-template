@@ -1,6 +1,6 @@
 # Reference Site Theme
 
-Theme frontend autonome, sans backend et sans réimplémentation des comportements Core. Il utilise Node.js 22.12+, npm 10.9.4 et Vite. Les commandes se lancent depuis ce dossier :
+Première tranche de skin neutre du contrat Core Components 2.33.0, sans backend ni réimplémentation des comportements Core. Ce Theme frontend autonome utilise Node.js 22.12+, npm 10.9.4, Vite et Site Theme Builder 6.0.1. Les commandes se lancent depuis ce dossier :
 
 ```sh
 npm ci
@@ -13,4 +13,4 @@ Le build produit les entrées CSS et JS utilisées par le Site Template dans `di
 
 Les tokens primitifs sont dans `src/tokens/_primitives.scss`, les rôles et modes clair/sombre dans `_semantic.scss`, et les contextes de page et de section dans `_context.scss`. Le markup et les classes de décoration Core sont les hooks de style. Ne pas modifier les Style IDs ni le contenu JCR pour changer le skin.
 
-Le mode D3 ADAPT conserve le build et le watch Vite offline. La CLI proxy/live Adobe n'est pas activée; ne pas lancer ni remplacer le proxy. `.env.example` est un exemple, pas un mode live fonctionnel. Une compilation, une fixture ou une inspection visuelle offline ne constitue pas un test réseau ou une preuve de fonctionnement AEM runtime. L'accès AEM, l'activation live et la qualification runtime ne sont pas inclus dans ce Theme autonome.
+Le mode D3 ADAPT conserve le build et le watch Vite offline. L'inspection source-level de Site Theme Builder 6.0.1 a relevé trois risques dans son proxy : TLS désactivé, binding loopback non explicite et transfert des requêtes non substituées. Ces risques n'ont pas été testés par exposition réseau. La CLI proxy/live Adobe n'est pas activée; ne pas lancer ni remplacer le proxy. `.env.example` est un exemple, pas un mode live fonctionnel. Une compilation, une fixture ou une inspection visuelle offline ne constitue pas un test réseau ou une preuve de fonctionnement AEM runtime. L'activation sécurisée et la qualification runtime sont différées et suivies séparément par le mainteneur; elles ne sont pas incluses dans ce Theme autonome.
