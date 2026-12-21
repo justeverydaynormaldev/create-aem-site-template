@@ -137,3 +137,16 @@ test('distribution openItem mismatch fails before creating build staging',async 
   assert.match(showcaseResult.stderr,/includeShowcase must be a boolean/);
   assert.deepEqual(await readdir(staging),[],'A non-boolean includeShowcase must fail before staging');
 });
+
+test('physical materialization refuses a symlink alias to the tracked source without mutation',async t=>{
+ const temporary=await mkdtemp(join(tmpdir(),'profile-symlink-reject-'));
+ t.after(()=>rm(temporary,{recursive:true,force:true}));
+ const alias=join(temporary,'reference-project');
+ await symlink(sourceRoot,alias,'dir');
+ const before=graphDigest(await loadReferenceSource(sourceRoot));
+ await assert.rejects(
+  materializeProfile(alias,parsePackageSelection(['--language','en','--profile','essential'])),
+  /tracked Reference Project or a symlink alias/
+ );
+ assert.equal(graphDigest(await loadReferenceSource(sourceRoot)),before,'Symlink alias mutated tracked source');
+});

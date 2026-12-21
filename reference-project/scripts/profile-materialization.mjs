@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {lstat, readFile, rm, writeFile} from 'node:fs/promises';
+import {lstat, readFile, realpath, rm, writeFile} from 'node:fs/promises';
 import {resolve, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {validate as validateStatic} from './validation/static.mjs';
@@ -39,7 +39,7 @@ async function validateSelectedTree(projectRoot,selection) {
  */
 export async function materializeProfile(projectRoot,requestedSelection) {
   const root=resolve(projectRoot);
-  assert.notEqual(root,referenceRoot,'Refusing to materialize into the tracked Reference Project');
+  assert.notEqual(await realpath(root),await realpath(referenceRoot),'Refusing to materialize into the tracked Reference Project or a symlink alias');
   const selection=normalizeSelection(requestedSelection);
   const source=await loadReferenceSource(root);
   assert.deepEqual(source.issues,[],'Source profile must pass reference-inventory validation');

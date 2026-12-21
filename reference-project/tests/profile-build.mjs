@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {cp,mkdtemp,readdir,rm,mkdir} from 'node:fs/promises';
+import {cp,mkdtemp,readdir,rm,mkdir,readFile} from 'node:fs/promises';
 import {basename,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
@@ -8,6 +8,8 @@ import {materializeProfile} from '../scripts/profile-materialization.mjs';
 import {parsePackageSelection} from '../scripts/package-selection.mjs';
 
 const sourceRoot=fileURLToPath(new URL('../',import.meta.url));
+const sourceManifest=JSON.parse(await readFile(join(sourceRoot,'manifests/site-foundation.json'),'utf8'));
+assert.equal(sourceManifest.showcase.contentMode,'reference-source','Maintainer profile proof requires the complete reference-source');
 const temporary=await mkdtemp(join(tmpdir(),'reference-site-essential-en-'));
 const projectRoot=join(temporary,'project');
 const ignored=new Set(['.git','node_modules','dist','target']);

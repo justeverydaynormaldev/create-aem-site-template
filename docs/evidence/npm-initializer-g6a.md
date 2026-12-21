@@ -7,26 +7,28 @@ une validation Adobe, ni une preuve d'import ou de runtime AEM.
 ## Vérifications observées
 
 - Avec Node `v22.23.5` et npm `10.9.4`, la suite complète `npm test` en
-  `reference-source` a réussi **440/440**, sans échec ni skip, avant l'ajout
-  final du test de préflight décrit ci-dessous.
-- Après le durcissement du préflight distribution, `node --test
-  tests/site/profile-materialization.test.mjs` a réussi **4/4** (0 skip).
-  Le test d'intégration construit deux projets externes malformés et confirme
-  que `TMPDIR` reste vide lorsque `siteTemplate.openItem` ne correspond pas ou
-  lorsque `includeShowcase` n'est pas booléen. La matrice de neuf profils est
-  comparée à l'oracle indépendant. Une nouvelle suite source complète n'a pas
-  été terminée après ce dernier changement.
-- Le parcours `npm run test:profile-build` sur une distribution Essential EN
-  externe a réussi avant le durcissement final du préflight : test de contrat
-  distribution **1/1**, Lab **40/40**, validations L1/L2/inventaire/L3,
-  FileVault **12 validateurs**, build Adobe et vérification du rapport.
-  ZIP observé : 86 397 octets, SHA-256
-  `39c66a9e66c4a25d5fc53c3437bfebed989c2b06586cf2e898fadb96eab4ce2b`.
-  Ce parcours n'a pas été relancé après le durcissement final.
-- Le build de référence Starter EN/FR et son vérificateur ont réussi avant le
-  durcissement final. ZIP observé : 108 184 octets, SHA-256
-  `a58980296e7bb8f49767c8010435c5ce6721aec5189d7354d102960537c96445`;
-  le rapport déclarait `contentMode=reference-source`.
+  `reference-source` a réussi **443/443**, sans échec ni skip, après remédiation.
+- Les tests ciblés de remédiation ont réussi **8/8** : archive, workflow,
+  matrice de neuf profils, refus Essential + Showcase, incohérence `openItem`,
+  booléen Showcase, alias symlink.
+- Le workflow distribué est vérifié structurellement : il conserve G5
+  (`validate:site`, `npm test`, Lab et build Adobe) et ne contient plus
+  `test:profile-proof`, `test:profile-build` ni `profile-build.mjs`.
+- Les tests communs applicables sont exécutés en modes référence/distribution :
+  chemins/artifacts, allowlist Copilot/Theme, modèle DocView et archive
+  FileVault. Les tests source-only restent explicitement applicables uniquement
+  à `reference-source`; la suite distribution conserve L1/L2/inventaire/L3/census.
+- Le parcours mainteneur/reférence `npm run test:profile-proof` sur une distribution Essential EN
+  externe a réussi après remédiation : test de contrat distribution **1/1**,
+  Lab **40/40**, validations L1/L2/inventaire/L3, FileVault **12 validateurs**,
+  build Adobe et vérification du rapport. ZIP observé : 86 400 octets,
+  SHA-256 `2960e314bffb31088b8d939d6c53a5bab5ee80badd174a045b6c6a3bd3332d95`;
+  `lockfiles=unchanged`, `contentMode=distribution`, graph digest
+  `f2992843b8937af38240783626c7c5cdfbca9347df61d97e028243fea86c9621`.
+- Le build de référence Starter EN/FR et son vérificateur ont réussi sur le head
+  remédié. ZIP observé : 108 187 octets, SHA-256
+  `d3946a6377ec120b9f8bb62857b613f96032b6b59a7eee915c2a206d53380a09`;
+  le rapport déclare `contentMode=reference-source`.
 - Lockfiles inchangés lors des builds observés :
   `package-lock.json` SHA-256
   `ca2de2d27c941bbeb1e12e46302f5e8f6529756b53c9c06d012802a9839be0c4`;
