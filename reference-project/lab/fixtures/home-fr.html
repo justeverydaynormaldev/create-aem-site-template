@@ -136,6 +136,18 @@
 <article id="cf-single" class="cmp-contentfragment cmp-contentfragment--example" data-cmp-contentfragment-model="example"><h3 class="cmp-contentfragment__title">Fragment avec paragraphes</h3><div class="cmp-contentfragment__elements"><div></div><div><p>Un paragraphe de texte unique.</p><div></div></div></div></article>
 <section id="cf-list" class="cmp-contentfragmentlist"><article class="cmp-contentfragment cmp-contentfragment--first" data-cmp-contentfragment-model="example"><h3 class="cmp-contentfragment__title">Premier fragment</h3><dl class="cmp-contentfragment__elements"><div class="cmp-contentfragment__element cmp-contentfragment__element--summary" data-cmp-contentfragment-element-type="string"><dt class="cmp-contentfragment__element-title">Résumé</dt><dd class="cmp-contentfragment__element-value">Première valeur.</dd></div></dl></article><article class="cmp-contentfragment cmp-contentfragment--second" data-cmp-contentfragment-model="example"><h3 class="cmp-contentfragment__title">Deuxième fragment</h3><dl class="cmp-contentfragment__elements"><div class="cmp-contentfragment__element cmp-contentfragment__element--summary" data-cmp-contentfragment-element-type="string"><dt class="cmp-contentfragment__element-title">Résumé</dt><dd class="cmp-contentfragment__element-value">Deuxième valeur.</dd></div></dl></article></section>
 </section>
+<section id="document-hooks" aria-labelledby="document-hooks-heading">
+<h2 id="document-hooks-heading">Embed et PDF Viewer — hooks CSS hors ligne</h2>
+<p>Avec la baseline restrictive, aucun contenu Embed ni PDF Viewer ne s’affiche. Ceci n’est pas un rendu AEM.</p>
+<div id="document-baseline"></div>
+<h3>Exemples de placeholders edit/preview</h3>
+<div id="document-placeholders"><div class="cq-placeholder" data-emptytext="Embed"></div><div class="cq-placeholder cmp-pdfviewer" data-emptytext="PDF Viewer - Configuration contextuelle requise"></div><div class="cq-placeholder cmp-pdfviewer" data-emptytext="PDF Viewer - Sélectionner un document"></div></div>
+<h3>Harnais CSS uniquement illustratif</h3>
+<p>Hooks de wrappers vides, sans composant configuré, fournisseur ni viewer.</p>
+<div class="section-context--highlight"><div id="embed-harness" class="cmp-embed" style="block-size:3rem"></div></div>
+<div class="section-context--supporting"><div id="pdf-harness" class="cmp-pdfviewer"><div class="cmp-pdfviewer__content" style="block-size:3rem"></div></div></div>
+<div id="pdf-alternative" class="cmp-download"><h3 class="cmp-download__title">Alternative éditoriale</h3><p class="cmp-download__description">Un téléchargement local séparé, pas un repli automatique du viewer.</p><a class="cmp-download__action" href="/assets/download-fr.pdf"><span class="cmp-download__action-text">Télécharger le PDF local</span></a></div>
+</section>
 </main>
 <footer><div class="cmp-container"><p>Reference Site — Offline Lab</p></div></footer>
 </body></html>

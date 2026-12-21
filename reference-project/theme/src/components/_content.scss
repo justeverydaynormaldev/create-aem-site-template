@@ -36,6 +36,14 @@
 .cmp-download__property { min-inline-size: 0; overflow-wrap: anywhere; }
 .cmp-download__property-label { font-weight: 700; }
 .cmp-download__property-content { margin: 0; }
+.cmp-embed:not(.cq-placeholder),
+.cmp-pdfviewer:not(.cq-placeholder) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+}
+.cmp-pdfviewer:not(.cq-placeholder) > .cmp-pdfviewer__content { min-inline-size: 0; }
 .cmp-list,
 .cmp-contentfragment,
 .cmp-contentfragmentlist {

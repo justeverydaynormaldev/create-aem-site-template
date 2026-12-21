@@ -4,6 +4,71 @@ import {mkdir,writeFile,rm} from 'node:fs/promises';
 
 for(const locale of ['en','fr']){
   for(const colorScheme of ['light','dark']){
+    test(locale+' '+colorScheme+' — Embed et PDF Viewer hooks CSS hors ligne',async({page,request})=>{
+      const external=[];
+      await page.route('**/*',route=>{
+        if(new URL(route.request().url()).origin!=='http://127.0.0.1:4173'){
+          external.push(route.request().url());
+          return route.abort();
+        }
+        return route.continue();
+      });
+      await page.emulateMedia({colorScheme});
+      for(const context of ['promotional','editorial','default']){
+        await page.goto('/fixture/'+locale+'?context='+context);
+        const section=page.locator('#document-hooks');
+        const placeholders=section.locator('#document-placeholders > .cq-placeholder');
+        const embed=section.locator('#embed-harness');
+        const pdf=section.locator('#pdf-harness');
+        const content=pdf.locator(':scope > .cmp-pdfviewer__content');
+        await expect(section.locator('#document-baseline').locator('.cmp-embed, .cmp-pdfviewer')).toHaveCount(0);
+        await expect(placeholders).toHaveCount(3);
+        await expect(placeholders.nth(0)).not.toHaveClass(/cmp-embed/);
+        await expect(placeholders.nth(1)).toHaveClass(/cmp-pdfviewer/);
+        await expect(placeholders.nth(2)).toHaveClass(/cmp-pdfviewer/);
+        for(const placeholder of await placeholders.all()){
+          await expect(placeholder).toHaveAttribute('data-emptytext',/.+/);
+          await expect(placeholder).toHaveCSS('outline-style','none');
+          await expect(placeholder.locator('.cmp-pdfviewer__content')).toHaveCount(0);
+        }
+        await expect(content).toHaveCount(1);
+        await expect(section.locator('iframe, object, embed, script')).toHaveCount(0);
+        expect(await section.innerHTML()).not.toMatch(/data-cmp-(?:is|client-id|report-suite-id|document-path|viewer-config-json)\s*=/i);
+        const border=await page.locator('#separator-default .cmp-separator__horizontal-rule').evaluate(el=>getComputedStyle(el).borderTopColor);
+        for(const hook of [embed,pdf]){
+          await expect(hook).toHaveCSS('outline-style','solid');
+          await expect(hook).toHaveCSS('outline-width','1px');
+          await expect(hook).toHaveCSS('outline-color',border);
+          await expect(hook).not.toHaveAttribute('data-cmp-is',/.+/);
+        }
+        for(const width of [320,360,1200]){
+          await page.setViewportSize({width,height:900});
+          expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+          for(const hook of [embed,pdf,content]){
+            expect(await hook.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+            expect((await hook.boundingBox()).width).toBeLessThanOrEqual(width);
+          }
+        }
+        await content.evaluate(el=>{el.style.inlineSize='137px';el.style.blockSize='71px';});
+        await expect(content).toHaveCSS('width','137px');
+        await expect(content).toHaveCSS('height','71px');
+        expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+      }
+      const action=page.locator('#pdf-alternative .cmp-download__action');
+      await expect(action).toHaveAttribute('href','/assets/download-'+locale+'.pdf');
+      const response=await request.get('/assets/download-'+locale+'.pdf');
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toContain('application/pdf');
+      await tabTo(page,action);
+      await expect(action).toBeFocused();
+      await expect(action).toHaveCSS('outline-width','3px');
+      expect(external).toEqual([]);
+    });
+  }
+}
+
+for(const locale of ['en','fr']){
+  for(const colorScheme of ['light','dark']){
     test(locale+' '+colorScheme+' — contenu réutilisable offline',async({page})=>{
       await page.emulateMedia({colorScheme});
       for(const context of ['promotional','editorial','default']){
