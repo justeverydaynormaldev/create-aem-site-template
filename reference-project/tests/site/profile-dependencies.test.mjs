@@ -106,7 +106,7 @@ test('package CLI rejects invalid arguments and Essential + Showcase before stag
   ]){
    const result=spawnSync(process.execPath,['scripts/build-package.mjs',...args],{
     cwd:fileURLToPath(new URL('../..',import.meta.url)),
-    env:{...process.env,TMPDIR:temporary},
+    env:{...process.env,TMPDIR:temporary,NODE_DISABLE_COMPILE_CACHE:'1'},
     encoding:'utf8',
     timeout:10000
    });

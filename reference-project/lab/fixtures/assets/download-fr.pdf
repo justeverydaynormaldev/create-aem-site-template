@@ -1,0 +1,117 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (fr-CA) /MarkInfo << /Marked true >> /StructTreeRoot 7 0 R /ViewerPreferences << /DisplayDocTitle true >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R /StructParents 0 /Tabs /S >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding /ToUnicode 6 0 R >>
+endobj
+5 0 obj
+<< /Length 439 >>
+stream
+/H1 << /MCID 0 >> BDC
+BT /F1 24 Tf 1 0 0 1 60 720 Tm <4578656d706c6520646520646f63756d656e74> Tj ET
+EMC
+/P << /MCID 1 >> BDC
+BT /F1 13 Tf 1 0 0 1 60 670 Tm <436520646f63756d656e74206492756e65207061676520696c6c757374726520756e20636f6e74656e7520e96469746f7269616c2e> Tj ET
+EMC
+/P << /MCID 2 >> BDC
+BT /F1 13 Tf 1 0 0 1 60 634 Tm <52656d706c6163657a2d6c652070617220766f7472652070726f70726520646f63756d656e742061636365737369626c652e> Tj ET
+EMC
+endstream
+endobj
+6 0 obj
+<< /Length 642 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /ReferenceUnicode def
+/CMapType 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+27 beginbfchar
+<20> <0020>
+<2D> <002D>
+<2E> <002E>
+<43> <0043>
+<45> <0045>
+<52> <0052>
+<61> <0061>
+<62> <0062>
+<63> <0063>
+<64> <0064>
+<65> <0065>
+<67> <0067>
+<69> <0069>
+<6C> <006C>
+<6D> <006D>
+<6E> <006E>
+<6F> <006F>
+<70> <0070>
+<72> <0072>
+<73> <0073>
+<74> <0074>
+<75> <0075>
+<76> <0076>
+<78> <0078>
+<7A> <007A>
+<92> <2019>
+<E9> <00E9>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+7 0 obj
+<< /Type /StructTreeRoot /K [8 0 R] /ParentTree 12 0 R /ParentTreeNextKey 1 >>
+endobj
+8 0 obj
+<< /Type /StructElem /S /Document /P 7 0 R /K [9 0 R 10 0 R 11 0 R] >>
+endobj
+9 0 obj
+<< /Type /StructElem /S /H1 /P 8 0 R /Pg 3 0 R /K 0 >>
+endobj
+10 0 obj
+<< /Type /StructElem /S /P /P 8 0 R /Pg 3 0 R /K 1 >>
+endobj
+11 0 obj
+<< /Type /StructElem /S /P /P 8 0 R /Pg 3 0 R /K 2 >>
+endobj
+12 0 obj
+<< /Nums [0 [9 0 R 10 0 R 11 0 R]] >>
+endobj
+13 0 obj
+<< /Title <FEFF004500780065006D0070006C006500200064006500200064006F00630075006D0065006E0074> /Author (Reference Site project) >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000176 00000 n 
+0000000233 00000 n 
+0000000385 00000 n 
+0000000499 00000 n 
+0000000989 00000 n 
+0000001682 00000 n 
+0000001776 00000 n 
+0000001862 00000 n 
+0000001932 00000 n 
+0000002002 00000 n 
+0000002072 00000 n 
+0000002126 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R /Info 13 0 R >>
+startxref
+2271
+%%EOF

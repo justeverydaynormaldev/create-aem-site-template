@@ -34,7 +34,7 @@ Les exemples EN/FR sont des compositions originales statiques, et non des captur
 
 Le skin réutilise les tokens et le CSS compilé du thème. Les exemples partiels, vides et placeholders ne calculent aucun état. Résolution/localisation XF, sélection de modèle/variation/paragraphes CF, requêtes, tri et permissions, rendu, ACDL, authoring, performance et ordre des clientlibs restent différés à #6. Aucun service externe ni script de simulation n'est requis. La limite Carousel acceptée en B.2 demeure inchangée.
 
-Fixtures originales dérivées de la composition source Starter EN/FR (`site/src/main/content/jcr_root/content/reference-site/{en/home,fr/accueil}/.content.xml`), du catalogue et des scénarios `teaser.hero`, `teaser.context-variations`, `container.grid`, `navigation.language-root`, `language-navigation.multilingual`. Version de contrat Core Components 2.33.0, hooks et intentions vérifiables dans les six manifestes, preuves upstream versionnées dans le catalogue; markup représentatif, pas une capture de rendu AEM. Asset hero original existant servi directement; texte et destinations de lien localisés, CTA dirigé vers une ancre de fixture pour éviter des URLs AEM non disponibles. Les wrappers de décoration sont représentatifs; le header/footer est une composition minimale des hooks natifs, pas un rendu XF réel. Aucun script Core simulé, pas de collecte ni d'appel externe. Le serveur change uniquement la classe du body pour tester le contexte; aucune variation du composant. Empreintes Git des fixtures versionnées; #6 vérifiera le rendu réel.
+Fixtures originales dérivées de la composition source Starter EN/FR (`site/src/main/content/jcr_root/content/reference-site/{en/home,fr/accueil}/.content.xml`), du catalogue et des scénarios `teaser.hero`, `teaser.context-variations`, `container.grid`, `navigation.language-root`, `language-navigation.multilingual`. Version de contrat Core Components 2.33.0, hooks et intentions vérifiables dans les six manifestes, preuves upstream versionnées dans le catalogue; markup représentatif, pas une capture de rendu AEM. L'asset Hero est servi depuis la copie locale de développement `lab/fixtures/assets/hero.jpg`, identique à l'original DAM et vérifiable par SHA-256 dans son README; les assets du Lab ne dépendent pas de la présence des assets Starter dans un profil Essential. Texte et destinations de lien localisés, CTA dirigé vers une ancre de fixture pour éviter des URLs AEM non disponibles. Les wrappers de décoration sont représentatifs; le header/footer est une composition minimale des hooks natifs, pas un rendu XF réel. Aucun script Core simulé, pas de collecte ni d'appel externe. Le serveur change uniquement la classe du body pour tester le contexte; aucune variation du composant. Empreintes Git des fixtures versionnées; #6 vérifiera le rendu réel.
 
 ## Skin pilote Core Download v2
 
@@ -42,7 +42,7 @@ Les fixtures EN/FR ajoutées pour le pilote Batch B utilisent uniquement les hoo
 
 `download-complete` présente toutes les métadonnées; `download-partial` ne présente que le nom de fichier avec un titre et un nom longs; `download-minimal` omet les métadonnées et l’action. Ces variantes vérifient les conditions du HTL inspecté sans créer de conteneurs factices ni de JavaScript custom.
 
-Les liens utilisent `/assets/download-en.pdf` ou `/assets/download-fr.pdf`, c'est-à-dire des PDF locaux existants sous `download.local-pdf`. Ils sont explicitement une destination de simulation hors ligne. Ils ne prouvent ni `coredownload`, ni URL HTTP, ni Content-Disposition, ni ACL, ni headers conditionnels, ni authoring AEM. Leur présence ne certifie pas un rendu ni un comportement runtime.
+Les liens utilisent `/assets/download-en.pdf` ou `/assets/download-fr.pdf`, servis depuis les copies locales `lab/fixtures/assets/download-en.pdf` et `download-fr.pdf`. Les copies sont byte-for-byte les originaux du DAM de référence; leurs chemins sources et SHA-256 sont consignés dans `lab/fixtures/assets/README.md`. Elles sont des destinations de simulation hors ligne, séparées du payload AEM sélectionné. Elles ne prouvent ni `coredownload`, ni URL HTTP, ni Content-Disposition, ni ACL, ni headers conditionnels, ni authoring AEM. Leur présence ne certifie pas un rendu ni un comportement runtime.
 
 ## Correspondance Core Download v2.33.0
 
@@ -60,7 +60,7 @@ Source upstream vérifiée : `download.html` du tag `core.wcm.components.reactor
 | `<dt>/<dd>` avec labels i18n | `<dt>/<dd>` avec libellés EN/FR locaux |
 | Action conditionnelle sur `download.url && download.actionText` | `<a class="cmp-download__action">` uniquement dans les variantes avec URL/action simulées |
 | Attribut HTML natif `download` sur le lien | Non reconstitué : le HTL upstream n’ajoute pas cet attribut |
-| URL `download.url` / servlet `coredownload` | Non reconstitué : seuls `/assets/download-{locale}.pdf` locaux sont servis |
+| URL `download.url` / servlet `coredownload` | Non reconstitué : seuls `/assets/download-{locale}.pdf` depuis les copies locales du Lab sont servis |
 
 Le GET des PDF locaux est limité à une vérification HTTP/MIME et à la signature `%PDF-`. Il ne valide ni `Content-Disposition`, ni headers conditionnels, ni ACL, ni Dispatcher, ni comportement du DownloadServlet.
 
