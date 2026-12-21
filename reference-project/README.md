@@ -25,6 +25,10 @@ Le build Adobe natif produit `dist/reference-site-0.1.0.zip` et `dist/package-re
 
 Pour travailler sans instance live, exécuter `npm run lab` et, dans un autre terminal, `npm --prefix theme run watch` après installation et premier build du thème. Aucun proxy n'est nécessaire.
 
+## Aide Copilot facultative
+
+Les instructions du dépôt, l'agent Site Template et ses skills sont disponibles dans `.github/`. Les sources de vérité restent `site/` et `manifests/`; Copilot est facultatif et n'est requis ni pour l'installation ni pour les validations ou le build. Le Theme autonome contient ses propres instructions et compétences dans `theme/.github/`.
+
 ## Utilisation GitHub
 
 Une fois ce projet placé à la racine d'un dépôt GitHub, activer Actions et Dependabot selon les réglages et capacités de ce dépôt. La CI native valide les PR, les push sur `main` et les tags `v*` ; les tags lancent exactement les mêmes contrôles et déposent le ZIP et le rapport comme artefacts CI pendant sept jours. Elle ne crée ni tag ni release, ne publie aucun package et ne déploie rien. Les formulaires d'issues, le modèle de PR et les catégories de notes de release sont fournis ; les notes ne sont utilisées que lors d'une création de release par un mainteneur. Ces fichiers ne configurent pas automatiquement les protections de branche, les permissions ou les réglages du dépôt. Les workflows imbriqués dans un autre dépôt ne sont pas activés par GitHub.
