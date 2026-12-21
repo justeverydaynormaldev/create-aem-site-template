@@ -152,6 +152,18 @@ Remediation validée sur le head `6f6b94062daa564228a2f22b30ce2d5bacf80458` : No
 
 Work item [#80](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/80), sous #4/#5 : les cinq contrats Form Container, Text, Options, Hidden et Button rejoignent les 22 contrats déjà illustrés, soit 27/27 couverts par skin ou hooks offline. Cette couverture ne change pas leur statut `site-configured` ni ne constitue une qualification runtime. Le skin utilise les tokens et `_content.scss` existants; aucun Style ID, policy, contenu JCR, clientlib ou service n'est ajouté. Le harnais non-form EN/FR, ses écarts délibérés du HTL réel et les prérequis de sécurité et d'accessibilité sont détaillés dans [la provenance](../lab/fixtures/README.md). Aucun JS de validation ou soumission ni formulaire opérationnel n'est livré dans le Lab; #6 reste nécessaire.
 
+Preuves locales : baseline `44919b306b47527019eee0c27cc8512a039b3e76`; Node `22.23.5`, npm `10.9.9`, Java `17.0.21`, Maven `3.10.2`, Playwright `1.66.1`, axe-core `4.14.1`, Chromium `158.0.8127.0`. Les lockfiles restent inchangés; les installations signalent trois advisories moderate hérités.
+
+| Commande | Résultat observé |
+| --- | --- |
+| `python3 scripts/check_foundation.py` et `python3 -m unittest discover -s tests` | PASS, trois tests Foundation. |
+| Depuis `reference-project` : `npm run validate:site` et `npm test` | L1–L3 PASS dans les limites du profil de référence; 418 tests Node PASS. |
+| `npm --prefix theme run typecheck`, `npm run build:theme` | PASS. |
+| `CHROMIUM_PATH=/usr/bin/chromium npm run test:lab` | 37 tests PASS, dont les 33 préexistants. Quatre tests ciblés renforcés rejoués ensuite par `npx playwright test tests/lab/forms.spec.mjs` : PASS. EN/FR, light/dark, trois contextes, 320/360/1200 px, axe et interactions statiques; pas de test du JS Core ni de validation réelle. Une assertion intermédiaire comparait à tort un bouton secondaire transparent; corrigée puis rejouée. Une tentative simultanée a échoué car le port Lab était occupé. |
+| `GITHUB_SHA=$(git rev-parse HEAD) npm run build` puis `node scripts/verify-package-report.mjs` | PASS sur `c5e55ed8fd198857e5de1523ba13fc7068ec3571` : builder Adobe 2.3.2, Theme Builder 6.0.1, FileVault 1.4.0, parité dist/ZIP/rapport, Lab exclu, rebuild autonome et personnalisation de token; 118 fichiers site, 2 fichiers Theme compilés et 17 sources. ZIP local de 105492 octets, SHA-256 `b832c8426097fce33877b8aba94df29378782396ead4c4da50a5dd42cf61ee98`; reproductibilité binaire non revendiquée. Maven signale une résolution DNS impossible pour des métadonnées Apache Nexus sans empêcher le build. Le commit suivant ne modifie que les tests. |
+
+La CI du head de PR exige une approbation mainteneur; ne pas assimiler les résultats locaux ou le run « Initial plan » à cette preuve. Aucun import, rendu, authoring, validation serveur ou test runtime AEM n'a été exécuté.
+
 ## Batch B.4 — preuves locales Embed et PDF Viewer
 
 Validation du code et des fixtures au commit `b59cf49b54887ac058091b62a5e116b683eca45a`; le commit documentaire ultérieur ne modifie pas le payload testé. Node `22.23.5`, npm `10.9.9`, Python `3.12.3`, Java `17.0.21.1`, Maven `3.10.2`, Playwright `1.66.1`, axe-core `4.14.1`, Chromium système `158.0.8127.0` (`CHROMIUM_PATH=/usr/bin/chromium`). Aucun changement de dépendance ni de lockfile.
