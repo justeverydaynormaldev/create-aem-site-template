@@ -1,0 +1,59 @@
+name: CI and release validation
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+      - name: Align npm version for native builder
+        run: npm install --global npm@10.9.4
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm ci --prefix theme
+      - name: Validate source and tests
+        run: |
+          npm run validate:site
+          npm test
+      - name: Typecheck and build theme
+        run: |
+          npm --prefix theme run typecheck
+          npm run build:theme
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Offline Lab responsive and accessibility
+        run: npm run test:lab
+      - name: Native Adobe package and verification
+        id: native-package
+        run: |
+          mvn --version
+          npm run build
+          node scripts/verify-package-report.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: reference-site-native-slice
+          path: |
+            ${{ steps.native-package.outputs.artifact_path }}
+            dist/package-report.json
+          if-no-files-found: error
+          retention-days: 7
