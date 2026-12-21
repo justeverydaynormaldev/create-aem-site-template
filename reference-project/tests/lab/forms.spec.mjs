@@ -25,7 +25,9 @@ for(const locale of ['en','fr']){
         await expect(section.locator('#form-hidden')).toBeHidden();
         await expect(section.locator('#form-hidden')).not.toHaveClass(/cmp-form-hidden/);
         await expect(section.locator('#form-readonly')).toHaveAttribute('readonly','');
+        await expect(section.locator('#form-readonly')).toHaveCSS('background-color',await section.evaluate(el=>getComputedStyle(el).backgroundColor));
         await expect(section.locator('#form-invalid')).toHaveAttribute('aria-describedby','form-invalid-message');
+        await expect(section.locator('#form-invalid')).toHaveCSS('border-top-style','dashed');
         await expect(section.locator('#form-invalid-message')).toContainText(/.+/);
         await expect(section.locator('.cmp-form-options--checkbox input:checked')).toHaveCount(1);
         await expect(section.locator('.cmp-form-options--checkbox input:disabled')).toHaveCount(1);
@@ -33,7 +35,10 @@ for(const locale of ['en','fr']){
         await expect(section.locator('#form-select option:disabled')).toHaveCount(1);
         await expect(section.locator('#form-multiple')).toHaveAttribute('multiple','');
         await expect(section.locator('#form-multiple option:checked')).toHaveCount(1);
+        await expect(section.locator('.cmp-form-options [required]')).toHaveCount(0);
         await expect(section.locator('.cq-placeholder.cmp-form-options')).toHaveAttribute('data-emptytext',/.+/);
+        await expect(section.locator('.cq-placeholder.cmp-form-options')).toHaveCSS('border-top-style','none');
+        await expect(section.locator('.cmp-form-button')).toHaveCSS('background-color',await page.locator('.cmp-teaser__action-link').first().evaluate(el=>getComputedStyle(el).backgroundColor));
         for(const width of [320,360,1200]){
           await page.setViewportSize({width,height:900});
           expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -46,6 +51,9 @@ for(const locale of ['en','fr']){
         await page.keyboard.type('example');
         await page.keyboard.press('Tab');
         await expect(section.locator('#form-area')).toBeFocused();
+        await section.locator('.cmp-form-options--radio input').last().focus();
+        await page.keyboard.press('Space');
+        await expect(section.locator('.cmp-form-options--radio input').last()).toBeChecked();
         await section.locator('.cmp-form-button').focus();
         await page.keyboard.press('Enter');
         await page.keyboard.press('Space');
