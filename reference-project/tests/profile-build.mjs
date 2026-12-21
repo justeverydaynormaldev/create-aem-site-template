@@ -47,6 +47,7 @@ try{
   run('npm',['ci','--prefix','theme'],projectRoot);
   run('npm',['run','validate:site'],projectRoot);
   run('npm',['test'],projectRoot);
+  run('npm',['--prefix','theme','run','typecheck'],projectRoot);
   run('npm',['run','build:theme'],projectRoot);
   run('npm',['run','test:lab'],projectRoot);
   run('npm',['run','build'],projectRoot);
