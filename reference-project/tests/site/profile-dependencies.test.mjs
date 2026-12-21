@@ -1,11 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {mkdtemp,readdir,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,sep} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import AdmZip from 'adm-zip';
 import Ajv from 'ajv';
 import {under} from '../../scripts/validation/repository-model.mjs';
 import {loadReferenceSource,buildReferenceInventory} from '../../scripts/validation/reference-inventory.mjs';
 import {validateContractGraph} from '../../scripts/validation/contracts.mjs';
 import {validateAssets} from '../../scripts/validation/assets.mjs';
+import {assertArchiveParity,readArchiveEntries} from '../../scripts/package-archive.mjs';
+import {packageOutputDirectory,parsePackageSelection} from '../../scripts/package-selection.mjs';
 import {buildProfileFixture} from '../fixtures/profile-graph.mjs';
 import {graphDigest,simulateProvisioning} from '../../scripts/validation/provisioning-simulation.mjs';
 
@@ -35,6 +42,97 @@ const cases=[
 ];
 
 const fixture=(language,profile,includeShowcase)=>buildProfileFixture(source,language,profile,includeShowcase);
+
+test('package CLI accepts exactly the supported profile selections and isolates non-default output',()=>{
+ const outputRoot=join(tmpdir(),'reference-project');
+ const selections=[];
+ for(const language of ['en','fr','en-fr'])for(const profile of ['essential','starter']){
+  const selection=parsePackageSelection(['--language',language,'--profile',profile]);
+  assert.equal(selection.language,language);
+  assert.equal(selection.profile,profile);
+  assert.equal(selection.includeShowcase,false);
+  selections.push(selection);
+  if(profile==='starter'){
+   const withShowcase=parsePackageSelection(['--language',language,'--profile',profile,'--showcase']);
+   assert.equal(withShowcase.includeShowcase,true);
+   selections.push(withShowcase);
+  }
+ }
+ assert.equal(selections.length,9);
+ const outputs=selections.map(selection=>packageOutputDirectory(outputRoot,selection));
+ assert.equal(new Set(outputs).size,9);
+ for(const [index,selection] of selections.entries()){
+  if(selection.key==='starter-en-fr')assert.equal(outputs[index],join(outputRoot,'dist'));
+  else assert.ok(outputs[index].startsWith(join(outputRoot,'dist','profiles')+sep));
+ }
+});
+
+test('package archive validation rejects traversal, duplicates, and symlinks',()=>{
+ const entry=(entryName,attr=0,size=7)=>({entryName,attr,isDirectory:false,header:{size},getData:()=>Buffer.from('fixture')});
+ const archive=entries=>({getEntries:()=>entries});
+ assert.throws(()=>readArchiveEntries(archive([entry('jcr_root/../outside')])),/Unsafe archive path/);
+ assert.throws(()=>readArchiveEntries(archive([entry('jcr_root/item'),entry('jcr_root/item')])),/Duplicate archive path/);
+ assert.throws(()=>readArchiveEntries(archive([entry('jcr_root/link',(0o120777<<16))])),/Symlink/);
+ assert.throws(()=>readArchiveEntries(archive([entry('jcr_root\\item')])),/Unsafe archive path/);
+ assert.throws(()=>readArchiveEntries(archive([entry('jcr_root//item')])),/Unsafe archive path/);
+ assert.throws(()=>readArchiveEntries(archive([entry('jcr_root/large',0,128*1024*1024+1)])),/size limit/);
+ assert.throws(()=>readArchiveEntries(archive(Array.from({length:10001},(_,index)=>entry(`item-${index}`)))),/too many entries/);
+ assert.deepEqual([...readArchiveEntries(archive([entry('jcr_root/item')])).keys()],['jcr_root/item']);
+});
+
+test('package archive validation rejects tampered content against the staging oracle',()=>{
+ const zip=new AdmZip();
+ zip.addFile('jcr_root/item',Buffer.from('tampered'));
+ const actual=readArchiveEntries(zip);
+ const expected=new Map([['jcr_root/item',Buffer.from('expected')]]);
+ assert.throws(()=>assertArchiveParity(actual,expected,'FileVault payload parity'),assert.AssertionError);
+});
+
+test('package CLI rejects invalid arguments and Essential + Showcase before staging',async()=>{
+ const temporary=await mkdtemp(join(tmpdir(),'package-selection-preflight-'));
+ try{
+  for(const [args,message] of [
+   [['--language','xx'],'Unsupported language selection'],
+   [['--profile','unknown'],'Unsupported content profile'],
+   [['--language','en','--profile','essential','--showcase'],'Essential + Showcase is unsupported'],
+   [['--language','fr','--profile','essential','--showcase'],'Essential + Showcase is unsupported'],
+   [['--language','en-fr','--profile','essential','--showcase'],'Essential + Showcase is unsupported'],
+   [['--language','en','--language','fr'],'Duplicate argument'],
+   [['--showcase','--showcase'],'Duplicate argument'],
+   [['--language'],'Missing value for --language'],
+   [['--unknown'],'Unknown argument']
+  ]){
+   const result=spawnSync(process.execPath,['scripts/build-package.mjs',...args],{
+    cwd:fileURLToPath(new URL('../..',import.meta.url)),
+    env:{...process.env,TMPDIR:temporary},
+    encoding:'utf8',
+    timeout:10000
+   });
+   assert.notEqual(result.status,0,args.join(' '));
+   assert.ok(result.stderr.includes(message),`Expected ${message} for ${args.join(' ')}; got ${result.stderr}`);
+   assert.deepEqual(await readdir(temporary),[],args.join(' ')+' must fail before staging');
+  }
+ }finally{
+  await rm(temporary,{recursive:true,force:true});
+ }
+});
+
+test('package CLI rejects a mismatched source revision before staging',async()=>{
+  const temporary=await mkdtemp(join(tmpdir(),'package-revision-preflight-'));
+  try{
+   const result=spawnSync(process.execPath,['scripts/build-package.mjs'],{
+    cwd:fileURLToPath(new URL('../..',import.meta.url)),
+    env:{...process.env,TMPDIR:temporary,GITHUB_SHA:'not-the-checkout-revision'},
+    encoding:'utf8',
+    timeout:10000
+   });
+   assert.notEqual(result.status,0);
+   assert.ok(result.stderr.includes('GITHUB_SHA must match the source checkout'));
+   assert.deepEqual(await readdir(temporary),[]);
+  }finally{
+   await rm(temporary,{recursive:true,force:true});
+  }
+});
 
 function dependencyIssues(g){
  const site=siteOf(g),m=g.manifests;

@@ -15,7 +15,7 @@ Cible : AEMaaCS Sites traditionnel, Page Editor, Quick Site Creation et livraiso
 | Site Template Builder | Projet npm racine avec métadonnées name, version, title, description et autres champs documentés; module site/; previews/; files/ facultatif; theme/ facultatif chez Adobe mais présent dans notre MVP. |
 | Build natif | Le builder officiel appelle le build de thème et Maven, produit site.zip, theme.zip, theme-sources.zip et package.json dans un ZIP versionné. Son alias -latest.zip n'est pas une release immuable. |
 | Theme Builder | Le build frontend est libre de choisir ses outils; le contrat de sortie est dist/css/theme.css, dist/js/theme.js et dist/resources/ pour les assets. Les sources du thème sont un package npm autonome. |
-| Live preview | Le proxy officiel remplace les ressources de thème d'un site AEM par les ressources locales; le watcher de compilation reste à configurer dans le projet. |
+| Live preview | Le proxy Adobe est une référence de contrat, pas une capacité activée dans le projet. Le watch/build Vite reste disponible; l'activation live est différée par décision de sécurité D3. |
 | Front-End Pipeline | Exécute npm run build et livre dist/; l'identité du package frontend est distincte du nom de l'artefact Site Template. |
 | Core Components | Préserver le markup, les comportements JS, les versions de resource types, les content policies et le Style System. Tester le contrat réellement rendu. |
 
@@ -248,18 +248,18 @@ Références : [AEM Style System](https://experienceleague.adobe.com/en/docs/exp
 | Java / Maven | Java 17 et Maven 3.9 comme cible de développement; compatibilité du plugin à tester, versions épinglées au build. |
 | Adobe Site Template Builder | Dépendance dev racine, version publiée et épinglée après vérification; ne pas réimplémenter le ZIP natif. |
 | FileVault Maven Plugin | Build content-package, versions compatibles avec le builder et validations natives; aucun profil de déploiement par défaut. |
-| Adobe Site Theme Builder | Dépendance dev dans theme/ pour proxy et live preview. |
+| Adobe Site Theme Builder | Dépendance dev épinglée à 6.0.1; sa CLI proxy/live n'est pas activée en raison de la décision D3 ADAPT. |
 | CSS / JS build | Vite + Dart Sass, TypeScript vanilla, modules ES en source; sortie JavaScript classique IIFE proposée, à confirmer selon le chargement natif Adobe. |
 | Lint / format | ESLint, Stylelint, Prettier, EditorConfig, tsc --noEmit; contrat de support navigateurs explicite (Browserslist proposé, à relier effectivement aux outils de build concernés). |
 | Tests | Vitest pour les tests unitaires frontend; Node test runner possible pour les scripts/contrats. Playwright et axe-core à introduire avec des scénarios représentatifs; tests AEM séparés. |
 
-D3 accepté par le mainteneur : Vite remplace la proposition initiale esbuild + Sass afin de réduire l'orchestration custom. Opinionated by Default, Replaceable by Design : le contrat npm et dist reste indépendant du bundler. Valider dans #4/#5 les sorties stables dist/css/theme.css, dist/js/theme.js, dist/resources/ (assets présents selon besoin), la résolution relative des assets, le format de script réellement chargé par AEM, la compatibilité navigateur, le mode watch et le proxy Adobe. Pas de Vite dev server en remplacement du live Adobe, pas de dépendance au HTML entrypoint, pas de plugin maison sans nécessité. Node 22 à aligner avec le pipeline cible, versions exactes de Vite/Node à vérifier ensemble. Aucun build démontré à ce stade. Si le contrat échoue, soumettre une alternative à revue.
+D3 retient Vite à la place de la proposition initiale esbuild + Sass afin de réduire l'orchestration custom. Opinionated by Default, Replaceable by Design : le contrat npm et dist reste indépendant du bundler. Les sorties dist/css/theme.css, dist/js/theme.js, dist/resources/, le build et le watch Vite sont conservés. Le TSO a approuvé la disposition ADAPT le 21 décembre 2026 dans [#82](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/82) : l'activation de la CLI proxy/live Adobe n'est pas livrée. L'inspection des sources Site Theme Builder 6.0.1 a relevé TLS désactivé, absence de binding loopback explicite et transfert des requêtes non substituées; ces risques source-level n'ont pas été testés par exposition réseau. Ne pas lancer le proxy ni le remplacer par un proxy custom. Avant toute connexion AEM, #6 exige une solution approuvée qui démontre loopback (proxy et BrowserSync/UI), TLS, traitement des requêtes/credentials, configuration et arrêt propre, puis qualifie substitution, reload et round-trip sur environnement autorisé. Aucune preuve de ces comportements n'est revendiquée.
 
 Les versions exactes des dépendances seront fixées dans #3/#4/#5, avec lockfiles réels et vérification de vulnérabilités. Le builder officiel observé peut installer des dépendances du thème lui-même : vérifier qu'il ne modifie pas les manifestes/lockfiles lors du packaging et échouer en CI en cas de drift. Pas de téléchargement de la référence Adobe.
 
 ## 7. Developer Experience
 
-D3 reste intégralement applicable : le projet généré offre dès la première bêta le Live Development natif Adobe (npm run live) et le développement offline sur fixtures avec un build commun. D6 diffère uniquement la validation d'intégration contre un runtime AEM. Implémenter et valider hors AEM les scripts/configurations et le watch; tester la substitution des ressources locales, le rechargement et le round-trip Download Theme Sources dans #6. Le lab ne remplace pas le proxy Adobe.
+D3 conserve le build/watch Vite et le développement offline sur fixtures avec un build commun. La commande `npm run live` et l'orchestration Adobe ne sont pas livrées. La configuration `.env.example` reste un exemple, sans activation live ni credential. L'activation sécurisée, la substitution des ressources locales, le rechargement et le round-trip Download Theme Sources sont différés à #6. Le Lab ne remplace pas le proxy Adobe.
 
 Commandes cibles (non implémentées) :
 
@@ -278,10 +278,10 @@ npm ci
 npm run lint
 npm test
 npm run build
-npm run live
+npm run watch
 ```
 
-Le build racine appelle le builder officiel, valide l'artefact et conserve un ZIP versionné unique de référence pour distribution; l'alias latest reste local. Le build theme ne dépend que de theme/. Le live utilise le proxy Adobe Site Theme Builder et Vite build --watch (ou mode équivalent validé); prévoir un build initial et une orchestration minimale avec arrêt propre des processus. Interface frontend cible : build, watch, live, lint, format, typecheck, test, validate et clean; format en écriture ne fait pas partie des gates CI. configuration .env locale basée sur .env.example (AEM_URL, AEM_SITE, AEM_PROXY_PORT selon documentation). Aucun credential dans Git, aucun environnement de production par défaut, aucune commande de publication implicite.
+Le build racine appelle le builder officiel, valide l'artefact et conserve un ZIP versionné unique de référence pour distribution; l'alias latest reste local. Le build/watch du thème ne dépend que de theme/. L'activation du proxy Adobe et toute orchestration live restent différées conformément à la décision D3 ADAPT; `.env.example` ne prouve ni disponibilité ni sécurité d'une connexion. Une éventuelle activation exige le gate de sécurité et la qualification runtime #6. Les commandes lint, format, test, validate et clean restent des orientations produit, pas des capacités présumées implémentées. Aucun credential dans Git, aucun environnement de production par défaut, aucune commande de publication implicite.
 
 Les sources du thème téléchargées via le Site Panel doivent conserver le README, scripts, lockfile et tooling Copilot embarqués. La CI ne suppose pas que les fichiers cachés survivent au round-trip AEM; le vérifier réellement. Le nom NPM effectif du thème après provisioning et téléchargement est à relever; ne pas présumer qu'il est conservé. La sélection de version du thème et les changements de prefixPath restent natifs. Aucune association partagée forcée.
 
