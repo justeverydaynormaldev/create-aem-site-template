@@ -9,12 +9,22 @@ for(const locale of ['en','fr']){
       for(const context of ['promotional','editorial','default']){
         await page.goto('/fixture/'+locale+'?context='+context);
         const simple=page.locator('#list-default');
+        const minimal=page.locator('#list-default-minimal');
         const featured=page.locator('#list-featured');
         const delegated=page.locator('#list-teaser');
         await expect(simple.locator(':scope > li')).toHaveCount(2);
-        await expect(simple.locator(':scope > li').first().locator('a > .cmp-list__item-date')).toHaveCount(1);
-        await expect(simple.locator(':scope > li').first().locator(':scope > .cmp-list__item-description')).toHaveCount(1);
-        await expect(simple.locator(':scope > li').last().locator('a, .cmp-list__item-date, .cmp-list__item-description')).toHaveCount(0);
+        for(const item of await simple.locator(':scope > li').all()){
+          await expect(item.locator(':scope > a')).toHaveCount(1);
+          await expect(item.locator(':scope > a > .cmp-list__item-title')).toHaveCount(1);
+          await expect(item.locator(':scope > a > .cmp-list__item-date')).toHaveCount(1);
+          await expect(item.locator(':scope > .cmp-list__item-description')).toHaveCount(1);
+        }
+        await expect(minimal.locator(':scope > li')).toHaveCount(2);
+        await expect(minimal.locator('.cmp-list__item-date')).toHaveCount(0);
+        await expect(minimal.locator('.cmp-list__item-description')).toHaveCount(0);
+        await expect(minimal.locator(':scope > li').first().locator('a')).toHaveCount(1);
+        await expect(minimal.locator(':scope > li').last().locator('a')).toHaveCount(0);
+        await expect(minimal.locator(':scope > li').last().locator('.cmp-list__item-title')).toHaveCount(1);
         await expect(page.locator('#list-empty > li')).toHaveCount(0);
         await expect(page.locator('#reusable-placeholders > .cq-placeholder')).toHaveCount(4);
         await expect(page.locator('#reusable-placeholders > [hidden]')).toHaveCount(1);
@@ -35,7 +45,7 @@ for(const locale of ['en','fr']){
         for(const width of [320,360,1200]){
           await page.setViewportSize({width,height:900});
           expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-          for(const node of await page.locator('#list-default, #list-featured, #list-teaser, #cf-multi, #cf-single, #cf-list').all()){
+          for(const node of await page.locator('#list-default, #list-default-minimal, #list-featured, #list-teaser, #cf-multi, #cf-single, #cf-list').all()){
             expect(await node.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
           }
         }
@@ -81,19 +91,19 @@ for (const locale of ['en','fr']) {
       await expect(page.locator('.cmp-page__skiptomaincontent-link')).toBeFocused();
       expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
       await page.setViewportSize({width:1200,height:900});
-      const teaser=page.locator('.cmp-teaser').first();
+      const teaser=page.locator('.teaser--featured .cmp-teaser');
       expect(await teaser.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2);
       const text=await teaser.innerHTML();
       const font=await page.locator('h1').evaluate(el=>getComputedStyle(el).fontSize);
       await page.goto('/fixture/'+locale+'?context=editorial');
-      expect(await page.locator('.cmp-teaser').first().innerHTML()).toBe(text);
+      expect(await page.locator('.teaser--featured .cmp-teaser').innerHTML()).toBe(text);
       expect(await page.locator('h1').evaluate(el=>getComputedStyle(el).fontSize)).not.toBe(font);
-      expect(await page.locator('.cmp-teaser').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
+      expect(await page.locator('.teaser--featured .cmp-teaser').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
       await page.goto('/fixture/'+locale+'?context=default');
-      expect(await page.locator('.cmp-teaser').first().innerHTML()).toBe(text);
+      expect(await page.locator('.teaser--featured .cmp-teaser').innerHTML()).toBe(text);
       await page.goto('/fixture/'+locale);
       await page.locator('.teaser--featured').evaluate(el=>el.style.width='320px');
-      expect(await page.locator('.cmp-teaser').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
+      expect(await page.locator('.teaser--featured .cmp-teaser').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
       expect(errors).toEqual([]);
       expect(failures).toEqual([]);
     });
