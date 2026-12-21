@@ -15,12 +15,12 @@ import {graphDigest,simulateProvisioning} from './validation/provisioning-simula
 import {buildProfileFixture} from '../tests/fixtures/profile-graph.mjs';
 import {assertArchiveParity,readArchiveEntries} from './package-archive.mjs';
 import {packageOutputDirectory,parsePackageSelection} from './package-selection.mjs';
+import {resolvePackageProvenance} from './package-provenance.mjs';
+import {countPackageCensus} from './package-census.mjs';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
 const sha = b => createHash('sha256').update(b).digest('hex');
-const revisionResult=spawnSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',shell:false});
-const sourceRevision=revisionResult.status===0?revisionResult.stdout.trim():process.env.GITHUB_SHA||null;
-if(process.env.GITHUB_SHA&&sourceRevision)assert.equal(process.env.GITHUB_SHA,sourceRevision,'GITHUB_SHA must match the source checkout');
+const provenance=resolvePackageProvenance(root);
 const commandVersion=(command,args)=>{const result=spawnSync(command,args,{encoding:'utf8',shell:false});return ((result.stdout||'')+(result.stderr||'')).trim().split('\n').slice(0,2).join(' ');};
 const selection=parsePackageSelection(process.argv.slice(2));
 const output=packageOutputDirectory(root,selection);
@@ -63,6 +63,16 @@ try{
   await cp(join(root,'site/src'),join(stage,'site/src'),{recursive:true});
   await copyFile(join(root,'site/pom.xml'),join(stage,'site/pom.xml'));
   await cp(join(root,'manifests'),join(stage,'manifests'),{recursive:true});
+  const pom=await readFile(join(stage,'site/pom.xml'),'utf8');
+  assert.match(pom,/<groupId>dev\.everydaynormal\.reference<\/groupId>/);
+  assert.match(pom,/<artifactId>reference-site\.site<\/artifactId>/);
+  assert.match(pom,/<version>0\.1\.0<\/version>/);
+  assert.match(pom,/<packaging>content-package<\/packaging>/);
+  assert.match(pom,/<group>dev\.everydaynormal\.reference<\/group>/);
+  assert.match(pom,/<name>reference-site\.site<\/name>/);
+  assert.match(pom,/<packageType>content<\/packageType>/);
+  assert.match(pom,/<artifactId>filevault-package-maven-plugin<\/artifactId>\s*<version>1\.4\.0<\/version>/);
+  assert.match(pom,/<artifactId>aem-nodetypes<\/artifactId>\s*<version>2026\.06\.0<\/version>/);
   const jcrRoot=join(stage,'site/src/main/content/jcr_root');
   const selected=JSON.parse(JSON.stringify(site));
   selected.contentProfile=selection.profile;
@@ -233,7 +243,20 @@ try{
   assertArchiveParity([...content.keys()],expectedSiteEntries,'FileVault archive entry allowlist');
   assertArchiveParity(fingerprint(payload),new Map([...expectedPayload].map(([k,v])=>['jcr_root/'+k,v])),'FileVault payload parity');
   assert.equal(sha(content.get('META-INF/vault/filter.xml')),expectedFilter);
-  assert.match(content.get('META-INF/vault/properties.xml').toString(),/<entry key="packageType">content<\/entry>/);
+  const vaultProperties=content.get('META-INF/vault/properties.xml')?.toString('utf8')||'';
+  const vaultEntry=(key)=>vaultProperties.match(new RegExp(`<entry key="${key.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')}">([^<]+)</entry>`))?.[1];
+  assert.equal(vaultEntry('groupId'),'dev.everydaynormal.reference');
+  assert.equal(vaultEntry('group'),'dev.everydaynormal.reference');
+  assert.equal(vaultEntry('artifactId'),'reference-site.site');
+  assert.equal(vaultEntry('name'),'reference-site.site');
+  assert.equal(vaultEntry('version'),'0.1.0');
+  assert.equal(vaultEntry('packageType'),'content');
+  assert.equal(vaultEntry('requiresRoot'),'false');
+  assert.equal(vaultEntry('cloudManagerTarget'),'none');
+  const vaultDefinition=content.get('META-INF/vault/definition/.content.xml')?.toString('utf8')||'';
+  assert.match(vaultDefinition,/vlt:PackageDefinition/);
+  assert.match(vaultDefinition,/Package Maven Plugin 1\.4\.0/);
+  assert.doesNotMatch(await readFile(join(stage,'site/src/main/content/META-INF/vault/filter.xml'),'utf8'),/mode="/);
   const compiled=readArchiveEntries(new AdmZip(outer.get('theme.zip')));
   assert.ok(compiled.get('css/theme.css')?.length && compiled.get('js/theme.js')?.length);
   assert.ok([...compiled.keys()].every(k=>k==='css/theme.css'||k==='js/theme.js'||k.startsWith('resources/')));
@@ -261,15 +284,14 @@ try{
   assert.equal(changedCss.match(tokenPattern)?.[1].trim(),replacement,'Token customization must reach compiled CSS');
   assert.notEqual(sha(changedCss),sha(compiled.get('css/theme.css')));
   assert.equal(graphDigest(await loadReferenceSource(root)),before,'Source graph changed');
-  await mkdir(output,{recursive:true});
-  await writeFile(join(output,name),zip);
   assert.deepEqual(await files(join(root,'site/src/main/content/jcr_root')),sourceJcr,'Reference JCR source changed');
   assert.deepEqual(await files(join(root,'manifests')),sourceManifests,'Reference manifests changed');
   assert.deepEqual(await readFile(join(root,'package.json')),sourcePackage,'Root package metadata changed');
   assert.deepEqual(await themeHashes(join(root,'theme')),sourceTheme,'Reference Theme sources changed');
   assert.equal(graphDigest(await loadReferenceSource(root)),before,'Source graph changed');
   const report={
-    commit:sourceRevision,
+    commit:provenance.commit,
+    provenance,
     artifact:name,
     sha256:sha(zip),
     bytes:zip.length,
@@ -284,23 +306,27 @@ try{
     themeSourceFiles:sources.size,
     scopes:selected.allowedScopes,
     sourceValidation:{L1:'passed',L2:'passed',L3:'passed-simulation',simulatedTenants:l3.tenants.size},
-    nativeValidation:{adobeTemplateBuilder:'passed',fileVaultPackageValidators:'passed',fileVaultPayloadAndFilterByteParity:'passed',themeBundleParity:'passed'},
+    nativeValidation:{adobeTemplateBuilder:'passed',fileVaultPackageValidators:'passed',fileVaultValidatorCount:12,fileVaultPackageMetadata:'passed',fileVaultPayloadAndFilterByteParity:'passed',themeBundleParity:'passed'},
     outerArchiveEntries:[...outer.keys()].sort(),
+    fileVaultMetadata:{
+      group:vaultEntry('group'),
+      name:vaultEntry('name'),
+      version:vaultEntry('version'),
+      packageType:vaultEntry('packageType'),
+      requiresRoot:vaultEntry('requiresRoot'),
+      cloudManagerTarget:vaultEntry('cloudManagerTarget'),
+      filterRoots:selected.allowedScopes,
+      filterMode:'no mode attribute (workspaceFilter v1.0)',
+      builtWith:'Apache Jackrabbit FileVault - Package Maven Plugin 1.4.0',
+      dependencies:['biz.netcentric.aem:aem-nodetypes:2026.06.0']
+    },
     exclusions:{
       languages:['en','fr'].filter(language=>!selection.languageIds.includes(language)),
       showcase:!selection.includeShowcase,
       essentialOnly:selection.profile==='essential'?['About pages','shared experience fragments','DAM images and documents','content-fragment models and fragments']:[]
     },
     fileVaultFilterSha256:expectedFilter,
-    census:{
-      editorialPages:[...stagedSource.nodes].filter(([path,node])=>path.startsWith(selected.tenant.contentRoot+'/')&&node.primaryType==='cq:Page'&&path!==selected.tenant.contentRoot&&!selection.languageIds.some(language=>path===selected.tenant.contentRoot+'/'+language)&&!path.endsWith('/errors')&&!path.endsWith('/errors/404')&&!path.includes('/showcase')).length,
-      notFoundPages:[...stagedSource.nodes].filter(([path,node])=>node.primaryType==='cq:Page'&&path.endsWith('/errors/404')).length,
-      experienceFragmentMasters:[...stagedSource.nodes].filter(([path,node])=>path.startsWith(`/content/experience-fragments/${selected.tenant.id}/`)&&node.primaryType==='cq:Page'&&stagedSource.nodes.get(path+'/jcr:content')?.properties['cq:xfMasterVariation']?.value===true).length,
-      originalBinaries:stagedSource.binaries.size,
-      contentFragments:[...stagedSource.nodes].filter(([path,node])=>path.startsWith(`/content/dam/${selected.tenant.id}/`)&&node.primaryType==='dam:Asset'&&node.properties['contentFragment']?.value===true).length,
-      contentFragmentModels:[...stagedSource.nodes].filter(([path,node])=>path.startsWith(`/conf/${selected.tenant.id}/settings/dam/cfm/models/`)&&node.primaryType==='cq:Template').length,
-      showcasePages:[...stagedSource.nodes].filter(([path,node])=>node.primaryType==='cq:Page'&&path.includes('/showcase')).length
-    },
+    census:countPackageCensus(stagedSource,selected,selection.languageIds),
     graphDigest:beforeGraph,
     toolVersions:{node:process.version,npm:process.env.npm_config_user_agent?.match(/npm\/([\d.]+)/)?.[1]??null,java:commandVersion('java',['-version']),maven:commandVersion('mvn',['-version']),siteTemplateBuilder:pkg.devDependencies['@adobe/aem-site-template-builder'],siteThemeBuilder:JSON.parse(await readFile(join(root,'theme/package.json'),'utf8')).devDependencies['@adobe/aem-site-theme-builder'],fileVault:'1.4.0'},
     standaloneTheme:'passed',
@@ -308,6 +334,8 @@ try{
     lockfiles:'unchanged',
     limitations:['No AEM import/runtime','Binary ZIP reproducibility not claimed']
   };
+  await mkdir(output,{recursive:true});
   await writeFile(join(output,'package-report.json'),JSON.stringify(report,null,2)+'\n');
+  await writeFile(join(output,name),zip);
   console.log(JSON.stringify(report,null,2));
 }finally{await rm(stage,{recursive:true,force:true});if(extracted) await rm(extracted,{recursive:true,force:true});}

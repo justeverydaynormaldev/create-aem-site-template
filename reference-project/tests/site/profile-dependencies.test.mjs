@@ -15,6 +15,8 @@ import {assertArchiveParity,readArchiveEntries} from '../../scripts/package-arch
 import {packageOutputDirectory,parsePackageSelection} from '../../scripts/package-selection.mjs';
 import {buildProfileFixture} from '../fixtures/profile-graph.mjs';
 import {graphDigest,simulateProvisioning} from '../../scripts/validation/provisioning-simulation.mjs';
+import {countPackageCensus} from '../../scripts/package-census.mjs';
+import {resolvePackageProvenance} from '../../scripts/package-provenance.mjs';
 
 const source=await loadReferenceSource();
 assert.deepEqual(source.issues,[]);
@@ -117,7 +119,12 @@ test('package CLI rejects invalid arguments and Essential + Showcase before stag
  }
 });
 
-test('package CLI rejects a mismatched source revision before staging',async()=>{
+test('package CLI rejects a mismatched source revision before staging',async(t)=>{
+  const root=fileURLToPath(new URL('../..',import.meta.url));
+  if(resolvePackageProvenance(root,{GITHUB_SHA:undefined}).source!=='git-verified'){
+   t.skip('No verified Git checkout');
+   return;
+  }
   const temporary=await mkdtemp(join(tmpdir(),'package-revision-preflight-'));
   try{
    const result=spawnSync(process.execPath,['scripts/build-package.mjs'],{
@@ -133,6 +140,45 @@ test('package CLI rejects a mismatched source revision before staging',async()=>
    await rm(temporary,{recursive:true,force:true});
   }
 });
+
+test('package provenance distinguishes verified Git, declared external and absent SHA',()=>{
+ const root=fileURLToPath(new URL('../..',import.meta.url));
+ const git=resolvePackageProvenance(root,{GITHUB_SHA:undefined});
+ if(git.source==='git-verified'){
+  assert.match(git.commit,/^[0-9a-f]{40}$/);
+  assert.throws(()=>resolvePackageProvenance(root,{GITHUB_SHA:'not-a-real-sha'}),/GITHUB_SHA must match the source checkout/);
+ }else{
+  assert.equal(git.source,'none');
+  assert.equal(git.commit,null);
+ }
+});
+
+test('package provenance in a copy without Git is deterministic and never inferred',async()=>{
+ const temporary=await mkdtemp(join(tmpdir(),'package-provenance-no-git-'));
+ try{
+  const provenance=resolvePackageProvenance(temporary,{GITHUB_SHA:'0123456789abcdef0123456789abcdef01234567'});
+  assert.deepEqual(provenance,{commit:null,source:'declared-not-verified',declaredCommit:'0123456789abcdef0123456789abcdef01234567'});
+  assert.deepEqual(resolvePackageProvenance(temporary,{GITHUB_SHA:'arbitrary'}),{commit:null,source:'none',declaredCommit:null});
+ }finally{
+  await rm(temporary,{recursive:true,force:true});
+ }
+});
+
+for(const [language,profile,showcase,...expected] of cases){
+ test('package census matches literal oracle: '+language+' '+profile+' showcase='+showcase,()=>{
+  const g=fixture(language,profile,showcase);
+  const site=siteOf(g),ids=language==='en-fr'?['en','fr']:[language];
+  assert.deepEqual(countPackageCensus(g,site,ids),{
+   editorialPages:expected[0],
+   notFoundPages:expected[1],
+   experienceFragmentMasters:expected[2],
+   originalBinaries:expected[3],
+   contentFragments:expected[4],
+   contentFragmentModels:expected[5],
+   showcasePages:expected[6]
+  });
+ });
+}
 
 function dependencyIssues(g){
  const site=siteOf(g),m=g.manifests;
