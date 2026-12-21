@@ -147,3 +147,18 @@ La première tentative ciblée Lab n'a pas démarré Chromium avant son installa
 Après review indépendante, les fixtures séparèrent les instances selon les options de date et de description : `#list-default` représente les deux options activées sur tous ses items, `#list-default-minimal` les représente toutes deux désactivées. La deuxième liste contient aussi un item au titre non cliquable pour conserver le cas de lien natif invalide. Cette structure évite de mélanger des flags d'instance entre items. Les tests vérifient les invariants dans chaque instance. Les assertions historiques du Hero ciblent explicitement `.teaser--featured .cmp-teaser`, indépendamment de l'ordre DOM.
 
 Remediation validée sur le head `6f6b94062daa564228a2f22b30ce2d5bacf80458` : Node `22.23.5`, npm `10.9.9`, Playwright `1.66.1`, axe-core `4.14.1`, Chromium `161.0.8219.4`; `validate:site`, 418 tests Node, 29 tests Lab, typecheck Theme et package Adobe passent. Package `reference-site-0.1.0.zip`, 104804 octets, SHA-256 `80db3468a3b3885c0253170172cc283f7ac4869a9e03fc9846be87a481a09fbd`; rebuild autonome, personnalisation de token, parité dist/ZIP/rapport et lockfiles inchangés passent. Aucun runtime AEM exécuté.
+
+## Batch B.4 — preuves locales Embed et PDF Viewer
+
+Validation du code et des fixtures au commit `b59cf49b54887ac058091b62a5e116b683eca45a`; le commit documentaire ultérieur ne modifie pas le payload testé. Node `22.23.5`, npm `10.9.9`, Python `3.12.3`, Java `17.0.21.1`, Maven `3.10.2`, Playwright `1.66.1`, axe-core `4.14.1`, Chromium système `158.0.8127.0` (`CHROMIUM_PATH=/usr/bin/chromium`). Aucun changement de dépendance ni de lockfile.
+
+| Commande depuis la racine, sauf mention contraire | Résultat local |
+|---|---|
+| `python3 scripts/check_foundation.py` et `python3 -m unittest discover -s tests` | PASS, 3 tests. |
+| `npm --prefix reference-project run validate:site` | PASS L1–L3; INV-08 reste partiel sur le profil de référence. |
+| `npm --prefix reference-project test` | PASS, 418 tests. |
+| `npm --prefix reference-project/theme run typecheck` et `npm --prefix reference-project/theme run build` | PASS. |
+| Depuis `reference-project` : `CHROMIUM_PATH=/usr/bin/chromium npm run test:lab -- --grep 'Embed et PDF Viewer'`, puis `CHROMIUM_PATH=/usr/bin/chromium npm run test:lab` | PASS, 4 tests ciblés puis 33 tests Lab; axe et absence de requête externe vérifiés dans les fixtures concernées. Inspection manuelle FR : seules les ressources locales ont été demandées. |
+| Depuis `reference-project` : `GITHUB_SHA=$(git rev-parse HEAD) npm run build` puis `node scripts/verify-package-report.mjs` | PASS : builder Adobe 2.3.2, Theme Builder 6.0.1, FileVault 1.4.0 et ses 12 validateurs; parité dist/ZIP/rapport, Lab exclu, rebuild autonome et personnalisation de token. 118 fichiers site, 2 fichiers Theme compilés et 17 sources Theme. ZIP 104925 octets, SHA-256 `d3ae566b5fda0031c8002adeb5248d7f129dbe51795c195dcfaf6b4e85c1da6d`; reproductibilité binaire non revendiquée. Maven signale une résolution DNS impossible pour des métadonnées Apache Nexus sans empêcher `BUILD SUCCESS`. |
+
+Les deux `npm ci` dans les répertoires du projet et du thème signalent chacun les 3 advisories moderate hérités déjà documentés; aucun changement de dépendance. Un premier `npm ci` lancé par erreur à la racine a échoué faute de lockfile, sans modification; les installations correctes ont ensuite réussi. Les preuves locales ne remplacent pas la CI du head courant, dont l'approbation humaine est requise. Aucune opération AEM, aucun SDK ni service externe n'ont été exécutés; les limites des fixtures et les responsabilités sont détaillées dans [leur provenance](../lab/fixtures/README.md).
