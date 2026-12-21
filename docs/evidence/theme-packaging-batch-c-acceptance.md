@@ -2,9 +2,9 @@
 
 ## Statut et provenance
 
-Dossier de preuves techniques proposé à la review humaine de #4/#5; il ne vaut ni acceptation finale, ni fermeture d'issue, ni autorisation d'amorcer les handoffs. Les exécutions locales ci-dessous portent sur le Reference Project au commit `9e45b9725364ebb10f806d1291ba9b4f7b2a5254` (branche `copilot/batch-c-packaging-acceptance`). Les rapports locaux indiquent ce SHA comme source; les ZIP et rapports sous `reference-project/dist/` sont des sorties ignorées, non versionnées et non publiées.
+Dossier de preuves techniques proposé à la review humaine de #4/#5; il ne vaut ni acceptation finale, ni fermeture d'issue, ni autorisation d'amorcer les handoffs. La remédiation indépendante porte sur le commit `11cc63d07de0cb1ea1cb81afaa791ecbc34bac40` (branche `copilot/batch-c-packaging-acceptance`). Les ZIP et rapports sous `reference-project/dist/` sont des sorties ignorées, non versionnées et non publiées.
 
-La CI Foundation #175, run `50823800337`, cible ce même SHA et a le statut `action_required` (approbation requise). Aucune approbation ni exécution n'a été demandée. Son rapport d'artefact GitHub n'est donc pas disponible; les validations locales documentées ne se substituent pas à ce gate.
+CI: `b6d6ead` (précédente Head documentaire) a passé en Foundation #176, run `50826999541` — 423 Node, 37 Lab, 3 Python et package natif. Ce run n'est pas la preuve remédiée finale. Le run `50834248573` cible maintenant `11cc63d` et reste `action_required` (approbation requise); aucune approbation n'a été demandée. Les validations locales ci-dessous documentent le remédiation, mais ne remplacent pas ce gate.
 
 ## Exécution des neuf sélections
 
@@ -12,19 +12,27 @@ Commande commune : `npm run build [-- --profile essential|starter --language en|
 
 | Sélection | ZIP (octets) | SHA-256 | Pages éditoriales / 404 / XF masters | Originaux / CF / modèles CF / pages Showcase |
 | --- | ---: | --- | --- | --- |
-| Starter EN/FR, défaut, sans Showcase | 105 836 | `af602374a9fc3bb9feb46a95abc42d28b8c76ebc3cd1806f4fc4a372db78b93e` | 4 / 2 / 6 | 5 / 0 / 1 / 0 |
-| Essential EN, sans Showcase | 84 046 | `845c1923d7bbc258ed22703460b2a3f2001309e85b55fd7f70521abfd83f879c` | 1 / 1 / 2 | 1 / 0 / 0 / 0 |
-| Essential FR, sans Showcase | 84 197 | `caa8a8fd4c7765032b341134e240453988c2ff200d988bdc6355cce07f373fc1` | 1 / 1 / 2 | 1 / 0 / 0 / 0 |
-| Essential EN/FR, sans Showcase | 88 406 | `ce89aec764ea5870bd0e497e849d764200989e89d572e2060ebf5ea1db7cb448` | 2 / 2 / 4 | 1 / 0 / 0 / 0 |
-| Starter EN, sans Showcase | 95 302 | `f3bef0a20385d56dd1f327c00e4c217ab455f1e41e0e50fa62685db5adf9d7a2` | 2 / 1 / 3 | 4 / 0 / 1 / 0 |
-| Starter FR, sans Showcase | 95 697 | `e75d568fcc2783c875d6fe9217e7070e6cfd4d6b7546df33854edb6329c3dcf6` | 2 / 1 / 3 | 4 / 0 / 1 / 0 |
-| Starter EN, Showcase | 107 664 | `d49b682975bc59ee7a54dc8b76ad26e529452c91c3ce61faffb7a4c2c5af1631` | 2 / 1 / 3 | 4 / 0 / 1 / 12 |
-| Starter FR, Showcase | 108 672 | `208c7246ca06072bf2cfc9747b44c7eeaad9c2305235dfc11ea6a3193d6e7e3d` | 2 / 1 / 3 | 4 / 0 / 1 / 12 |
-| Starter EN/FR, Showcase | 130 388 | `9de4b7238a774a061ed6c565487f874362606f9520c3439d9366de9542aa0033` | 4 / 2 / 6 | 5 / 0 / 1 / 24 |
+| Starter EN/FR, défaut, sans Showcase | 105 835 | `60b3ff954c86a8f447b6c650031afc9959680b7328a5da71fce9545c6cbcdcb` | 4 / 2 / 6 | 5 / 4 / 1 / 0 |
+| Essential EN, sans Showcase | 84 045 | `45a4ea40edca4b4176d372c2931d22dc44b56bf7f31452ad6a433a9afb3146f4` | 1 / 1 / 2 | 1 / 0 / 0 / 0 |
+| Essential FR, sans Showcase | 84 196 | `276401c0ddde6e9c69ddd0f2bf7d40f277e383df354748ae6405b4cbdba94d89` | 1 / 1 / 2 | 1 / 0 / 0 / 0 |
+| Essential EN/FR, sans Showcase | 88 410 | `c1aef0d329067593bbdec17090bad544b1db5040abc900f0cf78ded804f3bacb` | 2 / 2 / 4 | 1 / 0 / 0 / 0 |
+| Starter EN, sans Showcase | 95 303 | `e61bbbcb3093afd7e6a49b9d210e3b3d82045b87faa98a4379485ccffaf26d17` | 2 / 1 / 3 | 4 / 2 / 1 / 0 |
+| Starter FR, sans Showcase | 95 694 | `3bfc5fab037c4305fc24dfa5048a2f2510d54707a2f1929e79c7e701270f21cf` | 2 / 1 / 3 | 4 / 2 / 1 / 0 |
+| Starter EN, Showcase | 107 666 | `6625cca0999df49da00fefa2154e4f73312150aa12c4c3b1866d5373d4cf9185` | 2 / 1 / 3 | 4 / 2 / 1 / 12 |
+| Starter FR, Showcase | 108 659 | `246c64955d180c2e570909e786fbf9438d2cd1f4e4c6f9c57d91e450efb76ddd` | 2 / 1 / 3 | 4 / 2 / 1 / 12 |
+| Starter EN/FR, Showcase | 130 385 | `7ebd8e540839cbb500a13560ce1d0dd852900236ed3a0ae813cf218fc02814c9` | 4 / 2 / 6 | 5 / 4 / 1 / 24 |
 
 Pour chaque cas, les rapports enregistrent L1 et L2 `passed`, L3 `passed-simulation` sur deux tenants simulés, Adobe Template Builder `2.3.2`, et `BUILD SUCCESS` du plugin FileVault `1.4.0` après exécution des 12 validateurs natifs (dont filtres, DocView, dépendances, doublons UUID, type package et node types). La parité exacte du payload JCR et du filtre ainsi que celle du bundle Theme passent. Les censuses du tableau sont issues du graphe réellement assemblé. La Showcase n'est distribuée que lorsqu'elle est explicitement sélectionnée.
 
 Les trois invocations `node scripts/build-package.mjs --profile essential --language <en|fr|en-fr> --showcase` ont été refusées par prévalidation. Avec un répertoire temporaire isolé, aucune n'a créé de staging ni laissé de sortie du package. Les contrôles ciblés confirment également les options inconnues, valeurs invalides/dupliquées, options sans valeur, chemins dangereux, doublons, symlinks, limites d'archive et octets de payload altérés.
+
+## Métadonnées, provenance et copie externe
+
+Les neuf rapports portent la provenance Git vérifiée du HEAD `11cc63d07de0cb1ea1cb81afaa791ecbc34bac40`. Une variable `GITHUB_SHA` est refusée si elle diffère du SHA Git vérifié. Hors Git, un SHA de 40 hex déjà déclaré est enregistré comme `declared-not-verified`, jamais comme preuve; sans déclaration, le rapport porte `commit=null`, source `none`. Aucun SHA arbitraire n'est promu en provenance vérifiée.
+
+Les rapports inspectent les métadonnées FileVault réelles : `group=dev.everydaynormal.reference`, `name=reference-site.site`, `artifactId=reference-site.site`, `version=0.1.0`, `packageType=content`, `requiresRoot=false`, `cloudManagerTarget=none`, quatre filtres tenant/parts sans attribut de mode, le plugin Package Maven `1.4.0`, et la dépendance nodetype `biz.netcentric.aem:aem-nodetypes:2026.06.0`. Les manifestes de package POM, propriétés, définition, filtre et archive imbriquée sont contrôlés avant publication du ZIP.
+
+Une copie entièrement externe du subtree `reference-project`, placée hors du parent Git et sans `.git`, a exécuté `npm ci`, `validate:site`, `npm test`, `npm ci --prefix theme`, typecheck/build Theme, package default et vérificateur. Résultat: 433 tests pass, 1 test Git-context skip, 0 échec; L1/L2/L3 sans issue; Theme build/typecheck pass; package 105 834 octets, SHA-256 `1603108062582e388e5646b1a27f04df847e042e1b7ca5565156e9f59e9c0208`; census Starter EN/FR corrigé = 4 CF; rapport `commit=null` et provenance `none`. Cette preuve confirme l'autonomie hors dépôt parent; elle ne prouve pas l'import ou l'exécution AEM.
 
 ## Portée des preuves et limites
 
@@ -39,7 +47,7 @@ Les trois invocations `node scripts/build-package.mjs --profile essential --lang
 | G2 — autonomie du Theme | Pour chaque package, sources extraites dans un staging hors projet, `npm ci`, typecheck et build réussis; CSS/JS/resources comparés au bundle; personnalisation d'un token recompilée. Les 37 tests Lab ont passé sur cette version. | Pas de preuve de rendu ou d'authoring AEM. |
 | G3 — packaging natif | Builder Adobe officiel, Theme Builder `6.0.1`, FileVault `1.4.0`; archives imbriquées inspectées, allowlists, paths, symlinks/doublons, filtre, payload et métadonnées vérifiés. | Aucun import réel n'est tenté ni certifié. |
 
-Commandes de validation complètes exécutées sur le code livré : `npm test` (423/423), `npm run validate:site` (L1/L2/inventaire/L3 sans issue), `npm run test:lab` (37/37), `npm --prefix theme run typecheck`, `npm run build:theme`. Environnement observé : Node `v24.22.1`, npm `11.19.1`, Java `17.0.21.1`, Maven `3.10.2`; cibles : Node 22, npm 10 et Maven 3.9 (Java 17). Les résultats locaux ne prouvent donc pas l'exécution sur les versions CI ciblées. `npm ci` n'a modifié aucun lockfile ni ajouté de dépendance; il signale trois advisories modérés hérités.
+Commandes de validation complètes exécutées sur le code livré : `npm test` (434/434), `npm run validate:site` (L1/L2/inventaire/L3 sans issue), `npm run test:lab` (37/37), `npm --prefix theme run typecheck`, `npm run build:theme`. Environnement observé : Node `v24.22.1`, npm `11.19.1`, Java `17.0.21.1`, Maven `3.10.2`; cibles : Node 22, npm 10 et Maven 3.9 (Java 17). Les résultats locaux ne prouvent pas l'exécution sur les versions CI ciblées. `npm ci` n'a modifié aucun lockfile ni ajouté de dépendance; il signale trois advisories modérés hérités.
 
 La revue CodeQL n'a détecté aucun langage analysable et n'a donc exécuté aucune analyse; aucun résultat CodeQL positif ou négatif n'est revendiqué. Aucun secret n'a été détecté dans les fichiers modifiés.
 
@@ -47,4 +55,4 @@ La revue CodeQL n'a détecté aucun langage analysable et n'a donc exécuté auc
 
 La décision D3 ADAPT approuvée dans #82 demeure : Vite watch/build et le Lab sont conservés; l'activation/orchestration live Adobe est différée pour les risques TLS/bind/proxy examinés. Ne pas lancer le proxy. Qualification sécurité et runtime appartiennent à #6; G4 reste bloquant pour la stable. Les chantiers #7, #8, #9 et #10 restent des handoffs, non amorcés par ce dossier. Le contexte des preuves antérieures #63–#81 et des preuves source G1.01–15 est maintenu dans les documents référencés ci-dessus; il ne transforme pas une simulation en preuve runtime.
 
-**À la review humaine :** examiner les preuves locales, le rapport de package par défaut et le run Foundation CI `50823800337` encore `action_required`; approuver le workflow selon la politique du dépôt si souhaité. Aucune clôture de #4/#5, décision d'acceptation finale, merge, release, publication ou opération AEM n'est revendiquée ici.
+**À la review humaine :** examiner les preuves locales, la matrice sur `11cc63d`, la copie externe sans Git et les runs CI. `50826999541` sur `b6d6ead` est passé mais est obsolète pour le finding remédié; `50834248573` sur `11cc63d` reste `action_required`. Approuver le workflow selon la politique du dépôt si souhaité. Aucune clôture de #4/#5, décision d'acceptation finale, merge, release, publication ou opération AEM n'est revendiquée ici.
