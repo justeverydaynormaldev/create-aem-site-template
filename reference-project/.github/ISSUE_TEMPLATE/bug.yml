@@ -1,0 +1,20 @@
+name: Signaler un bug
+description: Décrire un comportement incorrect
+labels: [bug]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Comportement observé et attendu
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Étapes de reproduction et commandes
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environnement, versions et journaux expurgés

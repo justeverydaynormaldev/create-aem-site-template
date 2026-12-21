@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {join,relative,sep} from 'node:path';
 import {walkFiles} from './validation/repository-model.mjs';
 import {packageOutputDirectory,parsePackageSelection} from './package-selection.mjs';
+import {artifactPathInWorkspace} from './artifact-path.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const selection=parsePackageSelection(process.argv.slice(2));
@@ -18,6 +19,7 @@ const files=Object.fromEntries(await Promise.all((await walkFiles(dist)).map(asy
 assert.deepEqual(files,report.themeFilesSha256,'Lab dist and packaged theme must match exactly');
 assert.equal(Object.keys(files).length,report.themeFiles);
 assert.equal(report.artifact,pkg.name+'-'+pkg.version+'.zip');
+assert.ok(!/[\\/\r\n]/.test(report.artifact) && report.artifact !== '.' && report.artifact !== '..','Artifact must be a filename');
 assert.equal(report.selection.language,selection.language);
 assert.deepEqual(report.selection.languages,selection.languageIds);
 assert.equal(report.selection.profile,selection.profile);
@@ -31,5 +33,5 @@ assert.equal(report.fileVaultMetadata.name,'reference-site.site');
 assert.equal(report.fileVaultMetadata.version,'0.1.0');
 const artifact=join(output,report.artifact);
 assert.equal(await hash(artifact),report.sha256);
-if(process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT,'artifact_path=reference-project/'+relative(root,artifact).split(sep).join('/')+'\n');
+if(process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT,'artifact_path='+await artifactPathInWorkspace(artifact,process.env.GITHUB_WORKSPACE)+'\n');
 console.log('Lab dist / native ZIP / report: PASS');

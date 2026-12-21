@@ -4,6 +4,31 @@
 
 Site Foundation — acceptation source-level approuvée par le mainteneur (19 décembre 2026). Projet source autonome, Node.js 22.12+, sans accès AEM ni dépendance au futur initializer. Le package est privé et non publiable; 0.1.0 est une identité de contrat pré-release, pas une release.
 
+## Démarrage autonome
+
+Prérequis : Node.js 22 (voir `.nvmrc`, au moins 22.12), npm 10.9.4, Java 17 et Maven 3.9+ ; Chromium et ses dépendances système sont nécessaires aux tests du Lab. Une connexion aux registres npm et Maven est nécessaire à l'installation et au build. Depuis la racine du projet :
+
+```bash
+npm ci
+npm ci --prefix theme
+npm run validate:site
+npm test
+npm --prefix theme run typecheck
+npm run build:theme
+npx playwright install --with-deps chromium
+npm run test:lab
+npm run build
+node scripts/verify-package-report.mjs
+```
+
+Le build Adobe natif produit `dist/reference-site-0.1.0.zip` et `dist/package-report.json`. Le vérificateur contrôle notamment la parité avec `theme/dist`, les métadonnées FileVault et le hash du ZIP. Voir le [guide](docs/native-vertical-slice.md) pour les profils et langues. Le Lab est une simulation offline, pas une preuve runtime AEM.
+
+Pour travailler sans instance live, exécuter `npm run lab` et, dans un autre terminal, `npm --prefix theme run watch` après installation et premier build du thème. Aucun proxy n'est nécessaire.
+
+## Utilisation GitHub
+
+Une fois ce projet placé à la racine d'un dépôt GitHub, activer Actions et Dependabot selon les réglages et capacités de ce dépôt. La CI native valide les PR, les push sur `main` et les tags `v*` ; les tags lancent exactement les mêmes contrôles et déposent le ZIP et le rapport comme artefacts CI pendant sept jours. Elle ne crée ni tag ni release, ne publie aucun package et ne déploie rien. Les formulaires d'issues, le modèle de PR et les catégories de notes de release sont fournis ; les notes ne sont utilisées que lors d'une création de release par un mainteneur. Ces fichiers ne configurent pas automatiquement les protections de branche, les permissions ou les réglages du dépôt. Les workflows imbriqués dans un autre dépôt ne sont pas activés par GitHub.
+
 ## Baseline source-level et validation
 
 Depuis la racine de ce projet (également après copie dans un dossier externe, sans repository parent) :
