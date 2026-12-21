@@ -5,7 +5,7 @@
 .text--supporting .cmp-text { color: var(--muted); }
 .cmp-image__image { display: block; max-inline-size: 100%; height: auto; }
 .image--immersive .cmp-image__image { inline-size: 100%; }
-.cmp-button, .cmp-teaser__action-link, .cmp-download__action {
+.cmp-button, .cmp-form-button, .cmp-teaser__action-link, .cmp-download__action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -19,9 +19,44 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.cmp-button:hover, .cmp-teaser__action-link:hover, .cmp-download__action:hover { text-decoration: underline; }
+.cmp-button:hover, .cmp-form-button:hover, .cmp-teaser__action-link:hover, .cmp-download__action:hover { text-decoration: underline; }
 .button--secondary .cmp-button { background: transparent; color: var(--action); }
 .button--tertiary .cmp-button { background: transparent; color: var(--action); border-color: transparent; text-decoration: underline; }
+.cmp-form,
+.cmp-form-text,
+.cmp-form-options { min-inline-size: 0; max-inline-size: 100%; }
+.cmp-form-text,
+.cmp-form-options,
+.cmp-form-error { margin-block: var(--space-2); }
+.cmp-form-text > label:first-child,
+.cmp-form-options__legend,
+.cmp-form-options__label { display: block; font-weight: 700; }
+.cmp-form-text__text,
+.cmp-form-text__textarea,
+select.cmp-form-options__field {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.cmp-form-text__textarea { resize: vertical; }
+fieldset.cmp-form-options { padding: var(--space-2); border: 1px solid var(--border); }
+.cmp-form-options__field-label { display: flex; align-items: baseline; gap: var(--space-1); }
+.cmp-form-options__field { accent-color: var(--action); }
+.cmp-form-text__help-block,
+.cmp-form-options__help-message { margin-block: var(--space-1); }
+.cmp-form-text__validation-message:not(:empty),
+.cmp-form-error__item { display: block; font-weight: 700; }
+.cmp-form-text [aria-invalid="true"] { border-width: 2px; border-style: dashed; }
+.cmp-form-text__text:read-only:not(:disabled),
+.cmp-form-text__textarea:read-only:not(:disabled) { background: var(--surface-emphasis); }
+.cmp-form :disabled { opacity: .7; cursor: not-allowed; }
 .cmp-download { min-inline-size: 0; max-inline-size: 100%; }
 .cmp-download__title { font-size: var(--type-heading); margin-block: 0 var(--space-1); }
 .cmp-download__title-link { font: inherit; }

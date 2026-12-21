@@ -148,6 +148,24 @@
 <div class="section-context--supporting"><div id="pdf-harness" class="cmp-pdfviewer"><div class="cmp-pdfviewer__content" style="block-size:3rem"></div></div></div>
 <div id="pdf-alternative" class="cmp-download"><h3 class="cmp-download__title"><a class="cmp-download__title-link" href="/assets/download-fr.pdf">Alternative éditoriale</a></h3><div class="cmp-download__description"><p>Un téléchargement local séparé, pas un repli automatique du viewer.</p></div><a class="cmp-download__action" href="/assets/download-fr.pdf"><span class="cmp-download__action-text">Télécharger le PDF local</span></a></div>
 </section>
+<section id="form-hooks" class="section-context--highlight" aria-labelledby="form-hooks-heading">
+<h2 id="form-hooks-heading">Hooks de formulaire — harnais CSS non opérationnel</h2>
+<p>Contrôles illustratifs uniquement ; aucun formulaire, envoi ou collecte.</p>
+<div class="cmp-form">
+<div class="cmp-form-error"><p class="cmp-form-error__item">Message illustratif du formulaire.</p></div>
+<div class="cmp-form-text" data-cmp-is="formText"><label for="form-text">Texte exemple</label><p id="form-text-helpMessage" class="cmp-form-text__help-block">Aide illustrative.</p><input id="form-text" name="example-text" type="text" class="cmp-form-text__text" data-cmp-hook-form-text="input" aria-describedby="form-text-helpMessage"></div>
+<div class="cmp-form-text" data-cmp-is="formText"><label for="form-area">Texte multiligne exemple</label><textarea id="form-area" name="example-area" class="cmp-form-text__textarea" data-cmp-hook-form-text="input" rows="3"></textarea></div>
+<div class="cmp-form-text" data-cmp-is="formText"><label for="form-readonly">Exemple en lecture seule</label><input id="form-readonly" name="example-readonly" type="text" class="cmp-form-text__text" data-cmp-hook-form-text="input" value="Exemple" readonly></div>
+<div class="cmp-form-text" data-cmp-is="formText"><label for="form-invalid">Erreur illustrative</label><input id="form-invalid" name="example-invalid" type="text" class="cmp-form-text__text" data-cmp-hook-form-text="input" aria-invalid="true" aria-describedby="form-invalid-message"><label id="form-invalid-message" for="form-invalid" class="cmp-form-text__validation-message">Message illustratif, sans validation.</label></div>
+<fieldset class="cmp-form-options cmp-form-options--checkbox"><legend class="cmp-form-options__legend">Cases à cocher exemples</legend><label class="cmp-form-options__field-label"><input class="cmp-form-options__field cmp-form-options__field--checkbox" type="checkbox" name="example-check" value="one" checked aria-describedby="form-check-helpMessage"><span class="cmp-form-options__field-description">Sélectionné</span></label><label class="cmp-form-options__field-label"><input class="cmp-form-options__field cmp-form-options__field--checkbox" type="checkbox" name="example-check" value="two" disabled><span class="cmp-form-options__field-description">Désactivé</span></label><p id="form-check-helpMessage" class="cmp-form-options__help-message">Aide illustrative.</p></fieldset>
+<fieldset class="cmp-form-options cmp-form-options--radio"><legend class="cmp-form-options__legend">Boutons radio exemples</legend><label class="cmp-form-options__field-label"><input class="cmp-form-options__field cmp-form-options__field--radio" type="radio" name="example-radio" value="one" checked><span class="cmp-form-options__field-description">Premier</span></label><label class="cmp-form-options__field-label"><input class="cmp-form-options__field cmp-form-options__field--radio" type="radio" name="example-radio" value="two"><span class="cmp-form-options__field-description">Second</span></label></fieldset>
+<fieldset class="cmp-form-options cmp-form-options--drop-down"><label class="cmp-form-options__label" for="form-select">Sélection exemple</label><select id="form-select" name="example-select" class="cmp-form-options__field cmp-form-options__field--drop-down"><option value="one" selected>Premier</option><option value="two" disabled>Désactivé</option></select></fieldset>
+<fieldset class="cmp-form-options cmp-form-options--multi-drop-down"><label class="cmp-form-options__label" for="form-multiple">Sélection multiple exemple</label><select id="form-multiple" name="example-multiple" class="cmp-form-options__field cmp-form-options__field--multi-drop-down" multiple><option value="one" selected>Premier</option><option value="two">Second</option></select></fieldset>
+<div class="cq-placeholder cmp-form-options" data-emptytext="Form Options"></div>
+<input type="hidden" id="form-hidden" name="example-hidden" value="example">
+<button type="button" class="cmp-form-button">Bouton exemple</button>
+</div>
+</section>
 </main>
 <footer><div class="cmp-container"><p>Reference Site — Offline Lab</p></div></footer>
 </body></html>
