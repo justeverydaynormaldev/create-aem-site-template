@@ -11,11 +11,23 @@
   "bin": {
     "create-aem-site-template": "./bin/create-aem-site-template.mjs"
   },
+  "files": [
+    "bin/**",
+    "src/**",
+    "payload/**",
+    "locks/**"
+  ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "pack:local": "node ./scripts/pack-local.mjs",
+    "test:pack": "node ./scripts/g6d-acceptance.mjs"
   },
   "dependencies": {
     "ajv": "8.20.0",
     "saxes": "6.0.0"
-  }
+  },
+  "bundleDependencies": [
+    "ajv",
+    "saxes"
+  ]
 }

@@ -1,17 +1,19 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {cp,mkdtemp,readdir,rm,mkdir,readFile} from 'node:fs/promises';
-import {basename,join} from 'node:path';
+import {cp,mkdtemp,readdir,rm,mkdir,readFile,writeFile,lstat} from 'node:fs/promises';
+import {basename,dirname,join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {materializeIdentity} from '../scripts/identity-remapping.mjs';
 import {materializeProfile} from '../scripts/profile-materialization.mjs';
 import {packageOutputDirectory,parsePackageSelection} from '../scripts/package-selection.mjs';
+import {themePaths} from '../scripts/source-selection.mjs';
 
 const sourceRoot=fileURLToPath(new URL('../',import.meta.url));
 const sourceManifest=JSON.parse(await readFile(join(sourceRoot,'manifests/site-foundation.json'),'utf8'));
 assert.equal(sourceManifest.showcase.contentMode,'reference-source','Maintainer profile proof requires the complete reference-source');
+if(!process.env.G6D_TARBALL)throw new Error('G6D_TARBALL is required; direct-copy fallback is disabled');
 const temporary=await mkdtemp(join(tmpdir(),'G6 B external profile proof with spaces-'));
 const ignored=new Set(['.git','node_modules','dist','target']);
 const scenarios=[
@@ -89,57 +91,133 @@ try{
     const expectedShowcase=scenario.selection.includeShowcase??false;
     await mkdir(join(projectRoot,'..'),{recursive:true});
     console.log(`[${scenario.name}] isolated external project: ${projectRoot}`);
-    await cp(sourceRoot,projectRoot,{
-      recursive:true,
-      filter:path=>!ignored.has(basename(path))
-    });
-    const materialized=await materializeProfile(projectRoot,selection);
-    assert.equal(materialized.site.showcase.contentMode,'distribution');
-    assert.equal(materialized.site.localization.defaultLanguage,selection.languageIds[0]);
-
+    const useTarball=scenario.identity&&process.env.G6D_TARBALL;
+    let identity=scenario.identity;
     let rootLockBeforeIdentity,themeLockBeforeIdentity,rootLockAfterIdentity,themeLockAfterIdentity;
     let rootLockBeforeIdentityBytes,themeLockBeforeIdentityBytes;
+    if(useTarball){
+      assert.ok(await readFile(process.env.G6D_TARBALL));
+      identity={...scenario.identity,npmName:scenario.identity.templateId};
+      rootLockBeforeIdentityBytes=await readFile(join(sourceRoot,'package-lock.json'));
+      themeLockBeforeIdentityBytes=await readFile(join(sourceRoot,'theme/package-lock.json'));
+      rootLockBeforeIdentity=await readJson(join(sourceRoot,'package-lock.json'));
+      themeLockBeforeIdentity=await readJson(join(sourceRoot,'theme/package-lock.json'));
+      const languages=scenario.selection.language==='en-fr'?['en','fr']:[scenario.selection.language];
+      const configuration={
+        template:{
+          id:identity.templateId,title:identity.title,description:identity.description,
+          createdBy:identity.createdBy,version:identity.version
+        },
+        tenant:{id:identity.tenantId,groupId:identity.groupId},
+        theme:{name:identity.themeName,version:identity.themeVersion},
+        content:{
+          language:scenario.selection.language,
+          profile:scenario.selection.profile,
+          showcase:expectedShowcase,
+          defaultLanguage:identity.defaultLanguage,
+          homeSlug:Object.fromEntries(languages.map(language=>[language,identity.homeSlugs[language]]))
+        }
+      };
+      const configPath=join(dirname(projectRoot),'generator-config.json');
+      const cachePath=join(dirname(projectRoot),'isolated-npm-cache');
+      await mkdir(cachePath);
+      assert.deepEqual(await readdir(cachePath),[],'Tarball consumer cache must start empty');
+      await writeFile(configPath,JSON.stringify(configuration,null,2)+'\n');
+      const npmArgs=[
+        'exec','--offline','--yes','--ignore-scripts','--no-audit','--no-fund','--cache',cachePath,
+        `--package=${resolve(process.env.G6D_TARBALL)}`,'--',
+        'create-aem-site-template','generate','--config',configPath,'--output',projectRoot
+      ];
+      npm(npmArgs,dirname(projectRoot));
+      console.log(`[${scenario.name}] generated from local tarball; npmName derives from template.id, tenant remains independent`);
+    }else{
+      await cp(sourceRoot,projectRoot,{
+        recursive:true,
+        filter:path=>!ignored.has(basename(path))
+      });
+      const materialized=await materializeProfile(projectRoot,selection);
+      assert.equal(materialized.site.showcase.contentMode,'distribution');
+      assert.equal(materialized.site.localization.defaultLanguage,selection.languageIds[0]);
+      if(scenario.identity){
+        rootLockBeforeIdentityBytes=await readFile(join(projectRoot,'package-lock.json'));
+        themeLockBeforeIdentityBytes=await readFile(join(projectRoot,'theme/package-lock.json'));
+        rootLockBeforeIdentity=await readJson(join(projectRoot,'package-lock.json'));
+        themeLockBeforeIdentity=await readJson(join(projectRoot,'theme/package-lock.json'));
+        const remapped=await materializeIdentity(projectRoot,scenario.identity);
+        assert.deepEqual(remapped.source.issues,[]);
+        assert.deepEqual(remapped.inventory.issues,[]);
+        assert.equal(remapped.identity.templateId,scenario.identity.templateId);
+        assert.equal(remapped.identity.tenantId,scenario.identity.tenantId);
+        assert.notEqual(remapped.identity.templateId,remapped.identity.tenantId);
+        assert.equal(remapped.identity.defaultLanguage,'fr');
+        assert.equal(remapped.source.manifests['site-foundation'].localization.defaultLanguage,'fr');
+        assert.ok(remapped.source.manifests['site-foundation'].localization.languages
+          .some(language=>language.id==='fr'&&language.homeSlug==='bienvenue'));
+        assert.equal(remapped.source.manifests['site-foundation'].showcase.contentMode,'distribution');
+      }
+    }
+    const generatedSite=await readJson(join(projectRoot,'manifests/site-foundation.json'));
+    assert.equal(generatedSite.showcase.contentMode,'distribution');
+    assert.equal(generatedSite.localization.defaultLanguage,
+      identity?.defaultLanguage??selection.languageIds[0]);
+    if(useTarball&&scenario.identity?.templateId==='alpha-essential-template'){
+      assert.equal(themePaths.length,21,'The generated standalone Theme must retain all 21 approved source files');
+      for(const path of themePaths){
+        const sourcePath=join(sourceRoot,'theme',...path.split('/'));
+        const generatedPath=join(projectRoot,'theme',...path.split('/'));
+        const [sourceStat,generatedStat,sourceBytes,generatedBytes]=await Promise.all([
+          lstat(sourcePath),lstat(generatedPath),readFile(sourcePath),readFile(generatedPath)
+        ]);
+        assert.ok(sourceStat.isFile()&&!sourceStat.isSymbolicLink(),`Theme source must be a regular file: ${path}`);
+        assert.ok(generatedStat.isFile()&&!generatedStat.isSymbolicLink(),`Generated Theme source must be a regular file: ${path}`);
+        assert.equal(generatedStat.mode&0o777,sourceStat.mode&0o777,`Generated Theme source mode changed: ${path}`);
+        if(path==='package.json'){
+          const expected=JSON.parse(sourceBytes);
+          expected.name=identity.themeName;
+          expected.version=identity.themeVersion;
+          assert.deepEqual(JSON.parse(generatedBytes),expected,'Theme package metadata may change only its identity fields');
+        }else if(path==='package-lock.json'){
+          assertIdentityLockTransition(
+            JSON.parse(sourceBytes),JSON.parse(generatedBytes),
+            identity.themeName,identity.themeVersion,'Theme source'
+          );
+        }else{
+          assert.deepEqual(generatedBytes,sourceBytes,`Generated Theme source bytes changed: ${path}`);
+        }
+      }
+    }
+
     if(scenario.identity){
-      rootLockBeforeIdentityBytes=await readFile(join(projectRoot,'package-lock.json'));
-      themeLockBeforeIdentityBytes=await readFile(join(projectRoot,'theme/package-lock.json'));
-      rootLockBeforeIdentity=await readJson(join(projectRoot,'package-lock.json'));
-      themeLockBeforeIdentity=await readJson(join(projectRoot,'theme/package-lock.json'));
-      const remapped=await materializeIdentity(projectRoot,scenario.identity);
-      assert.deepEqual(remapped.source.issues,[]);
-      assert.deepEqual(remapped.inventory.issues,[]);
-      assert.equal(remapped.identity.templateId,scenario.identity.templateId);
-      assert.equal(remapped.identity.tenantId,scenario.identity.tenantId);
-      assert.notEqual(remapped.identity.templateId,remapped.identity.tenantId);
-      assert.equal(remapped.identity.defaultLanguage,'fr');
-      assert.equal(remapped.source.manifests['site-foundation'].localization.defaultLanguage,'fr');
-      assert.ok(remapped.source.manifests['site-foundation'].localization.languages
-        .some(language=>language.id==='fr'&&language.homeSlug==='bienvenue'));
-      assert.equal(remapped.source.manifests['site-foundation'].showcase.contentMode,'distribution');
       rootLockAfterIdentity=await readJson(join(projectRoot,'package-lock.json'));
       themeLockAfterIdentity=await readJson(join(projectRoot,'theme/package-lock.json'));
       assertIdentityLockTransition(rootLockBeforeIdentity,rootLockAfterIdentity,
-        scenario.identity.npmName,scenario.identity.version,'Root');
+        identity.npmName,identity.version,'Root');
       assertIdentityLockTransition(themeLockBeforeIdentity,themeLockAfterIdentity,
-        scenario.identity.themeName,scenario.identity.themeVersion,'Theme');
-      console.log(`[${scenario.name}] materializeProfile -> materializeIdentity: ${scenario.identity.templateId} / ${scenario.identity.tenantId}, defaultLanguage=fr`);
+        identity.themeName,identity.themeVersion,'Theme');
+      assert.notEqual(identity.templateId,identity.tenantId);
+      assert.equal(generatedSite.identity.templateId,identity.templateId);
+      assert.equal(generatedSite.tenant.id,identity.tenantId);
+      assert.equal(generatedSite.localization.defaultLanguage,'fr');
+      assert.ok(generatedSite.localization.languages.some(language=>language.id==='fr'&&language.homeSlug==='bienvenue'));
+      console.log(`[${scenario.name}] identity: ${identity.templateId} / ${identity.tenantId}, defaultLanguage=fr`);
     }
 
     const pkg=await readJson(join(projectRoot,'package.json'));
-    if(!scenario.identity){
+    if(!identity){
       assert.equal(pkg.templateId,undefined,'Historical G6-A proof remains pre-identity');
       assert.equal(pkg.tenantId,undefined,'Historical G6-A proof remains pre-identity');
     }else{
-      assert.equal(pkg.templateId,scenario.identity.templateId);
-      assert.equal(pkg.tenantId,scenario.identity.tenantId);
-      assert.equal(pkg.name,scenario.identity.npmName);
-      assert.equal(pkg.title,scenario.identity.title);
-      assert.equal(pkg.description,scenario.identity.description);
-      assert.equal(pkg.createdBy,scenario.identity.createdBy);
-      assert.equal(pkg.version,scenario.identity.version);
-      assert.equal(pkg.groupId,scenario.identity.groupId);
+      assert.equal(pkg.templateId,identity.templateId);
+      assert.equal(pkg.tenantId,identity.tenantId);
+      assert.equal(pkg.name,identity.npmName);
+      assert.equal(pkg.title,identity.title);
+      assert.equal(pkg.description,identity.description);
+      assert.equal(pkg.createdBy,identity.createdBy);
+      assert.equal(pkg.version,identity.version);
+      assert.equal(pkg.groupId,identity.groupId);
       const theme=await readJson(join(projectRoot,'theme/package.json'));
-      assert.equal(theme.name,scenario.identity.themeName);
-      assert.equal(theme.version,scenario.identity.themeVersion);
+      assert.equal(theme.name,identity.themeName);
+      assert.equal(theme.version,identity.themeVersion);
     }
     const rootLockAfterRemap=await readFile(join(projectRoot,'package-lock.json'));
     const themeLockAfterRemap=await readFile(join(projectRoot,'theme/package-lock.json'));
@@ -184,11 +262,11 @@ try{
     assert.equal(report.provenance.commit,null,'External distribution must not claim the parent checkout HEAD');
     assert.equal(report.provenance.source,process.env.GITHUB_SHA?'declared-not-verified':'none');
     if(process.env.GITHUB_SHA)assert.equal(report.provenance.declaredCommit,process.env.GITHUB_SHA);
-    if(scenario.identity){
+    if(identity){
       assert.equal(report.selectedOpenItem,'{Path}/fr/bienvenue');
-      assert.equal(report.fileVaultMetadata.group,scenario.identity.groupId);
-      assert.equal(report.fileVaultMetadata.name,scenario.identity.templateId+'.site');
-      assert.equal(report.fileVaultMetadata.version,scenario.identity.version);
+      assert.equal(report.fileVaultMetadata.group,identity.groupId);
+      assert.equal(report.fileVaultMetadata.name,identity.templateId+'.site');
+      assert.equal(report.fileVaultMetadata.version,identity.version);
     }
     const artifact=join(output,report.artifact);
     const artifactHash=sha(await readFile(artifact));
@@ -197,15 +275,21 @@ try{
       'Root lockfile changed after its recorded identity-only update');
     assert.deepEqual(await readFile(join(projectRoot,'theme/package-lock.json')),themeLockAfterRemap,
       'Theme lockfile changed after its recorded identity-only update');
-    if(scenario.identity){
+    if(identity){
       assertIdentityLockTransition(rootLockBeforeIdentity,await readJson(join(projectRoot,'package-lock.json')),
-        scenario.identity.npmName,scenario.identity.version,'Final root');
+        identity.npmName,identity.version,'Final root');
       assertIdentityLockTransition(themeLockBeforeIdentity,await readJson(join(projectRoot,'theme/package-lock.json')),
-        scenario.identity.themeName,scenario.identity.themeVersion,'Final Theme');
+        identity.themeName,identity.themeVersion,'Final Theme');
+    }
+    if(useTarball&&scenario.identity?.templateId==='alpha-essential-template'){
+      assert.equal(report.themeSourceFiles,21,'Verified native package report must preserve all Theme sources');
+      assert.equal(report.standaloneTheme,'passed','Verified native package report must pass standalone Theme rebuild');
+      assert.equal(report.tokenCustomization,'passed','Verified native package report must pass token customization');
+      console.log(`[${scenario.name}] verified package report confirms ${report.themeSourceFiles} Theme sources, standalone rebuild, and token customization`);
     }
     console.log(JSON.stringify({
       scenario:scenario.name,
-      identity:scenario.identity?{templateId:scenario.identity.templateId,tenantId:scenario.identity.tenantId}:null,
+      identity:identity?{templateId:identity.templateId,tenantId:identity.tenantId,npmName:identity.npmName}:null,
       selectedOpenItem:report.selectedOpenItem,
       provenance:report.provenance,
       artifact:report.artifact,

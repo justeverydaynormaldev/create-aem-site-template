@@ -1,11 +1,10 @@
 import {lstat, mkdtemp, readFile, readdir, realpath, rmdir, unlink, writeFile} from 'node:fs/promises';
 import {basename, dirname, isAbsolute, join, relative, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {materializeIdentity} from '../../reference-project/scripts/identity-remapping.mjs';
-import {materializeProfile} from '../../reference-project/scripts/profile-materialization.mjs';
 import {normalizeConfiguration} from './config.mjs';
 import {assertCaseDistinctTarget, copyProjectSource, reserveAndCopyTree} from './filesystem.mjs';
 import {initializerName, initializerVersion} from './package-metadata.mjs';
+import {loadReferenceRuntime} from './reference-runtime.mjs';
 import {
   assertPortablePath,
   assertDirectoryChain,
@@ -16,11 +15,11 @@ import {
   verifyTreeDigest
 } from './tree.mjs';
 
-const initializerRoot = resolve(fileURLToPath(new URL('../', import.meta.url)));
-const referenceRoot = resolve(initializerRoot, '../reference-project');
 export const acceptedBaseline = '8413d22ae6ad81d2317df308ea5284baa66e5b14';
+const initializerRoot = resolve(fileURLToPath(new URL('../', import.meta.url)));
+export const referenceRoot = resolve(initializerRoot, '../reference-project');
 
-function assertSafeOutputArgument(value) {
+function assertSafeOutputArgument(value, protectedRoots = []) {
   if (typeof value !== 'string' || !value || value.includes('\0')) {
     throw new Error('Output path is required and must not contain a NUL character');
   }
@@ -29,9 +28,12 @@ function assertSafeOutputArgument(value) {
   const target = resolve(value);
   if (target === dirname(target)) throw new Error('Filesystem root is not a valid output destination');
   assertPortablePath(basename(target));
-  const fromReference = relative(referenceRoot, target);
-  if (fromReference === '' || (!fromReference.startsWith(`..${sep}`) && fromReference !== '..' && !isAbsolute(fromReference))) {
-    throw new Error('Output destination cannot be inside the Reference Project');
+  for (const protectedRoot of protectedRoots) {
+    const fromProtectedRoot = relative(protectedRoot, target);
+    if (fromProtectedRoot === '' ||
+        (!fromProtectedRoot.startsWith(`..${sep}`) && fromProtectedRoot !== '..' && !isAbsolute(fromProtectedRoot))) {
+      throw new Error('Output destination cannot be inside the initializer or Reference Project');
+    }
   }
   return target;
 }
@@ -124,12 +126,15 @@ export async function generateProject(rawConfiguration, outputPath, {afterEntry}
   const configuration = rawConfiguration?.identity
     ? rawConfiguration
     : await normalizeConfiguration(rawConfiguration);
-  const target = assertSafeOutputArgument(outputPath);
+  const target = assertSafeOutputArgument(outputPath, [initializerRoot, referenceRoot]);
+  const runtime = await loadReferenceRuntime();
+  const {referenceRoot: referenceSourceRoot, materializeProfile, materializeIdentity} = runtime;
+  assertSafeOutputArgument(outputPath, [initializerRoot, referenceRoot, referenceSourceRoot]);
   const parent = dirname(target);
   const parentIdentity = await validateDirectoryChain(parent);
   await ensureDestinationAbsent(target);
   await assertCaseDistinctTarget(target);
-  const source = await assertRealDirectory(referenceRoot, 'Reference Project');
+  const source = await assertRealDirectory(referenceSourceRoot, 'Reference Project');
   const stage = await mkdtemp(join(parent, '.create-aem-site-template-stage-'));
   let stageIdentity;
   let stageParentIdentity;
@@ -144,10 +149,10 @@ export async function generateProject(rawConfiguration, outputPath, {afterEntry}
         stageParentIdentity.resolved !== parentIdentity.resolved) {
       throw new Error('Output parent changed while reserving staging');
     }
-    if ((await realpath(referenceRoot)) !== source.resolved) {
+    if ((await realpath(referenceSourceRoot)) !== source.resolved) {
       throw new Error('Reference Project source changed during preflight');
     }
-    const sourceSnapshot = await copyProjectSource(referenceRoot, project);
+    const sourceSnapshot = await copyProjectSource(referenceSourceRoot, project);
     owned.push(...sourceSnapshot.created);
     const profile = await materializeProfile(project, configuration.selection);
     const identity = await materializeIdentity(project, configuration.identity);
@@ -220,5 +225,3 @@ export async function verifyProvenance(projectRoot) {
   await verifyTreeDigest(project, provenance.result.digest);
   return provenance;
 }
-
-export {referenceRoot};

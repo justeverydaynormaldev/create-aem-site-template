@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {lstat, open, readdir, readFile, realpath} from 'node:fs/promises';
 import {join, resolve, sep} from 'node:path';
-import {excludedProjectPaths, projectRootEntries, themePaths} from '../../reference-project/scripts/source-selection.mjs';
+import {loadReferenceRuntime} from './reference-runtime.mjs';
 
 const ignoredNames = new Set([
   '.git', 'node_modules', 'dist', 'target', '.cache', 'cache', '.npm',
@@ -14,7 +14,7 @@ const sourceExcludedSegments = new Set([
   'logs', 'tmp', 'temp', 'playwright-report', 'test-results', 'coverage'
 ]);
 
-export function isExcludedSourcePath(path) {
+export function isExcludedSourcePath(path, excludedProjectPaths = ['.github/agents/initializer-maintainer.agent.md']) {
   const segments = path.split('/');
   const name = segments.at(-1);
   return excludedProjectPaths.includes(path) ||
@@ -92,10 +92,12 @@ function addPathEntry(entries, seen, path, type, mode) {
   entries.push({path, type, mode});
 }
 
-export async function selectProjectSource(
-  root,
-  {rootEntries = projectRootEntries, approvedThemePaths = themePaths} = {}
-) {
+export async function selectProjectSource(root, options = {}) {
+  const runtime = await loadReferenceRuntime();
+  root ??= runtime.referenceRoot;
+  const rootEntries = options.rootEntries ?? runtime.projectRootEntries;
+  const approvedThemePaths = options.approvedThemePaths ?? runtime.themePaths;
+  const excludedPaths = options.excludedProjectPaths ?? runtime.excludedProjectPaths;
   const source = await realpath(root);
   const rootStat = await lstat(root);
   if (!rootStat.isDirectory() || rootStat.isSymbolicLink()) {
@@ -108,7 +110,7 @@ export async function selectProjectSource(
     children.sort((a, b) => Buffer.compare(Buffer.from(a.name), Buffer.from(b.name)));
     for (const child of children) {
       const path = prefix ? `${prefix}/${child.name}` : child.name;
-      if (isExcludedSourcePath(path)) continue;
+      if (isExcludedSourcePath(path, excludedPaths)) continue;
       assertPortablePath(path);
       const absolute = join(directory, child.name);
       const stat = await lstat(absolute);
@@ -126,7 +128,7 @@ export async function selectProjectSource(
   const topEntries = await readdir(source);
   const allowedRootEntries = new Set(rootEntries);
   for (const name of topEntries) {
-    if (isExcludedSourcePath(name)) continue;
+    if (isExcludedSourcePath(name, excludedPaths)) continue;
     if (!allowedRootEntries.has(name)) throw new Error(`Unapproved Reference Project root entry: ${name}`);
   }
   for (const name of rootEntries) {

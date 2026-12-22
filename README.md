@@ -1,6 +1,6 @@
 # create-aem-site-template
 
-> **Prototype en développement.** Repository Foundation v0.0.1 achevée; Site Foundation : acceptation source-level approuvée ([dossier d'acceptation](docs/evidence/site-foundation-source-acceptance.md)); validations package-level et runtime différées. Theme & Packaging : première tranche native ([guide du Reference Project](reference-project/docs/native-vertical-slice.md)); acceptation intégrale G1/G2/G3 et runtime AEM différés. Aucun initializer opérationnel. Le repository existant a été renommé en `create-aem-site-template`, sans recréation.
+> **Prototype en développement.** Repository Foundation v0.0.1 achevée; Site Foundation : acceptation source-level approuvée ([dossier d'acceptation](docs/evidence/site-foundation-source-acceptance.md)); validations package-level et runtime différées. Theme & Packaging : première tranche native ([guide du Reference Project](reference-project/docs/native-vertical-slice.md)); acceptation intégrale G1/G2/G3 et runtime AEM différés. L'initializer privé et son tarball local ne sont pas publiés; G6-D reste soumis à la preuve Foundation CI. Le repository existant a été renommé en `create-aem-site-template`, sans recréation.
 
 NPM Project Initializer déterministe pour créer des projets autonomes de Site Templates et Site Themes natifs AEM, prêts à personnaliser, builder et livrer. **AEM Native First · GitHub Native First · AI-ready, not AI-driven.**
 
@@ -14,7 +14,7 @@ L'évolution privilégie la valeur de l'existant : réutiliser, refactorer, simp
 
 [Vision](docs/vision.md) · [Roadmap et jalons](docs/roadmap.md) · [Reference Project](docs/reference-project.md) · [D7 — NPM Initializer](docs/adr/0003-npm-initializer.md) · [Gouvernance GitHub](docs/github.md) · [Checklist de provisioning](docs/provisioning.md).
 
-L'interface CLI privée en cours d'implémentation et son contrat JSON sont décrits dans le [guide de l'initializer](docs/initializer-cli.md).
+L'interface CLI privée, son contrat JSON et la preuve du tarball local sont décrits dans le [guide de l'initializer](docs/initializer-cli.md) et son [dossier G6-D](docs/evidence/npm-initializer-g6d.md).
 
 ## Validation actuelle
 

@@ -33,6 +33,11 @@ jobs:
         run: |
           npm ci --prefix initializer
           npm test --prefix initializer
+      - name: G6-D local tarball and generator acceptance
+        id: g6d-pack
+        env:
+          G6D_OUTPUT_DIR: ${{ runner.temp }}/g6d-local-package
+        run: npm run test:pack --prefix initializer
       - name: Reference project source validation (L1-L3 reference profile)
         working-directory: reference-project
         run: npm run validate:site
@@ -66,6 +71,8 @@ jobs:
           node scripts/verify-package-report.mjs
       - name: Maintainer G6-A/G6-B external profile proof
         working-directory: reference-project
+        env:
+          G6D_TARBALL: ${{ steps.g6d-pack.outputs.tarball }}
         run: npm run test:profile-proof
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -73,5 +80,6 @@ jobs:
           path: |
             ${{ steps.native-package.outputs.artifact_path }}
             reference-project/dist/package-report.json
+            ${{ runner.temp }}/g6d-local-package/g6d-pack-report.json
           if-no-files-found: error
           retention-days: 7

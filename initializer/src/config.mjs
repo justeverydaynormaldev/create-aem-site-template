@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import Ajv from 'ajv';
-import {parsePackageSelection} from '../../reference-project/scripts/package-selection.mjs';
+import {loadReferenceContracts} from './reference-contracts.mjs';
 
 const schema = JSON.parse(readFileSync(fileURLToPath(new URL('./config.schema.json', import.meta.url)), 'utf8'));
 const schemaVersion = Number(/:v(\d+)$/u.exec(schema.$id)?.[1]);
@@ -116,10 +116,11 @@ export async function normalizeConfiguration(raw) {
     }
   }
 
+  const referenceContracts = await loadReferenceContracts();
   const language = raw.content?.language ?? 'en-fr';
   const profile = raw.content?.profile ?? 'starter';
   const showcase = raw.content?.showcase ?? false;
-  const selection = parsePackageSelection([
+  const selection = referenceContracts.parsePackageSelection([
     '--language', language,
     '--profile', profile,
     ...(showcase ? ['--showcase'] : [])
@@ -131,8 +132,7 @@ export async function normalizeConfiguration(raw) {
   }
 
   const templateId = raw.template.id;
-  const {normalizeIdentity} = await import('../../reference-project/scripts/identity-remapping.mjs');
-  const identity = normalizeIdentity({
+  const identity = referenceContracts.normalizeIdentity({
     templateId,
     tenantId: raw.tenant?.id ?? templateId,
     npmName: templateId,
