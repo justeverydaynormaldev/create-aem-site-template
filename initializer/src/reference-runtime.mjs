@@ -1,8 +1,8 @@
 import {createHash} from 'node:crypto';
-import {chmod, lstat, mkdir, mkdtemp, readFile, readdir, rm, writeFile} from 'node:fs/promises';
-import {chmodSync, lstatSync, readdirSync, rmSync} from 'node:fs';
+import {chmod, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rmdir, unlink, writeFile} from 'node:fs/promises';
+import {chmodSync, lstatSync, readdirSync, rmdirSync, unlinkSync} from 'node:fs';
 import {existsSync} from 'node:fs';
-import {join, resolve} from 'node:path';
+import {isAbsolute, join, relative, resolve, sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {loadReferenceContracts, packagedRuntime} from './reference-contracts.mjs';
@@ -14,18 +14,6 @@ const embeddedInventory = join(embeddedPayload, 'inventory.json');
 const portableInvalid = /[<>:"\\|?*\u0000-\u001f]/u;
 const reservedName = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$/iu;
 const comparePath = (left, right) => Buffer.compare(Buffer.from(left), Buffer.from(right));
-
-function makeDirectoriesWritable(root) {
-  try {
-    chmodSync(root, 0o700);
-    for (const child of readdirSync(root, {withFileTypes: true})) {
-      const path = join(root, child.name);
-      if (child.isDirectory() && !lstatSync(path).isSymbolicLink()) makeDirectoriesWritable(path);
-    }
-  } catch {
-    // Best effort only during process exit.
-  }
-}
 
 function assertSafeRelativePath(path) {
   if (typeof path !== 'string' || !path || path.startsWith('/') || path.includes('\\')) {
@@ -56,7 +44,7 @@ function canonicalDigest(rootMode, entries, fileBytes) {
   return hash.digest('hex');
 }
 
-export function validateInventory(inventory, fileBytes) {
+export function validateInventoryStructure(inventory) {
   if (!inventory || Object.keys(inventory).sort().join(',') !==
       'algorithm,entries,rootMode,snapshotDigest,version' ||
       inventory.version !== 1 || inventory.algorithm !== 'sha256-tree-v1' ||
@@ -105,16 +93,19 @@ export function validateInventory(inventory, fileBytes) {
       }
       directories.add(entry.path);
     } else {
-      const expectedTransport = entry.path.startsWith('scripts/')
-        ? `src/engine/reference-project/${entry.path}`
-        : `transport/${String(fileIndex).padStart(8, '0')}`;
+      const expectedTransport = `transport/${String(fileIndex).padStart(8, '0')}`;
       if (!/^[0-9a-f]{64}$/u.test(entry.sha256 ?? '') || entry.transport !== expectedTransport) {
         throw new Error(`Invalid file inventory record: ${entry.path}`);
       }
       files.set(entry.path, entry);
-      if (!entry.path.startsWith('scripts/')) fileIndex++;
+      fileIndex++;
     }
   }
+  return {directories, files};
+}
+
+export function verifyInventoryBytes(inventory, fileBytes, validated = validateInventoryStructure(inventory)) {
+  const {files} = validated;
   if (files.size !== fileBytes.size) throw new Error('Transport files do not match the payload inventory');
   for (const [path, entry] of files) {
     const bytes = fileBytes.get(path);
@@ -125,7 +116,39 @@ export function validateInventory(inventory, fileBytes) {
   if (canonicalDigest(inventory.rootMode, inventory.entries, fileBytes) !== inventory.snapshotDigest) {
     throw new Error('Embedded Reference Project snapshot digest mismatch');
   }
-  return {directories, files};
+  return validated;
+}
+
+export function validateInventory(inventory, fileBytes) {
+  return verifyInventoryBytes(inventory, fileBytes);
+}
+
+export async function assertRegularTransport(path, allowedRoot, expectedSize) {
+  const rootStat = await lstat(allowedRoot);
+  if (!rootStat.isDirectory() || rootStat.isSymbolicLink() ||
+      await realpath(allowedRoot) !== resolve(allowedRoot)) {
+    throw new Error(`Invalid embedded transport root: ${allowedRoot}`);
+  }
+  const relativePath = relative(allowedRoot, path);
+  if (!relativePath || relativePath === '..' || relativePath.startsWith(`..${sep}`) ||
+      isAbsolute(relativePath) || relativePath.includes('\\')) {
+    throw new Error(`Invalid embedded transport path: ${path}`);
+  }
+  const segments = relativePath.split('/');
+  let current = allowedRoot;
+  for (const [index, segment] of segments.entries()) {
+    current = join(current, segment);
+    const stat = await lstat(current);
+    if (stat.isSymbolicLink() ||
+        (index < segments.length - 1 ? !stat.isDirectory() : !stat.isFile())) {
+      throw new Error(`Invalid embedded transport path: ${current}`);
+    }
+    if (index === segments.length - 1 && expectedSize !== undefined && stat.size !== expectedSize) {
+      throw new Error(`Embedded transport size mismatch: ${current}`);
+    }
+    if (index === segments.length - 1) return stat;
+  }
+  throw new Error(`Invalid embedded transport path: ${path}`);
 }
 
 export function resolveReferenceMode({packaged, payloadDirectoryExists, inventoryExists, checkoutExists}) {
@@ -139,17 +162,94 @@ export function resolveReferenceMode({packaged, payloadDirectoryExists, inventor
   throw new Error('Reference Project payload is unavailable; checkout fallback is disabled');
 }
 
+function cleanupOwnedPayload(root, rootIdentity, owned) {
+  const expected = new Map(owned.map(entry => [entry.path, entry]));
+  const matches = (path, entry, directory) => {
+    const stat = lstatSync(path);
+    if (stat.isSymbolicLink() || stat.dev !== entry.dev || stat.ino !== entry.ino ||
+        (directory ? !stat.isDirectory() : !stat.isFile()) || (!directory && stat.nlink !== 1)) {
+      throw new Error(`Payload entry changed during cleanup: ${path}`);
+    }
+    return stat;
+  };
+  matches(root, rootIdentity, true);
+  chmodSync(root, 0o700);
+  const directories = owned.filter(entry => entry.type === 'directory')
+    .sort((left, right) => left.path.split('/').length - right.path.split('/').length);
+  for (const entry of directories) {
+    const path = join(root, ...entry.path.split('/'));
+    matches(path, entry, true);
+    chmodSync(path, 0o700);
+  }
+  const actual = new Set();
+  const visit = (directory, prefix = '') => {
+    for (const name of readdirSync(directory)) {
+      const relativePath = prefix ? `${prefix}/${name}` : name;
+      const path = join(directory, name);
+      const expectedEntry = expected.get(relativePath);
+      if (!expectedEntry) throw new Error(`Unowned payload entry preserved: ${path}`);
+      const stat = lstatSync(path);
+      const isDirectory = stat.isDirectory() && !stat.isSymbolicLink();
+      matches(path, expectedEntry, isDirectory);
+      actual.add(relativePath);
+      if (isDirectory) visit(path, relativePath);
+    }
+  };
+  visit(root);
+  if (actual.size !== expected.size) throw new Error(`Payload entries missing during cleanup: ${root}`);
+
+  for (const entry of [...owned].reverse()) {
+    const path = join(root, ...entry.path.split('/'));
+    matches(path, entry, entry.type === 'directory');
+    if (entry.type === 'directory') rmdirSync(path);
+    else unlinkSync(path);
+  }
+  matches(root, rootIdentity, true);
+  rmdirSync(root);
+}
+
+function cleanupPrivatePayload(container, containerIdentity, root, rootIdentity, owned) {
+  cleanupOwnedPayload(root, rootIdentity, owned);
+  const current = lstatSync(container);
+  if (current.isSymbolicLink() || !current.isDirectory() ||
+      current.dev !== containerIdentity.dev || current.ino !== containerIdentity.ino ||
+      readdirSync(container).length !== 0) {
+    throw new Error(`Private payload container changed during cleanup: ${container}`);
+  }
+  rmdirSync(container);
+}
+
+async function assertRegularTransportDirectory(path, allowedRoot) {
+  const relativePath = relative(allowedRoot, path);
+  if (!relativePath || relativePath.includes(sep) || relativePath.includes('\\')) {
+    throw new Error(`Invalid embedded transport directory: ${path}`);
+  }
+  const rootStat = await lstat(allowedRoot);
+  if (!rootStat.isDirectory() || rootStat.isSymbolicLink() ||
+      await realpath(allowedRoot) !== resolve(allowedRoot)) {
+    throw new Error(`Invalid embedded transport root: ${allowedRoot}`);
+  }
+  const stat = await lstat(path);
+  if (!stat.isDirectory() || stat.isSymbolicLink()) {
+    throw new Error(`Invalid embedded transport directory: ${path}`);
+  }
+}
+
 async function restoreEmbeddedPayload() {
+  await assertRegularTransportDirectory(embeddedPayload, initializerRoot);
+  const inventoryStat = await assertRegularTransport(embeddedInventory, embeddedPayload);
+  if (inventoryStat.size > 16 * 1024 * 1024) throw new Error('Embedded Reference Project inventory is too large');
   let inventory;
   try {
     inventory = JSON.parse(await readFile(embeddedInventory, 'utf8'));
   } catch (error) {
     throw new Error(`Embedded Reference Project inventory is unavailable or invalid: ${error.message}`);
   }
+  const validated = validateInventoryStructure(inventory);
   const transportRoot = join(embeddedPayload, 'transport');
+  await assertRegularTransportDirectory(transportRoot, embeddedPayload);
   const transportNames = await readdir(transportRoot);
-  const expectedNames = inventory.entries.filter(entry => entry.type === 'file')
-    .filter(entry => entry.transport.startsWith('transport/'))
+  const expectedNames = [...validated.files.values()]
     .map(entry => entry.transport.slice('transport/'.length)).sort(comparePath);
   if (transportNames.length !== expectedNames.length ||
       [...transportNames].sort(comparePath).some((name, index) => name !== expectedNames[index])) {
@@ -157,45 +257,64 @@ async function restoreEmbeddedPayload() {
   }
 
   const fileBytes = new Map();
-  for (const entry of inventory.entries.filter(item => item.type === 'file')) {
-    const transportPath = entry.transport.startsWith('transport/')
-      ? join(embeddedPayload, entry.transport)
-      : join(initializerRoot, entry.transport);
-    const stat = await lstat(transportPath);
-    if (!stat.isFile() || stat.isSymbolicLink()) throw new Error(`Invalid transport file: ${entry.transport}`);
+  for (const entry of validated.files.values()) {
+    const transportPath = join(embeddedPayload, entry.transport);
+    await assertRegularTransport(transportPath, embeddedPayload, entry.size);
     const bytes = await readFile(transportPath);
     fileBytes.set(entry.path, bytes);
   }
-  const {files} = validateInventory(inventory, fileBytes);
+  const {files} = verifyInventoryBytes(inventory, fileBytes, validated);
 
-  const root = await mkdtemp(join(tmpdir(), 'create-aem-site-template-payload-'));
+  const container = await mkdtemp(join(tmpdir(), 'create-aem-site-template-payload-'));
+  const containerStat = await lstat(container);
+  const containerIdentity = {dev: containerStat.dev, ino: containerStat.ino};
+  const root = join(container, 'source');
+  let rootIdentity;
+  const owned = [];
   try {
+    await mkdir(root, {mode: 0o700});
+    const rootStat = await lstat(root);
+    rootIdentity = {dev: rootStat.dev, ino: rootStat.ino};
     for (const entry of inventory.entries.filter(item => item.type === 'directory')) {
       const destination = join(root, ...entry.path.split('/'));
-      await mkdir(destination, {mode: 0o755});
+      await mkdir(destination, {mode: 0o700});
+      const stat = await lstat(destination);
+      owned.push({...entry, dev: stat.dev, ino: stat.ino});
     }
     for (const entry of inventory.entries.filter(item => item.type === 'file')) {
       const destination = join(root, ...entry.path.split('/'));
-      await writeFile(destination, fileBytes.get(entry.path), {flag: 'wx', mode: entry.mode});
+      await writeFile(destination, fileBytes.get(entry.path), {flag: 'wx', mode: 0o600});
+      const stat = await lstat(destination);
+      owned.push({...entry, dev: stat.dev, ino: stat.ino});
       await chmod(destination, entry.mode);
     }
     for (const entry of inventory.entries.filter(item => item.type === 'directory').reverse()) {
       await chmod(join(root, ...entry.path.split('/')), entry.mode);
     }
     await chmod(root, inventory.rootMode);
-    const rootStat = await lstat(root);
-    if (!rootStat.isDirectory() || rootStat.isSymbolicLink()) throw new Error('Invalid restored payload root');
+    if (!(await lstat(root)).isDirectory()) throw new Error('Invalid restored payload root');
     process.once('exit', () => {
       try {
-        makeDirectoriesWritable(root);
-        rmSync(root, {recursive: true, force: true});
+        cleanupPrivatePayload(container, containerIdentity, root, rootIdentity, owned);
       } catch {
-        // Best effort only: the payload is an isolated temporary read-only source.
+        // Preserve ambiguous temporary entries rather than deleting them.
       }
     });
     return root;
   } catch (error) {
-    await rm(root, {recursive: true, force: true});
+    try {
+      if (rootIdentity) cleanupPrivatePayload(container, containerIdentity, root, rootIdentity, owned);
+      else {
+        const current = await lstat(container);
+        if (current.isSymbolicLink() || current.dev !== containerIdentity.dev || current.ino !== containerIdentity.ino ||
+            (await readdir(container)).length !== 0) {
+          throw new Error(`Private payload container changed during cleanup: ${container}`);
+        }
+        await rmdir(container);
+      }
+    } catch {
+      error.message += `; payload cleanup preserved ambiguous entries at ${root}`;
+    }
     throw error;
   }
 }

@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {lstat, mkdir, mkdtemp, rm, symlink, writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
 import {test} from 'node:test';
-import {resolveReferenceMode, validateInventory} from '../src/reference-runtime.mjs';
+import {
+  assertRegularTransport,
+  resolveReferenceMode,
+  validateInventory,
+  validateInventoryStructure
+} from '../src/reference-runtime.mjs';
 
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -25,14 +33,18 @@ function treeDigest(rootMode, entries, content) {
 function validInventory() {
   const content = new Map([
     ['.env.example', Buffer.from('TOKEN=replace-me\n')],
-    ['docs/guide.txt', Buffer.from('standalone\n')]
+    ['docs/guide.txt', Buffer.from('standalone\n')],
+    ['scripts/build.mjs', Buffer.from('process.exit(0);\n')]
   ]);
   const entries = [
     {path: '.env.example', type: 'file', mode: 0o644, size: content.get('.env.example').length,
       sha256: sha256(content.get('.env.example')), transport: 'transport/00000000'},
     {path: 'docs', type: 'directory', mode: 0o755, size: 0, sha256: null, transport: null},
     {path: 'docs/guide.txt', type: 'file', mode: 0o640, size: content.get('docs/guide.txt').length,
-      sha256: sha256(content.get('docs/guide.txt')), transport: 'transport/00000001'}
+      sha256: sha256(content.get('docs/guide.txt')), transport: 'transport/00000001'},
+    {path: 'scripts', type: 'directory', mode: 0o755, size: 0, sha256: null, transport: null},
+    {path: 'scripts/build.mjs', type: 'file', mode: 0o644, size: content.get('scripts/build.mjs').length,
+      sha256: sha256(content.get('scripts/build.mjs')), transport: 'transport/00000002'}
   ];
   return {
     inventory: {
@@ -49,8 +61,8 @@ function validInventory() {
 test('accepts the exact sorted inventory and verifies snapshot/file bytes and modes', () => {
   const {inventory, content} = validInventory();
   const result = validateInventory(inventory, content);
-  assert.deepEqual([...result.directories], ['docs']);
-  assert.deepEqual([...result.files.keys()], ['.env.example', 'docs/guide.txt']);
+  assert.deepEqual([...result.directories], ['docs', 'scripts']);
+  assert.deepEqual([...result.files.keys()], ['.env.example', 'docs/guide.txt', 'scripts/build.mjs']);
 });
 
 test('rejects corrupted bytes, path traversal, missing parents, and unsorted inventory', () => {
@@ -85,6 +97,49 @@ test('rejects non-canonical or incomplete inventory records', () => {
   const wrongDigest = structuredClone(inventory);
   wrongDigest.snapshotDigest = '0'.repeat(64);
   assert.throws(() => validateInventory(wrongDigest, content), /snapshot digest mismatch/);
+});
+
+test('rejects malformed transport mappings before any payload file access', () => {
+  const {inventory} = validInventory();
+  const traversal = structuredClone(inventory);
+  traversal.entries[0].transport = 'transport/../../outside';
+  assert.throws(() => validateInventoryStructure(traversal), /Invalid file inventory record/);
+
+  const mismatched = structuredClone(inventory);
+  mismatched.entries.at(-1).transport = 'src/engine/reference-project/scripts/build.mjs';
+  assert.throws(() => validateInventoryStructure(mismatched), /Invalid file inventory record/);
+
+  const invalidMode = structuredClone(inventory);
+  invalidMode.entries[0].mode = 0o1000;
+  assert.throws(() => validateInventoryStructure(invalidMode), /Invalid embedded Reference Project inventory entry/);
+});
+
+test('rejects symlinked or non-directory transport ancestors before reading payload bytes', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'g6d-transport-'));
+  t.after(() => rm(root, {recursive: true, force: true}));
+  const allowedRoot = join(root, 'payload');
+  const realDirectory = join(allowedRoot, 'real');
+  await mkdir(realDirectory, {recursive: true});
+  const file = join(realDirectory, 'item.bin');
+  await writeFile(file, 'payload');
+
+  await assert.doesNotReject(() => assertRegularTransport(file, allowedRoot, 7));
+  await assert.rejects(() => assertRegularTransport(file, allowedRoot, 8), /size mismatch/);
+
+  const link = join(allowedRoot, 'linked');
+  await symlink(realDirectory, link);
+  await assert.rejects(
+    () => assertRegularTransport(join(link, 'item.bin'), allowedRoot, 7),
+    /Invalid embedded transport path/
+  );
+
+  const regularFile = join(allowedRoot, 'not-a-directory');
+  await writeFile(regularFile, 'x');
+  await assert.rejects(
+    () => assertRegularTransport(join(regularFile, 'item.bin'), allowedRoot, 7),
+    /Invalid embedded transport path/
+  );
+  assert.equal((await lstat(file)).isFile(), true);
 });
 
 test('packaged mode never falls back to a checkout when payload inventory is missing', () => {

@@ -80,6 +80,23 @@ function trackedPaths(prefix) {
     .filter(path => path.startsWith(rootPrefix));
 }
 
+function trackedReferenceEnginePaths() {
+  const roots = [
+    'reference-project/scripts/source-selection.mjs',
+    'reference-project/scripts/package-selection.mjs',
+    'reference-project/scripts/profile-materialization.mjs',
+    'reference-project/scripts/identity-remapping.mjs'
+  ];
+  const validation = trackedPaths('reference-project/scripts/validation')
+    .filter(path => path.endsWith('.mjs'));
+  const paths = [...new Set([...roots, ...validation])].sort(comparePath);
+  const tracked = new Set(trackedPaths('reference-project/scripts'));
+  const missing = paths.filter(path => !tracked.has(path));
+  if (missing.length) throw new Error(`Reference engine sources are not tracked: ${missing.join(', ')}`);
+  assertCleanTrackedPaths(paths);
+  return paths;
+}
+
 async function trackedSourceEntries() {
   const {referenceRoot} = await loadReferenceRuntime();
   if (resolve(referenceRoot) !== resolve(repositoryRoot, 'reference-project')) {
@@ -125,7 +142,7 @@ async function copyTrackedInitializerRuntime(stage, prefix) {
   }
 }
 
-async function copyInitializerRuntime(stage, packageJson, packageLock, entries) {
+async function copyInitializerRuntime(stage, packageJson, packageLock) {
   assertCleanTrackedPaths([
     'initializer/bin',
     'initializer/src',
@@ -147,20 +164,25 @@ async function copyInitializerRuntime(stage, packageJson, packageLock, entries) 
   const {referenceRoot} = await loadReferenceRuntime();
   const engineRoot = join(stage, 'src/engine/reference-project');
   await mkdir(engineRoot, {recursive: true, mode: 0o755});
-  const engineEntries = entries.filter(item => item.path.startsWith('scripts/'));
-  for (const entry of engineEntries) {
-    const source = join(referenceRoot, ...entry.path.split('/'));
-    const destination = join(engineRoot, ...entry.path.split('/'));
-    if (entry.type === 'directory') {
-      await mkdir(destination, {recursive: true, mode: 0o755});
-    } else {
-      await mkdir(dirname(destination), {recursive: true, mode: 0o755});
-      await writeFile(destination, await readFile(source), {flag: 'wx', mode: entry.mode});
-      await chmod(destination, entry.mode);
+  const engineInventory = [];
+  for (const trackedPath of trackedReferenceEnginePaths()) {
+    const relativePath = trackedPath.slice('reference-project/'.length);
+    const source = join(repositoryRoot, ...trackedPath.split('/'));
+    const destination = join(engineRoot, ...relativePath.split('/'));
+    const stat = await lstat(source);
+    if (!stat.isFile() || stat.isSymbolicLink()) {
+      throw new Error(`Invalid tracked Reference Project engine source: ${trackedPath}`);
     }
-  }
-  for (const entry of engineEntries.filter(item => item.type === 'directory').reverse()) {
-    await chmod(join(engineRoot, ...entry.path.split('/')), entry.mode);
+    const bytes = await readFile(source);
+    await mkdir(dirname(destination), {recursive: true, mode: 0o755});
+    await writeFile(destination, bytes, {flag: 'wx', mode: stat.mode & 0o777});
+    await chmod(destination, stat.mode & 0o777);
+    engineInventory.push({
+      path: relativePath,
+      size: bytes.length,
+      mode: stat.mode & 0o777,
+      sha256: sha256(bytes)
+    });
   }
 
   const nodeModules = join(initializerRoot, 'node_modules');
@@ -185,6 +207,7 @@ async function copyInitializerRuntime(stage, packageJson, packageLock, entries) 
       }
     });
   }
+  return engineInventory;
 }
 
 async function stagePayload(stage, entries) {
@@ -203,9 +226,7 @@ async function stagePayload(stage, entries) {
   for (const entry of fileEntries) {
     const bytes = await readFile(join(referenceRoot, ...entry.path.split('/')));
     fileBytes.set(entry.path, bytes);
-    const transport = entry.path.startsWith('scripts/')
-      ? `src/engine/reference-project/${entry.path}`
-      : `transport/${String(fileIndex++).padStart(8, '0')}`;
+    const transport = `transport/${String(fileIndex++).padStart(8, '0')}`;
     inventoryEntries[entries.indexOf(entry)] = {
       path: entry.path,
       type: 'file',
@@ -219,7 +240,6 @@ async function stagePayload(stage, entries) {
   const payloadRoot = join(stage, 'payload');
   await mkdir(join(payloadRoot, 'transport'), {recursive: true, mode: 0o755});
   for (const entry of fileEntries) {
-    if (entry.path.startsWith('scripts/')) continue;
     const record = inventoryEntries[entries.indexOf(entry)];
     const transport = join(payloadRoot, record.transport);
     const bytes = fileBytes.get(entry.path);
@@ -272,11 +292,27 @@ function assertArchiveList(packFiles, stagedFiles) {
   if (JSON.stringify(actualCore) !== JSON.stringify(expectedCore)) {
     throw new Error('npm pack omitted or added package, runtime, lock, or payload files');
   }
+  const stagedDependencies = new Set(stagedFiles
+    .filter(entry => entry.path.startsWith('node_modules/'))
+    .map(entry => entry.path));
+  const packedDependencies = new Set(paths.filter(path => path.startsWith('node_modules/')));
+  for (const path of stagedDependencies) {
+    if (!packedDependencies.has(path)) throw new Error(`npm pack omitted bundled dependency file: ${path}`);
+  }
+  for (const path of packedDependencies) {
+    if (!stagedDependencies.has(path)) {
+      throw new Error(`npm pack added an unexpected bundled dependency file: ${path}`);
+    }
+  }
   for (const entry of stagedFiles.filter(file => !file.path.startsWith('node_modules/'))) {
     const packed = packedByPath.get(entry.path);
     if (!packed || packed.size !== entry.size || packed.mode !== entry.mode) {
       throw new Error(`npm pack changed core file size or mode: ${entry.path}`);
     }
+  }
+  const executable = packedByPath.get('bin/create-aem-site-template.mjs');
+  if (!executable || (executable.mode & 0o111) === 0) {
+    throw new Error('npm pack did not preserve the executable initializer bin mode');
   }
   for (const path of paths) {
     if (path.startsWith('node_modules/')) {
@@ -296,6 +332,7 @@ async function inspectTarball(tarball, stage, npmFiles) {
   const verboseLines = execFileSync('tar', ['-tvzf', tarball], {encoding: 'utf8'}).trimEnd().split('\n');
   if (names.length !== verboseLines.length) throw new Error('Tar metadata listings disagree');
   const normalized = [];
+  const actualDirectories = new Set();
   const archiveNames = new Set();
   for (const [index, name] of names.entries()) {
     if (!name) continue;
@@ -304,18 +341,34 @@ async function inspectTarball(tarball, stage, npmFiles) {
     const directory = name.endsWith('/');
     if (directory !== (type === 'd')) throw new Error(`Tarball type/name mismatch: ${name}`);
     const withoutSlash = directory ? name.slice(0, -1) : name;
-    if (withoutSlash === 'package' && directory) continue;
+    if (withoutSlash === 'package' && directory) {
+      if (actualDirectories.has('')) throw new Error(`Duplicate npm tarball entry: ${name}`);
+      actualDirectories.add('');
+      continue;
+    }
     if (!withoutSlash.startsWith('package/')) throw new Error(`Unsafe npm tarball entry: ${name}`);
     const path = withoutSlash.slice('package/'.length);
     assertSafeArchivePath(path);
     const key = path;
     if (archiveNames.has(key)) throw new Error(`Duplicate npm tarball entry: ${name}`);
     archiveNames.add(key);
-    if (!directory) normalized.push(path);
+    if (directory) actualDirectories.add(path);
+    else normalized.push(path);
   }
   if (normalized.length !== npmFiles.length || new Set(normalized).size !== normalized.length ||
       normalized.some(name => !npmFiles.some(file => file.path === name))) {
     throw new Error('Actual npm tarball entries differ from npm pack --json inventory');
+  }
+  const expectedDirectories = new Set(['']);
+  for (const file of normalized) {
+    let parent = dirname(file);
+    while (parent !== '.') {
+      expectedDirectories.add(parent);
+      parent = dirname(parent);
+    }
+  }
+  if ([...actualDirectories].some(path => !expectedDirectories.has(path))) {
+    throw new Error('Actual npm tarball contains an unexpected directory');
   }
   const extracted = await mkdtemp(join(tmpdir(), 'aem-site-template-pack-inspect-'));
   try {
@@ -339,7 +392,6 @@ async function inspectTarball(tarball, stage, npmFiles) {
     for (const file of await listFiles(stage)) {
       const source = await readFile(join(stage, ...file.path.split('/')));
       const packedMetadata = packedByPath.get(file.path);
-      if (!packedMetadata && file.path.startsWith('node_modules/')) continue;
       if (!packedMetadata || packedMetadata.size !== file.size || packedMetadata.mode !== file.mode) {
         throw new Error(`npm tarball changed staged size or mode: ${file.path}`);
       }
@@ -389,7 +441,7 @@ export async function packLocalInitializer(outputDirectory) {
   const entries = await trackedSourceEntries();
   const stage = await mkdtemp(join(tmpdir(), 'create-aem-site-template-pack-'));
   try {
-    await copyInitializerRuntime(stage, packageJson, packageLock, entries);
+    const engineInventory = await copyInitializerRuntime(stage, packageJson, packageLock);
     const {inventory} = await stagePayload(stage, entries);
     const stageFiles = await listFiles(stage);
     const npmPath = process.env.npm_execpath;
@@ -428,6 +480,10 @@ export async function packLocalInitializer(outputDirectory) {
         directoryCount: inventory.entries.filter(entry => entry.type === 'directory').length
       },
       bundle: Object.fromEntries(lockPackages),
+      engine: {
+        source: 'tracked Reference Project scripts',
+        inventory: engineInventory
+      },
       lifecycleScripts: {packageManifest: 'absent', npmPack: '--ignore-scripts'},
       dependencyTrust: {
         preparation: 'npm ci --prefix initializer using the checked-in package-lock.json',

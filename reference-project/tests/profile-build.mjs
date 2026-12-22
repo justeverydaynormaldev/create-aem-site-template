@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {cp,mkdtemp,readdir,rm,mkdir,readFile,writeFile} from 'node:fs/promises';
+import {cp,mkdtemp,readdir,rm,mkdir,readFile,writeFile,lstat} from 'node:fs/promises';
 import {basename,dirname,join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
@@ -8,10 +8,12 @@ import {fileURLToPath} from 'node:url';
 import {materializeIdentity} from '../scripts/identity-remapping.mjs';
 import {materializeProfile} from '../scripts/profile-materialization.mjs';
 import {packageOutputDirectory,parsePackageSelection} from '../scripts/package-selection.mjs';
+import {themePaths} from '../scripts/source-selection.mjs';
 
 const sourceRoot=fileURLToPath(new URL('../',import.meta.url));
 const sourceManifest=JSON.parse(await readFile(join(sourceRoot,'manifests/site-foundation.json'),'utf8'));
 assert.equal(sourceManifest.showcase.contentMode,'reference-source','Maintainer profile proof requires the complete reference-source');
+if(!process.env.G6D_TARBALL)throw new Error('G6D_TARBALL is required; direct-copy fallback is disabled');
 const temporary=await mkdtemp(join(tmpdir(),'G6 B external profile proof with spaces-'));
 const ignored=new Set(['.git','node_modules','dist','target']);
 const scenarios=[
@@ -122,7 +124,7 @@ try{
       assert.deepEqual(await readdir(cachePath),[],'Tarball consumer cache must start empty');
       await writeFile(configPath,JSON.stringify(configuration,null,2)+'\n');
       const npmArgs=[
-        'exec','--offline','--yes','--ignore-scripts','--cache',cachePath,
+        'exec','--offline','--yes','--ignore-scripts','--no-audit','--no-fund','--cache',cachePath,
         `--package=${resolve(process.env.G6D_TARBALL)}`,'--',
         'create-aem-site-template','generate','--config',configPath,'--output',projectRoot
       ];
@@ -158,6 +160,20 @@ try{
     assert.equal(generatedSite.showcase.contentMode,'distribution');
     assert.equal(generatedSite.localization.defaultLanguage,
       identity?.defaultLanguage??selection.languageIds[0]);
+    if(useTarball&&scenario.identity?.templateId==='alpha-essential-template'){
+      assert.equal(themePaths.length,21,'The generated standalone Theme must retain all 21 approved source files');
+      for(const path of themePaths){
+        const sourcePath=join(sourceRoot,'theme',...path.split('/'));
+        const generatedPath=join(projectRoot,'theme',...path.split('/'));
+        const [sourceStat,generatedStat,sourceBytes,generatedBytes]=await Promise.all([
+          lstat(sourcePath),lstat(generatedPath),readFile(sourcePath),readFile(generatedPath)
+        ]);
+        assert.ok(sourceStat.isFile()&&!sourceStat.isSymbolicLink(),`Theme source must be a regular file: ${path}`);
+        assert.ok(generatedStat.isFile()&&!generatedStat.isSymbolicLink(),`Generated Theme source must be a regular file: ${path}`);
+        assert.equal(generatedStat.mode&0o777,sourceStat.mode&0o777,`Generated Theme source mode changed: ${path}`);
+        assert.deepEqual(generatedBytes,sourceBytes,`Generated Theme source bytes changed: ${path}`);
+      }
+    }
 
     if(scenario.identity){
       rootLockAfterIdentity=await readJson(join(projectRoot,'package-lock.json'));
@@ -252,6 +268,17 @@ try{
         identity.npmName,identity.version,'Final root');
       assertIdentityLockTransition(themeLockBeforeIdentity,await readJson(join(projectRoot,'theme/package-lock.json')),
         identity.themeName,identity.themeVersion,'Final Theme');
+    }
+    if(useTarball&&scenario.identity?.templateId==='alpha-essential-template'){
+      const tokenPath=join(projectRoot,'theme/src/tokens/_primitives.scss');
+      const originalTokens=await readFile(tokenPath,'utf8');
+      const customizedTokens=originalTokens.replace('--brand-accent: #315b4a;','--brand-accent: #456b5a;');
+      assert.notEqual(customizedTokens,originalTokens,'Expected the generated Theme token to be customizable');
+      await writeFile(tokenPath,customizedTokens);
+      npm(['run','build:theme'],projectRoot);
+      const rebuiltTheme=await readFile(join(projectRoot,'theme/dist/css/theme.css'),'utf8');
+      assert.ok(rebuiltTheme.includes('#456b5a'),'Customized token must appear in the rebuilt standalone Theme');
+      console.log(`[${scenario.name}] generated Theme retained ${themePaths.length} sources and rebuilt customized token`);
     }
     console.log(JSON.stringify({
       scenario:scenario.name,

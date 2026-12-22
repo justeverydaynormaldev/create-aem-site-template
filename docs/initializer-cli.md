@@ -108,6 +108,9 @@ tarball local et un rapport. Le packer contrôle les chemins source suivis, les
 versions lockées Ajv/Saxes, les octets/modes réellement emballés, les notices
 retenues et les types/chemins du tarball avant extraction. Un inventaire canonique
 embarqué couvre chemins, types, modes, tailles, SHA-256 et empreinte d'arbre.
+La fermeture de modules moteur provient aussi de scripts Reference Project
+suivis, est listée avec taille/mode/SHA-256 dans le rapport du pack, et est
+inspectée dans le tarball; elle reste distincte du digest du payload produit.
 Ajv/Saxes sont bundlés; le package staging ne contient aucun script npm et
 `npm pack` comme les commandes de consommation utilisent `--ignore-scripts`.
 Aucune publication npm n'est déclenchée.
