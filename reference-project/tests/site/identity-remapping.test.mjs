@@ -1,15 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {cp,mkdtemp,readFile,rm,lstat} from 'node:fs/promises';
+import {cp,mkdtemp,mkdir,readFile,rm,symlink,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {materializeIdentity,normalizeIdentity,remapTenantPath} from '../../scripts/identity-remapping.mjs';
+import {materializeIdentity,normalizeIdentity,remapTenantPath,setXmlReference} from '../../scripts/identity-remapping.mjs';
 import {loadReferenceSource,buildReferenceInventory} from '../../scripts/validation/reference-inventory.mjs';
+import {parseProperty} from '../../scripts/validation/repository-model.mjs';
 import {simulateProvisioning,graphDigest} from '../../scripts/validation/provisioning-simulation.mjs';
 import {materializeProfile} from '../../scripts/profile-materialization.mjs';
-import {portableArtifactName} from '../../scripts/package-selection.mjs';
+import {parsePackageSelection,portableArtifactName} from '../../scripts/package-selection.mjs';
+import {validateDistributionProject} from '../distribution/profile-contracts.mjs';
 
 test('identity remapping is locator-bounded and keeps template and tenant independent',async()=>{
  const sourceRoot=fileURLToPath(new URL('../..',import.meta.url));
@@ -30,6 +32,12 @@ test('identity remapping is locator-bounded and keeps template and tenant indepe
    defaultLanguage:'fr',
    homeSlugs:{en:'depart',fr:'bienvenue'}
   };
+  const referenceBefore=await loadReferenceSource(temporary);
+  const referenceManifest=await readFile(join(temporary,'manifests/site-foundation.json'));
+  await assert.rejects(materializeIdentity(temporary,identity),/selected distribution/);
+  assert.equal(graphDigest(await loadReferenceSource(temporary)),graphDigest(referenceBefore));
+  assert.deepEqual(await readFile(join(temporary,'manifests/site-foundation.json')),referenceManifest);
+  await materializeProfile(temporary,parsePackageSelection(['--language','en-fr','--profile','starter']));
   const before=await loadReferenceSource(temporary);
   assert.deepEqual(before.issues,[]);
   const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -89,6 +97,9 @@ test('identity remapping is locator-bounded and keeps template and tenant indepe
    assert.ok(oldPath,'Unexpected or missing remapped binary path: '+path);
    assert.equal(sha(binary.bytes),beforeBinaries.get(oldPath),'Binary digest changed: '+path);
   }
+  const distribution=await validateDistributionProject(temporary);
+  assert.deepEqual(distribution.l3.issues,[]);
+  assert.equal(distribution.tenant,'client-b');
  }finally{
   await rm(temporary,{recursive:true,force:true});
  }
@@ -97,8 +108,8 @@ test('identity remapping is locator-bounded and keeps template and tenant indepe
 test('FR-only Essential and bilingual FR Starter distributions remap with coherent defaults',async()=>{
  const sourceRoot=fileURLToPath(new URL('../..',import.meta.url));
  for(const [selection,tenant] of [
-  [{language:'fr',profile:'essential',includeShowcase:false},'essential-client'],
-  [{language:'en-fr',profile:'starter',includeShowcase:false},'bilingual-client']
+  [{language:'fr',profile:'essential',includeShowcase:false},'alpha'],
+  [{language:'en-fr',profile:'starter',includeShowcase:false},'bravo']
  ]){
   const temporary=await mkdtemp(join(tmpdir(),'aem-g6-b fr '));
   try{
@@ -115,6 +126,73 @@ test('FR-only Essential and bilingual FR Starter distributions remap with cohere
    assert.ok(site.localization.languages.every(language=>language.id==='fr'||language.id==='en'));
    assert.equal(site.localization.languages.find(language=>language.id==='fr').homeSlug,'bienvenue');
    assert.equal(identity.source.issues.length,0);
+   const checked=await validateDistributionProject(temporary);
+   assert.deepEqual(checked.l3.issues,[]);
+   assert.equal(checked.tenant,tenant);
+   const invalid=simulateProvisioning(identity.source,[tenant,'external-tenant']);
+   assert.ok(invalid.issues.some(issue=>issue.ruleId==='INV-02'));
+   assert.equal(invalid.tenants.size,0);
+  }finally{await rm(temporary,{recursive:true,force:true});}
+ }
+});
+
+test('identity remapping refuses the tracked source and symlink aliases before mutation',async()=>{
+ const sourceRoot=fileURLToPath(new URL('../..',import.meta.url));
+ const before=await loadReferenceSource(sourceRoot);
+ const manifest=await readFile(join(sourceRoot,'manifests/site-foundation.json'));
+ const temporary=await mkdtemp(join(tmpdir(),'aem-g6-b source-alias '));
+ try{
+  await assert.rejects(materializeIdentity(sourceRoot,{templateId:'new-template',tenantId:'new-tenant'}),/tracked Reference Project/);
+  const alias=join(temporary,'reference-alias');
+  await symlink(sourceRoot,alias,'dir');
+  await assert.rejects(materializeIdentity(alias,{templateId:'new-template',tenantId:'new-tenant'}),/tracked Reference Project/);
+  assert.equal(graphDigest(await loadReferenceSource(sourceRoot)),graphDigest(before));
+  assert.deepEqual(await readFile(join(sourceRoot,'manifests/site-foundation.json')),manifest);
+ }finally{await rm(temporary,{recursive:true,force:true});}
+});
+
+test('XML locator ordinal selects the right duplicate property across mixed quote styles',async()=>{
+ const temporary=await mkdtemp(join(tmpdir(),'aem-g6-b xml-ordinal '));
+ try{
+  const source='fixture.xml';
+  const first='/content/reference-site/first',second='/content/reference-site/second';
+  const original=`<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" jcr:primaryType="nt:unstructured"><first jcr:primaryType="nt:unstructured" cq:link='/content/reference-site/en/home'/><second jcr:primaryType="nt:unstructured" cq:link="/content/reference-site/en/home"/></jcr:root>`;
+  await writeFile(join(temporary,source),original);
+  const graph={nodes:new Map([
+   ['/content/reference-site',{source}],
+   [first,{source}],
+   [second,{source}]
+  ])};
+  await setXmlReference(temporary,graph,{kind:'node',path:first,property:'cq:link',index:null},
+   '/content/reference-site/en/home','/content/client-b/fr/welcome',
+   parseProperty('/content/reference-site/en/home','cq:link'));
+  const updated=await readFile(join(temporary,source),'utf8');
+  assert.match(updated,/cq:link='\/content\/client-b\/fr\/welcome'/);
+  assert.match(updated,/cq:link="\/content\/reference-site\/en\/home"/);
+ }finally{await rm(temporary,{recursive:true,force:true});}
+});
+
+test('identity remapping preflights physical root and home-slug collisions before mutation',async()=>{
+ const sourceRoot=fileURLToPath(new URL('../..',import.meta.url));
+ for(const collision of ['root','slug']){
+  const temporary=await mkdtemp(join(tmpdir(),'aem-g6-b collision '));
+  try{
+   await cp(sourceRoot,temporary,{recursive:true,filter:path=>!path.includes('/node_modules/')&&!path.includes('/dist/')&&!path.includes('/.git/')});
+   await materializeProfile(temporary,parsePackageSelection(['--language','en-fr','--profile','starter']));
+   const identity=collision==='root'
+    ? {templateId:'collision-template',tenantId:'client-b'}
+    : {templateId:'slug-template',tenantId:'reference-site',homeSlugs:{en:'home',fr:'bienvenue'}};
+   const target=collision==='root'
+    ? join(temporary,'site/src/main/content/jcr_root/conf/client-b')
+    : join(temporary,'site/src/main/content/jcr_root/content/reference-site/fr/bienvenue');
+   await mkdir(target,{recursive:true});
+   const before=await loadReferenceSource(temporary);
+   const manifest=await readFile(join(temporary,'manifests/site-foundation.json'));
+   const pkg=await readFile(join(temporary,'package.json'));
+   await assert.rejects(materializeIdentity(temporary,identity),collision==='root'?/Tenant target collision/:/Home slug collision/);
+   assert.equal(graphDigest(await loadReferenceSource(temporary)),graphDigest(before));
+   assert.deepEqual(await readFile(join(temporary,'manifests/site-foundation.json')),manifest);
+   assert.deepEqual(await readFile(join(temporary,'package.json')),pkg);
   }finally{await rm(temporary,{recursive:true,force:true});}
  }
 });

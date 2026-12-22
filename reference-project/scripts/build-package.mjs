@@ -120,7 +120,7 @@ try{
   assert.deepEqual(await readFile(join(stage,'theme/package.json')),themeManifest,'Theme manifest changed during Adobe build');
   assert.deepEqual(await readFile(join(root,'package-lock.json')),sourceRootLock,'Root lockfile changed');
   const sourceName=pkg.name+'-'+pkg.version+'.zip';
-  const name=portableArtifactName(pkg,{identity:{templateId:selected.identity.templateId}});
+  const name=portableArtifactName(pkg,selected);
   const zip=await readFile(join(stage,sourceName));
   const outer=readArchiveEntries(new AdmZip(zip));
   assert.deepEqual([...outer.keys()].sort(),['package.json','site.zip','theme-sources.zip','theme.zip'].sort());

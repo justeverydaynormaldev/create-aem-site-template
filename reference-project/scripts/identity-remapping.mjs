@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {lstat,mkdir,readFile,rename,writeFile} from 'node:fs/promises';
+import {lstat,mkdir,readFile,realpath,rename,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {parseProperty,parseXml} from './validation/repository-model.mjs';
 import {buildReferenceInventory,loadReferenceSource} from './validation/reference-inventory.mjs';
 import {tenantRoots,isTenantId} from './validation/tenant-identity.mjs';
@@ -12,6 +13,7 @@ const slug=/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 const xmlEscape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
 const xmlUnescape=value=>value.replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCharCode(parseInt(h,16))).replace(/&#([0-9]+);/g,(_,d)=>String.fromCharCode(parseInt(d,10))).replaceAll('&quot;','"').replaceAll('&apos;',"'").replaceAll('&gt;','>').replaceAll('&lt;','<').replaceAll('&amp;','&');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const referenceProjectRoot=resolve(fileURLToPath(new URL('../',import.meta.url)));
 
 export function normalizeIdentity(identity,templateId='reference-site',manifest){
  const selectedLanguages=manifest?.localization?.languages?.map(language=>language.id);
@@ -141,7 +143,7 @@ async function preRemapXml(project,sourceGraph,inventory,oldTenant,newIdentity,o
  }
 }
 
-async function setXmlReference(project,sourceGraph,location,oldValue,newValue,metadata){
+export async function setXmlReference(project,sourceGraph,location,oldValue,newValue,metadata){
  assert.equal(location.kind,'node','Expected node locator');
  const node=sourceGraph.nodes.get(location.path);
  assert.ok(node,'Missing source node for locator '+location.path);
@@ -201,6 +203,7 @@ async function setXmlReference(project,sourceGraph,location,oldValue,newValue,me
  assert.ok(matchOrdinal>=0,'Missing XML target element/property for '+location.path+': '+location.property+'; root='+rootPath+'; suffix='+suffix.join('/')+'; target='+targetElement.name+'; targetRaw='+String(targetElement.attributes?.[location.property])+'; old='+String(oldValue)+'; count='+matchCount);
  assert.equal(matches.length,matchCount,'XML raw/file match cardinality differs from parsed DocView');
  assert.equal(matches.length>matchOrdinal,true,'Missing XML raw match ordinal');
+ matches.sort((a,b)=>a.match.index-b.match.index);
  const found=matches[matchOrdinal];
  assert.equal(found.prop.type,metadata.type,'XML type mismatch at '+location.path+': '+location.property);
  assert.equal(found.prop.multi,metadata.multi,'XML cardinality mismatch at '+location.path+': '+location.property);
@@ -230,6 +233,35 @@ async function renameExactDirectory(project,oldRoot,newRoot){
  await rename(old,newPath);
 }
 
+async function pathStat(path){
+ try{return await lstat(path);}
+ catch(error){if(error.code==='ENOENT')return null;throw error;}
+}
+
+async function preflightIdentityPaths(project,oldRoots,newRoots,oldHomeSlugs,languages,identity){
+ const jcrRoot=join(project,'site/src/main/content/jcr_root');
+ for(const key of ['configRoot','contentRoot','damRoot','xfRoot']){
+  const oldPath=join(jcrRoot,...oldRoots[key].slice(1).split('/'));
+  const oldStat=await pathStat(oldPath);
+  assert.ok(oldStat?.isDirectory()&&!oldStat.isSymbolicLink(),'Missing tenant root: '+oldRoots[key]);
+  if(oldRoots[key]!==newRoots[key]){
+   const newPath=join(jcrRoot,...newRoots[key].slice(1).split('/'));
+   assert.ok(!await pathStat(newPath),'Tenant target collision: '+newRoots[key]);
+  }
+ }
+ for(const language of languages){
+  const oldSlug=oldHomeSlugs[language.id],newSlug=identity.homeSlugs[language.id];
+  const contentRoot=oldRoots.contentRoot;
+  const oldHome=join(jcrRoot,...contentRoot.slice(1).split('/'),language.id,oldSlug);
+  const oldStat=await pathStat(oldHome);
+  assert.ok(oldStat?.isDirectory()&&!oldStat.isSymbolicLink(),'Missing home directory: '+oldSlug);
+  if(oldSlug!==newSlug){
+   const newHome=join(jcrRoot,...newRoots.contentRoot.slice(1).split('/'),language.id,newSlug);
+   assert.ok(!await pathStat(newHome),'Home slug collision: '+newSlug);
+  }
+ }
+}
+
 async function updateLockfile(project,file,name,version){
  const path=join(project,file);
  const lock=JSON.parse(await readFile(path,'utf8'));
@@ -248,11 +280,13 @@ async function updateLockfile(project,file,name,version){
 
 export async function materializeIdentity(projectRoot,options={}){
  const project=resolve(projectRoot);
+ assert.notEqual(await realpath(project),await realpath(referenceProjectRoot),'Refusing to remap the tracked Reference Project or a symlink alias');
  const stat=await lstat(project).catch(()=>null);
  assert.ok(stat?.isDirectory()&&!stat.isSymbolicLink(),'Identity output must be a real directory');
  const source=await loadReferenceSource(project);
  assert.deepEqual(source.issues,[],'Source inventory must pass before identity remapping');
  const site=source.manifests['site-foundation'];
+ assert.equal(site.showcase.contentMode,'distribution','Identity remapping requires a selected distribution');
  const oldTemplate=site.identity.templateId,oldTenant=site.tenant.id;
  const oldHomeSlugs=Object.fromEntries(site.localization.languages.map(language=>[language.id,language.homeSlug]));
  const identity=normalizeIdentity(options,oldTemplate,site);
@@ -261,6 +295,7 @@ export async function materializeIdentity(projectRoot,options={}){
  const inventory=buildReferenceInventory(site,source.manifests,source.nodes,source.binaries);
  assert.deepEqual(inventory.issues,[],'Classified inventory must pass before remapping');
  const oldBinaries=new Map([...source.binaries].map(([p,b])=>[p,sha(b.bytes)]));
+ await preflightIdentityPaths(project,oldRoots,newRoots,oldHomeSlugs,site.localization.languages,identity);
  await preRemapXml(project,source,inventory,oldTenant,identity,oldRoots,newRoots,oldHomeSlugs);
 
  for(const reference of inventory.references){
@@ -396,10 +431,14 @@ export async function materializeIdentity(projectRoot,options={}){
  assert.deepEqual(remapped.issues,[],'Target inventory must pass after identity remapping');
  const remappedInventory=buildReferenceInventory(remapped.manifests['site-foundation'],remapped.manifests,remapped.nodes,remapped.binaries);
  assert.deepEqual(remappedInventory.issues,[],'Target semantic inventory must pass after remapping');
- for(const [p,b] of remapped.binaries){
-  const oldPath=[...oldBinaries.keys()].find(key=>remapTenantPath(key,oldTenant,identity.tenantId)===p);
-  assert.ok(oldPath,'Unmapped binary target: '+p);
-  assert.equal(sha(b.bytes),oldBinaries.get(oldPath),'Binary changed during identity remapping');
+ const expectedBinaries=new Map([...oldBinaries].map(([path,digest])=>[remapTenantPath(path,oldTenant,identity.tenantId),digest]));
+ assert.equal(expectedBinaries.size,oldBinaries.size,'Binary paths collide during identity remapping');
+ assert.equal(remapped.binaries.size,oldBinaries.size,'Binary cardinality changed during identity remapping');
+ assert.deepEqual([...remapped.binaries.keys()].sort(),[...expectedBinaries.keys()].sort(),'Binary paths changed during identity remapping');
+ for(const [path,digest] of expectedBinaries){
+  const binary=remapped.binaries.get(path);
+  assert.ok(binary,'Unmapped binary target: '+path);
+  assert.equal(sha(binary.bytes),digest,'Binary changed during identity remapping: '+path);
  }
  return {identity,source:remapped,inventory:remappedInventory};
 }

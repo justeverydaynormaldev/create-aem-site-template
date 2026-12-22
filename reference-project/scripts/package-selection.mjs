@@ -57,7 +57,26 @@ export function packageSelectionFromManifest(site) {
   return selection;
 }
 
+export function validatePackageIdentity(packageManifest,siteManifest) {
+ const hasTemplateId=packageManifest?.templateId!==undefined;
+ const hasTenantId=packageManifest?.tenantId!==undefined;
+ if(!hasTemplateId&&!hasTenantId){
+  if(siteManifest?.showcase?.contentMode==='reference-source')return;
+  throw new Error('Distribution package metadata must declare templateId and tenantId');
+ }
+ if(!hasTemplateId||!hasTenantId)throw new Error('Package identity metadata must declare both templateId and tenantId');
+ for(const [packageKey,manifestValue,label] of [
+  ['templateId',siteManifest?.identity?.templateId,'template'],
+  ['tenantId',siteManifest?.tenant?.id,'tenant']
+ ]){
+  if(packageManifest?.[packageKey]!==undefined&&packageManifest[packageKey]!==manifestValue){
+   throw new Error('Package '+packageKey+' must match the site '+label+' identity');
+  }
+ }
+}
+
 export function resolvePackageSelection(site, args, packageManifest) {
+  if (packageManifest !== undefined) validatePackageIdentity(packageManifest,site);
   if (site?.showcase?.contentMode === 'reference-source') {
     return parsePackageSelection(args);
   }
@@ -81,6 +100,9 @@ export function resolvePackageSelection(site, args, packageManifest) {
 }
 
 export function portableArtifactName(packageManifest,siteTemplate){
+ if(packageManifest.templateId!==undefined||packageManifest.tenantId!==undefined){
+  validatePackageIdentity(packageManifest,siteTemplate);
+ }
  const templateId=packageManifest.templateId||siteTemplate?.identity?.templateId;
  const base=templateId||packageManifest.name.replace(/^@[^/]+\//,'');
  if(!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(base))throw new Error('Portable artifact base must be a tenant-safe template ID');

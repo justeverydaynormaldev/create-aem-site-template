@@ -62,7 +62,7 @@ jobs:
           node scripts/verify-package-report.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: aem-site-template-native-slice
+          name: reference-site-native-slice
           path: |
             ${{ steps.native-package.outputs.artifact_path }}
             reference-project/dist/package-report.json
