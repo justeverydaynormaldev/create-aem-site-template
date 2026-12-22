@@ -1,6 +1,6 @@
 # G6-B — Identity & Standalone Project Contract
 
-> Note d’acceptation locale. Ce document distingue les preuves exécutées des validations non réalisées.
+> Note d’acceptation locale. Les preuves exécutées, leurs commits et les limites non vérifiées sont distingués explicitement.
 
 ## Périmètre livré
 
@@ -13,33 +13,56 @@ traités sans remplacement global ni moteur JCR.
 
 Une ébauche retirée réécrivait les clés `templateId` génériques. Cela pouvait
 transformer `showcase.pages[].templateId` (`content-page`, `article-page`) en
-identité template. Le remmapping final corrige uniquement le locator
+identité template. Le remapping final corrige uniquement le locator
 `manifests/site-foundation.json#/identity/templateId` et les références classifiées
 par `buildReferenceInventory`.
 
-## Preuves ciblées
+## Preuves exécutées sur le head `ea71aedff036a57c0d00c95d27f8106907e45647`
 
-- Tests identity/provenance : ciblés et exécutés localement.
-- Suite mainteneur complète : 448/448 PASS sur le head de remediation.
-- 23 tests G6-A/L3 ciblés : exécutés localement avant le lot de review.
-- Distribution FR-only Essential et bilingue FR Starter : nouveaux tests ciblés.
-- Build externe non-default : Template `corporate-starter`, tenant `client-b`,
-  npm scoped `@example/corporate-starter`, version `2.3.4`, groupId Maven
-  `local.corporate-starter`, FR default, slugs `depart/bienvenue`.
-- FR-only Essential réel : `essential-fr-template`, tenant
-  `essential-fr-client`, ZIP `53da153c5982a9977b0ad9242577b84067f1060bf93e11d8d5f019f14924e2a2`,
-  22/22 tests distribution.
-- Bilingue FR Starter réel : `bilingual-fr-template`, tenant
-  `bilingual-fr-client`, ZIP   `ac1ee71886c7963d1656774226106b16f79a76b21bc61c9a1ab9dcb240c056ec`,
-  22/22 tests distribution.
-- Adobe builder, Theme, 12 validateurs FileVault, ZIP et vérificateur : PASS localement.
-- Provenance externe : `declared-not-verified`; aucun SHA du checkout parent.
-- Node local observé : `v24.22.1`, npm `11.19.1`, Java `17.0.21.1`,
-  Maven `3.10.2`, builder Adobe `2.3.2`, FileVault `1.4.0`.
+- Changements fonctionnels : `6f3db6b` (`Harden identity remapping and preflight`).
+  Le head `ea71aed` ajoute l’exécution des suites standalone dans le test alpha/bravo.
+- Node `v22.23.5`; suite mainteneur par `node scripts/run-project-tests.mjs` :
+  **451/451 PASS, 0 échec, 0 skip**, au head indiqué.
+- Validation directe par `node scripts/validation/static.mjs`,
+  `node scripts/validation/contracts.mjs`,
+  `node scripts/validation/reference-inventory.mjs` et
+  `node scripts/validation/provisioning-simulation.mjs` : L1, L2, inventaire et
+  L3 PASS; source sans issue, 3 850 nodes, 5 binaires, 3 014 références;
+  tenants simulés `alpha` et `bravo`.
+- Tests identity ciblés :
+  `node --test --test-name-pattern='identity remapping|XML locator|FR-only|distribution build selection|distribution openItem mismatch' tests/site/identity-remapping.test.mjs tests/site/profile-materialization.test.mjs`
+  : **7/7 PASS, 0 skip**. Les deux projets matérialisés sont FR-only Essential
+  avec `tenantId=alpha` et bilingue FR Starter avec `tenantId=bravo`; chacun passe
+  `validateDistributionProject` (L1–L3) et le runner common + distribution
+  (`node scripts/run-project-tests.mjs`, statut 0; 7 fichiers de tests retenus).
+  Une paire L3 explicite contenant le tenant source est rejetée (INV-02).
+- Les deux distributions vérifient les lockfiles : seules les métadonnées root
+  changent; les entrées de dépendances restent identiques. Le test distinctif
+  vérifie aussi les lockfiles de l’identité `corporate-starter/client-b`.
+- Les régressions de fermeture couvrent le refus de la source et de son alias
+  realpath avant écriture, le `contentMode`, les collisions physiques roots/slugs,
+  cardinalité/chemins/digests binaires dans les deux sens, l’ordinal XML avec deux
+  locators identiques en quotes mixtes, et les incohérences template/tenant avant
+  staging. La source reste inchangée après refus.
+- `.github/workflows/ci.yml` retrouve le nom d’artefact de `main`,
+  `reference-site-native-slice`; le workflow produit conserve
+  `aem-site-template-native-slice`.
+- `npm ci` à la racine `reference-project` a installé 53 paquets avec Node
+  `v22.23.5` / npm `10.9.9`; l’audit des dépendances verrouillées a rapporté
+  zéro vulnérabilité. Cet audit ne valide pas la sécurité du CLI npm lui-même.
 
-## Limitations
+## Limites et éléments non revendiqués
 
-Aucune preuve runtime AEM, CI post-merge, release, publication npm, tarball,
-déploiement ou reproductibilité binaire ZIP n’est revendiquée. La matrice
-complète G6-B doit rester validée sur le head final et sur CI après approbation
-humaine. Le workflow mainteneur n’est pas déclenché automatiquement.
+L’environnement ne fournit pas le npm requis `10.9.4`. L’advisory GitHub vérifié
+signale pour npm `10.9.4` une vulnérabilité de recherche de chemin locale; la plage
+affectée annoncée est `<=11.8.0` et aucun correctif n’est indiqué. Le npm local
+`10.9.9` est également dans cette plage. Pour ne pas installer ni employer
+davantage ce CLI signalé, `npm ci --prefix theme`, `npm test`, typecheck/build
+Theme, Lab, build natif Adobe, validateurs FileVault, ZIP et vérification du
+rapport n’ont pas été exécutés sur ce head. Les validateurs et suites Node
+ci-dessus ont été lancés directement avec Node.
+
+Aucun résultat de build ou hash ZIP antérieur au head indiqué n’est présenté
+comme preuve de ce head. Aucune CI GitHub post-head, runtime AEM, publication,
+release, déploiement, merge ou reproductibilité binaire ZIP n’est revendiquée.
+La CI mainteneur de la PR reste non approuvée; aucune approbation n’a été sollicitée.
