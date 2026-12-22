@@ -14,6 +14,8 @@ L'évolution privilégie la valeur de l'existant : réutiliser, refactorer, simp
 
 [Vision](docs/vision.md) · [Roadmap et jalons](docs/roadmap.md) · [Reference Project](docs/reference-project.md) · [D7 — NPM Initializer](docs/adr/0003-npm-initializer.md) · [Gouvernance GitHub](docs/github.md) · [Checklist de provisioning](docs/provisioning.md).
 
+L'interface CLI privée en cours d'implémentation et son contrat JSON sont décrits dans le [guide de l'initializer](docs/initializer-cli.md).
+
 ## Validation actuelle
 
 ```bash
@@ -22,6 +24,9 @@ python3 -m unittest discover -s tests
 cd reference-project
 npm ci
 npm run validate:site
+npm test
+cd ../initializer
+npm ci
 npm test
 ```
 

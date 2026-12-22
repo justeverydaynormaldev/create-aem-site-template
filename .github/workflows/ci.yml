@@ -29,6 +29,10 @@ jobs:
       - name: Install reference project dependencies
         working-directory: reference-project
         run: npm ci
+      - name: Install and test the private initializer
+        run: |
+          npm ci --prefix initializer
+          npm test --prefix initializer
       - name: Reference project source validation (L1-L3 reference profile)
         working-directory: reference-project
         run: npm run validate:site
