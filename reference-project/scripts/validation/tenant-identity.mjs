@@ -4,8 +4,13 @@ import { under } from './repository-model.mjs';
 const manifest='manifests/site-foundation.json';
 export const reservedTenantIds=Object.freeze(['dam','experience-fragments','global','cq:tags']);
 const idPattern=/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+const reservedPortableName=/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$/i;
+export function isPortableSegment(value){
+ return typeof value==='string'&&value.length>0&&!/[<>:"\\|?*\u0000-\u001f]/u.test(value)&&
+  !/[. ]$/u.test(value)&&!reservedPortableName.test(value);
+}
 export function isTenantId(id){
- return typeof id==='string'&&idPattern.test(id)&&!reservedTenantIds.includes(id);
+ return isPortableSegment(id)&&idPattern.test(id)&&!reservedTenantIds.includes(id);
 }
 export function tenantRoots(id){
  if(!isTenantId(id))throw new Error('Invalid or reserved tenant ID: '+String(id));

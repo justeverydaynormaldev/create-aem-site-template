@@ -16,6 +16,7 @@ import {packageOutputDirectory,resolvePackageSelection,portableArtifactName} fro
 import {resolvePackageProvenance} from './package-provenance.mjs';
 import {countPackageCensus} from './package-census.mjs';
 import {materializeProfile,validateMaterializedProfile} from './profile-materialization.mjs';
+import {themePaths} from './source-selection.mjs';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
 const sha = b => createHash('sha256').update(b).digest('hex');
@@ -30,13 +31,6 @@ const provenance=resolvePackageProvenance(root);
 const isDistribution=sourceManifest.showcase.contentMode==='distribution';
 const output=packageOutputDirectory(root,selection,isDistribution);
 // Fichiers distribués explicitement : ni secrets locaux ni fichiers arbitraires sous src.
-const themePaths = [
-  '.gitignore','.env.example','README.md','package.json','package-lock.json','tsconfig.json','vite.config.ts',
-  '.github/copilot-instructions.md','.github/agents/theme.agent.md',
-  '.github/skills/core-skinning/SKILL.md','.github/skills/tokens-and-hooks/SKILL.md',
-  'src/theme.ts','src/theme.scss','src/components/_content.scss','src/components/_navigation.scss','src/components/_teaser.scss',
-  'src/foundations/_base.scss','src/layout/_container.scss','src/tokens/_context.scss','src/tokens/_primitives.scss','src/tokens/_semantic.scss'
-];
 const run = (command,args,cwd) => {
   const result=spawnSync(command,args,{cwd,stdio:'inherit',shell:false});
   if(result.error || result.status!==0) throw Error(command+' failed: '+(result.error||result.status));

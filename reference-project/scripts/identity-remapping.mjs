@@ -5,9 +5,11 @@ import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseProperty,parseXml} from './validation/repository-model.mjs';
 import {buildReferenceInventory,loadReferenceSource} from './validation/reference-inventory.mjs';
-import {tenantRoots,isTenantId} from './validation/tenant-identity.mjs';
+import {isPortableSegment,tenantRoots,isTenantId} from './validation/tenant-identity.mjs';
 
-const semver=/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+const numericIdentifier='(?:0|[1-9]\\d*)';
+const prereleaseIdentifier='(?:0|[1-9]\\d*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)';
+const semver=new RegExp(`^${numericIdentifier}\\.${numericIdentifier}\\.${numericIdentifier}(?:-${prereleaseIdentifier}(?:\\.${prereleaseIdentifier})*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$`);
 const npmName=/^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/;
 const slug=/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 const xmlEscape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
@@ -52,9 +54,14 @@ export function normalizeIdentity(identity,templateId='reference-site',manifest)
  if(selectedLanguages?.length)assert.ok(selectedLanguages.includes(value.defaultLanguage),'Default language absent from selected distribution');
  assert.ok(slug.test(value.homeSlugs.en)&&slug.test(value.homeSlugs.fr),'Invalid homeSlug');
  const reservedSlugs=new Set(['404','errors','about','a-propos','showcase']);
+ assert.ok(Object.values(value.homeSlugs).every(isPortableSegment),'Home slugs must be portable path segments');
  assert.ok(!Object.values(value.homeSlugs).some(slug=>reservedSlugs.has(slug)),'Home slug collides with About, 404 or Showcase');
  assert.ok(new Set(Object.values(value.homeSlugs)).size===2,'Home slugs must be distinct');
  return Object.freeze({...value,homeSlugs:Object.freeze({...value.homeSlugs})});
+}
+
+export function isSemVer(value){
+ return typeof value==='string'&&semver.test(value);
 }
 
 export function remapTenantPath(path,sourceId,targetId){
