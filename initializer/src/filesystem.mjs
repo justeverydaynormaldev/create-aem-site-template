@@ -1,6 +1,15 @@
 import {chmod, lstat, mkdir, open, readFile, readdir, rmdir, unlink} from 'node:fs/promises';
-import {dirname, join} from 'node:path';
-import {collectTree, digestTree, nativePath, validateDirectoryChain} from './tree.mjs';
+import {dirname, join, relative, sep} from 'node:path';
+import {
+  assertDirectoryChain,
+  assertPortablePath,
+  collectTree,
+  digestEntries,
+  digestTree,
+  nativePath,
+  selectProjectSource,
+  validateDirectoryChain
+} from './tree.mjs';
 
 async function assertSameEntry(path, expected) {
   const stat = await lstat(path);
@@ -21,6 +30,7 @@ async function pathStat(path) {
 }
 
 async function assertParent(parent, expected) {
+  await assertDirectoryChain(expected);
   const actual = await validateDirectoryChain(parent);
   if (actual.dev !== expected.dev || actual.ino !== expected.ino || actual.resolved !== expected.resolved) {
     throw new Error(`Output parent changed during generation: ${parent}`);
@@ -59,16 +69,19 @@ async function copyFilesAndDirectories(source, destination, entries, onCreated) 
     try {
       handle = await open(destinationPath, 'wx', entry.mode);
       const stat = await handle.stat();
-      onCreated({
+      const created = {
         path: destinationPath,
         type: 'file',
         dev: stat.dev,
         ino: stat.ino,
-        bytes
-      });
+        bytes,
+        complete: false
+      };
+      onCreated(created);
       await handle.writeFile(bytes);
       await handle.chmod(entry.mode);
       await handle.sync();
+      created.complete = true;
     } finally {
       await handle?.close();
     }
@@ -76,18 +89,69 @@ async function copyFilesAndDirectories(source, destination, entries, onCreated) 
 }
 
 export async function copyProjectSource(source, destination) {
-  const entries = await collectTree(source, {excludeIgnored: true});
-  const expectedDigest = await digestTree(source, {excludeIgnored: true});
-  await copyFilesAndDirectories(source, destination, entries, () => {});
-  const actualDigest = await digestTree(destination);
-  if (actualDigest !== expectedDigest) throw new Error('Staged project differs from its source snapshot');
-  return entries;
+  const entries = await selectProjectSource(source);
+  const expectedDigest = await digestEntries(source, entries);
+  const created = [];
+  const parent = dirname(destination);
+  const parentIdentity = await validateDirectoryChain(parent);
+  try {
+    await copyFilesAndDirectories(source, destination, entries, item => created.push(item));
+    const actualDigest = await digestTree(destination);
+    if (actualDigest !== expectedDigest) throw new Error('Staged project differs from its source snapshot');
+    return {entries, snapshotDigest: expectedDigest, created};
+  } catch (error) {
+    const leftovers = await rollbackCreated(created, {
+      parent,
+      parentIdentity,
+      target: destination
+    });
+    if (leftovers.length) error.message += `; staging rollback left paths in place: ${leftovers.join(', ')}`;
+    throw error;
+  }
 }
 
-async function rollbackCreated(created) {
+async function assertOwnedAncestors(path, parent, parentIdentity, target, created) {
+  await assertParent(parent, parentIdentity);
+  const directory = path;
+  const pathFromParent = relative(parent, directory);
+  if (pathFromParent === '..' || pathFromParent.startsWith(`..${sep}`)) {
+    throw new Error(`Output path escaped its reserved destination: ${path}`);
+  }
+  let current = parent;
+  for (const segment of pathFromParent.split(sep).filter(Boolean)) {
+    current = join(current, segment);
+    const expected = created.find(item => item.path === current);
+    if (!expected || expected.type !== 'directory') {
+      throw new Error(`Untracked output ancestor: ${current}`);
+    }
+    await assertSameEntry(current, expected);
+  }
+  if (directory !== target && pathFromParent === '.') {
+    throw new Error(`Invalid output ancestor path: ${path}`);
+  }
+}
+
+export async function assertCaseDistinctTarget(target, ownedRoot) {
+  const parent = dirname(target);
+  assertPortablePath(target.split(sep).at(-1));
+  const requested = target.split(sep).at(-1).normalize('NFC').toLocaleLowerCase('en-US');
+  for (const name of await readdir(parent)) {
+    if (name.normalize('NFC').toLocaleLowerCase('en-US') === requested) {
+      if (ownedRoot && join(parent, name) === target) {
+        await assertSameEntry(target, ownedRoot);
+        continue;
+      }
+      throw new Error(`Output destination already exists or collides by case: ${target}`);
+    }
+  }
+}
+
+async function rollbackCreated(created, {parent, parentIdentity, target}) {
   const leftovers = [];
   for (const item of [...created].reverse()) {
     try {
+      const itemParent = item.type === 'directory' ? item.path : dirname(item.path);
+      await assertOwnedAncestors(itemParent, parent, parentIdentity, target, created);
       const stat = await pathStat(item.path);
       if (!stat) {
         leftovers.push(item.path);
@@ -131,11 +195,13 @@ export async function reserveAndCopyTree(source, target, {afterEntry} = {}) {
   const parent = dirname(target);
   const parentIdentity = await validateDirectoryChain(parent);
   if (await pathStat(target)) throw new Error(`Output destination already exists: ${target}`);
+  await assertCaseDistinctTarget(target);
   const entries = await collectTree(source);
   const expectedDigest = await digestTree(source);
   const created = [];
   try {
     await assertParent(parent, parentIdentity);
+    await assertCaseDistinctTarget(target);
     const rootStat = await lstat(source);
     await mkdir(target, {mode: rootStat.mode & 0o777});
     const reserved = await lstat(target);
@@ -152,11 +218,10 @@ export async function reserveAndCopyTree(source, target, {afterEntry} = {}) {
         Buffer.compare(Buffer.from(a.path), Buffer.from(b.path)));
     for (const entry of directories) {
       await assertParent(parent, parentIdentity);
+      await assertCaseDistinctTarget(target, created.find(item => item.path === target));
       const path = nativePath(target, entry.path);
       const parentPath = dirname(path);
-      const parentEntry = created.find(item => item.path === parentPath);
-      if (!parentEntry || parentEntry.type !== 'directory') throw new Error(`Untracked output parent: ${parentPath}`);
-      await assertSameEntry(parentPath, parentEntry);
+      await assertOwnedAncestors(parentPath, parent, parentIdentity, target, created);
       await mkdir(path, {mode: entry.mode});
       const stat = await lstat(path);
       const createdEntry = {path, type: 'directory', dev: stat.dev, ino: stat.ino};
@@ -168,11 +233,10 @@ export async function reserveAndCopyTree(source, target, {afterEntry} = {}) {
     }
     for (const entry of entries.filter(item => item.type === 'file')) {
       await assertParent(parent, parentIdentity);
+      await assertCaseDistinctTarget(target, created.find(item => item.path === target));
       const path = nativePath(target, entry.path);
       const parentPath = dirname(path);
-      const parentEntry = created.find(item => item.path === parentPath);
-      if (!parentEntry || parentEntry.type !== 'directory') throw new Error(`Untracked output parent: ${parentPath}`);
-      await assertSameEntry(parentPath, parentEntry);
+      await assertOwnedAncestors(parentPath, parent, parentIdentity, target, created);
       const bytes = await readFile(nativePath(source, entry.path));
       let handle;
       try {
@@ -195,7 +259,7 @@ export async function reserveAndCopyTree(source, target, {afterEntry} = {}) {
     if (actualDigest !== expectedDigest) throw new Error('Reserved output differs from its validated staging tree');
     await assertSameEntry(target, rootEntry);
   } catch (error) {
-    const leftovers = await rollbackCreated(created);
+    const leftovers = await rollbackCreated(created, {parent, parentIdentity, target});
     if (leftovers.length) {
       error.message += `; rollback left unowned or changed paths in place: ${leftovers.join(', ')}`;
     }

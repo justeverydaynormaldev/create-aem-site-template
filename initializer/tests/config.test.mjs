@@ -52,7 +52,11 @@ test('rejects unknown keys, duplicate JSON keys, unsupported values and semantic
   await assert.rejects(normalizeConfiguration({template: {id: 'northstar'}, content: {language: 'en', defaultLanguage: 'fr'}}), /one of the selected languages/);
   await assert.rejects(normalizeConfiguration({template: {id: 'northstar'}, content: {homeSlug: {en: 'about'}}}), /Home slug collides/);
   await assert.rejects(normalizeConfiguration({template: {id: 'CON'}}), /Invalid templateId/);
+  await assert.rejects(normalizeConfiguration({template: {id: 'northstar'}, tenant: {id: 'con'}}), /Invalid tenantId/);
+  await assert.rejects(normalizeConfiguration({template: {id: 'northstar'}, content: {homeSlug: {en: 'nul'}}}), /portable path segments/);
   await assert.rejects(normalizeConfiguration({template: {id: 'northstar', version: 'v1'}}), /Invalid template version/);
+  await assert.rejects(normalizeConfiguration({template: {id: 'northstar', version: '1.0.0-01'}}), /Invalid template version/);
+  await assert.rejects(normalizeConfiguration({template: {id: 'northstar', version: '1.0.0-a..b'}}), /Invalid template version/);
 });
 
 test('interactive answers normalize to the same configuration as JSON', async () => {

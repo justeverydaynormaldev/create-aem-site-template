@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
+import {themePaths} from '../../scripts/source-selection.mjs';
 
 const root=fileURLToPath(new URL('../..',import.meta.url));
 const read=path=>readFile(join(root,path),'utf8');
@@ -15,9 +16,9 @@ test('Copilot guidance is local, optional and explicitly packaged for the standa
   '.github/skills/tokens-and-hooks/SKILL.md'
  ];
  const build=await read('scripts/build-package.mjs');
- const declaration=build.match(/const themePaths = \[([\s\S]*?)\n\];/);
- assert.ok(declaration,'Expected explicit Theme source allowlist');
- const allowlist=[...declaration[1].matchAll(/'([^']+)'/g)].map(([,path])=>path);
+ const declaration=build.match(/import \{themePaths\} from '\.\/source-selection\.mjs';/);
+ assert.ok(declaration,'Expected shared explicit Theme source allowlist');
+ const allowlist=themePaths;
  for(const path of themeFiles){
   assert.ok(allowlist.includes(path),`${path} must be explicitly allowlisted`);
   assert.ok((await stat(join(root,'theme',path))).isFile(),`${path} must be a regular file`);

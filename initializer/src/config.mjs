@@ -4,6 +4,10 @@ import Ajv from 'ajv';
 import {parsePackageSelection} from '../../reference-project/scripts/package-selection.mjs';
 
 const schema = JSON.parse(readFileSync(fileURLToPath(new URL('./config.schema.json', import.meta.url)), 'utf8'));
+const schemaVersion = Number(/:v(\d+)$/u.exec(schema.$id)?.[1]);
+if (!Number.isSafeInteger(schemaVersion) || schemaVersion < 1) {
+  throw new Error('Configuration schema must declare a versioned $id');
+}
 
 const ajv = new Ajv({allErrors: true, strict: true});
 const validateSchema = ajv.compile(schema);
@@ -148,7 +152,7 @@ export async function normalizeConfiguration(raw) {
   return Object.freeze({
     identity,
     selection,
-    schemaVersion: 1,
+    schemaVersion,
     template: Object.freeze({
       id: identity.templateId,
       title: identity.title,

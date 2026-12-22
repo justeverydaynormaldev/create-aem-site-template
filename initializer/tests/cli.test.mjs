@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
+import {normalizeConfiguration} from '../src/config.mjs';
 
 const initializerRoot = fileURLToPath(new URL('..', import.meta.url));
 const executable = join(initializerRoot, 'bin/create-aem-site-template.mjs');
@@ -20,7 +21,7 @@ function run(args, cwd) {
 test('help and version are side-effect free', () => {
   const version = run(['--version'], initializerRoot);
   assert.equal(version.status, 0);
-  assert.equal(version.stdout, '0.1.0\n');
+  assert.match(version.stdout, /^\d+\.\d+\.\d+\n$/u);
   const help = run(['--help'], initializerRoot);
   assert.equal(help.status, 0);
   assert.match(help.stdout, /validate --config/);
@@ -33,11 +34,41 @@ test('rejects non-TTY init, duplicate, unknown and missing arguments', () => {
     ['validate', '--config', 'a.json', '--config', 'b.json'],
     ['generate', '--config', 'a.json'],
     ['generate', '--config', 'a.json', '--output', 'target', '--force'],
+    ['generate', '--force', '--help'],
+    ['--version', '--version'],
+    ['validate', '--config=a.json', '--config=b.json'],
     ['unknown']
   ]) {
     const result = run(args, initializerRoot);
     assert.notEqual(result.status, 0, args.join(' '));
     assert.match(result.stderr, /Erreur :/);
+  }
+});
+
+test('validate and generate reject reserved identifiers and malformed SemVer before writes', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'initializer-preflight-'));
+  try {
+    const invalidConfigurations = [
+      {template: {id: 'northstar'}, tenant: {id: 'con'}},
+      {template: {id: 'northstar'}, content: {homeSlug: {en: 'nul'}}},
+      {template: {id: 'northstar', version: '1.0.0-01'}},
+      {template: {id: 'northstar', version: '1.0.0-a..b'}}
+    ];
+    for (const [index, invalid] of invalidConfigurations.entries()) {
+      await assert.rejects(normalizeConfiguration(invalid));
+      const config = join(directory, `invalid-${index}.json`);
+      const output = join(directory, `output-${index}`);
+      await writeFile(config, JSON.stringify(invalid));
+      const result = run(['generate', '--config', config, '--output', output], directory);
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, /Erreur :/);
+      await assert.rejects(readFile(output), {code: 'ENOENT'});
+    }
+    await assert.doesNotReject(normalizeConfiguration({
+      template: {id: 'northstar', version: '1.0.0-alpha.1+build.01'}
+    }));
+  } finally {
+    await rm(directory, {recursive: true, force: true});
   }
 });
 

@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
 import {reserveAndCopyTree} from '../src/filesystem.mjs';
-import {collectTree, digestTree, verifyTreeDigest} from '../src/tree.mjs';
+import {collectTree, digestEntries, digestTree, isExcludedSourcePath, selectProjectSource, verifyTreeDigest} from '../src/tree.mjs';
 
 async function withTemporaryDirectory(callback) {
   const root = await mkdtemp(join(tmpdir(), 'initializer-filesystem-'));
@@ -36,10 +36,15 @@ test('rejects existing empty destinations and symlink output ancestors', async (
     const existing = join(root, 'existing');
     const realParent = join(root, 'real');
     const linkParent = join(root, 'linked');
+    const caseParent = join(root, 'case-parent');
     await mkdir(source);
     await writeFile(join(source, 'file'), 'x');
     await mkdir(existing);
+    await mkdir(caseParent);
+    await mkdir(join(caseParent, 'Output'));
     await assert.rejects(reserveAndCopyTree(source, existing), /already exists/);
+    await assert.rejects(reserveAndCopyTree(source, join(caseParent, 'output')), /collides by case/);
+    assert.deepEqual(await readdir(join(caseParent, 'Output')), []);
     await mkdir(realParent);
     await symlink(realParent, linkParent);
     await assert.rejects(reserveAndCopyTree(source, join(linkParent, 'target')), /symlink/);
@@ -121,6 +126,28 @@ test('detects a destination replaced by a symlink and never writes through it', 
   });
 });
 
+test('detects a replaced destination ancestor and preserves moved content', async () => {
+  await withTemporaryDirectory(async root => {
+    const source = join(root, 'source');
+    const base = join(root, 'base');
+    const moved = join(root, 'base-moved');
+    const target = join(base, 'output');
+    await mkdir(join(source, 'nested'), {recursive: true});
+    await writeFile(join(source, 'nested', 'payload'), 'never written');
+    await mkdir(base);
+    await assert.rejects(reserveAndCopyTree(source, target, {
+      afterEntry: async ({path, type}) => {
+        if (type === 'directory' && path.endsWith('/nested')) {
+          await rename(base, moved);
+          await symlink(moved, base);
+        }
+      }
+    }), /Output ancestor changed during generation/);
+    assert.ok((await lstat(base)).isSymbolicLink());
+    assert.deepEqual(await readdir(join(moved, 'output', 'nested')), []);
+  });
+});
+
 test('rejects non-portable, reserved and case-colliding paths before writing', async () => {
   await withTemporaryDirectory(async root => {
     const source = join(root, 'source');
@@ -134,5 +161,51 @@ test('rejects non-portable, reserved and case-colliding paths before writing', a
     await writeFile(join(source, 'Readme'), 'one');
     await writeFile(join(source, 'README'), 'two');
     await assert.rejects(collectTree(source), /Case-insensitive path collision/);
+  });
+});
+
+test('selects explicit approved Theme sources and excludes local reports, secrets and logs', async () => {
+  await withTemporaryDirectory(async root => {
+    const source = join(root, 'source');
+    await mkdir(join(source, 'theme', '.github', 'agents'), {recursive: true});
+    await mkdir(join(source, '.github', 'agents'), {recursive: true});
+    await mkdir(join(source, 'theme', 'src'), {recursive: true});
+    await mkdir(join(source, 'reports'), {recursive: true});
+    await writeFile(join(source, 'README.md'), 'approved');
+    await writeFile(join(source, '.env.local'), 'synthetic secret fixture');
+    await writeFile(join(source, 'reports', 'local-report.json'), 'local report fixture');
+    await writeFile(join(source, 'theme', '.env.example'), 'EXAMPLE=value\n');
+    await writeFile(join(source, 'theme', '.env.local'), 'synthetic secret fixture');
+    await writeFile(join(source, 'theme', '.github', 'agents', 'theme.agent.md'), 'approved tooling');
+    await writeFile(join(source, '.github', 'agents', 'initializer-maintainer.agent.md'), 'synthetic maintainer fixture');
+    await writeFile(join(source, 'theme', 'src', 'theme.scss'), '.theme {}');
+    await writeFile(join(source, 'theme', 'src', 'debug.log'), 'local log fixture');
+
+    const entries = await selectProjectSource(source, {
+      rootEntries: ['.github', 'README.md', 'theme'],
+      approvedThemePaths: ['.env.example', '.github/agents/theme.agent.md', 'src/theme.scss']
+    });
+    const paths = entries.map(entry => entry.path);
+    assert.ok(paths.includes('theme/.env.example'));
+    assert.ok(paths.includes('theme/.github/agents/theme.agent.md'));
+    assert.ok(paths.includes('theme/src/theme.scss'));
+    assert.ok(!paths.includes('theme/.env.local'));
+    assert.ok(!paths.includes('theme/src/debug.log'));
+    assert.ok(!paths.includes('.env.local'));
+    assert.ok(!paths.includes('.github/agents/initializer-maintainer.agent.md'));
+    assert.ok(!paths.some(path => path.startsWith('reports/')));
+    assert.equal(isExcludedSourcePath('theme/.env'), true);
+    assert.equal(isExcludedSourcePath('theme/.env.development'), true);
+    assert.equal(isExcludedSourcePath('theme/.env.example'), false);
+    assert.equal(isExcludedSourcePath('reports/qa.json'), true);
+    const sourceDigest = await digestEntries(source, entries);
+    await writeFile(join(source, 'theme', 'src', 'theme.scss'), '.theme { color: red; }\n');
+    assert.notEqual(await digestEntries(source, entries), sourceDigest);
+
+    await writeFile(join(source, 'unapproved-root-entry.json'), '{}');
+    await assert.rejects(selectProjectSource(source, {
+      rootEntries: ['.github', 'README.md', 'theme'],
+      approvedThemePaths: ['.env.example', '.github/agents/theme.agent.md', 'src/theme.scss']
+    }), /Unapproved Reference Project root entry/);
   });
 });

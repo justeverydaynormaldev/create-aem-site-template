@@ -2,8 +2,8 @@ import {readFile} from 'node:fs/promises';
 import {parseArgs} from 'node:util';
 import {createInterface} from 'node:readline/promises';
 import {normalizeConfiguration, parseConfiguration} from './config.mjs';
+import {initializerVersion} from './package-metadata.mjs';
 
-const version = '0.1.0';
 const help = `create-aem-site-template — initializer privé
 
 Usage :
@@ -107,14 +107,28 @@ async function loadConfiguration(path) {
   return parseConfiguration(text);
 }
 
+function utilityMode(argv) {
+  const flags = argv.filter(argument => ['--help', '-h', '--version', '-v'].includes(argument));
+  if (!flags.length) return undefined;
+  if (argv.length === 1 && flags.length === 1) {
+    if (flags[0] === '--help' || flags[0] === '-h') return 'help';
+    return 'version';
+  }
+  if (argv.length === 2 && flags.length === 1 &&
+      ['init', 'validate', 'generate'].includes(argv[0]) &&
+      (flags[0] === '--help' || flags[0] === '-h')) return 'help';
+  throw new Error('Help and version flags must be used alone (or help after one command)');
+}
+
 export async function runCli(argv = process.argv.slice(2), io = process) {
   try {
-    if (argv.includes('--help') || argv.includes('-h')) {
+    const mode = utilityMode(argv);
+    if (mode === 'help') {
       io.stdout.write(help);
       return 0;
     }
-    if (argv.includes('--version') || argv.includes('-v')) {
-      io.stdout.write(`${version}\n`);
+    if (mode === 'version') {
+      io.stdout.write(`${initializerVersion}\n`);
       return 0;
     }
     let command = argv[0];
@@ -151,4 +165,4 @@ export async function runCli(argv = process.argv.slice(2), io = process) {
   }
 }
 
-export {help, version};
+export {help};
