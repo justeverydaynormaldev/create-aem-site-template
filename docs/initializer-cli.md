@@ -99,5 +99,39 @@ en CI peuvent confirmer l'inclusion inchangée des instructions/outils autonomes
 du Reference Project et l'exclusion des fichiers mainteneur; l'agent local
 n'interprète pas ces fichiers.
 
-Ce jalon ne réalise pas le tarball, l'inventaire de transport ou la validation de
-distribution npm de G6-D. Il ne certifie ni runtime AEM ni ZIP reproductible.
+## Tarball local (G6-D)
+
+Le packaging local utilise l'allowlist `files` et `bin` natifs de npm; `private`
+reste `true`. Après la préparation verrouillée `npm ci --prefix initializer`,
+`npm run pack:local --prefix initializer -- --output <dossier>` produit un
+tarball local et un rapport. Le packer contrôle les chemins source suivis, les
+versions lockées Ajv/Saxes, les octets/modes réellement emballés, les notices
+retenues et les types/chemins du tarball avant extraction. Un inventaire canonique
+embarqué couvre chemins, types, modes, tailles, SHA-256 et empreinte d'arbre.
+Ajv/Saxes sont bundlés; le package staging ne contient aucun script npm et
+`npm pack` comme les commandes de consommation utilisent `--ignore-scripts`.
+Aucune publication npm n'est déclenchée.
+
+En mode tarball, les scripts de contrat et le payload sont lus dans le package,
+pas recherchés dans un checkout parent. La restauration de l'arbre temporaire est
+différée jusqu'à la génération; un inventaire absent/corrompu échoue sans fallback
+checkout. `help`, `version` et `validate` ne restaurent pas le payload. La preuve
+G6-D d'exécution réussie depuis un répertoire hors Git et la sonde négative de
+fallback sont distinctes : la première ne prouve pas à elle seule l'absence de
+fallback; la seconde exécute un package dont le candidat adjacent
+`node_modules/reference-project` est présent, avec inventaire absent puis corrompu,
+et exige un échec sans projet créé.
+
+La matrice dédiée vérifie neuf générations physiques contre l'oracle de graphe
+indépendant, L1/L2/inventaire/L3, trois refus Essential + Showcase, replay et
+parité générée interactive/déclarative. Foundation CI réutilise également le
+tarball pour les deux builds représentatifs existants et conserve les autres
+gates. Ces builds vérifient le projet généré et les builders Adobe déjà déclarés;
+ils ne constituent pas une preuve du runtime AEM, d'un déploiement, d'une
+publication ni de la reproductibilité binaire d'un ZIP.
+
+Limite de confiance documentée : `npm ci` vérifie le SRI du lockfile, puis le
+packer contrôle les métadonnées de lock npm cachées, versions installées, octets
+effectivement emballés et notices. Il ne re-dérive pas indépendamment le SRI
+depuis les archives du registre. Voir le [dossier de preuve G6-D](evidence/npm-initializer-g6d.md)
+pour l'état CI et les écarts qui restent à vérifier.
