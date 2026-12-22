@@ -8,7 +8,7 @@ import {spawnSync} from 'node:child_process';
 import {loadReferenceSource} from '../../scripts/validation/reference-inventory.mjs';
 import {graphDigest} from '../../scripts/validation/provisioning-simulation.mjs';
 import {countPackageCensus} from '../../scripts/package-census.mjs';
-import {packageOutputDirectory,parsePackageSelection,resolvePackageSelection} from '../../scripts/package-selection.mjs';
+import {packageOutputDirectory,parsePackageSelection,portableArtifactName,resolvePackageSelection} from '../../scripts/package-selection.mjs';
 import {materializeProfile,validateMaterializedProfile} from '../../scripts/profile-materialization.mjs';
 import {validateDistributionProject} from '../distribution/profile-contracts.mjs';
 import {buildProfileFixture} from '../fixtures/profile-graph.mjs';
@@ -59,6 +59,12 @@ test('physical profile materializer produces all nine external distributions mat
     assert.equal(manifest.localization.defaultLanguage,selection.languageIds[0]);
     assert.equal(manifest.localization.profile,selection.languageIds.length===1?'unilingual':'multilingual');
     const pkg=JSON.parse(await readFile(join(output,'package.json'),'utf8'));
+    assert.equal(pkg.templateId,undefined,'G6-A does not add package identity fields');
+    assert.equal(pkg.tenantId,undefined,'G6-A does not add package identity fields');
+    assert.equal(resolvePackageSelection(manifest,[],pkg).key,selection.key,
+      'Pre-identity G6-A profile remains build-selectable');
+    assert.equal(portableArtifactName(pkg,manifest),manifest.identity.templateId+'-'+pkg.version+'.zip',
+      'Pre-identity G6-A artifact identity falls back to its selected site manifest');
     const home=manifest.localization.languages.find(item=>item.id===manifest.localization.defaultLanguage).homeSlug;
     assert.equal(pkg.siteTemplate.openItem,`{Path}/${manifest.localization.defaultLanguage}/${home}`);
     assert.deepEqual(await readFile(join(output,'site/src/main/content/META-INF/vault/filter.xml')),sourceFilter);
@@ -99,8 +105,10 @@ test('distribution build selection defaults to its manifest and refuses expansio
   assert.equal(resolvePackageSelection(site,['--language','fr','--profile','essential']).key,'essential-fr');
   assert.throws(()=>resolvePackageSelection(site,['--language','en-fr','--profile','starter']),/exactly match/);
   assert.throws(()=>resolvePackageSelection({...site,includeShowcase:'false'},[]),/includeShowcase must be a boolean/);
-  assert.throws(()=>resolvePackageSelection(site,[],{siteTemplate:{openItem:'{Path}/fr/bienvenue'}}),
-    /must declare templateId and tenantId/);
+  const preIdentityPackage={siteTemplate:{openItem:'{Path}/fr/bienvenue'}};
+  assert.equal(resolvePackageSelection(site,[],preIdentityPackage).key,'essential-fr');
+  assert.equal(portableArtifactName({...preIdentityPackage,name:'fr-package',version:'1.0.0'},site),
+    'fr-template-1.0.0.zip');
   assert.throws(()=>resolvePackageSelection(site,[],{templateId:'other-template',tenantId:'fr-tenant'}),/templateId must match/);
   assert.throws(()=>resolvePackageSelection(site,[],{templateId:'fr-template',tenantId:'other-tenant'}),/tenantId must match/);
   const identityMetadata={templateId:'fr-template',tenantId:'fr-tenant',siteTemplate:{openItem:'{Path}/fr/bienvenue'}};

@@ -53,14 +53,29 @@ par `buildReferenceInventory`.
 
 ## Limites et éléments non revendiqués
 
-L’environnement ne fournit pas le npm requis `10.9.4`. L’advisory GitHub vérifié
-signale pour npm `10.9.4` une vulnérabilité de recherche de chemin locale; la plage
-affectée annoncée est `<=11.8.0` et aucun correctif n’est indiqué. Le npm local
-`10.9.9` est également dans cette plage. Pour ne pas installer ni employer
-davantage ce CLI signalé, `npm ci --prefix theme`, `npm test`, typecheck/build
-Theme, Lab, build natif Adobe, validateurs FileVault, ZIP et vérification du
-rapport n’ont pas été exécutés sur ce head. Les validateurs et suites Node
-ci-dessus ont été lancés directement avec Node.
+Le npm `10.9.4` n’était pas disponible dans l’environnement; le npm `10.9.9`
+disponible ne correspond pas à la baseline du dépôt (`10.9.4`). Aucun changement
+de baseline n’a été fait.
+
+Correction de l’évaluation advisory précédente : GitHub marque GHSA-3966-f6p6-2qr9
+(CVE-2026-0775) comme **withdrawn** depuis le 6 février 2026, car il duplique
+GHSA-34x7-hfp2-rc4v et précise que npm CLI n’est pas le produit affecté. La version
+npm 10.9.4 a dans son lock upstream `tar` 6.2.1 et `pacote` 19.0.1. Cette version
+de `tar` précède la correction 7.5.7 du problème distinct de hardlink, mais le
+code `pacote` v19.0.1 utilisé par npm ignore les entrées dont le type finit par
+`Link` lors de l’extraction. Cela limite l’applicabilité de ce chemin précis; ce
+n’est pas une preuve d’absence de vulnérabilité pour tout npm ni pour les autres
+usages ou advisories de `tar`. L’outil GitHub Advisory Database a encore retourné
+l’advisory npm dupliqué comme vulnérabilité; la note suit l’état de la fiche
+GitHub actuelle et conserve explicitement la réserve transitive `tar`.
+
+Sans le npm exact demandé, les gates npm du profil externe — `test:profile-proof`,
+`npm ci --prefix theme`, typecheck/build Theme, Lab, build natif Adobe, validateurs
+FileVault, ZIP et vérification du rapport — ne sont pas revendiqués sur ce head.
+Les tests Node directs et validateurs source restent exécutables sans changer de
+baseline. Le test des neuf profils G6-A vérifie maintenant le préflight de
+sélection et le fallback d’identité artifact avant remapping, mais ne remplace
+pas l’exécution du profil externe complet.
 
 Aucun résultat de build ou hash ZIP antérieur au head indiqué n’est présenté
 comme preuve de ce head. Aucune CI GitHub post-head, runtime AEM, publication,

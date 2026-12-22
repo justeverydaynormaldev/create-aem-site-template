@@ -60,10 +60,7 @@ export function packageSelectionFromManifest(site) {
 export function validatePackageIdentity(packageManifest,siteManifest) {
  const hasTemplateId=packageManifest?.templateId!==undefined;
  const hasTenantId=packageManifest?.tenantId!==undefined;
- if(!hasTemplateId&&!hasTenantId){
-  if(siteManifest?.showcase?.contentMode==='reference-source')return;
-  throw new Error('Distribution package metadata must declare templateId and tenantId');
- }
+ if(!hasTemplateId&&!hasTenantId)return;
  if(!hasTemplateId||!hasTenantId)throw new Error('Package identity metadata must declare both templateId and tenantId');
  for(const [packageKey,manifestValue,label] of [
   ['templateId',siteManifest?.identity?.templateId,'template'],
