@@ -138,7 +138,8 @@ async function copyTrackedInitializerRuntime(stage, prefix) {
     if (!stat.isFile() || stat.isSymbolicLink()) throw new Error(`Invalid tracked initializer runtime entry: ${path}`);
     await mkdir(dirname(destination), {recursive: true, mode: 0o755});
     await copyFile(source, destination);
-    await chmod(destination, stat.mode & 0o777);
+    const mode = path === 'initializer/bin/create-aem-site-template.mjs' ? 0o755 : stat.mode & 0o777;
+    await chmod(destination, mode);
   }
 }
 

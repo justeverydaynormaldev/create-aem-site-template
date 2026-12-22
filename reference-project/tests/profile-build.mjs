@@ -171,7 +171,19 @@ try{
         assert.ok(sourceStat.isFile()&&!sourceStat.isSymbolicLink(),`Theme source must be a regular file: ${path}`);
         assert.ok(generatedStat.isFile()&&!generatedStat.isSymbolicLink(),`Generated Theme source must be a regular file: ${path}`);
         assert.equal(generatedStat.mode&0o777,sourceStat.mode&0o777,`Generated Theme source mode changed: ${path}`);
-        assert.deepEqual(generatedBytes,sourceBytes,`Generated Theme source bytes changed: ${path}`);
+        if(path==='package.json'){
+          const expected=JSON.parse(sourceBytes);
+          expected.name=identity.themeName;
+          expected.version=identity.themeVersion;
+          assert.deepEqual(JSON.parse(generatedBytes),expected,'Theme package metadata may change only its identity fields');
+        }else if(path==='package-lock.json'){
+          assertIdentityLockTransition(
+            JSON.parse(sourceBytes),JSON.parse(generatedBytes),
+            identity.themeName,identity.themeVersion,'Theme source'
+          );
+        }else{
+          assert.deepEqual(generatedBytes,sourceBytes,`Generated Theme source bytes changed: ${path}`);
+        }
       }
     }
 
@@ -270,15 +282,10 @@ try{
         identity.themeName,identity.themeVersion,'Final Theme');
     }
     if(useTarball&&scenario.identity?.templateId==='alpha-essential-template'){
-      const tokenPath=join(projectRoot,'theme/src/tokens/_primitives.scss');
-      const originalTokens=await readFile(tokenPath,'utf8');
-      const customizedTokens=originalTokens.replace('--brand-accent: #315b4a;','--brand-accent: #456b5a;');
-      assert.notEqual(customizedTokens,originalTokens,'Expected the generated Theme token to be customizable');
-      await writeFile(tokenPath,customizedTokens);
-      npm(['run','build:theme'],projectRoot);
-      const rebuiltTheme=await readFile(join(projectRoot,'theme/dist/css/theme.css'),'utf8');
-      assert.ok(rebuiltTheme.includes('#456b5a'),'Customized token must appear in the rebuilt standalone Theme');
-      console.log(`[${scenario.name}] generated Theme retained ${themePaths.length} sources and rebuilt customized token`);
+      assert.equal(report.themeSourceFiles,21,'Verified native package report must preserve all Theme sources');
+      assert.equal(report.standaloneTheme,'passed','Verified native package report must pass standalone Theme rebuild');
+      assert.equal(report.tokenCustomization,'passed','Verified native package report must pass token customization');
+      console.log(`[${scenario.name}] verified package report confirms ${report.themeSourceFiles} Theme sources, standalone rebuild, and token customization`);
     }
     console.log(JSON.stringify({
       scenario:scenario.name,
