@@ -41,6 +41,13 @@ test('identity remapping is locator-bounded and keeps template and tenant indepe
   assert.deepEqual(site.tenant,{id:'client-b',idStrategy:'explicit-tenant-id',configRoot:'/conf/client-b',contentRoot:'/content/client-b',damRoot:'/content/dam/client-b',xfRoot:'/content/experience-fragments/client-b'});
   assert.equal(site.localization.defaultLanguage,'fr');
   assert.deepEqual(site.localization.languages.map(x=>[x.id,x.homeSlug]),[['en','depart'],['fr','bienvenue']]);
+  const tenantRootXml=await readFile(join(temporary,'site/src/main/content/jcr_root/content/client-b/.content.xml'),'utf8');
+  assert.match(tenantRootXml,/cq:redirectTarget="\/content\/client-b\/fr"/);
+  const filterXml=await readFile(join(temporary,'site/src/main/content/META-INF/vault/filter.xml'),'utf8');
+  assert.match(filterXml,/root="\/conf\/client-b"/);
+  assert.match(filterXml,/root="\/content\/client-b"/);
+  assert.match(filterXml,/root="\/content\/dam\/client-b"/);
+  assert.match(filterXml,/root="\/content\/experience-fragments\/client-b"/);
   const pkg=JSON.parse(await readFile(join(temporary,'package.json'),'utf8'));
   assert.equal(pkg.name,'@example/corporate-starter');
   assert.equal(pkg.title,identity.title);
@@ -54,6 +61,7 @@ test('identity remapping is locator-bounded and keeps template and tenant indepe
   const pom=await readFile(join(temporary,'site/pom.xml'),'utf8');
   assert.match(pom,/local\.corporate-starter/);
   assert.match(pom,/corporate-starter/);
+  assert.match(pom,/ <artifactId>corporate-starter\.site<\/artifactId>/);
   assert.match(pom,/<name>Corporate &amp; &quot;Premier&quot; Site<\/name>/);
   for(const lockPath of ['package-lock.json','theme/package-lock.json']){
    const lock=JSON.parse(await readFile(join(temporary,lockPath),'utf8'));
