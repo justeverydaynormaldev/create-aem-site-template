@@ -20,6 +20,7 @@ par `buildReferenceInventory`.
 ## Preuves ciblées
 
 - Tests identity/provenance : ciblés et exécutés localement.
+- Suite mainteneur complète : 448/448 PASS sur le head de remediation.
 - 23 tests G6-A/L3 ciblés : exécutés localement avant le lot de review.
 - Distribution FR-only Essential et bilingue FR Starter : nouveaux tests ciblés.
 - Build externe non-default : Template `corporate-starter`, tenant `client-b`,

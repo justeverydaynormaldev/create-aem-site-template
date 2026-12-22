@@ -19,7 +19,6 @@ import {materializeProfile,validateMaterializedProfile} from './profile-material
 
 const root = fileURLToPath(new URL('../',import.meta.url));
 const sha = b => createHash('sha256').update(b).digest('hex');
-const provenance=resolvePackageProvenance(root);
 const commandVersion=(command,args)=>{const result=spawnSync(command,args,{encoding:'utf8',shell:false});return ((result.stdout||'')+(result.stderr||'')).trim().split('\n').slice(0,2).join(' ');};
 const npmVersion=process.env.npm_execpath
   ? commandVersion(process.execPath,[process.env.npm_execpath,'--version']).split(/\s+/)[0]
@@ -27,6 +26,7 @@ const npmVersion=process.env.npm_execpath
 const sourceManifest=JSON.parse(await readFile(join(root,'manifests/site-foundation.json'),'utf8'));
 const sourcePackageMetadata=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
 const selection=resolvePackageSelection(sourceManifest,process.argv.slice(2),sourcePackageMetadata);
+const provenance=resolvePackageProvenance(root);
 const isDistribution=sourceManifest.showcase.contentMode==='distribution';
 const output=packageOutputDirectory(root,selection,isDistribution);
 // Fichiers distribués explicitement : ni secrets locaux ni fichiers arbitraires sous src.

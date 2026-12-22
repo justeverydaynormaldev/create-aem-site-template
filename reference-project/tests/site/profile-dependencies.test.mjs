@@ -107,7 +107,7 @@ test('package CLI rejects a mismatched source revision before staging',async(t)=
   try{
    const result=spawnSync(process.execPath,['scripts/build-package.mjs'],{
     cwd:fileURLToPath(new URL('../..',import.meta.url)),
-    env:{...process.env,TMPDIR:temporary,GITHUB_SHA:'not-the-checkout-revision'},
+    env:{...process.env,TMPDIR:temporary,GITHUB_SHA:'not-the-checkout-revision',NODE_DISABLE_COMPILE_CACHE:'1'},
     encoding:'utf8',
     timeout:10000
    });
