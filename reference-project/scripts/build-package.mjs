@@ -69,13 +69,16 @@ try{
   await copyFile(join(root,'site/pom.xml'),join(stage,'site/pom.xml'));
   await cp(join(root,'manifests'),join(stage,'manifests'),{recursive:true});
   await copyFile(join(root,'package.json'),join(stage,'package.json'));
+  const pkg=JSON.parse(await readFile(join(stage,'package.json'),'utf8'));
   const pom=await readFile(join(stage,'site/pom.xml'),'utf8');
-  assert.match(pom,/<groupId>dev\.everydaynormal\.reference<\/groupId>/);
-  assert.match(pom,/<artifactId>reference-site\.site<\/artifactId>/);
-  assert.match(pom,/<version>0\.1\.0<\/version>/);
+  const expectedGroup=pkg.groupId??'dev.everydaynormal.reference';
+  const expectedArtifact=(pkg.templateId??selected.identity.templateId??'reference-site')+'.site';
+  assert.match(pom,new RegExp('<groupId>'+expectedGroup.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'</groupId>'));
+  assert.match(pom,new RegExp('<artifactId>'+expectedArtifact.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'</artifactId>'));
+  assert.match(pom,new RegExp('<version>'+pkg.version.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'</version>'));
   assert.match(pom,/<packaging>content-package<\/packaging>/);
-  assert.match(pom,/<group>dev\.everydaynormal\.reference<\/group>/);
-  assert.match(pom,/<name>reference-site\.site<\/name>/);
+  assert.match(pom,new RegExp('<group>'+expectedGroup.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'</group>'));
+  assert.match(pom,new RegExp('<name>'+expectedArtifact.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'</name>'));
   assert.match(pom,/<packageType>content<\/packageType>/);
   assert.match(pom,/<artifactId>filevault-package-maven-plugin<\/artifactId>\s*<version>1\.4\.0<\/version>/);
   assert.match(pom,/<artifactId>aem-nodetypes<\/artifactId>\s*<version>2026\.06\.0<\/version>/);
@@ -90,7 +93,6 @@ try{
     const expected=buildProfileFixture(source,selection.language,selection.profile,selection.includeShowcase);
     assert.equal(graphDigest(stagedSource),graphDigest(expected),'Staged graph must match independent profile oracle');
   }
-  const pkg=JSON.parse(await readFile(join(stage,'package.json'),'utf8'));
   const beforeGraph=graphDigest(stagedSource);
   const homeSlugs=Object.fromEntries(selected.localization.languages.map(language=>[language.id,language.homeSlug]));
   const expectedPayload=await files(jcrRoot);
@@ -117,19 +119,22 @@ try{
   assert.deepEqual(await readFile(join(stage,'theme/package-lock.json')),lock,'Theme lockfile changed during Adobe build');
   assert.deepEqual(await readFile(join(stage,'theme/package.json')),themeManifest,'Theme manifest changed during Adobe build');
   assert.deepEqual(await readFile(join(root,'package-lock.json')),sourceRootLock,'Root lockfile changed');
-  const name=pkg.name+'-'+pkg.version+'.zip';
-  const zip=await readFile(join(stage,name));
+  const sourceName=pkg.name+'-'+pkg.version+'.zip';
+  const name=(pkg.templateId||pkg.name.replace(/^@[^/]+\//,''))+'-'+pkg.version+'.zip';
+  const zip=await readFile(join(stage,sourceName));
   const outer=readArchiveEntries(new AdmZip(zip));
   assert.deepEqual([...outer.keys()].sort(),['package.json','site.zip','theme-sources.zip','theme.zip'].sort());
   assert.deepEqual(JSON.parse(outer.get('package.json')),pkg);
-  assert.equal(pkg.siteTemplate.openItem,`{Path}/${selected.localization.defaultLanguage}/${selected.localization.languages[0].homeSlug}`);
+  const defaultPackageLanguage=selected.localization.languages.find(language=>language.id===selected.localization.defaultLanguage);
+  assert.ok(defaultPackageLanguage,'Package manifest default language must exist');
+  assert.equal(pkg.siteTemplate.openItem,`{Path}/${selected.localization.defaultLanguage}/${defaultPackageLanguage.homeSlug}`);
   const content=readArchiveEntries(new AdmZip(outer.get('site.zip')));
   const payload=new Map([...content].filter(([k])=>k.startsWith('jcr_root/')));
   const expectedSiteEntries=[
     ...[...expectedPayload.keys()].map(path=>'jcr_root/'+path),
     'META-INF/MANIFEST.MF',
-    'META-INF/maven/dev.everydaynormal.reference/reference-site.site/pom.properties',
-    'META-INF/maven/dev.everydaynormal.reference/reference-site.site/pom.xml',
+    'META-INF/maven/'+expectedGroup+'/'+expectedArtifact+'/pom.properties',
+    'META-INF/maven/'+expectedGroup+'/'+expectedArtifact+'/pom.xml',
     'META-INF/vault/config.xml',
     'META-INF/vault/definition/.content.xml',
     'META-INF/vault/filter.xml',
@@ -141,11 +146,11 @@ try{
   assert.equal(sha(content.get('META-INF/vault/filter.xml')),expectedFilter);
   const vaultProperties=content.get('META-INF/vault/properties.xml')?.toString('utf8')||'';
   const vaultEntry=(key)=>vaultProperties.match(new RegExp(`<entry key="${key.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')}">([^<]+)</entry>`))?.[1];
-  assert.equal(vaultEntry('groupId'),'dev.everydaynormal.reference');
-  assert.equal(vaultEntry('group'),'dev.everydaynormal.reference');
-  assert.equal(vaultEntry('artifactId'),'reference-site.site');
-  assert.equal(vaultEntry('name'),'reference-site.site');
-  assert.equal(vaultEntry('version'),'0.1.0');
+  assert.equal(vaultEntry('groupId'),expectedGroup);
+  assert.equal(vaultEntry('group'),expectedGroup);
+  assert.equal(vaultEntry('artifactId'),expectedArtifact);
+  assert.equal(vaultEntry('name'),expectedArtifact);
+  assert.equal(vaultEntry('version'),pkg.version);
   assert.equal(vaultEntry('packageType'),'content');
   assert.equal(vaultEntry('requiresRoot'),'false');
   assert.equal(vaultEntry('cloudManagerTarget'),'none');

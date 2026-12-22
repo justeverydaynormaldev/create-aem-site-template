@@ -50,7 +50,7 @@ export function packageSelectionFromManifest(site) {
   ]);
   if (selection.languageIds.length !== ids.length ||
       selection.languageIds.some((id, index) => id !== ids[index]) ||
-      site.localization.defaultLanguage !== selection.languageIds[0] ||
+      !selection.languageIds.includes(site.localization.defaultLanguage) ||
       site.localization.profile !== (ids.length === 1 ? 'unilingual' : 'multilingual')) {
     throw new Error('Distribution manifest has inconsistent language selection');
   }
