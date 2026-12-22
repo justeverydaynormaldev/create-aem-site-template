@@ -26,6 +26,24 @@ async function ownerList(stage) {
   ];
 }
 
+test('removes an owned staging tree and preserves its neighbor', async () => {
+  await withTemporaryDirectory(async root => {
+    const parent = join(root, 'parent');
+    const stage = join(parent, 'stage');
+    const neighbor = join(parent, 'neighbor');
+    await mkdir(join(stage, 'project'), {recursive: true});
+    await writeFile(join(stage, 'project', 'payload'), 'owned stage content');
+    await writeFile(neighbor, 'preserve');
+    const stageIdentity = await lstat(stage);
+    const parentIdentity = await validateDirectoryChain(parent);
+    const owned = await ownerList(stage);
+
+    await removeOwnedStage(stage, stageIdentity, parentIdentity, owned);
+    await assert.rejects(lstat(stage), {code: 'ENOENT'});
+    assert.equal(await readFile(neighbor, 'utf8'), 'preserve');
+  });
+});
+
 test('removes only owned staging entries without following a replaced external ancestor', async () => {
   await withTemporaryDirectory(async root => {
     const parent = join(root, 'parent');
