@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
 import {cp,mkdtemp,mkdir,readFile,rm,symlink,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -105,7 +106,7 @@ test('identity remapping is locator-bounded and keeps template and tenant indepe
  }
 });
 
-test('FR-only Essential and bilingual FR Starter distributions remap with coherent defaults',async()=>{
+test('FR-only Essential and bilingual FR Starter distributions remap with coherent defaults',async t=>{
  const sourceRoot=fileURLToPath(new URL('../..',import.meta.url));
  for(const [selection,tenant] of [
   [{language:'fr',profile:'essential',includeShowcase:false},'alpha'],
@@ -115,6 +116,8 @@ test('FR-only Essential and bilingual FR Starter distributions remap with cohere
   try{
    await cp(sourceRoot,temporary,{recursive:true,filter:path=>!path.includes('/node_modules/')&&!path.includes('/dist/')&&!path.includes('/.git/')});
    await materializeProfile(temporary,selection);
+   const rootLockBefore=JSON.parse(await readFile(join(temporary,'package-lock.json'),'utf8'));
+   const themeLockBefore=JSON.parse(await readFile(join(temporary,'theme/package-lock.json'),'utf8'));
    const identity=await materializeIdentity(temporary,{
     templateId:'fr-'+tenant,tenantId:tenant,npmName:'fr-'+tenant,title:'FR '+tenant,
     description:'Distribution FR',createdBy:'G6-B Test',version:'1.2.3',
@@ -126,6 +129,28 @@ test('FR-only Essential and bilingual FR Starter distributions remap with cohere
    assert.ok(site.localization.languages.every(language=>language.id==='fr'||language.id==='en'));
    assert.equal(site.localization.languages.find(language=>language.id==='fr').homeSlug,'bienvenue');
    assert.equal(identity.source.issues.length,0);
+   const pkg=JSON.parse(await readFile(join(temporary,'package.json'),'utf8'));
+   const rootLock=JSON.parse(await readFile(join(temporary,'package-lock.json'),'utf8'));
+   const themePkg=JSON.parse(await readFile(join(temporary,'theme/package.json'),'utf8'));
+   const themeLock=JSON.parse(await readFile(join(temporary,'theme/package-lock.json'),'utf8'));
+   assert.equal(rootLock.name,pkg.name);
+   assert.equal(rootLock.version,pkg.version);
+   assert.equal(rootLock.packages[''].name,pkg.name);
+   assert.equal(rootLock.packages[''].version,pkg.version);
+   assert.equal(themeLock.name,themePkg.name);
+   assert.equal(themeLock.version,themePkg.version);
+   assert.deepEqual(Object.fromEntries(Object.entries(rootLock.packages).filter(([key])=>key!=='')),
+    Object.fromEntries(Object.entries(rootLockBefore.packages).filter(([key])=>key!=='')));
+   assert.deepEqual(Object.fromEntries(Object.entries(themeLock.packages).filter(([key])=>key!=='')),
+    Object.fromEntries(Object.entries(themeLockBefore.packages).filter(([key])=>key!=='')));
+   await rm(join(temporary,'node_modules'),{recursive:true,force:true});
+   await symlink(join(sourceRoot,'node_modules'),join(temporary,'node_modules'),'dir');
+   const tests=spawnSync(process.execPath,['scripts/run-project-tests.mjs'],{
+    cwd:temporary,encoding:'utf8',timeout:120000
+   });
+   assert.equal(tests.status,0,(tests.stdout||'')+(tests.stderr||''));
+   assert.match(tests.stdout,/Running common \+ distribution test suite/);
+   t.diagnostic(`${tenant} standalone common + distribution test command passed`);
    const checked=await validateDistributionProject(temporary);
    assert.deepEqual(checked.l3.issues,[]);
    assert.equal(checked.tenant,tenant);
