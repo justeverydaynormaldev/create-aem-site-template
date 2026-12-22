@@ -21,7 +21,7 @@ npm run build
 node scripts/verify-package-report.mjs
 ```
 
-Le build Adobe natif produit `dist/reference-site-0.1.0.zip` et `dist/package-report.json`. Le vérificateur contrôle notamment la parité avec `theme/dist`, les métadonnées FileVault et le hash du ZIP. Voir le [guide](docs/native-vertical-slice.md) pour les profils et langues. Le Lab est une simulation offline, pas une preuve runtime AEM.
+Le build Adobe natif produit `dist/<templateId>-<version>.zip` et `dist/package-report.json`. Le vérificateur contrôle notamment la parité avec `theme/dist`, les métadonnées FileVault et le hash du ZIP. Voir le [guide](docs/native-vertical-slice.md) pour les profils et langues. Le Lab est une simulation offline, pas une preuve runtime AEM.
 
 Pour travailler sans instance live, exécuter `npm run lab` et, dans un autre terminal, `npm --prefix theme run watch` après installation et premier build du thème. Aucun proxy n'est nécessaire.
 

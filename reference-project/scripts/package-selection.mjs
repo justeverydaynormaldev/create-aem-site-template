@@ -50,14 +50,30 @@ export function packageSelectionFromManifest(site) {
   ]);
   if (selection.languageIds.length !== ids.length ||
       selection.languageIds.some((id, index) => id !== ids[index]) ||
-      site.localization.defaultLanguage !== selection.languageIds[0] ||
+      !selection.languageIds.includes(site.localization.defaultLanguage) ||
       site.localization.profile !== (ids.length === 1 ? 'unilingual' : 'multilingual')) {
     throw new Error('Distribution manifest has inconsistent language selection');
   }
   return selection;
 }
 
+export function validatePackageIdentity(packageManifest,siteManifest) {
+ const hasTemplateId=packageManifest?.templateId!==undefined;
+ const hasTenantId=packageManifest?.tenantId!==undefined;
+ if(!hasTemplateId&&!hasTenantId)return;
+ if(!hasTemplateId||!hasTenantId)throw new Error('Package identity metadata must declare both templateId and tenantId');
+ for(const [packageKey,manifestValue,label] of [
+  ['templateId',siteManifest?.identity?.templateId,'template'],
+  ['tenantId',siteManifest?.tenant?.id,'tenant']
+ ]){
+  if(packageManifest?.[packageKey]!==undefined&&packageManifest[packageKey]!==manifestValue){
+   throw new Error('Package '+packageKey+' must match the site '+label+' identity');
+  }
+ }
+}
+
 export function resolvePackageSelection(site, args, packageManifest) {
+  if (packageManifest !== undefined) validatePackageIdentity(packageManifest,site);
   if (site?.showcase?.contentMode === 'reference-source') {
     return parsePackageSelection(args);
   }
@@ -78,6 +94,17 @@ export function resolvePackageSelection(site, args, packageManifest) {
     throw new Error('Requested selection must exactly match the distribution manifest; profile expansion is unsupported');
   }
   return manifestSelection;
+}
+
+export function portableArtifactName(packageManifest,siteTemplate){
+ if(packageManifest.templateId!==undefined||packageManifest.tenantId!==undefined){
+  validatePackageIdentity(packageManifest,siteTemplate);
+ }
+ const templateId=packageManifest.templateId||siteTemplate?.identity?.templateId;
+ const base=templateId||packageManifest.name.replace(/^@[^/]+\//,'');
+ if(!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(base))throw new Error('Portable artifact base must be a tenant-safe template ID');
+ if(!/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(packageManifest.version))throw new Error('Invalid package version');
+ return base+'-'+packageManifest.version+'.zip';
 }
 
 export function packageOutputDirectory(root, selection, isDistribution = false) {
