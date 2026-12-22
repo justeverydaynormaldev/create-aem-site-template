@@ -1,60 +1,226 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {cp,mkdtemp,readdir,rm,mkdir,readFile} from 'node:fs/promises';
 import {basename,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {materializeIdentity} from '../scripts/identity-remapping.mjs';
 import {materializeProfile} from '../scripts/profile-materialization.mjs';
-import {parsePackageSelection} from '../scripts/package-selection.mjs';
+import {packageOutputDirectory,parsePackageSelection} from '../scripts/package-selection.mjs';
 
 const sourceRoot=fileURLToPath(new URL('../',import.meta.url));
 const sourceManifest=JSON.parse(await readFile(join(sourceRoot,'manifests/site-foundation.json'),'utf8'));
 assert.equal(sourceManifest.showcase.contentMode,'reference-source','Maintainer profile proof requires the complete reference-source');
-const temporary=await mkdtemp(join(tmpdir(),'reference-site-essential-en-'));
-const projectRoot=join(temporary,'project');
+const temporary=await mkdtemp(join(tmpdir(),'G6 B external profile proof with spaces-'));
 const ignored=new Set(['.git','node_modules','dist','target']);
+const scenarios=[
+  {
+    name:'G6-A Essential EN pre-identity',
+    directory:'historical essential en',
+    selection:{language:'en',profile:'essential',includeShowcase:false}
+  },
+  {
+    name:'G6-B Essential FR alpha',
+    directory:'identity alpha essential fr',
+    selection:{language:'fr',profile:'essential',includeShowcase:false},
+    identity:{
+      templateId:'alpha-essential-template',
+      tenantId:'alpha',
+      npmName:'essential-fr-alpha',
+      title:'Alpha & Essential Site',
+      description:'G6-B FR Essential external proof.',
+      createdBy:'G6-B maintainer proof',
+      version:'1.2.3',
+      groupId:'org.example.proof.alpha',
+      themeName:'alpha-essential-theme',
+      themeVersion:'1.2.4',
+      defaultLanguage:'fr',
+      homeSlugs:{en:'start-here',fr:'bienvenue'}
+    }
+  },
+  {
+    name:'G6-B Starter EN-FR default FR bravo',
+    directory:'identity bravo starter en fr',
+    selection:{language:'en-fr',profile:'starter',includeShowcase:false},
+    identity:{
+      templateId:'bravo-starter-template',
+      tenantId:'bravo',
+      npmName:'starter-fr-bravo',
+      title:'Bravo & Starter Site',
+      description:'G6-B bilingual Starter external proof.',
+      createdBy:'G6-B maintainer proof',
+      version:'2.3.4',
+      groupId:'com.example.proof.bravo',
+      themeName:'bravo-starter-theme',
+      themeVersion:'2.3.5',
+      defaultLanguage:'fr',
+      homeSlugs:{en:'start-here',fr:'bienvenue'}
+    }
+  }
+];
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const run=(command,args,cwd,env=process.env)=>{
   const executable=command==='npm'&&env.npm_execpath?process.execPath:command;
   const commandArgs=command==='npm'&&env.npm_execpath?[env.npm_execpath,...args]:args;
+  console.log(`[${basename(cwd)}] $ ${command} ${args.join(' ')}`);
   const result=spawnSync(executable,commandArgs,{cwd,env,stdio:'inherit',shell:false});
   if(result.error)throw result.error;
   if(result.status!==0)throw new Error(`${command} ${args.join(' ')} failed with status ${result.status}`);
 };
+const npm=(args,cwd)=>run('npm',args,cwd);
+const readJson=async path=>JSON.parse(await readFile(path,'utf8'));
+const assertIdentityLockTransition=(before,after,name,version,label)=>{
+  const expected=structuredClone(before);
+  expected.name=name;
+  expected.version=version;
+  expected.packages[''].name=name;
+  expected.packages[''].version=version;
+  assert.deepEqual(after,expected,label+' lock must change only its root identity fields');
+};
 
 try{
-  await cp(sourceRoot,projectRoot,{
-    recursive:true,
-    filter:path=>!ignored.has(basename(path))
-  });
-  const selection=parsePackageSelection(['--language','en','--profile','essential']);
-  await materializeProfile(projectRoot,selection);
-  run('npm',['ci'],projectRoot);
+  for(const scenario of scenarios){
+    const projectRoot=join(temporary,scenario.directory,'project');
+    const selection=parsePackageSelection([
+      '--language',scenario.selection.language,
+      '--profile',scenario.selection.profile
+    ]);
+    const expectedShowcase=scenario.selection.includeShowcase??false;
+    await mkdir(join(projectRoot,'..'),{recursive:true});
+    console.log(`[${scenario.name}] isolated external project: ${projectRoot}`);
+    await cp(sourceRoot,projectRoot,{
+      recursive:true,
+      filter:path=>!ignored.has(basename(path))
+    });
+    const materialized=await materializeProfile(projectRoot,selection);
+    assert.equal(materialized.site.showcase.contentMode,'distribution');
+    assert.equal(materialized.site.localization.defaultLanguage,selection.languageIds[0]);
 
-  // Refuse an attempted expansion before the build creates even its temp staging.
-  const preflight=join(temporary,'preflight');
-  await mkdir(preflight);
-  const npmExecutable=process.env.npm_execpath?process.execPath:'npm';
-  const npmArguments=process.env.npm_execpath
-    ? [process.env.npm_execpath,'run','build','--','--language','en-fr','--profile','starter']
-    : ['run','build','--','--language','en-fr','--profile','starter'];
-  const rejected=spawnSync(npmExecutable,npmArguments,{
-    cwd:projectRoot,env:{...process.env,TMPDIR:preflight,NODE_DISABLE_COMPILE_CACHE:'1'},encoding:'utf8',shell:false
-  });
-  assert.notEqual(rejected.status,0,'A distribution build must refuse a larger profile');
-  assert.match(rejected.stderr,/exactly match the distribution manifest/);
-  assert.deepEqual(await readdir(preflight),[],'Expansion must fail before creating staging');
+    let rootLockBeforeIdentity,themeLockBeforeIdentity,rootLockAfterIdentity,themeLockAfterIdentity;
+    let rootLockBeforeIdentityBytes,themeLockBeforeIdentityBytes;
+    if(scenario.identity){
+      rootLockBeforeIdentityBytes=await readFile(join(projectRoot,'package-lock.json'));
+      themeLockBeforeIdentityBytes=await readFile(join(projectRoot,'theme/package-lock.json'));
+      rootLockBeforeIdentity=await readJson(join(projectRoot,'package-lock.json'));
+      themeLockBeforeIdentity=await readJson(join(projectRoot,'theme/package-lock.json'));
+      const remapped=await materializeIdentity(projectRoot,scenario.identity);
+      assert.deepEqual(remapped.source.issues,[]);
+      assert.deepEqual(remapped.inventory.issues,[]);
+      assert.equal(remapped.identity.templateId,scenario.identity.templateId);
+      assert.equal(remapped.identity.tenantId,scenario.identity.tenantId);
+      assert.notEqual(remapped.identity.templateId,remapped.identity.tenantId);
+      assert.equal(remapped.identity.defaultLanguage,'fr');
+      assert.equal(remapped.source.manifests['site-foundation'].localization.defaultLanguage,'fr');
+      assert.ok(remapped.source.manifests['site-foundation'].localization.languages
+        .some(language=>language.id==='fr'&&language.homeSlug==='bienvenue'));
+      assert.equal(remapped.source.manifests['site-foundation'].showcase.contentMode,'distribution');
+      rootLockAfterIdentity=await readJson(join(projectRoot,'package-lock.json'));
+      themeLockAfterIdentity=await readJson(join(projectRoot,'theme/package-lock.json'));
+      assertIdentityLockTransition(rootLockBeforeIdentity,rootLockAfterIdentity,
+        scenario.identity.npmName,scenario.identity.version,'Root');
+      assertIdentityLockTransition(themeLockBeforeIdentity,themeLockAfterIdentity,
+        scenario.identity.themeName,scenario.identity.themeVersion,'Theme');
+      console.log(`[${scenario.name}] materializeProfile -> materializeIdentity: ${scenario.identity.templateId} / ${scenario.identity.tenantId}, defaultLanguage=fr`);
+    }
 
-  run('npm',['ci','--prefix','theme'],projectRoot);
-  run('npm',['run','validate:site'],projectRoot);
-  run('npm',['test'],projectRoot);
-  run('npm',['--prefix','theme','run','typecheck'],projectRoot);
-  run('npm',['run','build:theme'],projectRoot);
-  run('npm',['run','test:lab'],projectRoot);
-  run('npm',['run','build'],projectRoot);
-  const verificationEnv={...process.env,GITHUB_WORKSPACE:projectRoot};
-  delete verificationEnv.GITHUB_OUTPUT;
-  run(process.execPath,['scripts/verify-package-report.mjs'],projectRoot,verificationEnv);
-  console.log('External Essential EN distribution: validation, tests, Lab, native Adobe package and report verification passed.');
+    const pkg=await readJson(join(projectRoot,'package.json'));
+    if(!scenario.identity){
+      assert.equal(pkg.templateId,undefined,'Historical G6-A proof remains pre-identity');
+      assert.equal(pkg.tenantId,undefined,'Historical G6-A proof remains pre-identity');
+    }else{
+      assert.equal(pkg.templateId,scenario.identity.templateId);
+      assert.equal(pkg.tenantId,scenario.identity.tenantId);
+      assert.equal(pkg.name,scenario.identity.npmName);
+      assert.equal(pkg.title,scenario.identity.title);
+      assert.equal(pkg.description,scenario.identity.description);
+      assert.equal(pkg.createdBy,scenario.identity.createdBy);
+      assert.equal(pkg.version,scenario.identity.version);
+      assert.equal(pkg.groupId,scenario.identity.groupId);
+      const theme=await readJson(join(projectRoot,'theme/package.json'));
+      assert.equal(theme.name,scenario.identity.themeName);
+      assert.equal(theme.version,scenario.identity.themeVersion);
+    }
+    const rootLockAfterRemap=await readFile(join(projectRoot,'package-lock.json'));
+    const themeLockAfterRemap=await readFile(join(projectRoot,'theme/package-lock.json'));
+
+    npm(['ci'],projectRoot);
+
+    // Refuse an attempted expansion before the build creates even its temp staging.
+    const preflight=join(temporary,scenario.directory,'preflight staging with spaces');
+    await mkdir(preflight);
+    const npmExecutable=process.env.npm_execpath?process.execPath:'npm';
+    const npmArguments=process.env.npm_execpath
+      ? [process.env.npm_execpath,'run','build','--','--language','en-fr','--profile','starter']
+      : ['run','build','--','--language','en-fr','--profile','starter'];
+    const rejected=spawnSync(npmExecutable,npmArguments,{
+      cwd:projectRoot,env:{...process.env,TMPDIR:preflight,NODE_DISABLE_COMPILE_CACHE:'1'},encoding:'utf8',shell:false
+    });
+    assert.notEqual(rejected.status,0,'A distribution build must refuse a larger profile');
+    assert.match(rejected.stderr,/exactly match the distribution manifest/);
+    assert.deepEqual(await readdir(preflight),[],'Expansion must fail before creating staging');
+
+    npm(['ci','--prefix','theme'],projectRoot);
+    npm(['run','validate:site'],projectRoot);
+    npm(['test'],projectRoot);
+    npm(['--prefix','theme','run','typecheck'],projectRoot);
+    npm(['run','build:theme'],projectRoot);
+    npm(['run','test:lab'],projectRoot);
+    npm(['run','build'],projectRoot);
+    const verificationEnv={...process.env,GITHUB_WORKSPACE:projectRoot};
+    delete verificationEnv.GITHUB_OUTPUT;
+    run(process.execPath,['scripts/verify-package-report.mjs'],projectRoot,verificationEnv);
+
+    const output=packageOutputDirectory(projectRoot,selection,true);
+    const report=await readJson(join(output,'package-report.json'));
+    assert.equal(report.contentMode,'distribution');
+    assert.equal(report.selection.profile,scenario.selection.profile);
+    assert.equal(report.selection.showcase,expectedShowcase);
+    assert.equal(report.nativeValidation.fileVaultValidatorCount,12);
+    assert.equal(report.nativeValidation.fileVaultPackageMetadata,'passed');
+    assert.equal(report.nativeValidation.adobeTemplateBuilder,'passed');
+    assert.equal(report.provenance.commit,null,'External distribution must not claim the parent checkout HEAD');
+    assert.equal(report.provenance.source,process.env.GITHUB_SHA?'declared-not-verified':'none');
+    if(process.env.GITHUB_SHA)assert.equal(report.provenance.declaredCommit,process.env.GITHUB_SHA);
+    if(scenario.identity){
+      assert.equal(report.selectedOpenItem,'{Path}/fr/bienvenue');
+      assert.equal(report.fileVaultMetadata.group,scenario.identity.groupId);
+      assert.equal(report.fileVaultMetadata.name,scenario.identity.templateId+'.site');
+      assert.equal(report.fileVaultMetadata.version,scenario.identity.version);
+    }
+    const artifact=join(output,report.artifact);
+    const artifactHash=sha(await readFile(artifact));
+    assert.equal(artifactHash,report.sha256,'Built ZIP digest must match its verified package report');
+    assert.deepEqual(await readFile(join(projectRoot,'package-lock.json')),rootLockAfterRemap,
+      'Root lockfile changed after its recorded identity-only update');
+    assert.deepEqual(await readFile(join(projectRoot,'theme/package-lock.json')),themeLockAfterRemap,
+      'Theme lockfile changed after its recorded identity-only update');
+    if(scenario.identity){
+      assertIdentityLockTransition(rootLockBeforeIdentity,await readJson(join(projectRoot,'package-lock.json')),
+        scenario.identity.npmName,scenario.identity.version,'Final root');
+      assertIdentityLockTransition(themeLockBeforeIdentity,await readJson(join(projectRoot,'theme/package-lock.json')),
+        scenario.identity.themeName,scenario.identity.themeVersion,'Final Theme');
+    }
+    console.log(JSON.stringify({
+      scenario:scenario.name,
+      identity:scenario.identity?{templateId:scenario.identity.templateId,tenantId:scenario.identity.tenantId}:null,
+      selectedOpenItem:report.selectedOpenItem,
+      provenance:report.provenance,
+      artifact:report.artifact,
+      sha256:artifactHash,
+      maven:{group:report.fileVaultMetadata.group,artifact:report.fileVaultMetadata.name,version:report.fileVaultMetadata.version},
+      fileVaultValidators:report.nativeValidation.fileVaultValidatorCount,
+      sourceLockfiles:'identity-only root metadata; unchanged during commands/build',
+      rootLockSha256BeforeIdentity:rootLockBeforeIdentityBytes?sha(rootLockBeforeIdentityBytes):null,
+      rootLockSha256AfterIdentity:sha(rootLockAfterRemap),
+      rootLockSha256AfterBuild:sha(await readFile(join(projectRoot,'package-lock.json'))),
+      themeLockSha256BeforeIdentity:themeLockBeforeIdentityBytes?sha(themeLockBeforeIdentityBytes):null,
+      themeLockSha256AfterIdentity:sha(themeLockAfterRemap),
+      themeLockSha256AfterBuild:sha(await readFile(join(projectRoot,'theme/package-lock.json'))),
+      node:report.toolVersions.node,
+      npm:report.toolVersions.npm
+    },null,2));
+  }
 }finally{
   await rm(temporary,{recursive:true,force:true});
 }

@@ -63,6 +63,38 @@ par `buildReferenceInventory`.
   verrouillées a rapporté zéro vulnérabilité. Ce résultat ne valide ni la
   baseline npm 10.9.4, ni le head courant, ni la sécurité générale du CLI npm.
 
+## Orchestration de preuve externe G6-A/G6-B
+
+Implémentée dans `reference-project/tests/profile-build.mjs` et appelée une fois
+par le step `Maintainer G6-A/G6-B external profile proof` du workflow Foundation
+mainteneur, après ses validations natives préalables. La preuve conserve
+Essential EN pré-identité et ajoute deux copies temporaires externes dont les
+chemins contiennent des espaces : Essential FR (`templateId=alpha-essential-template`,
+`tenantId=alpha`) et Starter EN/FR avec défaut FR
+(`templateId=bravo-starter-template`, `tenantId=bravo`). Les deux cas G6-B
+sélectionnent d’abord avec `materializeProfile`, puis remappent avec
+`materializeIdentity`; aucune copie ou commande supplémentaire n’est ajoutée au
+produit.
+
+Pour chacun des trois cas, le step exécute `npm ci`, le préflight de refus
+d’expansion, `npm ci --prefix theme`, `npm run validate:site`, `npm test`,
+typecheck/build Theme, `npm run test:lab`, `npm run build` et
+`node scripts/verify-package-report.mjs`. Il échoue si la provenance externe
+attribue le HEAD parent, si la vérification ZIP/report échoue, si les 12
+validateurs FileVault ne sont pas déclarés passés, si les coordonnées Maven
+G6-B divergent, ou si les locks changent hors des champs d’identité root.
+Chaque résumé de scénario journalise l’artifact et son SHA-256, Maven
+group/artifact/version, provenance, outils et SHA-256 des deux locks avant
+identité, après remapping et après build. Le Lab conserve son rapport Playwright
+40/40 dans les logs du job.
+
+Le parcours a été implémenté mais **n’a pas encore été exécuté sur un head
+contenant ce changement**. Attendus GitHub : un step nommé ci-dessus, trois
+résumés JSON Essential EN / Essential FR alpha / Starter EN-FR bravo et succès
+des commandes/gates ci-dessus. CI #208 a terminé en 5 min 25 s avec les gates
+antérieurs et 15 min allouées; l’ajout estimé n’exige pas d’augmenter le timeout,
+mais sa durée réelle et son résultat restent à mesurer dans le runner approuvé.
+
 ## Limites et sécurité de l’outillage
 
 Correction de l’évaluation advisory précédente : GitHub marque
@@ -82,7 +114,8 @@ distincte d’un advisory actif portant directement sur le CLI npm.
 
 L’environnement ne fournit pas le npm baseline exact `10.9.4`; npm `10.9.9` ne
 doit pas le remplacer. Les dépendances Node locales sont absentes (`saxes` manquant).
-Conformément à la limite d’exécution, aucun `npm ci` ni gate npm n’a été relancé.
+Conformément à la limite d’exécution, aucun `npm ci` ni gate npm n’a été relancé
+sur le nouveau head.
 Les gates npm non exécutés sur le nouveau head comprennent `test:profile-proof`,
 les installations root/Theme, `validate:site`, les suites npm, typecheck/build
 Theme, Lab, build natif Adobe, validateurs FileVault, ZIP et vérification report.
