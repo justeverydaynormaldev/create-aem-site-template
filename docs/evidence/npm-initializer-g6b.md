@@ -77,8 +77,9 @@ sélectionnent d’abord avec `materializeProfile`, puis remappent avec
 produit.
 
 Pour chacun des trois cas, le step exécute `npm ci`, le préflight de refus
-d’expansion, `npm ci --prefix theme`, `npm run validate:site`, `npm test`,
-typecheck/build Theme, `npm run test:lab`, `npm run build` et
+d’une sélection différente ou d’une expansion, `npm ci --prefix theme`,
+`npm run validate:site`, `npm test`, typecheck/build Theme, `npm run test:lab`,
+`npm run build` et
 `node scripts/verify-package-report.mjs`. Il échoue si la provenance externe
 attribue le HEAD parent, si la vérification ZIP/report échoue, si les 12
 validateurs FileVault ne sont pas déclarés passés, si les coordonnées Maven
@@ -88,12 +89,28 @@ group/artifact/version, provenance, outils et SHA-256 des deux locks avant
 identité, après remapping et après build. Le Lab conserve son rapport Playwright
 40/40 dans les logs du job.
 
-Le parcours a été implémenté mais **n’a pas encore été exécuté sur un head
-contenant ce changement**. Attendus GitHub : un step nommé ci-dessus, trois
+La CI [#209](https://github.com/justeverydaynormaldev/create-aem-site-template/actions/runs/50960623783)
+sur `56600db080303fc0d9a20acc9c56797bdcb9caf0` a passé les gates de référence,
+puis échoué à 21/22 tests de la distribution Essential EN : le test commun
+cherchait le workflow mainteneur absent du parent externe. Les deux autres
+scénarios et les commandes suivantes n’ont pas été exécutés. La correction
+du test commun et de la sélection négative Starter reste à valider en CI.
+Attendus GitHub : un step nommé ci-dessus, trois
 résumés JSON Essential EN / Essential FR alpha / Starter EN-FR bravo et succès
-des commandes/gates ci-dessus. CI #208 a terminé en 5 min 25 s avec les gates
-antérieurs et 15 min allouées; l’ajout estimé n’exige pas d’augmenter le timeout,
-mais sa durée réelle et son résultat restent à mesurer dans le runner approuvé.
+des commandes/gates ci-dessus. En CI #209, les prérequis jusqu’au step externe
+ont duré environ 6 min; le Lab de référence 62 s et le build natif 24 s.
+Trois parcours externes similaires pourraient ajouter au moins environ 4 min 30 s
+hors sélection, installations et autres validations; les 15 min allouées
+paraissent possibles mais restent non démontrées. Mesurer les durées réelles
+sur le runner approuvé avant toute modification du timeout.
+
+Vérifications directes locales de cette correction, avec Node `v24.22.1`
+(hors baseline) : syntaxe des deux fichiers, test commun en source et en
+fixture distribution FR isolée sans workflow parent : PASS; suppression du
+gate Lab produit dans la fixture : échec attendu. Les trois sélections
+négatives sont distinctes et rejetées par `resolvePackageSelection` : PASS.
+Le refus réel avant staging et le parcours npm complet restent à exécuter
+en CI; aucune installation npm n’a été effectuée localement.
 
 ## Limites et sécurité de l’outillage
 

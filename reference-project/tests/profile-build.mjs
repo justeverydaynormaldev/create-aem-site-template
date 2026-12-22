@@ -146,19 +146,21 @@ try{
 
     npm(['ci'],projectRoot);
 
-    // Refuse an attempted expansion before the build creates even its temp staging.
+    // Refuse a mismatched selection or expansion before the build creates temp staging.
     const preflight=join(temporary,scenario.directory,'preflight staging with spaces');
     await mkdir(preflight);
     const npmExecutable=process.env.npm_execpath?process.execPath:'npm';
+    const mismatch=['--language',selection.profile==='starter'?'fr':'en-fr','--profile','starter'];
+    assert.notEqual(parsePackageSelection(mismatch).key,selection.key,'Preflight selection must differ from the distribution');
     const npmArguments=process.env.npm_execpath
-      ? [process.env.npm_execpath,'run','build','--','--language','en-fr','--profile','starter']
-      : ['run','build','--','--language','en-fr','--profile','starter'];
+      ? [process.env.npm_execpath,'run','build','--',...mismatch]
+      : ['run','build','--',...mismatch];
     const rejected=spawnSync(npmExecutable,npmArguments,{
       cwd:projectRoot,env:{...process.env,TMPDIR:preflight,NODE_DISABLE_COMPILE_CACHE:'1'},encoding:'utf8',shell:false
     });
-    assert.notEqual(rejected.status,0,'A distribution build must refuse a larger profile');
+    assert.notEqual(rejected.status,0,'A distribution build must refuse a mismatched selection');
     assert.match(rejected.stderr,/exactly match the distribution manifest/);
-    assert.deepEqual(await readdir(preflight),[],'Expansion must fail before creating staging');
+    assert.deepEqual(await readdir(preflight),[],'Mismatch or expansion must fail before creating staging');
 
     npm(['ci','--prefix','theme'],projectRoot);
     npm(['run','validate:site'],projectRoot);
