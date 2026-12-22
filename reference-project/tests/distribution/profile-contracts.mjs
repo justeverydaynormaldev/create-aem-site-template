@@ -43,7 +43,7 @@ export async function validateDistributionProject(projectRoot) {
 
   const languages=site.localization.languages.map(language=>language.id);
   assert.ok(languages.length===1||languages.join('-')==='en-fr','Supported language selection');
-  assert.equal(site.localization.defaultLanguage,languages[0]);
+  assert.ok(languages.includes(site.localization.defaultLanguage),'Default language must belong to selected distribution');
   assert.equal(site.localization.profile,languages.length===1?'unilingual':'multilingual');
   const key=site.contentProfile+'-'+languages.join('-')+(site.includeShowcase?'-showcase':'');
   assert.deepEqual(countPackageCensus(graph,site,languages),expectedCensus[key],

@@ -13,19 +13,24 @@ const xmlEscape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt
 const xmlUnescape=value=>value.replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCharCode(parseInt(h,16))).replace(/&#([0-9]+);/g,(_,d)=>String.fromCharCode(parseInt(d,10))).replaceAll('&quot;','"').replaceAll('&apos;',"'").replaceAll('&gt;','>').replaceAll('&lt;','<').replaceAll('&amp;','&');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-export function normalizeIdentity(identity,templateId='reference-site'){
+export function normalizeIdentity(identity,templateId='reference-site',manifest){
+ const selectedLanguages=manifest?.localization?.languages?.map(language=>language.id);
+ const manifestDefault=manifest?.localization?.defaultLanguage;
+ const selectedDefault=manifestDefault&&selectedLanguages?.includes(manifestDefault)?manifestDefault:
+  selectedLanguages?.length===1?selectedLanguages[0]:
+  selectedLanguages?.includes('en')?'en':undefined;
  const value={
   templateId:identity.templateId??templateId,
   tenantId:identity.tenantId??identity.templateId??templateId,
   npmName:identity.npmName??identity.templateId??templateId,
-  title:identity.title??templateId,
+  title:identity.title??(identity.templateId??templateId),
   description:identity.description??'AEM Site Template',
   createdBy:identity.createdBy??'Everyday Normal Dev',
   version:identity.version??'0.1.0',
   groupId:identity.groupId??`local.${identity.templateId??templateId}`,
   themeName:identity.themeName??`${identity.templateId??templateId}-theme`,
   themeVersion:identity.themeVersion??identity.version??'0.1.0',
-  defaultLanguage:identity.defaultLanguage??'en',
+  defaultLanguage:identity.defaultLanguage??selectedDefault??'en',
   homeSlugs:{
    en:identity.homeSlugs?.en??'home',
    fr:identity.homeSlugs?.fr??'accueil'
@@ -40,10 +45,13 @@ export function normalizeIdentity(identity,templateId='reference-site'){
  assert.ok(typeof value.createdBy==='string','Invalid createdBy');
  assert.ok(semver.test(value.version),'Invalid template version');
  assert.ok(semver.test(value.themeVersion),'Invalid theme version');
- assert.ok(/^local\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*)*$/.test(value.groupId),'Invalid Maven groupId');
+ assert.ok(/^[A-Za-z][A-Za-z0-9]*(?:[.-][A-Za-z0-9]+)*(?:\.[A-Za-z][A-Za-z0-9]*(?:[.-][A-Za-z0-9]+)*)*$/.test(value.groupId),'Invalid Maven groupId');
  assert.ok(['en','fr'].includes(value.defaultLanguage),'Invalid defaultLanguage');
+ if(selectedLanguages?.length)assert.ok(selectedLanguages.includes(value.defaultLanguage),'Default language absent from selected distribution');
  assert.ok(slug.test(value.homeSlugs.en)&&slug.test(value.homeSlugs.fr),'Invalid homeSlug');
- assert.ok(!Object.values(value.homeSlugs).includes('404')&&new Set(Object.values(value.homeSlugs)).size===2,'Home slugs must be distinct and cannot be reserved');
+ const reservedSlugs=new Set(['404','errors','about','a-propos','showcase']);
+ assert.ok(!Object.values(value.homeSlugs).some(slug=>reservedSlugs.has(slug)),'Home slug collides with About, 404 or Showcase');
+ assert.ok(new Set(Object.values(value.homeSlugs)).size===2,'Home slugs must be distinct');
  return Object.freeze({...value,homeSlugs:Object.freeze({...value.homeSlugs})});
 }
 
@@ -122,7 +130,7 @@ async function preRemapXml(project,sourceGraph,inventory,oldTenant,newIdentity,o
    }
   }
   assert.equal(matches.length,group.locators.length,'XML locator/property cardinality mismatch: '+group.source+' '+group.property+' '+group.oldValue+' => '+matches.length+'/'+group.locators.length);
-  for(const found of matches.reverse()){
+  for(const found of matches.sort((a,b)=>b.match.index-a.match.index)){
    const replacement=serializeDocView(xmlUnescape(found.raw),group.property,group.newValue,found.prop.multi);
    const escaped=xmlEscape(replacement);
    const original=found.match[0];
@@ -205,7 +213,7 @@ async function setXmlReference(project,sourceGraph,location,oldValue,newValue,me
  const escaped=xmlEscape(replacement);
  const original=found.match[0];
  const updatedAttribute=`${found.prefix}${location.property}=${found.quote}${escaped}${found.quote}`;
- const updatedText=text.replace(original,updatedAttribute);
+ const updatedText=text.slice(0,found.match.index)+updatedAttribute+text.slice(found.match.index+original.length);
  assert.notEqual(updatedText,text,'XML property did not change');
  await writeFile(source,updatedText,'utf8');
 }
@@ -247,7 +255,7 @@ export async function materializeIdentity(projectRoot,options={}){
  const site=source.manifests['site-foundation'];
  const oldTemplate=site.identity.templateId,oldTenant=site.tenant.id;
  const oldHomeSlugs=Object.fromEntries(site.localization.languages.map(language=>[language.id,language.homeSlug]));
- const identity=normalizeIdentity(options,oldTemplate);
+ const identity=normalizeIdentity(options,oldTemplate,site);
  assert.ok(identity.templateId&&!identity.templateId.includes(' '),'Invalid template identity');
  const oldRoots=tenantRoots(oldTenant),newRoots=tenantRoots(identity.tenantId);
  const inventory=buildReferenceInventory(site,source.manifests,source.nodes,source.binaries);

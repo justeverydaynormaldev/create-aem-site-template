@@ -30,6 +30,16 @@ function canonical(value){
 export const graphDigest=graph=>hash(JSON.stringify(canonical({manifests:graph.manifests,nodes:graph.nodes,binaries:graph.binaries})));
 const resultDigest=result=>hash(JSON.stringify(canonical({tenants:result.tenants,combined:result.combined})));
 const cloneBinary=b=>({...structuredClone(b),bytes:Buffer.from(b.bytes)});
+export function deriveProvisioningTenantIds(source){
+ const sourceId=siteOf(source).tenant.id;
+ const candidates=['alpha','bravo','charlie','delta','tenant-alpha','tenant-bravo'];
+ const ids=[];
+ for(const id of candidates){
+  if(id!==sourceId&&isTenantId(id)&&ids.length<2)ids.push(id);
+ }
+ if(ids.length!==2)throw Error('Unable to derive two disjoint tenant IDs');
+ return ids;
+}
 function mapPath(path,from,to){
  const key=scopeKey(path,from);
  if(!key)throw Error('Cannot map path outside source scopes: '+path);
@@ -134,7 +144,8 @@ function xfCycleIssues(graph,id,references){
 // Vérification indépendante : reclassifier les graphes cibles, vérifier
 // toutes les propriétés (y compris celles hors inventaire) et les manifestes.
 // Utilisable aussi sur un résultat corrompu par une fixture négative.
-export function verifySimulation(source,result,ids=['alpha','bravo'],existing=emptyExisting()){
+export function verifySimulation(source,result,ids,existing=emptyExisting()){
+ ids=ids??deriveProvisioningTenantIds(source);
  const issues=[],sourceId=siteOf(source).tenant.id,inventory=inventoryOf(source);
  const add=(rule,message,tenant,path)=>issues.push(issue(rule,message,{tenant,path}));
  if(graphDigest(source)!==result.sourceDigest)add('INV-01','Source changed after snapshot');
@@ -227,7 +238,8 @@ function probeIsolation(source,result,ids){
  if(graphDigest(a)!==aa||graphDigest(source)!==before[0]||graphDigest(b)!==before[1])issues.push(issue('INV-01','Graphs changed after mutation probe rollback'));
  return issues;
 }
-export function simulateProvisioning(source,ids=['alpha','bravo'],existing=emptyExisting()){
+export function simulateProvisioning(source,ids,existing=emptyExisting()){
+ ids=ids??deriveProvisioningTenantIds(source);
  const sourceDigest=graphDigest(source),{inventory,issues}=preflight(source,ids,existing);
  if(issues.length)return {sourceDigest,tenants:new Map(),combined:{nodes:new Map(),binaries:new Map()},issues,completed:false};
  const result={...materialize(source,ids,existing,inventory),sourceDigest};

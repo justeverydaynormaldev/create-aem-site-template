@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadReferenceSource} from '../../scripts/validation/reference-inventory.mjs';
-import {simulateProvisioning,verifySimulation,summarizeSimulation,graphDigest} from '../../scripts/validation/provisioning-simulation.mjs';
+import {simulateProvisioning,verifySimulation,summarizeSimulation,graphDigest,deriveProvisioningTenantIds} from '../../scripts/validation/provisioning-simulation.mjs';
 import {policyFingerprint} from '../../scripts/validation/contracts.mjs';
 import {contentModelFingerprint} from '../../scripts/validation/structured-content.mjs';
 
@@ -70,6 +70,18 @@ test('changing navigation semantics is not hidden by normalized fingerprint',()=
  assert.notEqual(policyFingerprint(target.nodes,nav,'alpha'),policyFingerprint(a.nodes,nav,'alpha'));
  const external=changedNode(a,nav,'jcr:title',prop('Alpha local override'));
  assert.notEqual(policyFingerprint(external.nodes,nav,'alpha'),policyFingerprint(a.nodes,nav,'alpha'));
+});
+test('implicit tenant IDs derive disjoint aliases for alpha/bravo source tenants',()=>{
+ for(const sourceId of ['reference-site','alpha','bravo']){
+  const cloned={...source,manifests:structuredClone(source.manifests)};
+  const site=cloned.manifests['site-foundation'];
+  site.tenant.id=sourceId;
+  site.identity.templateId='reference-site';
+  const ids=deriveProvisioningTenantIds(cloned);
+  assert.equal(ids.length,2);
+  assert.equal(new Set(ids).size,2);
+  assert.ok(ids.every(id=>id!==sourceId));
+ }
 });
 test('duplicate, reserved, invalid, source and registered tenant IDs fail before cloning',()=>{
  for(const ids of [['alpha','alpha'],['dam','bravo'],['Alpha','bravo'],['reference-site','bravo']]){

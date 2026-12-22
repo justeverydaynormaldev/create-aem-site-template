@@ -12,7 +12,7 @@ import {loadReferenceSource} from './validation/reference-inventory.mjs';
 import {graphDigest} from './validation/provisioning-simulation.mjs';
 import {buildProfileFixture} from '../tests/fixtures/profile-graph.mjs';
 import {assertArchiveParity,readArchiveEntries} from './package-archive.mjs';
-import {packageOutputDirectory,resolvePackageSelection} from './package-selection.mjs';
+import {packageOutputDirectory,resolvePackageSelection,portableArtifactName} from './package-selection.mjs';
 import {resolvePackageProvenance} from './package-provenance.mjs';
 import {countPackageCensus} from './package-census.mjs';
 import {materializeProfile,validateMaterializedProfile} from './profile-materialization.mjs';
@@ -72,7 +72,7 @@ try{
   const pkg=JSON.parse(await readFile(join(stage,'package.json'),'utf8'));
   const pom=await readFile(join(stage,'site/pom.xml'),'utf8');
   const expectedGroup=pkg.groupId??'dev.everydaynormal.reference';
-  const expectedArtifact=(pkg.templateId??selected.identity.templateId??'reference-site')+'.site';
+  const expectedArtifact=(pkg.templateId??sourceManifest.identity.templateId??'reference-site')+'.site';
   assert.match(pom,new RegExp('<groupId>'+expectedGroup.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'</groupId>'));
   assert.match(pom,new RegExp('<artifactId>'+expectedArtifact.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'</artifactId>'));
   assert.match(pom,new RegExp('<version>'+pkg.version.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'</version>'));
@@ -120,7 +120,7 @@ try{
   assert.deepEqual(await readFile(join(stage,'theme/package.json')),themeManifest,'Theme manifest changed during Adobe build');
   assert.deepEqual(await readFile(join(root,'package-lock.json')),sourceRootLock,'Root lockfile changed');
   const sourceName=pkg.name+'-'+pkg.version+'.zip';
-  const name=(pkg.templateId||pkg.name.replace(/^@[^/]+\//,''))+'-'+pkg.version+'.zip';
+  const name=portableArtifactName(pkg,{identity:{templateId:selected.identity.templateId}});
   const zip=await readFile(join(stage,sourceName));
   const outer=readArchiveEntries(new AdmZip(zip));
   assert.deepEqual([...outer.keys()].sort(),['package.json','site.zip','theme-sources.zip','theme.zip'].sort());

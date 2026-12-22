@@ -80,6 +80,14 @@ export function resolvePackageSelection(site, args, packageManifest) {
   return manifestSelection;
 }
 
+export function portableArtifactName(packageManifest,siteTemplate){
+ const templateId=packageManifest.templateId||siteTemplate?.identity?.templateId;
+ const base=templateId||packageManifest.name.replace(/^@[^/]+\//,'');
+ if(!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(base))throw new Error('Portable artifact base must be a tenant-safe template ID');
+ if(!/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(packageManifest.version))throw new Error('Invalid package version');
+ return base+'-'+packageManifest.version+'.zip';
+}
+
 export function packageOutputDirectory(root, selection, isDistribution = false) {
   const dist = join(root, 'dist');
   if (isDistribution) return dist;

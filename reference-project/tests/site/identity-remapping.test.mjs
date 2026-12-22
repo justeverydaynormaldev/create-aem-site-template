@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {cp,mkdtemp,readFile,rm,lstat} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -7,6 +8,8 @@ import {fileURLToPath} from 'node:url';
 import {materializeIdentity,normalizeIdentity,remapTenantPath} from '../../scripts/identity-remapping.mjs';
 import {loadReferenceSource,buildReferenceInventory} from '../../scripts/validation/reference-inventory.mjs';
 import {simulateProvisioning,graphDigest} from '../../scripts/validation/provisioning-simulation.mjs';
+import {materializeProfile} from '../../scripts/profile-materialization.mjs';
+import {portableArtifactName} from '../../scripts/package-selection.mjs';
 
 test('identity remapping is locator-bounded and keeps template and tenant independent',async()=>{
  const sourceRoot=fileURLToPath(new URL('../..',import.meta.url));
@@ -29,7 +32,8 @@ test('identity remapping is locator-bounded and keeps template and tenant indepe
   };
   const before=await loadReferenceSource(temporary);
   assert.deepEqual(before.issues,[]);
-  const beforeBinary=[...before.binaries.values()][0];
+  const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+  const beforeBinaries=new Map([...before.binaries].map(([path,binary])=>[path,sha(binary.bytes)]));
   const sourceRootLock=JSON.parse(await readFile(join(temporary,'package-lock.json'),'utf8'));
   const sourceThemeLock=JSON.parse(await readFile(join(temporary,'theme/package-lock.json'),'utf8'));
   const result=await materializeIdentity(temporary,identity);
@@ -55,6 +59,7 @@ test('identity remapping is locator-bounded and keeps template and tenant indepe
   assert.equal(pkg.createdBy,identity.createdBy);
   assert.equal(pkg.version,'2.3.4');
   assert.equal(pkg.siteTemplate.openItem,'{Path}/fr/bienvenue');
+  assert.equal(portableArtifactName(pkg,site),'corporate-starter-2.3.4.zip');
   const theme=JSON.parse(await readFile(join(temporary,'theme/package.json'),'utf8'));
   assert.equal(theme.name,'corporate-starter-theme');
   assert.equal(theme.version,'2.3.4');
@@ -78,8 +83,39 @@ test('identity remapping is locator-bounded and keeps template and tenant indepe
   assert.equal(result.source.issues.length,0);
   const graph=await loadReferenceSource(temporary);
   assert.deepEqual(buildReferenceInventory(graph.manifests['site-foundation'],graph.manifests,graph.nodes,graph.binaries).issues,[]);
+  assert.equal(graph.binaries.size,beforeBinaries.size);
+  for(const [path,binary] of graph.binaries){
+   const oldPath=[...beforeBinaries.keys()].find(key=>key.replace('/reference-site/','/client-b/')===path);
+   assert.ok(oldPath,'Unexpected or missing remapped binary path: '+path);
+   assert.equal(sha(binary.bytes),beforeBinaries.get(oldPath),'Binary digest changed: '+path);
+  }
  }finally{
   await rm(temporary,{recursive:true,force:true});
+ }
+});
+
+test('FR-only Essential and bilingual FR Starter distributions remap with coherent defaults',async()=>{
+ const sourceRoot=fileURLToPath(new URL('../..',import.meta.url));
+ for(const [selection,tenant] of [
+  [{language:'fr',profile:'essential',includeShowcase:false},'essential-client'],
+  [{language:'en-fr',profile:'starter',includeShowcase:false},'bilingual-client']
+ ]){
+  const temporary=await mkdtemp(join(tmpdir(),'aem-g6-b fr '));
+  try{
+   await cp(sourceRoot,temporary,{recursive:true,filter:path=>!path.includes('/node_modules/')&&!path.includes('/dist/')&&!path.includes('/.git/')});
+   await materializeProfile(temporary,selection);
+   const identity=await materializeIdentity(temporary,{
+    templateId:'fr-'+tenant,tenantId:tenant,npmName:'fr-'+tenant,title:'FR '+tenant,
+    description:'Distribution FR',createdBy:'G6-B Test',version:'1.2.3',
+    groupId:'com.example.'+tenant,themeName:tenant+'-theme',themeVersion:'1.2.3',
+    defaultLanguage:'fr',homeSlugs:{en:'depart',fr:'bienvenue'}
+   });
+   const site=identity.source.manifests['site-foundation'];
+   assert.equal(site.localization.defaultLanguage,'fr');
+   assert.ok(site.localization.languages.every(language=>language.id==='fr'||language.id==='en'));
+   assert.equal(site.localization.languages.find(language=>language.id==='fr').homeSlug,'bienvenue');
+   assert.equal(identity.source.issues.length,0);
+  }finally{await rm(temporary,{recursive:true,force:true});}
  }
 });
 
@@ -94,4 +130,7 @@ test('identity normalization and tenant path remapping reject unsafe identities 
  assert.throws(()=>normalizeIdentity({templateId:'dam',tenantId:'bravo'}),/Invalid templateId/);
  assert.throws(()=>normalizeIdentity({templateId:'alpha',tenantId:'dam'}),/Invalid tenantId/);
  assert.throws(()=>normalizeIdentity({templateId:'alpha',tenantId:'bravo',homeSlugs:{en:'accueil',fr:'accueil'}}),/distinct/);
+ assert.throws(()=>normalizeIdentity({templateId:'alpha',tenantId:'bravo',defaultLanguage:'fr',homeSlugs:{en:'about',fr:'bienvenue'}}),/reserved|collides/);
+ assert.equal(normalizeIdentity({templateId:'alpha',tenantId:'bravo',groupId:'com.example.alpha'},'reference-site').groupId,'com.example.alpha');
+ assert.throws(()=>normalizeIdentity({templateId:'alpha',tenantId:'bravo',defaultLanguage:'en'},'reference-site',{localization:{languages:[{id:'fr'}],defaultLanguage:'fr'}}),/absent/);
 });

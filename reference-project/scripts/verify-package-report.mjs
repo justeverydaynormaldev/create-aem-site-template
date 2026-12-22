@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {join,relative,sep} from 'node:path';
 import {walkFiles} from './validation/repository-model.mjs';
-import {packageOutputDirectory,resolvePackageSelection} from './package-selection.mjs';
+import {packageOutputDirectory,resolvePackageSelection,portableArtifactName} from './package-selection.mjs';
 import {artifactPathInWorkspace} from './artifact-path.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -20,7 +20,7 @@ assert.equal(report.contentMode,site.showcase.contentMode,'Package report build 
 const files=Object.fromEntries(await Promise.all((await walkFiles(dist)).map(async path=>[relative(dist,path).split(sep).join('/'),await hash(path)])));
 assert.deepEqual(files,report.themeFilesSha256,'Lab dist and packaged theme must match exactly');
 assert.equal(Object.keys(files).length,report.themeFiles);
-assert.equal(report.artifact,(pkg.templateId||site.identity.templateId||pkg.name)+'-'+pkg.version+'.zip');
+assert.equal(report.artifact,portableArtifactName(pkg,site));
 assert.ok(!/[\\/\r\n]/.test(report.artifact) && report.artifact !== '.' && report.artifact !== '..','Artifact must be a filename');
 assert.equal(report.selection.language,selection.language);
 assert.deepEqual(report.selection.languages,selection.languageIds);
