@@ -259,7 +259,7 @@ Les versions exactes des dépendances seront fixées dans #3/#4/#5, avec lockfil
 
 ## 7. Developer Experience
 
-D3 conserve le build/watch Vite et le développement offline sur fixtures avec un build commun. La commande `npm run live` et l'orchestration Adobe ne sont pas livrées. La configuration `.env.example` reste un exemple, sans activation live ni credential. L'activation sécurisée, la substitution des ressources locales, le rechargement et le round-trip Download Theme Sources sont différés à #6. Le Lab ne remplace pas le proxy Adobe.
+D3 conserve le build/watch Vite et le développement offline sur fixtures avec un build commun. La commande `npm run live` et l'orchestration Adobe ne sont pas livrées. La configuration `.env.example` reste un exemple, sans activation live ni credential. L'activation sécurisée, la substitution des ressources locales, le rechargement et le round-trip Download Theme Sources sont différés à #6. Le Lab ne remplace pas le proxy Adobe. Les binaires nécessaires aux fixtures du Lab résident comme copies de développement dans `reference-project/lab/fixtures/assets/`, avec provenance et SHA-256 documentés; le Lab n'en dépend donc pas dans le payload DAM du profil Starter et ces copies ne sont pas incluses dans les archives Adobe.
 
 Commandes cibles (non implémentées) :
 

@@ -11,7 +11,7 @@
   },
   "scripts": {
     "validate:site:static": "node scripts/validation/static.mjs",
-    "test": "node --test tests/site/*.test.mjs",
+    "test": "node scripts/run-project-tests.mjs",
     "validate:site": "npm run validate:site:static && npm run validate:site:contracts && npm run validate:site:inventory && npm run validate:site:provisioning",
     "validate:site:contracts": "node scripts/validation/contracts.mjs",
     "validate:site:inventory": "node scripts/validation/reference-inventory.mjs",
@@ -19,7 +19,8 @@
     "build": "node scripts/build-package.mjs",
     "build:theme": "npm --prefix theme run build",
     "lab": "node lab/server.mjs",
-    "test:lab": "playwright test"
+    "test:lab": "playwright test",
+    "test:profile-proof": "node tests/profile-build.mjs"
   },
   "devDependencies": {
     "ajv": "8.20.0",

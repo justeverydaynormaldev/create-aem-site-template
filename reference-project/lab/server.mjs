@@ -9,9 +9,9 @@ const files = {
   '/lab.js': ['lab/lab.js', 'text/javascript; charset=utf-8'],
   '/dist/css/theme.css': ['theme/dist/css/theme.css', 'text/css; charset=utf-8'],
   '/dist/js/theme.js': ['theme/dist/js/theme.js', 'text/javascript; charset=utf-8'],
-  '/assets/hero.jpg': ['site/src/main/content/jcr_root/content/dam/reference-site/images/shared/hero.jpg/_jcr_content/renditions/original', 'image/jpeg'],
-  '/assets/download-en.pdf': ['site/src/main/content/jcr_root/content/dam/reference-site/documents/en/sample.pdf/_jcr_content/renditions/original', 'application/pdf'],
-  '/assets/download-fr.pdf': ['site/src/main/content/jcr_root/content/dam/reference-site/documents/fr/sample.pdf/_jcr_content/renditions/original', 'application/pdf']
+  '/assets/hero.jpg': ['lab/fixtures/assets/hero.jpg', 'image/jpeg'],
+  '/assets/download-en.pdf': ['lab/fixtures/assets/download-en.pdf', 'application/pdf'],
+  '/assets/download-fr.pdf': ['lab/fixtures/assets/download-fr.pdf', 'application/pdf']
 };
 const contexts = new Set(['promotional','editorial','default']);
 const server = createServer(async (request, response) => {

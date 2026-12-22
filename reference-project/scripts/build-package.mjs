@@ -8,22 +8,27 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import AdmZip from 'adm-zip';
 import {walkFiles} from './validation/repository-model.mjs';
-import {validate as validateStatic} from './validation/static.mjs';
-import {validateContracts} from './validation/contracts.mjs';
 import {loadReferenceSource} from './validation/reference-inventory.mjs';
-import {graphDigest,simulateProvisioning} from './validation/provisioning-simulation.mjs';
+import {graphDigest} from './validation/provisioning-simulation.mjs';
 import {buildProfileFixture} from '../tests/fixtures/profile-graph.mjs';
 import {assertArchiveParity,readArchiveEntries} from './package-archive.mjs';
-import {packageOutputDirectory,parsePackageSelection} from './package-selection.mjs';
+import {packageOutputDirectory,resolvePackageSelection} from './package-selection.mjs';
 import {resolvePackageProvenance} from './package-provenance.mjs';
 import {countPackageCensus} from './package-census.mjs';
+import {materializeProfile,validateMaterializedProfile} from './profile-materialization.mjs';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
 const sha = b => createHash('sha256').update(b).digest('hex');
 const provenance=resolvePackageProvenance(root);
 const commandVersion=(command,args)=>{const result=spawnSync(command,args,{encoding:'utf8',shell:false});return ((result.stdout||'')+(result.stderr||'')).trim().split('\n').slice(0,2).join(' ');};
-const selection=parsePackageSelection(process.argv.slice(2));
-const output=packageOutputDirectory(root,selection);
+const npmVersion=process.env.npm_execpath
+  ? commandVersion(process.execPath,[process.env.npm_execpath,'--version']).split(/\s+/)[0]
+  : null;
+const sourceManifest=JSON.parse(await readFile(join(root,'manifests/site-foundation.json'),'utf8'));
+const sourcePackageMetadata=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
+const selection=resolvePackageSelection(sourceManifest,process.argv.slice(2),sourcePackageMetadata);
+const isDistribution=sourceManifest.showcase.contentMode==='distribution';
+const output=packageOutputDirectory(root,selection,isDistribution);
 // Fichiers distribués explicitement : ni secrets locaux ni fichiers arbitraires sous src.
 const themePaths = [
   '.gitignore','.env.example','README.md','package.json','package-lock.json','tsconfig.json','vite.config.ts',
@@ -54,17 +59,16 @@ try{
   const sourcePackage=await readFile(join(root,'package.json'));
   const sourceRootLock=await readFile(join(root,'package-lock.json'));
   const sourceTheme=await themeHashes(join(root,'theme'));
-  const pkg=JSON.parse(sourcePackage);
   const source=await loadReferenceSource(root);
   assert.deepEqual(source.issues,[]);
   const before=graphDigest(source);
   const sourceJcr=await files(join(root,'site/src/main/content/jcr_root'));
   const sourceManifests=await files(join(root,'manifests'));
   const sourceFilter=sha(await readFile(join(root,'site/src/main/content/META-INF/vault/filter.xml')));
-  const site=source.manifests['site-foundation'];
   await cp(join(root,'site/src'),join(stage,'site/src'),{recursive:true});
   await copyFile(join(root,'site/pom.xml'),join(stage,'site/pom.xml'));
   await cp(join(root,'manifests'),join(stage,'manifests'),{recursive:true});
+  await copyFile(join(root,'package.json'),join(stage,'package.json'));
   const pom=await readFile(join(stage,'site/pom.xml'),'utf8');
   assert.match(pom,/<groupId>dev\.everydaynormal\.reference<\/groupId>/);
   assert.match(pom,/<artifactId>reference-site\.site<\/artifactId>/);
@@ -76,129 +80,19 @@ try{
   assert.match(pom,/<artifactId>filevault-package-maven-plugin<\/artifactId>\s*<version>1\.4\.0<\/version>/);
   assert.match(pom,/<artifactId>aem-nodetypes<\/artifactId>\s*<version>2026\.06\.0<\/version>/);
   const jcrRoot=join(stage,'site/src/main/content/jcr_root');
-  const selected=JSON.parse(JSON.stringify(site));
-  selected.contentProfile=selection.profile;
-  selected.includeShowcase=selection.includeShowcase;
-  selected.showcase.contentMode='distribution';
-  selected.localization.languages=selected.localization.languages.filter(language=>selection.languageIds.includes(language.id));
-  selected.localization.defaultLanguage=selected.localization.languages[0].id;
-  selected.localization.profile=selection.languageIds.length===1?'unilingual':'multilingual';
-  const homeSlugs=Object.fromEntries(selected.localization.languages.map(language=>[language.id,language.homeSlug]));
-  const nodePath=path=>join(jcrRoot,...path.split('/'));
-  const removeNode=async path=>{
-    const target=nodePath(path),stat=await lstat(target);
-    assert.ok(stat.isDirectory()&&!stat.isSymbolicLink(),'Expected a staged directory at '+path);
-    await rm(target,{recursive:true});
-  };
-  const editNode=async(path,edit)=>{
-    const file=nodePath(path)+'/.content.xml';
-    const original=await readFile(file,'utf8');
-    const updated=edit(original);
-    if(updated!==original)await writeFile(file,updated);
-  };
-  const changeAttribute=(xml,name,value)=>{
-    const pattern=new RegExp(`\\s${name.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')}="[^"]*"`);
-    const matches=xml.match(new RegExp(pattern.source,'g'))??[];
-    assert.equal(matches.length,1,'Expected one '+name+' property');
-    return xml.replace(pattern,` ${name}="${value}"`);
-  };
-  const removeElement=(xml,name)=>{
-    const pattern=new RegExp(`\\s*<${name}\\b[^>]*?\\/>|\\s*<${name}\\b[^>]*>[\\s\\S]*?<\\/${name}>`);
-    const matches=xml.match(new RegExp(pattern.source,'g'))??[];
-    assert.equal(matches.length,1,'Expected one '+name+' child');
-    return xml.replace(pattern,'');
-  };
-  for(const language of ['en','fr']){
-    if(!selection.languageIds.includes(language)){
-      for(const path of [
-        `${selected.tenant.contentRoot.slice(1)}/${language}`,
-        `content/experience-fragments/${selected.tenant.id}/${language}`,
-        `content/dam/${selected.tenant.id}/documents/${language}`,
-        `content/dam/${selected.tenant.id}/fragments/${language}`
-      ]) await removeNode(path);
-    }
+  let selected,stagedSource,l3;
+  if(isDistribution){
+    const validated=await validateMaterializedProfile(stage,selection);
+    ({site:selected,source:stagedSource,l3}=validated);
+  }else{
+    const materialized=await materializeProfile(stage,selection);
+    ({site:selected,source:stagedSource,l3}=materialized);
+    const expected=buildProfileFixture(source,selection.language,selection.profile,selection.includeShowcase);
+    assert.equal(graphDigest(stagedSource),graphDigest(expected),'Staged graph must match independent profile oracle');
   }
-  if(selection.languageIds.length===1){
-    const language=selection.languageIds[0],id=selected.tenant.id;
-    await editNode(`content/${id}`,xml=>changeAttribute(xml,'cq:redirectTarget',`${selected.tenant.contentRoot}/${language}`));
-    await editNode(`content/${id}/${language}`,xml=>changeAttribute(xml,'cq:redirectTarget',`${selected.tenant.contentRoot}/${language}/${homeSlugs[language]}`));
-    const structures=[
-      `conf/${id}/settings/wcm/template-types/standard-page/structure`,
-      `conf/${id}/settings/wcm/templates/home-page/structure`,
-      `conf/${id}/settings/wcm/templates/content-page/structure`,
-      `conf/${id}/settings/wcm/templates/article-page/structure`
-    ];
-    let shellReferences=0;
-    for(const path of structures){
-      if(language==='fr')await editNode(path,xml=>xml.replaceAll(
-          `/content/experience-fragments/${id}/en/`,
-          `/content/experience-fragments/${id}/${language}/`
-        ));
-      const xml=await readFile(nodePath(path)+'/.content.xml','utf8');
-      shellReferences+=xml.match(new RegExp(`/content/experience-fragments/${id}/${language}/(?:header|footer)/master`,'g'))?.length??0;
-    }
-    assert.equal(shellReferences,8,'Standard templates must bind both shells to the selected language');
-    await editNode(`content/experience-fragments/${id}/${language}/header/master`,xml=>removeElement(xml,'languages'));
-    if(selection.includeShowcase){
-      await editNode(`content/${id}/${language}/showcase/navigation`,xml=>removeElement(xml,'languages'));
-    }
-  }
-  if(!selection.includeShowcase){
-    for(const language of selection.languageIds) await removeNode(`${selected.tenant.contentRoot.slice(1)}/${language}/showcase`);
-  }
-  if(selection.profile==='essential'){
-    const id=selected.tenant.id;
-    await removeNode(`content/dam/${id}/images`);
-    await removeNode(`content/dam/${id}/documents`);
-    await removeNode(`conf/${id}/settings/dam/cfm/models/content-item`);
-    for(const language of selection.languageIds){
-      const about=language==='en'?'about':'a-propos';
-      await removeNode(`${selected.tenant.contentRoot.slice(1)}/${language}/${about}`);
-      await removeNode(`content/experience-fragments/${id}/${language}/shared`);
-      await removeNode(`content/dam/${id}/fragments/${language}`);
-      await editNode(`${selected.tenant.contentRoot.slice(1)}/${language}/${homeSlugs[language]}`,xml=>{
-        let updated=removeElement(xml,'section');
-        updated=removeElement(updated,'actions');
-        for(const [name,value] of [
-          ['fileReference',null],['alt',null],['altValueFromDAM',null],['isDecorative',null],['actionsEnabled','{Boolean}false']
-        ]){
-          if(value===null){
-            const pattern=new RegExp(`\\s${name}="[^"]*"`);
-            assert.equal(updated.match(new RegExp(pattern.source,'g'))?.length,1,'Expected one '+name+' property');
-            updated=updated.replace(pattern,'');
-          }else updated=changeAttribute(updated,name,value);
-        }
-        return updated;
-      });
-    }
-  }
-  const contentModels=JSON.parse(await readFile(join(stage,'manifests/content-model-catalog.json'),'utf8'));
-  if(selection.profile==='essential') contentModels.items=[];
-  else if(selection.languageIds.length===1){
-    for(const model of contentModels.items){
-      for(const key of ['fragments','allowedModelFolders']){
-        model.references[key]=model.references[key].filter(path=>path.includes(`/fragments/${selection.languageIds[0]}/`));
-      }
-    }
-  }
-  const assets=JSON.parse(await readFile(join(stage,'manifests/asset-catalog.json'),'utf8'));
-  assets.items=assets.items.filter(asset=>asset.profiles.includes(selection.profile)&&
-    (asset.localization==='shared'||selection.languageIds.includes(asset.localization)));
-  await writeFile(join(stage,'manifests/site-foundation.json'),JSON.stringify(selected,null,2)+'\n');
-  await writeFile(join(stage,'manifests/content-model-catalog.json'),JSON.stringify(contentModels,null,2)+'\n');
-  await writeFile(join(stage,'manifests/asset-catalog.json'),JSON.stringify(assets,null,2)+'\n');
-  pkg.siteTemplate.openItem=`{Path}/${selected.localization.defaultLanguage}/${selected.localization.languages[0].homeSlug}`;
-  const expected=buildProfileFixture(source,selection.language,selection.profile,selection.includeShowcase);
-  assert.equal(selected.showcase.contentMode,'distribution');
-  assert.deepEqual(await validateStatic(stage),[],'Selected staging must pass source-level L1 validation');
-  assert.deepEqual(await validateContracts(stage),[]);
-  const stagedSource=await loadReferenceSource(stage);
-  assert.deepEqual(stagedSource.issues,[]);
+  const pkg=JSON.parse(await readFile(join(stage,'package.json'),'utf8'));
   const beforeGraph=graphDigest(stagedSource);
-  assert.equal(beforeGraph,graphDigest(expected),'Staged graph must match independent profile oracle');
-  const l3=simulateProvisioning(stagedSource);
-  assert.deepEqual(l3.issues,[],'Selected staging must pass applicable L3 simulation');
-  assert.equal(l3.tenants.size,2);
+  const homeSlugs=Object.fromEntries(selected.localization.languages.map(language=>[language.id,language.homeSlug]));
   const expectedPayload=await files(jcrRoot);
   const expectedFilter=sha(await readFile(join(stage,'site/src/main/content/META-INF/vault/filter.xml')));
   assert.equal(expectedFilter,sourceFilter,'FileVault filter must remain byte-identical to source');
@@ -265,6 +159,11 @@ try{
   assertArchiveParity(fingerprint(compiled),await files(join(stage,'theme/dist')),'Theme dist parity');
   const sources=readArchiveEntries(new AdmZip(outer.get('theme-sources.zip')));
   assertArchiveParity(fingerprint(sources),allow,'Theme sources allowlist');
+  for(const key of ['site.zip','theme.zip','theme-sources.zip']){
+    const entries=readArchiveEntries(new AdmZip(outer.get(key)));
+    assert.ok([...entries.keys()].every(path=>!path.includes('lab/fixtures/assets/')),
+      'Offline Lab fixture assets must not enter '+key);
+  }
   // Éliminer le staging avant la recompilation : aucun import ne peut s'y résoudre.
   await rm(stage,{recursive:true,force:true});
   extracted=await mkdtemp(join(tmpdir(),'reference-site-standalone-theme-'));
@@ -297,6 +196,7 @@ try{
     artifact:name,
     sha256:sha(zip),
     bytes:zip.length,
+    contentMode:isDistribution?'distribution':'reference-source',
     selection:{language:selection.language,languages:selection.languageIds,profile:selection.profile,showcase:selection.includeShowcase},
     commands:{package:'npm run build [selection options]',standaloneTheme:'npm ci; npm run typecheck; npm run build'},
     selectedOpenItem:pkg.siteTemplate.openItem,
@@ -330,7 +230,7 @@ try{
     fileVaultFilterSha256:expectedFilter,
     census:countPackageCensus(stagedSource,selected,selection.languageIds),
     graphDigest:beforeGraph,
-    toolVersions:{node:process.version,npm:process.env.npm_config_user_agent?.match(/npm\/([\d.]+)/)?.[1]??null,java:commandVersion('java',['-version']),maven:commandVersion('mvn',['-version']),siteTemplateBuilder:pkg.devDependencies['@adobe/aem-site-template-builder'],siteThemeBuilder:JSON.parse(await readFile(join(root,'theme/package.json'),'utf8')).devDependencies['@adobe/aem-site-theme-builder'],fileVault:'1.4.0'},
+    toolVersions:{node:process.version,npm:npmVersion,java:commandVersion('java',['-version']),maven:commandVersion('mvn',['-version']),siteTemplateBuilder:pkg.devDependencies['@adobe/aem-site-template-builder'],siteThemeBuilder:JSON.parse(await readFile(join(root,'theme/package.json'),'utf8')).devDependencies['@adobe/aem-site-theme-builder'],fileVault:'1.4.0'},
     standaloneTheme:'passed',
     tokenCustomization:'passed',
     lockfiles:'unchanged',

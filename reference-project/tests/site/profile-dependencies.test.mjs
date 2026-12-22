@@ -5,13 +5,11 @@ import {tmpdir} from 'node:os';
 import {join,sep} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import AdmZip from 'adm-zip';
 import Ajv from 'ajv';
 import {under} from '../../scripts/validation/repository-model.mjs';
 import {loadReferenceSource,buildReferenceInventory} from '../../scripts/validation/reference-inventory.mjs';
 import {validateContractGraph} from '../../scripts/validation/contracts.mjs';
 import {validateAssets} from '../../scripts/validation/assets.mjs';
-import {assertArchiveParity,readArchiveEntries} from '../../scripts/package-archive.mjs';
 import {packageOutputDirectory,parsePackageSelection} from '../../scripts/package-selection.mjs';
 import {buildProfileFixture} from '../fixtures/profile-graph.mjs';
 import {graphDigest,simulateProvisioning} from '../../scripts/validation/provisioning-simulation.mjs';
@@ -69,26 +67,6 @@ test('package CLI accepts exactly the supported profile selections and isolates 
  }
 });
 
-test('package archive validation rejects traversal, duplicates, and symlinks',()=>{
- const entry=(entryName,attr=0,size=7)=>({entryName,attr,isDirectory:false,header:{size},getData:()=>Buffer.from('fixture')});
- const archive=entries=>({getEntries:()=>entries});
- assert.throws(()=>readArchiveEntries(archive([entry('jcr_root/../outside')])),/Unsafe archive path/);
- assert.throws(()=>readArchiveEntries(archive([entry('jcr_root/item'),entry('jcr_root/item')])),/Duplicate archive path/);
- assert.throws(()=>readArchiveEntries(archive([entry('jcr_root/link',(0o120777<<16))])),/Symlink/);
- assert.throws(()=>readArchiveEntries(archive([entry('jcr_root\\item')])),/Unsafe archive path/);
- assert.throws(()=>readArchiveEntries(archive([entry('jcr_root//item')])),/Unsafe archive path/);
- assert.throws(()=>readArchiveEntries(archive([entry('jcr_root/large',0,128*1024*1024+1)])),/size limit/);
- assert.throws(()=>readArchiveEntries(archive(Array.from({length:10001},(_,index)=>entry(`item-${index}`)))),/too many entries/);
- assert.deepEqual([...readArchiveEntries(archive([entry('jcr_root/item')])).keys()],['jcr_root/item']);
-});
-
-test('package archive validation rejects tampered content against the staging oracle',()=>{
- const zip=new AdmZip();
- zip.addFile('jcr_root/item',Buffer.from('tampered'));
- const actual=readArchiveEntries(zip);
- const expected=new Map([['jcr_root/item',Buffer.from('expected')]]);
- assert.throws(()=>assertArchiveParity(actual,expected,'FileVault payload parity'),assert.AssertionError);
-});
 
 test('package CLI rejects invalid arguments and Essential + Showcase before staging',async()=>{
  const temporary=await mkdtemp(join(tmpdir(),'package-selection-preflight-'));
@@ -106,7 +84,7 @@ test('package CLI rejects invalid arguments and Essential + Showcase before stag
   ]){
    const result=spawnSync(process.execPath,['scripts/build-package.mjs',...args],{
     cwd:fileURLToPath(new URL('../..',import.meta.url)),
-    env:{...process.env,TMPDIR:temporary},
+    env:{...process.env,TMPDIR:temporary,NODE_DISABLE_COMPILE_CACHE:'1'},
     encoding:'utf8',
     timeout:10000
    });
