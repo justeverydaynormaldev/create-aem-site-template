@@ -1,85 +1,54 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {cp,mkdtemp,readdir,rm,mkdir,readFile,writeFile,lstat} from 'node:fs/promises';
+import {cp,mkdtemp,readdir,rm,mkdir,readFile,writeFile,lstat,copyFile} from 'node:fs/promises';
 import {basename,dirname,join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {materializeIdentity} from '../scripts/identity-remapping.mjs';
-import {materializeProfile} from '../scripts/profile-materialization.mjs';
-import {packageOutputDirectory,parsePackageSelection} from '../scripts/package-selection.mjs';
-import {themePaths} from '../scripts/source-selection.mjs';
+import {materializeIdentity} from '../../reference-project/scripts/identity-remapping.mjs';
+import {materializeProfile} from '../../reference-project/scripts/profile-materialization.mjs';
+import {packageOutputDirectory,parsePackageSelection} from '../../reference-project/scripts/package-selection.mjs';
+import {themePaths} from '../../reference-project/scripts/source-selection.mjs';
+import {validateG7BEvidenceAggregate} from './g7b-evidence.mjs';
 
-const sourceRoot=fileURLToPath(new URL('../',import.meta.url));
+const sourceRoot=fileURLToPath(new URL('../../reference-project/',import.meta.url));
 const sourceManifest=JSON.parse(await readFile(join(sourceRoot,'manifests/site-foundation.json'),'utf8'));
 assert.equal(sourceManifest.showcase.contentMode,'reference-source','Maintainer profile proof requires the complete reference-source');
 if(!process.env.G6D_TARBALL)throw new Error('G6D_TARBALL is required; direct-copy fallback is disabled');
 const temporary=await mkdtemp(join(tmpdir(),'G6 B external profile proof with spaces-'));
+const evidenceOutput=resolve(process.env.G7B_OUTPUT_DIR||await mkdtemp(join(tmpdir(),'g7b-profile-evidence-')));
 const ignored=new Set(['.git','node_modules','dist','target']);
-const scenarios=[
-  {
-    name:'G6-A Essential EN pre-identity',
-    directory:'historical essential en',
-    selection:{language:'en',profile:'essential',includeShowcase:false}
-  },
-  {
-    name:'G6-B Essential FR alpha',
-    directory:'identity alpha essential fr',
-    selection:{language:'fr',profile:'essential',includeShowcase:false},
-    identity:{
-      templateId:'alpha-essential-template',
-      tenantId:'alpha',
-      npmName:'essential-fr-alpha',
-      title:'Alpha & Essential Site',
-      description:'G6-B FR Essential external proof.',
-      createdBy:'G6-B maintainer proof',
-      version:'1.2.3',
-      groupId:'org.example.proof.alpha',
-      themeName:'alpha-essential-theme',
-      themeVersion:'1.2.4',
-      defaultLanguage:'fr',
-      homeSlugs:{en:'start-here',fr:'bienvenue'}
-    }
-  },
-  {
-    name:'G6-B Starter EN-FR default FR bravo',
-    directory:'identity bravo starter en fr',
-    selection:{language:'en-fr',profile:'starter',includeShowcase:false},
-    identity:{
-      templateId:'bravo-starter-template',
-      tenantId:'bravo',
-      npmName:'starter-fr-bravo',
-      title:'Bravo & Starter Site',
-      description:'G6-B bilingual Starter external proof.',
-      createdBy:'G6-B maintainer proof',
-      version:'2.3.4',
-      groupId:'com.example.proof.bravo',
-      themeName:'bravo-starter-theme',
-      themeVersion:'2.3.5',
-      defaultLanguage:'fr',
-      homeSlugs:{en:'start-here',fr:'bienvenue'}
-    }
-  },
-  {
-    name:'G7-A Starter EN-FR same home slug',
-    directory:'same slug starter en fr',
-    selection:{language:'en-fr',profile:'starter',includeShowcase:false},
-    identity:{
-      templateId:'shared-slug-template',
-      tenantId:'shared-slug-tenant',
-      npmName:'shared-slug-template',
-      title:'Shared Slug Starter',
-      description:'G7-A bilingual Starter external proof.',
-      createdBy:'G7-A maintainer proof',
-      version:'1.2.3',
-      groupId:'org.example.proof.shared',
-      themeName:'shared-slug-theme',
-      themeVersion:'1.2.3',
-      defaultLanguage:'fr',
-      homeSlugs:{en:'accueil',fr:'accueil'}
-    }
-  }
+const matrixScenarios=[
+  {name:'G7-B Essential EN',directory:'g7b-essential-en',selection:{language:'en',profile:'essential',includeShowcase:false}},
+  {name:'G7-B Essential FR Alpha',directory:'g7b-essential-fr-alpha',selection:{language:'fr',profile:'essential',includeShowcase:false},identity:{
+    templateId:'alpha-essential-template',tenantId:'alpha',npmName:'essential-fr-alpha',title:'Alpha & Essential Site',
+    description:'G7-B FR Essential external proof.',createdBy:'G7-B maintainer proof',version:'1.2.3',
+    groupId:'org.example.proof.alpha',themeName:'alpha-essential-theme',themeVersion:'1.2.4',
+    defaultLanguage:'fr',homeSlugs:{en:'start-here',fr:'bienvenue'}
+  }},
+  {name:'G7-B Essential EN-FR',directory:'g7b-essential-en-fr',selection:{language:'en-fr',profile:'essential',includeShowcase:false}},
+  {name:'G7-B Starter EN',directory:'g7b-starter-en',selection:{language:'en',profile:'starter',includeShowcase:false}},
+  {name:'G7-B Starter FR',directory:'g7b-starter-fr',selection:{language:'fr',profile:'starter',includeShowcase:false}},
+  {name:'G7-B Starter EN-FR Shared Slug',directory:'g7b-starter-en-fr-shared',selection:{language:'en-fr',profile:'starter',includeShowcase:false},identity:{
+    templateId:'shared-slug-template',tenantId:'shared-slug-tenant',npmName:'shared-slug-template',
+    title:'Shared Slug Starter',description:'G7-A bilingual Starter external proof.',createdBy:'G7-A maintainer proof',
+    version:'1.2.3',groupId:'org.example.proof.shared',themeName:'shared-slug-theme',themeVersion:'1.2.3',
+    defaultLanguage:'fr',homeSlugs:{en:'accueil',fr:'accueil'}
+  }},
+  {name:'G7-B Starter+Showcase EN',directory:'g7b-starter-showcase-en',selection:{language:'en',profile:'starter',includeShowcase:true}},
+  {name:'G7-B Starter+Showcase FR',directory:'g7b-starter-showcase-fr',selection:{language:'fr',profile:'starter',includeShowcase:true}},
+  {name:'G7-B Starter+Showcase EN-FR',directory:'g7b-starter-showcase-en-fr',selection:{language:'en-fr',profile:'starter',includeShowcase:true}}
 ];
+const complementScenarios=[
+  {name:'G6-A Essential EN pre-identity complement',directory:'historical essential en',selection:{language:'en',profile:'essential',includeShowcase:false},complement:true},
+  {name:'G6-B Starter EN-FR Bravo complement',directory:'identity bravo starter en fr',selection:{language:'en-fr',profile:'starter',includeShowcase:false},complement:true,identity:{
+    templateId:'bravo-starter-template',tenantId:'bravo',npmName:'starter-fr-bravo',title:'Bravo & Starter Site',
+    description:'G6-B bilingual Starter external proof.',createdBy:'G6-B maintainer proof',version:'2.3.4',
+    groupId:'com.example.proof.bravo',themeName:'bravo-starter-theme',themeVersion:'2.3.5',
+    defaultLanguage:'fr',homeSlugs:{en:'start-here',fr:'bienvenue'}
+  }}
+];
+const scenarios=[...matrixScenarios,...complementScenarios];
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const run=(command,args,cwd,env=process.env)=>{
   const executable=command==='npm'&&env.npm_execpath?process.execPath:command;
@@ -101,22 +70,33 @@ const assertIdentityLockTransition=(before,after,name,version,label)=>{
 };
 
 try{
+  await mkdir(evidenceOutput,{recursive:true});
+  assert.deepEqual(await readdir(evidenceOutput),[],'G7-B evidence output directory must be fresh');
+  const evidenceRows=[];
+  let matrixCount=0;
+  let complementCount=0;
   for(const scenario of scenarios){
+    const startedAt=Date.now();
     const projectRoot=join(temporary,scenario.directory,'project');
     const selection=parsePackageSelection([
       '--language',scenario.selection.language,
-      '--profile',scenario.selection.profile
+      '--profile',scenario.selection.profile,
+      ...(scenario.selection.includeShowcase?['--showcase']:[])
     ]);
     const expectedShowcase=scenario.selection.includeShowcase??false;
     await mkdir(join(projectRoot,'..'),{recursive:true});
     console.log(`[${scenario.name}] isolated external project: ${projectRoot}`);
-    const useTarball=scenario.identity&&process.env.G6D_TARBALL;
+    const useTarball=scenario.complement&&!scenario.identity
+      ? false
+      : Boolean(process.env.G6D_TARBALL);
     let identity=scenario.identity;
     let rootLockBeforeIdentity,themeLockBeforeIdentity,rootLockAfterIdentity,themeLockAfterIdentity;
     let rootLockBeforeIdentityBytes,themeLockBeforeIdentityBytes;
     if(useTarball){
       assert.ok(await readFile(process.env.G6D_TARBALL));
-      identity={...scenario.identity,npmName:scenario.identity.templateId};
+      if(identity){
+        identity={...scenario.identity,npmName:scenario.identity.templateId};
+      }
       rootLockBeforeIdentityBytes=await readFile(join(sourceRoot,'package-lock.json'));
       themeLockBeforeIdentityBytes=await readFile(join(sourceRoot,'theme/package-lock.json'));
       rootLockBeforeIdentity=await readJson(join(sourceRoot,'package-lock.json'));
@@ -124,17 +104,22 @@ try{
       const languages=scenario.selection.language==='en-fr'?['en','fr']:[scenario.selection.language];
       const configuration={
         template:{
-          id:identity.templateId,title:identity.title,description:identity.description,
-          createdBy:identity.createdBy,version:identity.version
+          id:identity?.templateId||'reference-site',
+          title:identity?.title,
+          description:identity?.description,
+          createdBy:identity?.createdBy,
+          version:identity?.version
         },
-        tenant:{id:identity.tenantId,groupId:identity.groupId},
-        theme:{name:identity.themeName,version:identity.themeVersion},
+        tenant:{id:identity?.tenantId||'reference-site',groupId:identity?.groupId},
+        theme:identity?{name:identity.themeName,version:identity.themeVersion}:undefined,
         content:{
           language:scenario.selection.language,
           profile:scenario.selection.profile,
           showcase:expectedShowcase,
-          defaultLanguage:identity.defaultLanguage,
-          homeSlug:Object.fromEntries(languages.map(language=>[language,identity.homeSlugs[language]]))
+          defaultLanguage:identity?.defaultLanguage||(scenario.selection.language==='fr'||scenario.selection.language==='en-fr'?'fr':'en'),
+          homeSlug:identity
+            ?Object.fromEntries(languages.map(language=>[language,identity.homeSlugs[language]]))
+            :Object.fromEntries(languages.map(language=>[language,language==='fr'?'accueil':'home']))
         }
       };
       const configPath=join(dirname(projectRoot),'generator-config.json');
@@ -263,7 +248,10 @@ try{
     const preflight=join(temporary,scenario.directory,'preflight staging with spaces');
     await mkdir(preflight);
     const npmExecutable=process.env.npm_execpath?process.execPath:'npm';
-    const mismatch=['--language',selection.profile==='starter'?'fr':'en-fr','--profile','starter'];
+    const mismatch=[
+      '--language',selection.language==='en'?'fr':'en',
+      '--profile',selection.profile==='starter'?'essential':'starter'
+    ];
     assert.notEqual(parsePackageSelection(mismatch).key,selection.key,'Preflight selection must differ from the distribution');
     const npmArguments=process.env.npm_execpath
       ? [process.env.npm_execpath,'run','build','--',...mismatch]
@@ -322,6 +310,28 @@ try{
       assert.equal(report.tokenCustomization,'passed','Verified native package report must pass token customization');
       console.log(`[${scenario.name}] verified package report confirms ${report.themeSourceFiles} Theme sources, standalone rebuild, and token customization`);
     }
+    const scenarioId=scenario.complement?'complement-'+(complementCount+1):`matrix-${String(matrixCount+1).padStart(2,'0')}`;
+    await mkdir(join(evidenceOutput,scenarioId),{recursive:true});
+    await copyFile(join(output,'package-report.json'),join(evidenceOutput,scenarioId,'package-report.json'));
+    await copyFile(artifact,join(evidenceOutput,scenarioId,report.artifact));
+    const row={
+      scenario:scenario.name,
+      kind:scenario.complement?'complement':'matrix',
+      status:'passed',
+      language:scenario.selection.language,
+      profile:scenario.selection.profile,
+      showcase:scenario.selection.includeShowcase,
+      durationMs:Date.now()-startedAt,
+      projectRoot,
+      provenance:report.provenance,
+      tarballSha256:process.env.G6D_TARBALL?sha(await readFile(process.env.G6D_TARBALL)):null,
+      artifact:report.artifact,
+      artifactSha256:artifactHash,
+      report:`${scenarioId}/package-report.json`
+    };
+    await writeFile(join(evidenceOutput,scenarioId,'evidence.json'),`${JSON.stringify(row,null,2)}\n`);
+    evidenceRows.push(row);
+    if(scenario.complement)complementCount+=1;else matrixCount+=1;
     console.log(JSON.stringify({
       scenario:scenario.name,
       identity:identity?{templateId:identity.templateId,tenantId:identity.tenantId,npmName:identity.npmName}:null,
@@ -342,6 +352,47 @@ try{
       npm:report.toolVersions.npm
     },null,2));
   }
+  let rejectedEssentialShowcase=0;
+  for(const language of ['en','fr','en-fr']){
+    const directory=join(temporary,`g7b rejection ${language}`);
+    await mkdir(directory);
+    const configPath=join(directory,'configuration.json');
+    const output=join(directory,'must-not-exist');
+    const configuration={
+      template:{id:'g7b-rejected-showcase'},
+      tenant:{id:'g7b-rejected-showcase'},
+      content:{language,profile:'essential',showcase:true}
+    };
+    await writeFile(configPath,`${JSON.stringify(configuration,null,2)}\n`);
+    const npmPath=process.env.npm_execpath;
+    const result=spawnSync(npmPath?process.execPath:'npm',
+      npmPath
+        ?[npmPath,'exec','--offline','--yes','--ignore-scripts','--cache',join(temporary,'g7b rejection cache'),
+          '--no-audit','--no-fund',`--package=${resolve(process.env.G6D_TARBALL)}`,'--',
+          'create-aem-site-template','generate','--config',configPath,'--output',output]
+        :['exec','--offline','--yes','--ignore-scripts','--cache',join(temporary,'g7b rejection cache'),
+          '--no-audit','--no-fund',`--package=${resolve(process.env.G6D_TARBALL)}`,'--',
+          'create-aem-site-template','generate','--config',configPath,'--output',output],
+      {cwd:directory,encoding:'utf8',env:{...process.env,npm_config_offline:'true'},shell:false});
+    assert.notEqual(result.status,0,`Essential + Showcase must be rejected (${language})`);
+    assert.match(result.stderr,/Essential \+ Showcase/);
+    await assert.rejects(readFile(output),{code:'ENOENT'});
+    rejectedEssentialShowcase+=1;
+  }
+  assert.equal(matrixCount,9,'G7-B requires exactly nine matrix rows');
+  assert.equal(complementCount,2,'G7-B requires exactly two complementary rows');
+  assert.equal(rejectedEssentialShowcase,3,'G7-B requires exactly three Essential + Showcase rejects');
+  const aggregate={
+    result:'PASS',
+    matrix:{required:9,passed:matrixCount},
+    rejectedEssentialShowcase:{required:3,passed:rejectedEssentialShowcase},
+    complements:{required:2,passed:complementCount},
+    tarballSha256:process.env.G6D_TARBALL?sha(await readFile(process.env.G6D_TARBALL)):null,
+    rows:evidenceRows
+  };
+  validateG7BEvidenceAggregate(aggregate);
+  await writeFile(join(evidenceOutput,'g7b-profile-matrix.json'),`${JSON.stringify(aggregate,null,2)}\n`);
+  process.stdout.write(`${JSON.stringify(aggregate,null,2)}\n`);
 }finally{
   await rm(temporary,{recursive:true,force:true});
 }

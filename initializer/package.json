@@ -20,7 +20,8 @@
   "scripts": {
     "test": "node --test",
     "pack:local": "node ./scripts/pack-local.mjs",
-    "test:pack": "node ./scripts/g6d-acceptance.mjs"
+    "test:pack": "node ./scripts/g6d-acceptance.mjs",
+    "test:profile-proof": "node ./scripts/profile-build.mjs"
   },
   "dependencies": {
     "ajv": "8.20.0",
