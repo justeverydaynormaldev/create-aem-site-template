@@ -10,11 +10,17 @@ import {materializeProfile} from '../../reference-project/scripts/profile-materi
 import {packageOutputDirectory,parsePackageSelection} from '../../reference-project/scripts/package-selection.mjs';
 import {themePaths} from '../../reference-project/scripts/source-selection.mjs';
 import {validateG7BEvidenceAggregate} from './g7b-evidence.mjs';
+import {parseConfiguration} from '../src/config.mjs';
+import {verifyProvenance} from '../src/generate.mjs';
+import {validateMaterializedProfile} from '../../reference-project/scripts/profile-materialization.mjs';
+import {loadReferenceSource} from '../../reference-project/scripts/validation/reference-inventory.mjs';
+import {countPackageCensus} from '../../reference-project/scripts/package-census.mjs';
 
 const sourceRoot=fileURLToPath(new URL('../../reference-project/',import.meta.url));
 const sourceManifest=JSON.parse(await readFile(join(sourceRoot,'manifests/site-foundation.json'),'utf8'));
 assert.equal(sourceManifest.showcase.contentMode,'reference-source','Maintainer profile proof requires the complete reference-source');
 if(!process.env.G6D_TARBALL)throw new Error('G6D_TARBALL is required; direct-copy fallback is disabled');
+const g6dReportPath=join(dirname(resolve(process.env.G6D_TARBALL)),'g6d-pack-report.json');
 const temporary=await mkdtemp(join(tmpdir(),'G6 B external profile proof with spaces-'));
 const evidenceOutput=resolve(process.env.G7B_OUTPUT_DIR||await mkdtemp(join(tmpdir(),'g7b-profile-evidence-')));
 const ignored=new Set(['.git','node_modules','dist','target']);
@@ -50,6 +56,26 @@ const complementScenarios=[
 ];
 const scenarios=[...matrixScenarios,...complementScenarios];
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const g6dPackReport=JSON.parse(await readFile(g6dReportPath,'utf8'));
+const tarballBytes=await readFile(resolve(process.env.G6D_TARBALL));
+assert.equal(sha(tarballBytes),g6dPackReport.tarball.sha256,'G7-B tarball must match the G6-D pack report');
+const tarEntries=spawnSync('tar',['-tzf',resolve(process.env.G6D_TARBALL)],{encoding:'utf8',shell:false});
+assert.equal(tarEntries.status,0,'Tarball inventory must be readable');
+assert.doesNotMatch(tarEntries.stdout,/(profile-build\.mjs|g7b-evidence\.mjs|g7b-profile-boundary\.test\.mjs)/,
+  'Maintainer harness must be excluded from the local tarball payload');
+async function listProjectFiles(root){
+  const files=[];
+  async function visit(directory){
+    for(const entry of await readdir(directory,{withFileTypes:true})){
+      if(['.git','node_modules','dist','target'].includes(entry.name))continue;
+      const path=join(directory,entry.name);
+      if(entry.isDirectory())await visit(path);
+      else files.push(path);
+    }
+  }
+  await visit(root);
+  return files;
+}
 const run=(command,args,cwd,env=process.env)=>{
   const executable=command==='npm'&&env.npm_execpath?process.execPath:command;
   const commandArgs=command==='npm'&&env.npm_execpath?[env.npm_execpath,...args]:args;
@@ -92,17 +118,16 @@ try{
     let identity=scenario.identity;
     let rootLockBeforeIdentity,themeLockBeforeIdentity,rootLockAfterIdentity,themeLockAfterIdentity;
     let rootLockBeforeIdentityBytes,themeLockBeforeIdentityBytes;
+    let normalizedConfiguration;
+    let generationProvenance=null;
     if(useTarball){
       assert.ok(await readFile(process.env.G6D_TARBALL));
-      if(identity){
-        identity={...scenario.identity,npmName:scenario.identity.templateId};
-      }
       rootLockBeforeIdentityBytes=await readFile(join(sourceRoot,'package-lock.json'));
       themeLockBeforeIdentityBytes=await readFile(join(sourceRoot,'theme/package-lock.json'));
       rootLockBeforeIdentity=await readJson(join(sourceRoot,'package-lock.json'));
       themeLockBeforeIdentity=await readJson(join(sourceRoot,'theme/package-lock.json'));
       const languages=scenario.selection.language==='en-fr'?['en','fr']:[scenario.selection.language];
-      const configuration={
+      const rawConfiguration={
         template:{
           id:identity?.templateId||'reference-site',
           title:identity?.title,
@@ -116,23 +141,45 @@ try{
           language:scenario.selection.language,
           profile:scenario.selection.profile,
           showcase:expectedShowcase,
-          defaultLanguage:identity?.defaultLanguage||(scenario.selection.language==='fr'||scenario.selection.language==='en-fr'?'fr':'en'),
+          defaultLanguage:identity?.defaultLanguage||
+            (scenario.selection.language==='fr'?'fr':'en'),
           homeSlug:identity
             ?Object.fromEntries(languages.map(language=>[language,identity.homeSlugs[language]]))
             :Object.fromEntries(languages.map(language=>[language,language==='fr'?'accueil':'home']))
         }
       };
+      normalizedConfiguration=await parseConfiguration(JSON.stringify(rawConfiguration));
+      identity={
+        ...normalizedConfiguration.identity,
+        npmName:normalizedConfiguration.identity.templateId,
+        defaultLanguage:normalizedConfiguration.identity.defaultLanguage,
+        homeSlugs:normalizedConfiguration.identity.homeSlugs
+      };
+      if(scenario.identity){
+        assert.equal(normalizedConfiguration.identity.templateId,scenario.identity.templateId);
+        assert.equal(normalizedConfiguration.identity.tenantId,scenario.identity.tenantId);
+        assert.equal(normalizedConfiguration.identity.npmName,scenario.identity.templateId);
+        assert.equal(normalizedConfiguration.identity.defaultLanguage,scenario.identity.defaultLanguage);
+        assert.deepEqual(normalizedConfiguration.identity.homeSlugs,scenario.identity.homeSlugs);
+        assert.equal(normalizedConfiguration.identity.groupId,scenario.identity.groupId);
+        assert.equal(normalizedConfiguration.identity.themeName,scenario.identity.themeName);
+        assert.equal(normalizedConfiguration.identity.themeVersion,scenario.identity.themeVersion);
+      }
       const configPath=join(dirname(projectRoot),'generator-config.json');
       const cachePath=join(dirname(projectRoot),'isolated-npm-cache');
       await mkdir(cachePath);
       assert.deepEqual(await readdir(cachePath),[],'Tarball consumer cache must start empty');
-      await writeFile(configPath,JSON.stringify(configuration,null,2)+'\n');
+      await writeFile(configPath,JSON.stringify(rawConfiguration,null,2)+'\n');
       const npmArgs=[
         'exec','--offline','--yes','--ignore-scripts','--no-audit','--no-fund','--cache',cachePath,
         `--package=${resolve(process.env.G6D_TARBALL)}`,'--',
         'create-aem-site-template','generate','--config',configPath,'--output',projectRoot
       ];
       npm(npmArgs,dirname(projectRoot));
+      generationProvenance=await verifyProvenance(projectRoot);
+      assert.equal(generationProvenance.snapshot.digest,g6dPackReport.source.snapshotDigest);
+      assert.equal(generationProvenance.result.digest,
+        (await readJson(join(projectRoot,'generation-provenance.json'))).result.digest);
       console.log(`[${scenario.name}] generated from local tarball; npmName derives from template.id, tenant remains independent`);
     }else{
       await cp(sourceRoot,projectRoot,{
@@ -162,9 +209,21 @@ try{
     }
     const generatedSite=await readJson(join(projectRoot,'manifests/site-foundation.json'));
     assert.equal(generatedSite.showcase.contentMode,'distribution');
+    const validation=await validateMaterializedProfile(projectRoot,selection);
+    assert.deepEqual(validation.source.issues,[]);
+    assert.deepEqual(validation.l3.issues,[]);
+    const actualSource=await loadReferenceSource(projectRoot);
+    assert.deepEqual(actualSource.issues,[]);
+    const census=countPackageCensus(actualSource,generatedSite,selection.languageIds);
+    const projectFiles=await listProjectFiles(projectRoot);
+    assert.ok(projectFiles.every(path=>!/(profile-build\.mjs|g7b-evidence\.mjs|g7b-profile-boundary\.test\.mjs)/.test(path)),
+      'Maintainer harness must be excluded from every generated project');
+    const expectedDefaultLanguage=normalizedConfiguration?.identity.defaultLanguage
+      ??identity?.defaultLanguage
+      ??selection.languageIds[0];
     assert.equal(generatedSite.localization.defaultLanguage,
-      identity?.defaultLanguage??selection.languageIds[0]);
-    if(useTarball&&scenario.identity?.templateId==='alpha-essential-template'){
+      expectedDefaultLanguage);
+    if(useTarball){
       assert.equal(themePaths.length,21,'The generated standalone Theme must retain all 21 approved source files');
       for(const path of themePaths){
         const sourcePath=join(sourceRoot,'theme',...path.split('/'));
@@ -223,7 +282,7 @@ try{
       }
       assert.equal(pkg.siteTemplate.openItem,'{Path}/fr/accueil');
     }
-    if(!identity){
+    if(scenario.complement&&!scenario.identity){
       assert.equal(pkg.templateId,undefined,'Historical G6-A proof remains pre-identity');
       assert.equal(pkg.tenantId,undefined,'Historical G6-A proof remains pre-identity');
     }else{
@@ -241,6 +300,16 @@ try{
     }
     const rootLockAfterRemap=await readFile(join(projectRoot,'package-lock.json'));
     const themeLockAfterRemap=await readFile(join(projectRoot,'theme/package-lock.json'));
+    if(useTarball){
+      assertIdentityLockTransition(
+        rootLockBeforeIdentity,await readJson(join(projectRoot,'package-lock.json')),
+        identity.npmName,identity.version,'Tarball root'
+      );
+      assertIdentityLockTransition(
+        themeLockBeforeIdentity,await readJson(join(projectRoot,'theme/package-lock.json')),
+        identity.themeName,identity.themeVersion,'Tarball Theme'
+      );
+    }
 
     npm(['ci'],projectRoot);
 
@@ -282,6 +351,9 @@ try{
     assert.equal(report.nativeValidation.fileVaultValidatorCount,12);
     assert.equal(report.nativeValidation.fileVaultPackageMetadata,'passed');
     assert.equal(report.nativeValidation.adobeTemplateBuilder,'passed');
+    assert.equal(report.themeSourceFiles,21,'Every native package report must preserve all 21 Theme source files');
+    assert.equal(report.standaloneTheme,'passed','Every profile must pass standalone Theme rebuild');
+    assert.equal(report.tokenCustomization,'passed','Every profile must pass token customization');
     assert.equal(report.provenance.commit,null,'External distribution must not claim the parent checkout HEAD');
     assert.equal(report.provenance.source,process.env.GITHUB_SHA?'declared-not-verified':'none');
     if(process.env.GITHUB_SHA)assert.equal(report.provenance.declaredCommit,process.env.GITHUB_SHA);
@@ -294,6 +366,10 @@ try{
     const artifact=join(output,report.artifact);
     const artifactHash=sha(await readFile(artifact));
     assert.equal(artifactHash,report.sha256,'Built ZIP digest must match its verified package report');
+    const zipEntries=spawnSync('unzip',['-Z1',artifact],{encoding:'utf8',shell:false});
+    assert.equal(zipEntries.status,0,'Adobe ZIP inventory must be readable');
+    assert.doesNotMatch(zipEntries.stdout,/(profile-build\.mjs|g7b-evidence\.mjs|g7b-profile-boundary\.test\.mjs)/,
+      'Maintainer harness must be excluded from every Adobe ZIP');
     assert.deepEqual(await readFile(join(projectRoot,'package-lock.json')),rootLockAfterRemap,
       'Root lockfile changed after its recorded identity-only update');
     assert.deepEqual(await readFile(join(projectRoot,'theme/package-lock.json')),themeLockAfterRemap,
@@ -304,7 +380,7 @@ try{
       assertIdentityLockTransition(themeLockBeforeIdentity,await readJson(join(projectRoot,'theme/package-lock.json')),
         identity.themeName,identity.themeVersion,'Final Theme');
     }
-    if(useTarball&&scenario.identity?.templateId==='alpha-essential-template'){
+    if(useTarball){
       assert.equal(report.themeSourceFiles,21,'Verified native package report must preserve all Theme sources');
       assert.equal(report.standaloneTheme,'passed','Verified native package report must pass standalone Theme rebuild');
       assert.equal(report.tokenCustomization,'passed','Verified native package report must pass token customization');
@@ -321,10 +397,69 @@ try{
       language:scenario.selection.language,
       profile:scenario.selection.profile,
       showcase:scenario.selection.includeShowcase,
+      configurationNormalized:normalizedConfiguration?{
+        template:normalizedConfiguration.template,
+        tenant:normalizedConfiguration.tenant,
+        theme:normalizedConfiguration.theme,
+        content:normalizedConfiguration.content
+      }:null,
+      generation:useTarball?{
+        origin:'tarball',
+        tarballSha256:sha(tarballBytes),
+        generationProvenance:{
+          snapshot:generationProvenance.snapshot,
+          result:generationProvenance.result,
+          baseline:generationProvenance.baseline
+        }
+      }:{
+        origin:'historical-copy',
+        tarballSha256:null,
+        generationProvenance:null
+      },
+      l1l2InventoryL3:{
+        l1:'passed',
+        l2:'passed',
+        inventory:'passed',
+        l3:'passed',
+        l3Mode:'distribution',
+        inv01To10:'partial-reference-profile'
+      },
+      graphAndCensus:census,
+      scopes:{
+        tenant:generatedSite.tenant.id,
+        implementedScopes:generatedSite.implementedScopes
+      },
+      gates:{
+        rootInstall:'passed',
+        themeInstall:'passed',
+        validateSite:'passed',
+        tests:'passed',
+        themeTypecheck:'passed',
+        themeBuild:'passed',
+        lab:'passed',
+        adobeBuild:'passed',
+        packageReport:'passed',
+        mismatchPreflight:'passed'
+      },
+      locks:{
+        rootBeforeIdentity:rootLockBeforeIdentityBytes?sha(rootLockBeforeIdentityBytes):null,
+        rootAfterIdentity:sha(rootLockAfterRemap),
+        rootAfterBuild:sha(await readFile(join(projectRoot,'package-lock.json'))),
+        themeBeforeIdentity:themeLockBeforeIdentityBytes?sha(themeLockBeforeIdentityBytes):null,
+        themeAfterIdentity:sha(themeLockAfterRemap),
+        themeAfterBuild:sha(await readFile(join(projectRoot,'theme/package-lock.json')))
+      },
+      packageReport:{
+        sha256:artifactHash,
+        themeSourceFiles:report.themeSourceFiles,
+        standaloneTheme:report.standaloneTheme,
+        tokenCustomization:report.tokenCustomization,
+        fileVaultValidators:report.nativeValidation.fileVaultValidatorCount
+      },
       durationMs:Date.now()-startedAt,
       projectRoot,
       provenance:report.provenance,
-      tarballSha256:process.env.G6D_TARBALL?sha(await readFile(process.env.G6D_TARBALL)):null,
+      tarballSha256:useTarball?sha(tarballBytes):null,
       artifact:report.artifact,
       artifactSha256:artifactHash,
       report:`${scenarioId}/package-report.json`
@@ -353,6 +488,7 @@ try{
     },null,2));
   }
   let rejectedEssentialShowcase=0;
+  const rejectionRows=[];
   for(const language of ['en','fr','en-fr']){
     const directory=join(temporary,`g7b rejection ${language}`);
     await mkdir(directory);
@@ -377,6 +513,21 @@ try{
     assert.notEqual(result.status,0,`Essential + Showcase must be rejected (${language})`);
     assert.match(result.stderr,/Essential \+ Showcase/);
     await assert.rejects(readFile(output),{code:'ENOENT'});
+    const rejectionRow={
+      kind:'rejection',
+      status:'passed',
+      language,
+      profile:'essential',
+      showcase:true,
+      expectedError:'Essential + Showcase',
+      destination:output,
+      destinationCreated:false,
+      report:`reject-${language}/evidence.json`
+    };
+    const rejectionDir=join(evidenceOutput,`reject-${language}`);
+    await mkdir(rejectionDir,{recursive:true});
+    await writeFile(join(rejectionDir,'evidence.json'),`${JSON.stringify(rejectionRow,null,2)}\n`);
+    rejectionRows.push(rejectionRow);
     rejectedEssentialShowcase+=1;
   }
   assert.equal(matrixCount,9,'G7-B requires exactly nine matrix rows');
@@ -386,8 +537,16 @@ try{
     result:'PASS',
     matrix:{required:9,passed:matrixCount},
     rejectedEssentialShowcase:{required:3,passed:rejectedEssentialShowcase},
+    rejections:rejectionRows,
     complements:{required:2,passed:complementCount},
     tarballSha256:process.env.G6D_TARBALL?sha(await readFile(process.env.G6D_TARBALL)):null,
+    historicalEvidence:{
+      g1:'G1.01-15',
+      inv:'INV-01-10',
+      g114:'fixtures G1.14 preserved',
+      g6d:g6dReportPath,
+      l3:'L3 distribution matrix and retained partial-reference-profile evidence are distinct'
+    },
     rows:evidenceRows
   };
   validateG7BEvidenceAggregate(aggregate);
