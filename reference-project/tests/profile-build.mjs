@@ -59,6 +59,25 @@ const scenarios=[
       defaultLanguage:'fr',
       homeSlugs:{en:'start-here',fr:'bienvenue'}
     }
+  },
+  {
+    name:'G7-A Starter EN-FR same home slug',
+    directory:'same slug starter en fr',
+    selection:{language:'en-fr',profile:'starter',includeShowcase:false},
+    identity:{
+      templateId:'shared-slug-template',
+      tenantId:'shared-slug-tenant',
+      npmName:'shared-slug-template',
+      title:'Shared Slug Starter',
+      description:'G7-A bilingual Starter external proof.',
+      createdBy:'G7-A maintainer proof',
+      version:'1.2.3',
+      groupId:'org.example.proof.shared',
+      themeName:'shared-slug-theme',
+      themeVersion:'1.2.3',
+      defaultLanguage:'fr',
+      homeSlugs:{en:'accueil',fr:'accueil'}
+    }
   }
 ];
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -198,11 +217,27 @@ try{
       assert.equal(generatedSite.identity.templateId,identity.templateId);
       assert.equal(generatedSite.tenant.id,identity.tenantId);
       assert.equal(generatedSite.localization.defaultLanguage,'fr');
-      assert.ok(generatedSite.localization.languages.some(language=>language.id==='fr'&&language.homeSlug==='bienvenue'));
+      assert.ok(generatedSite.localization.languages.some(language=>language.id==='fr'&&language.homeSlug===identity.homeSlugs.fr));
       console.log(`[${scenario.name}] identity: ${identity.templateId} / ${identity.tenantId}, defaultLanguage=fr`);
     }
 
     const pkg=await readJson(join(projectRoot,'package.json'));
+    if(identity?.homeSlugs.en==='accueil'){
+      assert.deepEqual(generatedSite.localization.languages.map(language=>[language.id,language.homeSlug]),[['en','accueil'],['fr','accueil']]);
+      const contentRoot=join(projectRoot,'site/src/main/content/jcr_root/content',identity.tenantId);
+      for(const language of ['en','fr']){
+        assert.ok((await lstat(join(contentRoot,language,'accueil'))).isDirectory());
+        const languageRoot=await readFile(join(contentRoot,language,'.content.xml'),'utf8');
+        assert.ok(languageRoot.includes(`cq:redirectTarget="/content/${identity.tenantId}/${language}/accueil"`));
+        const errorHome=await readFile(join(contentRoot,language,'errors/404/.content.xml'),'utf8');
+        assert.ok(errorHome.includes(`link="/content/${identity.tenantId}/${language}/accueil"`));
+      }
+      const filters=await readFile(join(projectRoot,'site/src/main/content/META-INF/vault/filter.xml'),'utf8');
+      for(const root of ['/conf','/content','/content/dam','/content/experience-fragments']){
+        assert.ok(filters.includes(`root="${root}/${identity.tenantId}"`),`Missing remapped FileVault scope: ${root}`);
+      }
+      assert.equal(pkg.siteTemplate.openItem,'{Path}/fr/accueil');
+    }
     if(!identity){
       assert.equal(pkg.templateId,undefined,'Historical G6-A proof remains pre-identity');
       assert.equal(pkg.tenantId,undefined,'Historical G6-A proof remains pre-identity');
@@ -263,7 +298,7 @@ try{
     assert.equal(report.provenance.source,process.env.GITHUB_SHA?'declared-not-verified':'none');
     if(process.env.GITHUB_SHA)assert.equal(report.provenance.declaredCommit,process.env.GITHUB_SHA);
     if(identity){
-      assert.equal(report.selectedOpenItem,'{Path}/fr/bienvenue');
+      assert.equal(report.selectedOpenItem,`{Path}/fr/${identity.homeSlugs.fr}`);
       assert.equal(report.fileVaultMetadata.group,identity.groupId);
       assert.equal(report.fileVaultMetadata.name,identity.templateId+'.site');
       assert.equal(report.fileVaultMetadata.version,identity.version);

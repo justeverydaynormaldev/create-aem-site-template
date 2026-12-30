@@ -102,9 +102,19 @@ n'interprète pas ces fichiers.
 ## Tarball local (G6-D)
 
 Le packaging local utilise l'allowlist `files` et `bin` natifs de npm; `private`
-reste `true`. Après la préparation verrouillée `npm ci --prefix initializer`,
-`npm run pack:local --prefix initializer -- --output <dossier>` produit un
-tarball local et un rapport. Le packer contrôle les chemins source suivis, les
+reste `true`. Depuis un checkout propre, installer d'abord les dépendances
+verrouillées du projet de référence, puis celles de l'initializer :
+
+```sh
+npm ci --prefix reference-project
+npm ci --prefix initializer
+npm run pack:local --prefix initializer -- --output <dossier>
+```
+
+Le packer charge les scripts de validation suivis dans `reference-project/`;
+installer seulement `initializer/` ne fournit donc pas leurs dépendances, comme
+Ajv. Après ces installations, la commande produit un tarball local et un
+rapport. Le packer contrôle les chemins source suivis, les
 versions lockées Ajv/Saxes, les octets/modes réellement emballés, les notices
 retenues et les types/chemins du tarball avant extraction. Un inventaire canonique
 embarqué couvre chemins, types, modes, tailles, SHA-256 et empreinte d'arbre.

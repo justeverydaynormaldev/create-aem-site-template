@@ -232,7 +232,7 @@ test('identity normalization and tenant path remapping reject unsafe identities 
  assert.equal(remapTenantPath('/content/dam/reference-site-legacy/brand/logo.png','reference-site','bravo-client'),'/content/dam/reference-site-legacy/brand/logo.png');
  assert.throws(()=>normalizeIdentity({templateId:'dam',tenantId:'bravo'}),/Invalid templateId/);
  assert.throws(()=>normalizeIdentity({templateId:'alpha',tenantId:'dam'}),/Invalid tenantId/);
- assert.throws(()=>normalizeIdentity({templateId:'alpha',tenantId:'bravo',homeSlugs:{en:'accueil',fr:'accueil'}}),/distinct/);
+ assert.deepEqual(normalizeIdentity({templateId:'alpha',tenantId:'bravo',homeSlugs:{en:'accueil',fr:'accueil'}}).homeSlugs,{en:'accueil',fr:'accueil'});
  assert.throws(()=>normalizeIdentity({templateId:'alpha',tenantId:'bravo',defaultLanguage:'fr',homeSlugs:{en:'about',fr:'bienvenue'}}),/reserved|collides/);
  assert.equal(normalizeIdentity({templateId:'alpha',tenantId:'bravo',groupId:'com.example.alpha'},'reference-site').groupId,'com.example.alpha');
  assert.throws(()=>normalizeIdentity({templateId:'alpha',tenantId:'bravo',defaultLanguage:'en'},'reference-site',{localization:{languages:[{id:'fr'}],defaultLanguage:'fr'}}),/absent/);

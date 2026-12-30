@@ -56,7 +56,6 @@ export function normalizeIdentity(identity,templateId='reference-site',manifest)
  const reservedSlugs=new Set(['404','errors','about','a-propos','showcase']);
  assert.ok(Object.values(value.homeSlugs).every(isPortableSegment),'Home slugs must be portable path segments');
  assert.ok(!Object.values(value.homeSlugs).some(slug=>reservedSlugs.has(slug)),'Home slug collides with About, 404 or Showcase');
- assert.ok(new Set(Object.values(value.homeSlugs)).size===2,'Home slugs must be distinct');
  return Object.freeze({...value,homeSlugs:Object.freeze({...value.homeSlugs})});
 }
 
