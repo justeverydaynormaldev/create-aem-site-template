@@ -9,8 +9,7 @@ import {materializeIdentity} from '../../reference-project/scripts/identity-rema
 import {materializeProfile} from '../../reference-project/scripts/profile-materialization.mjs';
 import {packageOutputDirectory,parsePackageSelection} from '../../reference-project/scripts/package-selection.mjs';
 import {themePaths} from '../../reference-project/scripts/source-selection.mjs';
-import {validateG7BEvidenceAggregate} from './g7b-evidence.mjs';
-import {parseConfiguration} from '../src/config.mjs';
+import {buildMaintainerConfiguration,validateG7BEvidenceAggregate} from './g7b-evidence.mjs';
 import {verifyProvenance} from '../src/generate.mjs';
 import {validateMaterializedProfile} from '../../reference-project/scripts/profile-materialization.mjs';
 import {loadReferenceSource} from '../../reference-project/scripts/validation/reference-inventory.mjs';
@@ -63,6 +62,12 @@ const tarEntries=spawnSync('tar',['-tzf',resolve(process.env.G6D_TARBALL)],{enco
 assert.equal(tarEntries.status,0,'Tarball inventory must be readable');
 assert.doesNotMatch(tarEntries.stdout,/(profile-build\.mjs|g7b-evidence\.mjs|g7b-profile-boundary\.test\.mjs)/,
   'Maintainer harness must be excluded from the local tarball payload');
+const packagedInventoryResult=spawnSync('tar',['-xOzf',resolve(process.env.G6D_TARBALL),'package/payload/inventory.json'],{encoding:'utf8',shell:false});
+assert.equal(packagedInventoryResult.status,0,'Packaged payload inventory must be readable');
+const packagedInventory=JSON.parse(packagedInventoryResult.stdout);
+assert.ok(Array.isArray(packagedInventory.entries),'Packaged payload inventory entries are required');
+assert.doesNotMatch(packagedInventoryResult.stdout,/(profile-build\.mjs|g7b-evidence\.mjs|g7b-profile-boundary\.test\.mjs)/,
+  'Maintainer harness must be absent from the packaged payload inventory');
 async function listProjectFiles(root){
   const files=[];
   async function visit(directory){
@@ -126,29 +131,9 @@ try{
       themeLockBeforeIdentityBytes=await readFile(join(sourceRoot,'theme/package-lock.json'));
       rootLockBeforeIdentity=await readJson(join(sourceRoot,'package-lock.json'));
       themeLockBeforeIdentity=await readJson(join(sourceRoot,'theme/package-lock.json'));
-      const languages=scenario.selection.language==='en-fr'?['en','fr']:[scenario.selection.language];
-      const rawConfiguration={
-        template:{
-          id:identity?.templateId||'reference-site',
-          title:identity?.title,
-          description:identity?.description,
-          createdBy:identity?.createdBy,
-          version:identity?.version
-        },
-        tenant:{id:identity?.tenantId||'reference-site',groupId:identity?.groupId},
-        theme:identity?{name:identity.themeName,version:identity.themeVersion}:undefined,
-        content:{
-          language:scenario.selection.language,
-          profile:scenario.selection.profile,
-          showcase:expectedShowcase,
-          defaultLanguage:identity?.defaultLanguage||
-            (scenario.selection.language==='fr'?'fr':'en'),
-          homeSlug:identity
-            ?Object.fromEntries(languages.map(language=>[language,identity.homeSlugs[language]]))
-            :Object.fromEntries(languages.map(language=>[language,language==='fr'?'accueil':'home']))
-        }
-      };
-      normalizedConfiguration=await parseConfiguration(JSON.stringify(rawConfiguration));
+      const builtConfiguration=await buildMaintainerConfiguration(scenario);
+      const rawConfiguration=builtConfiguration.raw;
+      normalizedConfiguration=builtConfiguration.normalized;
       identity={
         ...normalizedConfiguration.identity,
         npmName:normalizedConfiguration.identity.templateId,
@@ -160,7 +145,9 @@ try{
         assert.equal(normalizedConfiguration.identity.tenantId,scenario.identity.tenantId);
         assert.equal(normalizedConfiguration.identity.npmName,scenario.identity.templateId);
         assert.equal(normalizedConfiguration.identity.defaultLanguage,scenario.identity.defaultLanguage);
-        assert.deepEqual(normalizedConfiguration.identity.homeSlugs,scenario.identity.homeSlugs);
+        for(const language of normalizedConfiguration.selection.languageIds){
+          assert.equal(normalizedConfiguration.identity.homeSlugs[language],scenario.identity.homeSlugs[language]);
+        }
         assert.equal(normalizedConfiguration.identity.groupId,scenario.identity.groupId);
         assert.equal(normalizedConfiguration.identity.themeName,scenario.identity.themeName);
         assert.equal(normalizedConfiguration.identity.themeVersion,scenario.identity.themeVersion);
@@ -351,6 +338,8 @@ try{
     assert.equal(report.nativeValidation.fileVaultValidatorCount,12);
     assert.equal(report.nativeValidation.fileVaultPackageMetadata,'passed');
     assert.equal(report.nativeValidation.adobeTemplateBuilder,'passed');
+    assert.deepEqual(report.scopes,generatedSite.allowedScopes,
+      'Package report scopes must match the generated manifest allowedScopes');
     assert.equal(report.themeSourceFiles,21,'Every native package report must preserve all 21 Theme source files');
     assert.equal(report.standaloneTheme,'passed','Every profile must pass standalone Theme rebuild');
     assert.equal(report.tokenCustomization,'passed','Every profile must pass token customization');
@@ -358,7 +347,8 @@ try{
     assert.equal(report.provenance.source,process.env.GITHUB_SHA?'declared-not-verified':'none');
     if(process.env.GITHUB_SHA)assert.equal(report.provenance.declaredCommit,process.env.GITHUB_SHA);
     if(identity){
-      assert.equal(report.selectedOpenItem,`{Path}/fr/${identity.homeSlugs.fr}`);
+      assert.equal(report.selectedOpenItem,
+        `{Path}/${identity.defaultLanguage}/${identity.homeSlugs[identity.defaultLanguage]}`);
       assert.equal(report.fileVaultMetadata.group,identity.groupId);
       assert.equal(report.fileVaultMetadata.name,identity.templateId+'.site');
       assert.equal(report.fileVaultMetadata.version,identity.version);
@@ -406,6 +396,7 @@ try{
       generation:useTarball?{
         origin:'tarball',
         tarballSha256:sha(tarballBytes),
+        packagedCommit:g6dPackReport.source.packagedCommit,
         generationProvenance:{
           snapshot:generationProvenance.snapshot,
           result:generationProvenance.result,
@@ -427,6 +418,7 @@ try{
       graphAndCensus:census,
       scopes:{
         tenant:generatedSite.tenant.id,
+        allowedScopes:generatedSite.allowedScopes,
         implementedScopes:generatedSite.implementedScopes
       },
       gates:{
@@ -540,6 +532,12 @@ try{
     rejections:rejectionRows,
     complements:{required:2,passed:complementCount},
     tarballSha256:process.env.G6D_TARBALL?sha(await readFile(process.env.G6D_TARBALL)):null,
+    g6dPackReport:{
+      packagedCommit:g6dPackReport.source.packagedCommit,
+      snapshotAlgorithm:g6dPackReport.source.snapshotAlgorithm,
+      snapshotDigest:g6dPackReport.source.snapshotDigest,
+      tarballSha256:g6dPackReport.tarball.sha256
+    },
     historicalEvidence:{
       g1:'G1.01-15',
       inv:'INV-01-10',
