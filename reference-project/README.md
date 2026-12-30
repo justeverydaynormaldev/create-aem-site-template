@@ -1,12 +1,10 @@
 # Reference Site — Site Template
 
-**Native Vertical Slice — Batch A :** [guide de build et Offline Lab](docs/native-vertical-slice.md). Skin représentatif, packaging Starter EN/FR; pas de validation runtime.
+Site Template AEM natif et autonome. Le projet généré est destiné à être développé et packagé indépendamment de l'initializer qui l'a créé. **Le Lab est un aperçu offline de fixtures, pas un rendu ni une validation runtime AEM.** Le package est privé et non publiable; `0.1.0` est une identité de contrat pré-release, pas une release.
 
-Site Foundation — acceptation source-level approuvée par le mainteneur (19 décembre 2026). Projet source autonome, Node.js 22.12+, sans accès AEM ni dépendance au futur initializer. Le package est privé et non publiable; 0.1.0 est une identité de contrat pré-release, pas une release.
+## Démarrage rapide — projet AEM
 
-## Démarrage autonome
-
-Prérequis : Node.js 22 (voir `.nvmrc`, au moins 22.12), npm 10.9.4, Java 17 et Maven 3.9+ ; Chromium et ses dépendances système sont nécessaires aux tests du Lab. Une connexion aux registres npm et Maven est nécessaire à l'installation et au build. Depuis la racine du projet :
+Prérequis : Node.js 22 (au moins 22.12), npm 10.9.4, Java 17 et Maven 3.9+. Les installations et le build ont besoin d'un accès aux registres npm et Maven. Depuis la racine du projet :
 
 ```bash
 npm ci
@@ -15,35 +13,62 @@ npm run validate:site
 npm test
 npm --prefix theme run typecheck
 npm run build:theme
-npx playwright install --with-deps chromium
+npm run build
+node scripts/verify-package-report.mjs
+```
+
+Le build produit `dist/<templateId>-<version>.zip` et `dist/package-report.json`; le vérificateur contrôle le rapport, le hash et les métadonnées du package. Pour les tests navigateur du Lab, installer Chromium avec `npx playwright install chromium`. Sur Linux, des bibliothèques système peuvent être nécessaires; la CI Linux installe les dépendances avec `npx playwright install --with-deps chromium`. Les environnements non vérifiés, notamment WSL, ne sont pas certifiés ici. Le ZIP et son rapport sont des sorties locales; ces commandes ne lancent pas AEM, ne déploient et ne publient rien.
+
+### Repères du projet
+
+- `site/src/main/content/jcr_root/` : contenu JCR et structure source du Site Template natif.
+- `manifests/` : contrats et sélections déclaratives du site.
+- `theme/` : thème autonome; commencer le skinning dans `theme/src/tokens/_primitives.scss`.
+- `lab/` : fixtures et serveur local d'aperçu offline.
+- `scripts/` : validations, build du package et vérification du rapport.
+- `tests/` : suites source, distribution et Lab.
+- `.github/` : workflows et modèles GitHub livrés avec le projet. Pour les utiliser, placer le projet à la racine d'un dépôt GitHub et vérifier ses réglages; les fichiers imbriqués dans un autre dépôt ne créent pas de workflow actif.
+
+Pour le contenu, commencer dans `site/src/main/content/jcr_root/` et les contrats correspondants dans `manifests/`. Pour l'apparence, éditer les tokens dans `theme/`. Ce projet généré est le produit consommable : une fois créé, il garde ses sources, ses dépendances verrouillées, ses validateurs et son package, sans dépendre du checkout parent ni de l'initializer. L'initializer est le générateur en amont, pas un outil requis pour le développement quotidien.
+
+### Parcours de personnalisation du thème et Lab
+
+Après les deux installations `npm ci`, compiler le thème, puis lancer le Lab dans le premier terminal :
+
+```bash
+npm run build:theme
+npm run lab
+```
+
+Le serveur écoute par défaut sur `http://127.0.0.1:4173`. Dans un second terminal, démarrer la compilation surveillée :
+
+```bash
+npm --prefix theme run watch
+```
+
+Éditer `theme/src/tokens/_primitives.scss`, puis actualiser manuellement le navigateur. Choisir la langue et le contexte dans le Lab pour parcourir les fixtures; le contexte change les styles présentés, pas le contenu JCR. Il n'y a pas de promesse de rafraîchissement automatique du navigateur. Les rôles de couleur sont distincts : `--brand-accent: #315b4a` alimente l'accent du mode clair, tandis que `--brand-accent-light: #a9d1b8` est l'accent du mode sombre via les tokens sémantiques. Le mode sombre peut être prévisualisé avec la préférence de couleur sombre du navigateur/système; `#f2b36d` est une alternative d'accent pour ce mode. Après la personnalisation, arrêter le Lab manuel avant les tests navigateur, installer Chromium si nécessaire, puis reconstruire, valider et packager :
+
+```bash
+npm run build:theme
+npm run validate:site
+npm test
+npm --prefix theme run typecheck
 npm run test:lab
 npm run build
 node scripts/verify-package-report.mjs
 ```
 
-Le build Adobe natif produit `dist/<templateId>-<version>.zip` et `dist/package-report.json`. Le vérificateur contrôle notamment la parité avec `theme/dist`, les métadonnées FileVault et le hash du ZIP. Voir le [guide](docs/native-vertical-slice.md) pour les profils et langues. Le Lab est une simulation offline, pas une preuve runtime AEM.
+`npm run test:lab` démarre son propre serveur sur le port 4173 et échoue si le Lab manuel y tourne déjà. Le Lab ne sert que des fixtures locales : aucun proxy, site live, déploiement ou runtime AEM n'est impliqué. Voir le [guide de build et Offline Lab](docs/native-vertical-slice.md) pour les limites et profils.
 
-Pour travailler sans instance live, exécuter `npm run lab` et, dans un autre terminal, `npm --prefix theme run watch` après installation et premier build du thème. Aucun proxy n'est nécessaire.
+### GitHub et aide facultative
 
-## Aide Copilot facultative
+Une fois ce projet placé à la racine d'un dépôt GitHub, activer Actions et Dependabot selon les réglages et capacités de ce dépôt. La CI native valide les PR, les push sur `main` et les tags `v*` ; les tags lancent les mêmes contrôles et déposent le ZIP et le rapport comme artefacts CI pendant sept jours. Elle ne crée ni tag ni release, ne publie aucun package et ne déploie rien. Les formulaires d'issues, le modèle de PR et les catégories de notes de release sont fournis, mais ne configurent pas automatiquement les protections, permissions ou réglages du dépôt.
 
-Les instructions du dépôt, l'agent Site Template et ses skills sont disponibles dans `.github/`. Les sources de vérité restent `site/` et `manifests/`; Copilot est facultatif et n'est requis ni pour l'installation ni pour les validations ou le build. Le Theme autonome contient ses propres instructions et compétences dans `theme/.github/`.
+Les instructions Copilot, l'agent Site Template et ses skills dans `.github/` sont facultatifs. Les sources de vérité restent `site/` et `manifests/`; aucun outil IA n'est requis. Le Theme autonome contient ses propres instructions et compétences dans `theme/.github/`.
 
-## Utilisation GitHub
+## Baseline source-level et validation détaillée
 
-Une fois ce projet placé à la racine d'un dépôt GitHub, activer Actions et Dependabot selon les réglages et capacités de ce dépôt. La CI native valide les PR, les push sur `main` et les tags `v*` ; les tags lancent exactement les mêmes contrôles et déposent le ZIP et le rapport comme artefacts CI pendant sept jours. Elle ne crée ni tag ni release, ne publie aucun package et ne déploie rien. Les formulaires d'issues, le modèle de PR et les catégories de notes de release sont fournis ; les notes ne sont utilisées que lors d'une création de release par un mainteneur. Ces fichiers ne configurent pas automatiquement les protections de branche, les permissions ou les réglages du dépôt. Les workflows imbriqués dans un autre dépôt ne sont pas activés par GitHub.
-
-## Baseline source-level et validation
-
-Depuis la racine de ce projet (également après copie dans un dossier externe, sans repository parent) :
-
-```bash
-npm ci
-npm run validate:site
-npm test
-```
-
-Les quatre commandes applicables composées par `validate:site` sont `validate:site:static` (L1), `validate:site:contracts` (L2), `validate:site:inventory` (inventaire sémantique L2) et `validate:site:provisioning` (simulation L3 reference-profile). Rapports JSON et exit code non nul sur écart bloquant; `npm test` exécute aussi les fixtures positives/négatives des profils et du Delivery Contract. Installation initiale depuis le registre npm avec lockfile; aucune requête réseau des tests ni besoin d'AEM, de scripts du repository parent ou du Standard Site Template. Même suite dans Foundation CI; l'outil de création des médias du mainteneur n'est pas requis (les originaux sont versionnés).
+Les quatre commandes appelées par `npm run validate:site` sont `validate:site:static` (L1), `validate:site:contracts` (L2), `validate:site:inventory` (inventaire sémantique L2) et `validate:site:provisioning` (simulation L3 reference-profile). Les rapports JSON et codes de sortie signalent les écarts bloquants; `npm test` exécute aussi les fixtures positives/négatives des profils et du Delivery Contract. L'installation utilise le lockfile; les tests n'ont pas besoin d'AEM, de scripts du repository parent ni du Standard Site Template. La suite Foundation CI applique également ces validations.
 
 - Six manifestes et six schemas draft-07; 3 Template Types, 9 Editable Templates, 29 policies, 890 mappings, 17 Style IDs et 27 Developer Contracts Core Components 2.33.0.
 - 19 out-of-the-box candidates, 7 site-configured et 1 external-service; 20 `implemented` et 7 `specified` (PDF Viewer, TOC, cinq Forms), tous `experimental`. Les preuves L2 automatisées sont des snapshots source-level liés à la baseline et à la CI; elles ne remplacent pas les tests à réexécuter. Les preuves L6 restent non exécutées.

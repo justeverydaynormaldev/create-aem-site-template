@@ -224,8 +224,17 @@ try{
     const pkg=await readJson(join(projectRoot,'package.json'));
     if(identity?.homeSlugs.en==='accueil'){
       assert.deepEqual(generatedSite.localization.languages.map(language=>[language.id,language.homeSlug]),[['en','accueil'],['fr','accueil']]);
+      const contentRoot=join(projectRoot,'site/src/main/content/jcr_root/content',identity.tenantId);
       for(const language of ['en','fr']){
-        assert.ok((await lstat(join(projectRoot,'site/src/main/content/jcr_root/content',identity.tenantId,language,'accueil'))).isDirectory());
+        assert.ok((await lstat(join(contentRoot,language,'accueil'))).isDirectory());
+        const languageRoot=await readFile(join(contentRoot,language,'.content.xml'),'utf8');
+        assert.ok(languageRoot.includes(`cq:redirectTarget="/content/${identity.tenantId}/${language}/accueil"`));
+        const errorHome=await readFile(join(contentRoot,language,'errors/404/.content.xml'),'utf8');
+        assert.ok(errorHome.includes(`link="/content/${identity.tenantId}/${language}/accueil"`));
+      }
+      const filters=await readFile(join(projectRoot,'site/src/main/content/META-INF/vault/filter.xml'),'utf8');
+      for(const root of ['/conf','/content','/content/dam','/content/experience-fragments']){
+        assert.ok(filters.includes(`root="${root}/${identity.tenantId}"`),`Missing remapped FileVault scope: ${root}`);
       }
       assert.equal(pkg.siteTemplate.openItem,'{Path}/fr/accueil');
     }
