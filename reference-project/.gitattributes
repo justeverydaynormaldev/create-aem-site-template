@@ -1,2 +1,3 @@
 # Les originaux DAM sont des binaires, y compris les PDF lisibles en ASCII.
 site/src/main/content/jcr_root/content/dam/**/_jcr_content/renditions/original binary
+lab/fixtures/assets/*.pdf binary

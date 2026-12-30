@@ -59,6 +59,25 @@ const scenarios=[
       defaultLanguage:'fr',
       homeSlugs:{en:'start-here',fr:'bienvenue'}
     }
+  },
+  {
+    name:'G7-A Starter EN-FR same home slug',
+    directory:'same slug starter en fr',
+    selection:{language:'en-fr',profile:'starter',includeShowcase:false},
+    identity:{
+      templateId:'shared-slug-template',
+      tenantId:'shared-slug-tenant',
+      npmName:'shared-slug-template',
+      title:'Shared Slug Starter',
+      description:'G7-A bilingual Starter external proof.',
+      createdBy:'G7-A maintainer proof',
+      version:'1.2.3',
+      groupId:'org.example.proof.shared',
+      themeName:'shared-slug-theme',
+      themeVersion:'1.2.3',
+      defaultLanguage:'fr',
+      homeSlugs:{en:'accueil',fr:'accueil'}
+    }
   }
 ];
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -198,11 +217,18 @@ try{
       assert.equal(generatedSite.identity.templateId,identity.templateId);
       assert.equal(generatedSite.tenant.id,identity.tenantId);
       assert.equal(generatedSite.localization.defaultLanguage,'fr');
-      assert.ok(generatedSite.localization.languages.some(language=>language.id==='fr'&&language.homeSlug==='bienvenue'));
+      assert.ok(generatedSite.localization.languages.some(language=>language.id==='fr'&&language.homeSlug===identity.homeSlugs.fr));
       console.log(`[${scenario.name}] identity: ${identity.templateId} / ${identity.tenantId}, defaultLanguage=fr`);
     }
 
     const pkg=await readJson(join(projectRoot,'package.json'));
+    if(identity?.homeSlugs.en==='accueil'){
+      assert.deepEqual(generatedSite.localization.languages.map(language=>[language.id,language.homeSlug]),[['en','accueil'],['fr','accueil']]);
+      for(const language of ['en','fr']){
+        assert.ok((await lstat(join(projectRoot,'site/src/main/content/jcr_root/content',identity.tenantId,language,'accueil'))).isDirectory());
+      }
+      assert.equal(pkg.siteTemplate.openItem,'{Path}/fr/accueil');
+    }
     if(!identity){
       assert.equal(pkg.templateId,undefined,'Historical G6-A proof remains pre-identity');
       assert.equal(pkg.tenantId,undefined,'Historical G6-A proof remains pre-identity');
@@ -263,7 +289,7 @@ try{
     assert.equal(report.provenance.source,process.env.GITHUB_SHA?'declared-not-verified':'none');
     if(process.env.GITHUB_SHA)assert.equal(report.provenance.declaredCommit,process.env.GITHUB_SHA);
     if(identity){
-      assert.equal(report.selectedOpenItem,'{Path}/fr/bienvenue');
+      assert.equal(report.selectedOpenItem,`{Path}/fr/${identity.homeSlugs.fr}`);
       assert.equal(report.fileVaultMetadata.group,identity.groupId);
       assert.equal(report.fileVaultMetadata.name,identity.templateId+'.site');
       assert.equal(report.fileVaultMetadata.version,identity.version);
