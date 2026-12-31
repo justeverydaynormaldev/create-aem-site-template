@@ -27,7 +27,7 @@ test('G7-B maintainer harness stays outside the distributed initializer and refe
  await assert.rejects(readFile(join(repo,'reference-project/tests/quality-feedback.test.mjs')), {code:'ENOENT'});
  assert.doesNotMatch(workflow,/issues\s*:\s*write|pull_request_target|workflow_run/);
  assert.match(workflow,/quality-feedback-readonly[\s\S]*contents:\s*read/);
- assert.match(workflow,/cancel-in-progress:\s*false/);
+ assert.doesNotMatch(workflow,/group: quality-feedback-main/);
 });
 
 test('G7-B evidence aggregate rejects missing, duplicate and incoherent rows',()=>{

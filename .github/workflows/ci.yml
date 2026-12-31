@@ -42,9 +42,11 @@ jobs:
         working-directory: reference-project
         env:
           G7C_DIAGNOSTICS_DIR: ${{ runner.temp }}/g7c-diagnostics
+          NODE_OPTIONS: --require ${{ github.workspace }}/scripts/capture-diagnostics.cjs
         run: npm run validate:site
       - name: Upload G7-C diagnostic capture
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: g7c-diagnostics
@@ -103,9 +105,6 @@ jobs:
     needs: foundation
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency:
-      group: quality-feedback-main
-      cancel-in-progress: false
     permissions:
       contents: read
     steps:
@@ -121,6 +120,8 @@ jobs:
         with:
           name: g7c-diagnostics
           path: ${{ runner.temp }}/g7c-diagnostics
+      - name: Install reference validation dependencies
+        run: npm ci --prefix reference-project
       - name: Quality feedback offline unit tests
         run: node --test tests/quality-feedback.test.mjs
       - name: Quality feedback read-only dry-run

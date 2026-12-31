@@ -3,7 +3,6 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { readRepositoryModel } from './repository-model.mjs';
-import {writeDiagnosticReport} from './report-output.mjs';
 import { validate as validateStatic } from './static.mjs';
 import { validateTemplateFoundation } from './template-foundation.mjs';
 import { validateAuthoringGovernance } from './authoring-governance.mjs';
@@ -166,8 +165,6 @@ export function validateContractGraph(site,nodes,components,policies,styles,asse
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const issues=await validateContracts();
-  const report={stage:'site-source-contracts',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','XF localization, rendered headings, SEO and public URLs require runtime','HTTP error status, sitemap exclusion, CF creation/editor/query/rendering deferred; Showcase authoring, rendering and selective publication deferred']};
-  await writeDiagnosticReport(report,'l2-contracts.json');
-  console.log(JSON.stringify(report,null,2));
+  console.log(JSON.stringify({stage:'site-source-contracts',level:'L2',status:issues.length?'failed':'passed',issues,limitations:['Source-level subset only','Effective policy resolution and authoring deferred to AEM runtime','XF localization, rendered headings, SEO and public URLs require runtime','HTTP error status, sitemap exclusion, CF creation/editor/query/rendering deferred; Showcase authoring, rendering and selective publication deferred']},null,2));
   process.exitCode=issues.length?1:0;
 }

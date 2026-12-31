@@ -10,7 +10,6 @@ import { buildReferenceInventory, loadReferenceSource } from './reference-invent
 import { validateAssets } from './assets.mjs';
 import { policyFingerprint } from './contracts.mjs';
 import { contentModelFingerprint } from './structured-content.mjs';
-import {writeDiagnosticReport} from './report-output.mjs';
 
 const sharedRoots=new Set(['/conf','/content','/content/dam','/content/experience-fragments']);
 const compare=(a,b)=>a<b?-1:a>b?1:0;
@@ -266,9 +265,7 @@ export function summarizeSimulation(result){
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
   const source=await loadReferenceSource(),result=simulateProvisioning(source);
-  const report={stage:'provisioning-simulation-b',level:'L3',status:result.issues.length?'failed':'passed-reference-profile',summary:summarizeSimulation(result),issues:result.issues,limitations:['Both tenants clone the real multilingual Starter reference payload, no profile generation or complete INV-08 matrix','Source-level synthetic graph only; no AEM runtime, ACL, wizard, package or delivery validation']};
-  await writeDiagnosticReport(report,'l3-provisioning.json');
-  console.log(JSON.stringify(report,null,2));
+  console.log(JSON.stringify({stage:'provisioning-simulation-b',level:'L3',status:result.issues.length?'failed':'passed-reference-profile',summary:summarizeSimulation(result),issues:result.issues,limitations:['Both tenants clone the real multilingual Starter reference payload, no profile generation or complete INV-08 matrix','Source-level synthetic graph only; no AEM runtime, ACL, wizard, package or delivery validation']},null,2));
   process.exitCode=result.issues.length?1:0;
  }catch(error){console.error(error.message);process.exitCode=1;}
 }

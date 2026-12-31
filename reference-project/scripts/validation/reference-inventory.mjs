@@ -5,7 +5,6 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readRepositoryModel, under } from './repository-model.mjs';
 import { tenantRoots, scopeKey, validateTenantIdentity } from './tenant-identity.mjs';
-import {writeDiagnosticReport} from './report-output.mjs';
 
 const projectRoot=fileURLToPath(new URL('../../',import.meta.url));
 const manifestNames=['site-foundation','component-catalog','policy-catalog','style-registry','asset-catalog','content-model-catalog'];
@@ -261,9 +260,7 @@ export function summarizeInventory(inventory){
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
   const result=await loadReferenceInventory();
-  const report={stage:'tenant-reference-inventory-a',level:'L2',status:result.issues.length?'failed':'passed',summary:summarizeInventory(result),issues:result.issues,...(process.argv.includes('--details')?{resources:result.resources,references:result.references}:{}),limitations:['Semantic inventory only; cloning/remapping and L3 reported separately','No runtime validation, ACL, JCR UUID resolution, arbitrary HTML remapping or initializer']};
-  await writeDiagnosticReport(report,'l2-inventory.json');
-  console.log(JSON.stringify(report,null,2));
+  console.log(JSON.stringify({stage:'tenant-reference-inventory-a',level:'L2',status:result.issues.length?'failed':'passed',summary:summarizeInventory(result),issues:result.issues,...(process.argv.includes('--details')?{resources:result.resources,references:result.references}:{}),limitations:['Semantic inventory only; cloning/remapping and L3 reported separately','No runtime validation, ACL, JCR UUID resolution, arbitrary HTML remapping or initializer']},null,2));
   process.exitCode=result.issues.length?1:0;
  }catch(error){console.error(error.message);process.exitCode=1;}
 }

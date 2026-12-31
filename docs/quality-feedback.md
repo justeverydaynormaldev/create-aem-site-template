@@ -12,11 +12,13 @@ Les erreurs obligatoires, informations, états deferred/not-applicable, règles 
 
 Le fingerprint v1 est le SHA-256 du tuple canonique `ruleId`, `canonicalResource`, `findingKind`. Il exclut date, SHA, run ID, chemin temporaire et message volatile. Les issues déjà gérées sont identifiées uniquement par la section machine versionnée et la marque dédiée.
 
-Le planner peut produire `create`, `reuse/no-op`, `update` limité à la section machine, `resolution-candidate`, `reopen` après absence observée, ou `triage-human`. Il ne ferme, ne merge, n’assigne et ne priorise rien.
+Le planner simulé peut produire `create`, `reuse/no-op`, `update` limité à la section machine, `resolution-candidate`, `reopen` après absence observée, ou `triage-human`. Il exige une identité bot explicite et une recherche exhaustive simulée ; il ne ferme, ne merge, n’assigne et ne priorise rien.
 
 ## CI hors ligne
 
-Le job `quality-feedback-readonly` utilise `contents: read`, capture les quatre diagnostics du même run dans `runner.temp`, exécute les tests offline et le dry-run obligatoire. Aucun `GITHUB_TOKEN`, `issues: write`, `pull_request_target`, `workflow_run` ou appel réseau n’est utilisé. La sérialisation future proposée utilise le groupe stable `quality-feedback-main`, sans annulation d’un run en cours.
+La capture auxiliaire mainteneur intercepte les rapports JSON des quatre validateurs du même run dans `runner.temp`, sans modifier les validateurs distribués. Son échec est détecté par le job `quality-feedback-readonly`, distinct du gate `foundation`. Ce job utilise `contents: read`, exécute les tests offline et le dry-run obligatoire. Il n'exécute aucun appel GitHub du reporter ; les actions natives de téléchargement d'artefact et l'installation verrouillée utilisent le réseau de CI.
+
+Le dry-run refuse les entrées non autoritatives et ne recherche pas d'issues réelles. En présence d'un finding éligible, il s'arrête faute d'inventaire d'issues vérifié ; seule la politique de test contient une telle règle. La pagination et les cycles de vie sont exercés avec des données simulées, pas avec l'API GitHub. Le futur job live devra sérialiser le groupe `quality-feedback-main` sans annuler une exécution active et vérifier la fraîcheur sur main : ces garanties ne sont pas démontrées en CI par ce job read-only.
 
 ## Limites
 

@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
-import {readFile, readdir} from 'node:fs/promises';
-import {basename, join} from 'node:path';
+import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
@@ -33,11 +33,10 @@ export function validatePolicy(policy) {
   const seen = new Set();
   for (const rule of policy.rules) {
     if (!rule || typeof rule.ruleId !== 'string' || !/^SF-[A-Z0-9-]+$/.test(rule.ruleId) ||
-        typeof rule.severity !== 'string' || typeof rule.canonicalResource !== 'string' ||
+        rule.severity !== 'warning' || typeof rule.canonicalResource !== 'string' ||
         typeof rule.findingKind !== 'string') throw new Error('Invalid quality feedback rule');
     if (rule.blocking !== false || rule.tracking !== 'issue') throw new Error('Ineligible quality feedback rule');
-    if (safeText.test(rule.ruleId) === false || safeText.test(rule.canonicalResource) === false ||
-        safeText.test(rule.findingKind) === false) throw new Error('Untrusted quality feedback rule');
+    for (const [field, value] of Object.entries({ruleId: rule.ruleId, canonicalResource: rule.canonicalResource, findingKind: rule.findingKind})) cleanText(value, field);
     const key = JSON.stringify([rule.ruleId, rule.severity, rule.canonicalResource, rule.findingKind]);
     if (seen.has(key)) throw new Error('Duplicate quality feedback rule');
     seen.add(key);
@@ -96,6 +95,8 @@ export function extractAdvisoryFindings(reports, policy) {
   for (const report of reports) {
     if (report.status !== 'passed' && report.status !== 'passed-reference-profile') continue;
     for (const issue of report.issues) {
+      if (issue.status !== 'advisory' || issue.severity !== 'warning' ||
+          issue.level !== report.level || !['L1', 'L2', 'L3'].includes(issue.level)) continue;
       if (!issue.canonicalResource || !issue.findingKind) continue;
       if (issue.blocking !== false || issue.tracking !== 'issue') continue;
       const canonicalResource = cleanText(issue.canonicalResource, 'canonicalResource');
@@ -111,9 +112,8 @@ export function extractAdvisoryFindings(reports, policy) {
         tracking: 'issue',
         canonicalResource,
         findingKind,
-        source: cleanText(issue.source, 'source'),
-        contract: issue.contract ? cleanText(issue.contract, 'contract') : 'SF6.1a',
-        evidence: issue.evidence ? cleanText(issue.evidence, 'evidence') : 'local diagnostics'
+        contract: 'SF6.1a',
+        evidence: 'Reference profile diagnostics'
       };
       const fingerprint = canonicalFingerprint(ruleId, canonicalResource, findingKind);
       if (dedupe.has(fingerprint)) continue;
@@ -139,6 +139,7 @@ export function renderMachineSection(finding) {
     `Nature: ${finding.findingKind}`,
     `Contrat: ${finding.contract}`,
     `Evidence: ${finding.evidence}`,
+    'Acceptance: verify finding absent from complete authoritative diagnostics',
     `Resolution: pending human verification`,
     MACHINE_END
   ].join('\n');
@@ -148,43 +149,77 @@ export function replaceMachineSection(body, section) {
   if (typeof body !== 'string') throw new Error('Invalid issue body');
   const start = body.indexOf(MACHINE_START);
   const end = start === -1 ? -1 : body.indexOf(MACHINE_END, start);
-  if (start === -1 || end === -1) throw new Error('Managed issue section missing');
+  if (start === -1 || end === -1 || body.indexOf(MACHINE_START, start + 1) !== -1 ||
+      body.indexOf(MACHINE_END, end + 1) !== -1) throw new Error('Managed issue section missing or ambiguous');
   return body.slice(0, start) + section + body.slice(end + MACHINE_END.length);
 }
 
-export function planIssueActions({findings = [], existingIssues = [], authoritative = false, absenceObserved = new Set()} = {}) {
+export async function collectIssuePages(listPage) {
+  const issues = [];
+  for (let page = 1; page <= 100; page++) {
+    const result = await listPage({state: 'all', per_page: 100, page});
+    if (!Array.isArray(result) || result.length > 100) throw new Error('Incomplete issue enumeration');
+    issues.push(...result);
+    if (result.length < 100) return issues;
+  }
+  throw new Error('Issue enumeration limit exceeded');
+}
+
+export function planIssueActions({findings = [], existingIssues = [], authoritative = false, absenceObserved = new Set(), trustedAuthor} = {}) {
   if (!Array.isArray(findings) || !Array.isArray(existingIssues)) throw new Error('Invalid planner input');
-  const plans = [];
+  if (!authoritative) return [{action: 'non-authoritative'}];
+  if (!trustedAuthor || typeof trustedAuthor.login !== 'string' || !Number.isSafeInteger(trustedAuthor.id)) {
+    return [{action: 'triage-human', reason: 'unverified-reporter-identity'}];
+  }
+  const plans = [], ambiguities = [];
   const seenFingerprints = new Map();
   for (const issue of existingIssues) {
     if (!issue || issue.pull_request || typeof issue.body !== 'string') continue;
-    const matches = [...issue.body.matchAll(new RegExp(`Fingerprint: ${FINGERPRINT_MARKER}:([0-9a-f]{64})`, 'gu'))];
-    for (const match of matches) {
-      const fingerprint = match[1];
-      const current = seenFingerprints.get(fingerprint) ?? [];
-      current.push(issue);
-      seenFingerprints.set(fingerprint, current);
+    if (!issue.body.includes(FINGERPRINT_MARKER) && !issue.body.includes(MACHINE_START) && !issue.body.includes(MACHINE_END)) continue;
+    const starts = issue.body.split(MACHINE_START).length - 1;
+    const ends = issue.body.split(MACHINE_END).length - 1;
+    const marker = new RegExp(`^Fingerprint: ${FINGERPRINT_MARKER}:([0-9a-f]{64})$`, 'gmu');
+    const matches = [...issue.body.matchAll(marker)];
+    const start = issue.body.indexOf(MACHINE_START), end = issue.body.indexOf(MACHINE_END);
+    const section = start < end ? issue.body.slice(start, end + MACHINE_END.length) : '';
+    const shape = /^<!-- g7c-machine-v1:start -->\nFingerprint: quality-feedback-fingerprint-v1:([0-9a-f]{64})\nRule: ([A-Za-z0-9-]+)\nRessource: ([A-Za-z0-9._:/@ -]+)\nNature: ([A-Za-z0-9._:/@ -]+)\nContrat: ([A-Za-z0-9._:/@ -]+)\nEvidence: ([A-Za-z0-9._:/@ -]+)\nAcceptance: verify finding absent from complete authoritative diagnostics\nResolution: (pending human verification|candidate)\n<!-- g7c-machine-v1:end -->$/u.exec(section);
+    if (issue.user?.login !== trustedAuthor.login || issue.user?.id !== trustedAuthor.id ||
+        issue.user?.type !== 'Bot' || starts !== 1 || ends !== 1 || start >= end ||
+        matches.length !== 1 || matches[0].index <= start || matches[0].index >= end ||
+        issue.body.split(FINGERPRINT_MARKER).length !== 2 ||
+        !shape || canonicalFingerprint(shape[2], shape[3], shape[4]) !== shape[1] ||
+        !Number.isSafeInteger(issue.number) || !['open', 'closed'].includes(issue.state)) {
+      ambiguities.push({action: 'triage-human', reason: 'untrusted-or-ambiguous-issue', issueNumber: issue.number});
+      continue;
     }
+    const fingerprint = matches[0][1];
+    const current = seenFingerprints.get(fingerprint) ?? [];
+    current.push(issue);
+    seenFingerprints.set(fingerprint, current);
   }
   for (const [, issues] of seenFingerprints) {
     if (issues.length > 1) {
-      plans.push({action: 'triage-human', reason: 'duplicate-fingerprint', issueNumbers: issues.map(issue => issue.number).sort((a, b) => a - b)});
+      ambiguities.push({action: 'triage-human', reason: 'duplicate-fingerprint', issueNumbers: issues.map(issue => issue.number).sort((a, b) => a - b)});
     }
   }
+  if (ambiguities.length) return ambiguities;
   const activeFingerprints = new Map(findings.map(finding => [finding.fingerprint, finding]));
   for (const finding of findings) {
     const matches = seenFingerprints.get(finding.fingerprint) ?? [];
     if (matches.length > 1) continue;
     if (matches.length === 0) {
-      plans.push({action: authoritative ? 'create' : 'none', fingerprint: finding.fingerprint, finding});
+      plans.push({action: 'create', fingerprint: finding.fingerprint,
+        title: `Quality: ${finding.ruleId} ${finding.findingKind}`,
+        body: renderMachineSection(finding), labels: ['technical-debt']});
       continue;
     }
     const issue = matches[0];
     if (issue.state === 'closed') {
-      if (issue.state_reason === 'not_planned' || issue.state_reason === 'duplicate') {
+      if (issue.state_reason !== 'completed') {
         plans.push({action: 'triage-human', reason: 'human-decision-required', fingerprint: finding.fingerprint, issueNumber: issue.number});
       } else if (absenceObserved.has(finding.fingerprint)) {
-        plans.push({action: 'reopen', fingerprint: finding.fingerprint, issueNumber: issue.number, finding});
+        plans.push({action: 'reopen', fingerprint: finding.fingerprint, issueNumber: issue.number,
+          body: replaceMachineSection(issue.body, renderMachineSection(finding))});
       } else {
         plans.push({action: 'triage-human', reason: 'reappearance-not-confirmed', fingerprint: finding.fingerprint, issueNumber: issue.number});
       }
@@ -236,8 +271,11 @@ export async function loadDiagnosticReports(directory, provenance) {
       throw new Error(`Malformed diagnostic ${expected[0]}`);
     }
     validateDiagnosticEnvelope(report, expected);
-    if (provenance && (report.provenance.sha !== provenance.sha || report.provenance.runId !== provenance.runId)) {
-      throw new Error(`Stale diagnostic provenance ${expected[0]}`);
+    for (const key of ['sha', 'runId', 'runAttempt', 'ref']) {
+      if ((provenance && report.provenance[key] !== provenance[key]) ||
+          (reports.length && report.provenance[key] !== reports[0].provenance[key])) {
+        throw new Error(`Stale diagnostic provenance ${expected[0]}: ${key}`);
+      }
     }
     reports.push(report);
   }
@@ -245,10 +283,22 @@ export async function loadDiagnosticReports(directory, provenance) {
 }
 
 export function authoritativeRun(reports) {
-  if (reports.length !== 4) return false;
+  if (!Array.isArray(reports) || reports.length !== 4) return false;
+  try {
+    reports.forEach((report, index) => {
+      validateDiagnosticEnvelope(report, expectedReports[index]);
+      for (const key of ['sha', 'runId', 'runAttempt', 'ref']) {
+        if (report.provenance[key] !== reports[0].provenance[key]) throw new Error('Mixed provenance');
+      }
+    });
+  } catch {
+    return false;
+  }
   if (reports[0].status !== 'passed' || reports[1].status !== 'passed' ||
       reports[2].status !== 'passed' || reports[3].status !== 'passed-reference-profile') return false;
-  return reports.every(report => report.issues.every(issue => issue.blocking !== true));
+  if (reports[3].summary?.invariants?.['INV-08'] !== 'partial-reference-profile') return false;
+  return reports.every(report => report.issues.every(issue => issue.blocking === false &&
+    issue.status === 'advisory' && issue.severity === 'warning' && issue.tracking === 'issue'));
 }
 
 export function dryRunTransport() {
@@ -269,16 +319,19 @@ export async function main(argv = process.argv.slice(2)) {
   if (!directory) throw new Error('Missing reports directory');
   const provenance = {
     sha: process.env.GITHUB_SHA,
-    runId: process.env.GITHUB_RUN_ID
+    runId: process.env.GITHUB_RUN_ID,
+    runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+    ref: process.env.GITHUB_REF
   };
-  const reports = await loadDiagnosticReports(directory, provenance.sha && provenance.runId ? provenance : undefined);
+  const inCI = process.env.CI === 'true' || Object.values(provenance).some(Boolean);
+  if (inCI && Object.values(provenance).some(value => !value)) throw new Error('NON-AUTHORITATIVE: incomplete CI provenance');
+  const reports = await loadDiagnosticReports(directory, inCI ? provenance : undefined);
+  if (!authoritativeRun(reports)) throw new Error('NON-AUTHORITATIVE: incomplete or failed diagnostics');
   const policy = validatePolicy(JSON.parse(await readFile(policyPath, 'utf8')));
   const findings = extractAdvisoryFindings(reports, policy);
-  const plans = planIssueActions({findings, existingIssues: [], authoritative: authoritativeRun(reports), absenceObserved: new Set()});
+  if (findings.length) throw new Error('NON-AUTHORITATIVE: managed issue enumeration is unavailable offline');
   if (findings.length === 0) {
-    console.log(JSON.stringify({mode: 'dry-run', result: 'no-op', findings: 0, plans: plans.length}, null, 2));
-  } else {
-    console.log(JSON.stringify({mode: 'dry-run', result: 'plan-only', findings: findings.length, plans}, null, 2));
+    console.log(JSON.stringify({mode: 'dry-run', result: 'no-op', findings: 0, plans: 0}, null, 2));
   }
   dryRunTransport();
   return 0;
