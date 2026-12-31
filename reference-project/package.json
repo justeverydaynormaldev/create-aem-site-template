@@ -19,8 +19,7 @@
     "build": "node scripts/build-package.mjs",
     "build:theme": "npm --prefix theme run build",
     "lab": "node lab/server.mjs",
-    "test:lab": "playwright test",
-    "test:profile-proof": "node tests/profile-build.mjs"
+    "test:lab": "playwright test"
   },
   "devDependencies": {
     "ajv": "8.20.0",
