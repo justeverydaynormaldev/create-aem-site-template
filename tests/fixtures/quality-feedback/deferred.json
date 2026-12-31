@@ -1,0 +1,9 @@
+{
+  "ruleId": "SF-FUTURE-001",
+  "status": "deferred",
+  "severity": "warning",
+  "blocking": false,
+  "tracking": "deferred",
+  "canonicalResource": "/conf/deferred",
+  "findingKind": "future-advisory"
+}

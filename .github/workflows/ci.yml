@@ -40,7 +40,19 @@ jobs:
         run: npm run test:pack --prefix initializer
       - name: Reference project source validation (L1-L3 reference profile)
         working-directory: reference-project
+        env:
+          G7C_DIAGNOSTICS_DIR: ${{ runner.temp }}/g7c-diagnostics
+          NODE_OPTIONS: --require ${{ github.workspace }}/scripts/capture-diagnostics.cjs
         run: npm run validate:site
+      - name: Upload G7-C diagnostic capture
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: g7c-diagnostics
+          path: ${{ runner.temp }}/g7c-diagnostics/**
+          if-no-files-found: error
+          retention-days: 7
       - name: Reference project tests
         working-directory: reference-project
         run: npm test
@@ -88,3 +100,29 @@ jobs:
             ${{ runner.temp }}/g7b-local-profile-proof/**/package-report.json
           if-no-files-found: error
           retention-days: 7
+  quality-feedback-readonly:
+    if: always()
+    needs: foundation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: reference-project/.nvmrc
+      - name: Download G7-C diagnostics
+        continue-on-error: true
+        uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
+        with:
+          name: g7c-diagnostics
+          path: ${{ runner.temp }}/g7c-diagnostics
+      - name: Install reference validation dependencies
+        run: npm ci --prefix reference-project
+      - name: Quality feedback offline unit tests
+        run: node --test tests/quality-feedback.test.mjs
+      - name: Quality feedback read-only dry-run
+        run: node scripts/quality-feedback.mjs --dry-run --no-write --reports-dir "${{ runner.temp }}/g7c-diagnostics"

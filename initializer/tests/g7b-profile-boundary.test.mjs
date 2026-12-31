@@ -14,10 +14,20 @@ test('G7-B maintainer harness stays outside the distributed initializer and refe
  const workflow=await readFile(join(repo,'.github/workflows/ci.yml'),'utf8');
  assert.equal(initializer.scripts['test:profile-proof'],'node ./scripts/profile-build.mjs');
  assert.equal(reference.scripts['test:profile-proof'],undefined);
+ assert.equal(reference.scripts['quality-feedback'],undefined);
  assert.match(workflow,/working-directory: initializer/);
  assert.match(workflow,/npm run test:profile-proof/);
- assert.doesNotMatch(workflow,/working-directory: reference-project\s*\n\s*env:[\s\S]*G6D_TARBALL[\s\S]*test:profile-proof/);
+ const maintainerBlock=workflow.match(/- name: Maintainer G6-A\/G6-B external profile proof[\s\S]*?run: npm run test:profile-proof/)?.[0];
+ assert.ok(maintainerBlock,'Maintainer profile proof step must remain explicit');
+ assert.match(maintainerBlock,/working-directory: initializer/);
+ assert.match(maintainerBlock,/G6D_TARBALL/);
  await assert.rejects(readFile(join(repo,'reference-project/tests/profile-build.mjs')), {code:'ENOENT'});
+ assert.ok(!initializer.files.includes('scripts')&&!initializer.files.includes('tests'),'Maintainer reporter code must stay outside the initializer package');
+ await assert.rejects(readFile(join(repo,'reference-project/scripts/quality-feedback.mjs')), {code:'ENOENT'});
+ await assert.rejects(readFile(join(repo,'reference-project/tests/quality-feedback.test.mjs')), {code:'ENOENT'});
+ assert.doesNotMatch(workflow,/issues\s*:\s*write|pull_request_target|workflow_run/);
+ assert.match(workflow,/quality-feedback-readonly[\s\S]*contents:\s*read/);
+ assert.doesNotMatch(workflow,/group: quality-feedback-main/);
 });
 
 test('G7-B evidence aggregate rejects missing, duplicate and incoherent rows',()=>{

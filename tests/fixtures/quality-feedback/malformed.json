@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "g7c-diagnostic-v1",
+  "stage": "unknown",
+  "level": "L0",
+  "status": "passed",
+  "issues": "not-an-array",
+  "limitations": "not-an-array"
+}

@@ -1,0 +1,10 @@
+{
+  "ruleId": "SF-L1-SCOPE-001",
+  "level": "L1",
+  "status": "failed",
+  "severity": "error",
+  "blocking": true,
+  "tracking": "issue",
+  "source": "manifests/site-foundation.json",
+  "message": "Mandatory failure fixture"
+}

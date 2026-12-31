@@ -1,0 +1,9 @@
+{
+  "ruleId": "UNKNOWN-RULE",
+  "status": "unknown",
+  "severity": "warning",
+  "blocking": false,
+  "tracking": "issue",
+  "canonicalResource": "/conf/unknown",
+  "findingKind": "unknown-advisory"
+}

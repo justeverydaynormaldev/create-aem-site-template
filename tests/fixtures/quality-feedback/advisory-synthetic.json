@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "g7c-diagnostic-v1",
+  "stage": "site-source-static",
+  "level": "L1",
+  "status": "passed",
+  "issues": [
+    {
+      "ruleId": "SF-SYNTHETIC-001",
+      "level": "L1",
+      "status": "advisory",
+      "severity": "warning",
+      "blocking": false,
+      "tracking": "issue",
+      "canonicalResource": "/conf/synthetic",
+      "findingKind": "compatibility-advisory",
+      "source": "manifests/site-foundation.json",
+      "contract": "SF6.1a",
+      "evidence": "offline synthetic fixture",
+      "message": "Synthetic fixture only"
+    }
+  ],
+  "limitations": [],
+  "provenance": {
+    "schemaVersion": "g7c-provenance-v1",
+    "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "runId": "fixture-advisory",
+    "runAttempt": "1",
+    "ref": "refs/heads/local"
+  }
+}
