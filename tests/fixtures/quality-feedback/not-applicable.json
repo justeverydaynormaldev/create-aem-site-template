@@ -1,0 +1,9 @@
+{
+  "ruleId": "SF-NA-001",
+  "status": "not-applicable",
+  "severity": "warning",
+  "blocking": false,
+  "tracking": "none",
+  "canonicalResource": "/conf/not-applicable",
+  "findingKind": "optional-advisory"
+}

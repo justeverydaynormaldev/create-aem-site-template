@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "g7c-diagnostic-v1",
+  "stage": "site-source-static",
+  "level": "L1",
+  "status": "passed",
+  "issues": [],
+  "limitations": [],
+  "provenance": {
+    "schemaVersion": "g7c-provenance-v1",
+    "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "runId": "fixture-zero",
+    "runAttempt": "1",
+    "ref": "refs/heads/local"
+  }
+}

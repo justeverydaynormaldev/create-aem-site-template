@@ -6,6 +6,7 @@ import { showcaseSelection } from './showcase.mjs';
 import { tenantRoots, validateTenantIdentity } from './tenant-identity.mjs';
 import { validateAssets } from './assets.mjs';
 import { parseXml, readRepositoryModel, walkFiles } from './repository-model.mjs';
+import {writeDiagnosticReport} from './report-output.mjs';
 export { parseXml, parseProperty, decodeSegment } from './repository-model.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -78,6 +79,8 @@ export async function validate(project = root) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const issues = await validate();
-  console.log(JSON.stringify({stage:'site-source-static',level:'L1',status:issues.length?'failed':'passed',issues,limitations:['Supported DocView subset only; implicit JCR types unresolved','JPEG/PNG and original tagged PDF fixture signatures; full decoding, PDF/UA, ordering-only nodes and import modes deferred','No native FileVault package or AEM runtime validation','L3 reference-profile simulation reported separately']},null,2));
+  const report={stage:'site-source-static',level:'L1',status:issues.length?'failed':'passed',issues,limitations:['Supported DocView subset only; implicit JCR types unresolved','JPEG/PNG and original tagged PDF fixture signatures; full decoding, PDF/UA, ordering-only nodes and import modes deferred','No native FileVault package or AEM runtime validation','L3 reference-profile simulation reported separately']};
+  await writeDiagnosticReport(report,'l1-static.json');
+  console.log(JSON.stringify(report,null,2));
   process.exitCode = issues.length ? 1 : 0;
 }
