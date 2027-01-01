@@ -171,7 +171,9 @@ async function copyInitializerRuntime(stage, packageJson, packageLock) {
     const source = join(repositoryRoot, path);
     const stat = await lstat(source);
     if (!stat.isFile() || stat.isSymbolicLink()) throw new Error(`Invalid initializer legal notice: ${path}`);
-    await copyFile(source, join(stage, path.slice('initializer/'.length)));
+    const destination = join(stage, path.slice('initializer/'.length));
+    await copyFile(source, destination);
+    await chmod(destination, 0o644);
   }
   const stagedPackage = structuredClone(packageJson);
   delete stagedPackage.scripts;
