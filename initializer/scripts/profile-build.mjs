@@ -211,7 +211,7 @@ try{
     assert.equal(generatedSite.localization.defaultLanguage,
       expectedDefaultLanguage);
     if(useTarball){
-      assert.equal(themePaths.length,21,'The generated standalone Theme must retain all 21 approved source files');
+      assert.equal(themePaths.length,23,'The generated standalone Theme must retain all 23 approved source files');
       for(const path of themePaths){
         const sourcePath=join(sourceRoot,'theme',...path.split('/'));
         const generatedPath=join(projectRoot,'theme',...path.split('/'));
@@ -340,7 +340,7 @@ try{
     assert.equal(report.nativeValidation.adobeTemplateBuilder,'passed');
     assert.deepEqual(report.scopes,generatedSite.allowedScopes,
       'Package report scopes must match the generated manifest allowedScopes');
-    assert.equal(report.themeSourceFiles,21,'Every native package report must preserve all 21 Theme source files');
+    assert.equal(report.themeSourceFiles,23,'Every native package report must preserve all 23 Theme source files');
     assert.equal(report.standaloneTheme,'passed','Every profile must pass standalone Theme rebuild');
     assert.equal(report.tokenCustomization,'passed','Every profile must pass token customization');
     assert.equal(report.provenance.commit,null,'External distribution must not claim the parent checkout HEAD');
@@ -371,7 +371,7 @@ try{
         identity.themeName,identity.themeVersion,'Final Theme');
     }
     if(useTarball){
-      assert.equal(report.themeSourceFiles,21,'Verified native package report must preserve all Theme sources');
+      assert.equal(report.themeSourceFiles,23,'Verified native package report must preserve all 23 Theme sources');
       assert.equal(report.standaloneTheme,'passed','Verified native package report must pass standalone Theme rebuild');
       assert.equal(report.tokenCustomization,'passed','Verified native package report must pass token customization');
       console.log(`[${scenario.name}] verified package report confirms ${report.themeSourceFiles} Theme sources, standalone rebuild, and token customization`);

@@ -2,6 +2,7 @@
   "name": "create-aem-site-template",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.12.0",
@@ -12,6 +13,8 @@
     "create-aem-site-template": "./bin/create-aem-site-template.mjs"
   },
   "files": [
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
     "bin/**",
     "src/**",
     "payload/**",

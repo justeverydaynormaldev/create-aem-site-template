@@ -2,6 +2,7 @@
   "name": "reference-site",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "title": "Reference Site",
   "description": "Projet de référence AEM Site Template — socle de développement.",
   "type": "module",

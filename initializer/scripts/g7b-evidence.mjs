@@ -87,7 +87,7 @@ export function validateG7BEvidenceAggregate(aggregate) {
     }
     assert.ok(row.packageReport,'G7-B native package evidence is required');
     assert.equal(row.packageReport.fileVaultValidators,12,'G7-B requires 12 FileVault validators');
-    assert.equal(row.packageReport.themeSourceFiles,21,'G7-B requires 21 Theme sources');
+    assert.equal(row.packageReport.themeSourceFiles,23,'G7-B requires 23 Theme sources');
     assert.equal(row.packageReport.standaloneTheme,'passed','G7-B requires standalone Theme rebuild');
     assert.equal(row.packageReport.tokenCustomization,'passed','G7-B requires token customization');
     if(row.generation.origin==='tarball'){

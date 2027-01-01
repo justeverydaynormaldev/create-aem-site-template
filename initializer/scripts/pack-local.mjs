@@ -20,8 +20,18 @@ const lockPackages = new Map([
   ['saxes', '6.0.0'],
   ['xmlchars', '2.2.0']
 ]);
+const bundledLicenseEvidence = new Map([
+  ['ajv', {license: 'MIT', notice: 'LICENSE'}],
+  ['fast-deep-equal', {license: 'MIT', notice: 'LICENSE'}],
+  ['fast-uri', {license: 'BSD-3-Clause', notice: 'LICENSE'}],
+  ['json-schema-traverse', {license: 'MIT', notice: 'LICENSE'}],
+  ['require-from-string', {license: 'MIT', notice: 'license'}],
+  ['saxes', {license: 'ISC', notice: null}],
+  ['xmlchars', {license: 'MIT', notice: 'LICENSE'}]
+]);
 const comparePath = (left, right) => Buffer.compare(Buffer.from(left), Buffer.from(right));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const npmPackMode = mode => mode & 0o111 ? 0o755 : 0o644;
 const invalidArchiveSegment = /[<>:"\\|?*\u0000-\u001f\u007f]/u;
 const reservedArchiveSegment = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$/iu;
 
@@ -42,6 +52,7 @@ function parseOutput(argv) {
 
 function assertLockedRuntime(packageJson, lock) {
   if (packageJson.private !== true || packageJson.name !== 'create-aem-site-template' ||
+      packageJson.license !== 'MIT' ||
       packageJson.engines?.node !== '>=22.12.0' || packageJson.engines?.npm !== '10.x' ||
       packageJson.packageManager !== 'npm@10.9.4' ||
       JSON.stringify(packageJson.dependencies) !== JSON.stringify({ajv: '8.20.0', saxes: '6.0.0'}) ||
@@ -51,6 +62,9 @@ function assertLockedRuntime(packageJson, lock) {
   const rootDependencies = lock.packages?.['']?.dependencies ?? {};
   if (JSON.stringify(rootDependencies) !== JSON.stringify(packageJson.dependencies)) {
     throw new Error('Initializer lock root dependencies do not match package.json');
+  }
+  if (lock.packages?.['']?.license !== packageJson.license) {
+    throw new Error('Initializer lock root license does not match package.json');
   }
   const actual = new Map(Object.entries(lock.packages ?? {})
     .filter(([path]) => path.startsWith('node_modules/'))
@@ -147,11 +161,21 @@ async function copyInitializerRuntime(stage, packageJson, packageLock) {
   assertCleanTrackedPaths([
     'initializer/bin',
     'initializer/src',
+    'initializer/LICENSE',
+    'initializer/THIRD-PARTY-NOTICES.md',
     'initializer/package.json',
     'initializer/package-lock.json'
   ]);
   await copyTrackedInitializerRuntime(stage, 'initializer/bin');
   await copyTrackedInitializerRuntime(stage, 'initializer/src');
+  for (const path of ['initializer/LICENSE', 'initializer/THIRD-PARTY-NOTICES.md']) {
+    const source = join(repositoryRoot, path);
+    const stat = await lstat(source);
+    if (!stat.isFile() || stat.isSymbolicLink()) throw new Error(`Invalid initializer legal notice: ${path}`);
+    const destination = join(stage, path.slice('initializer/'.length));
+    await copyFile(source, destination);
+    await chmod(destination, 0o644);
+  }
   const stagedPackage = structuredClone(packageJson);
   delete stagedPackage.scripts;
   stagedPackage.g6dPayloadVersion = 1;
@@ -307,7 +331,7 @@ function assertArchiveList(packFiles, stagedFiles) {
   }
   for (const entry of stagedFiles.filter(file => !file.path.startsWith('node_modules/'))) {
     const packed = packedByPath.get(entry.path);
-    if (!packed || packed.size !== entry.size || packed.mode !== entry.mode) {
+    if (!packed || packed.size !== entry.size || packed.mode !== npmPackMode(entry.mode)) {
       throw new Error(`npm pack changed core file size or mode: ${entry.path}`);
     }
   }
@@ -321,7 +345,7 @@ function assertArchiveList(packFiles, stagedFiles) {
       if (!lockPackages.has(name) && name !== '.package-lock.json') {
         throw new Error(`Unexpected bundled runtime dependency: ${name}`);
       }
-    } else if (!['package.json', 'bin', 'src', 'payload', 'locks'].some(root =>
+    } else if (!['package.json', 'LICENSE', 'THIRD-PARTY-NOTICES.md', 'bin', 'src', 'payload', 'locks'].some(root =>
       path === root || path.startsWith(`${root}/`))) {
       throw new Error(`Unexpected npm tarball content: ${path}`);
     }
@@ -388,12 +412,31 @@ async function inspectTarball(tarball, stage, npmFiles) {
     for (const [name, version] of lockPackages) {
       const dependency = JSON.parse(await readFile(join(unpackedRoot, 'node_modules', name, 'package.json'), 'utf8'));
       if (dependency.version !== version) throw new Error(`Tarball bundled ${name}@${dependency.version}, expected ${version}`);
+      const evidence = bundledLicenseEvidence.get(name);
+      if (dependency.license !== evidence.license) {
+        throw new Error(`Tarball bundled an unexpected ${name} license: ${dependency.license}`);
+      }
+      if (evidence.notice) {
+        const noticePath = join('node_modules', name, evidence.notice);
+        const notice = await readFile(join(unpackedRoot, noticePath)).catch(error => {
+          throw new Error(`npm tarball omitted required dependency notice: ${noticePath} (${error.message})`);
+        });
+        const sourceNotice = await readFile(join(stage, noticePath));
+        if (!notice.length || !notice.equals(sourceNotice)) {
+          throw new Error(`Bundled dependency notice changed: ${noticePath}`);
+        }
+      }
+    }
+    const saxesNotice = await readFile(join(stage, 'THIRD-PARTY-NOTICES.md'), 'utf8');
+    for (const text of ['The ISC License', 'Copyright (c) Contributors',
+      'Copyright (c) Isaac Z. Schlueter and Contributors', 'Mathias Bynens']) {
+      if (!saxesNotice.includes(text)) throw new Error(`Third-party notice is incomplete: ${text}`);
     }
     const packedByPath = new Map(npmFiles.map(file => [file.path, file]));
     for (const file of await listFiles(stage)) {
       const source = await readFile(join(stage, ...file.path.split('/')));
       const packedMetadata = packedByPath.get(file.path);
-      if (!packedMetadata || packedMetadata.size !== file.size || packedMetadata.mode !== file.mode) {
+      if (!packedMetadata || packedMetadata.size !== file.size || packedMetadata.mode !== npmPackMode(file.mode)) {
         throw new Error(`npm tarball changed staged size or mode: ${file.path}`);
       }
       const packed = await readFile(join(unpackedRoot, ...file.path.split('/')));
@@ -481,6 +524,11 @@ export async function packLocalInitializer(outputDirectory) {
         directoryCount: inventory.entries.filter(entry => entry.type === 'directory').length
       },
       bundle: Object.fromEntries(lockPackages),
+      licenseAudit: Object.fromEntries([...bundledLicenseEvidence].map(([name, evidence]) => [
+        name,
+        {version: lockPackages.get(name), spdx: evidence.license,
+          notice: evidence.notice ? `node_modules/${name}/${evidence.notice}` : 'THIRD-PARTY-NOTICES.md'}
+      ])),
       engine: {
         source: 'tracked Reference Project scripts',
         inventory: engineInventory
@@ -488,7 +536,7 @@ export async function packLocalInitializer(outputDirectory) {
       lifecycleScripts: {packageManifest: 'absent', npmPack: '--ignore-scripts'},
       dependencyTrust: {
         preparation: 'npm ci --prefix initializer using the checked-in package-lock.json',
-        integrity: 'npm ci verifies package-lock SRI; packer checks npm hidden-lock metadata, installed versions, packed bytes, and retained notices',
+        integrity: 'npm ci verifies package-lock SRI; packer checks npm hidden-lock metadata, installed versions, packed bytes, package license identifiers, and retained notices',
         limitation: 'installed node_modules bytes are not independently re-derived from the registry tarball SRI'
       },
       tarball: {sha256: sha256(await readFile(tarball)), size: (await lstat(tarball)).size},

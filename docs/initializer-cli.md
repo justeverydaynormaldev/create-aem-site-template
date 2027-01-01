@@ -101,9 +101,13 @@ n'interprète pas ces fichiers.
 
 ## Tarball local (G6-D)
 
-Le packaging local utilise l'allowlist `files` et `bin` natifs de npm; `private`
-reste `true`. Depuis un checkout propre, installer d'abord les dépendances
-verrouillées du projet de référence, puis celles de l'initializer :
+Le packaging local utilise les allowlists `files` et `bin` natifs de npm;
+`private` reste `true`. Le tarball contient le `LICENSE` du package, son
+`THIRD-PARTY-NOTICES.md`, les répertoires runtime/payload autorisés et les sept
+packages bundlés; les six fichiers de licence amont disponibles sont conservés
+et le texte amont complet manquant de Saxes est inclus dans le notice. Depuis
+un checkout propre, installer d'abord les dépendances verrouillées du projet de
+référence, puis celles de l'initializer :
 
 ```sh
 npm ci --prefix reference-project
@@ -115,8 +119,9 @@ Le packer charge les scripts de validation suivis dans `reference-project/`;
 installer seulement `initializer/` ne fournit donc pas leurs dépendances, comme
 Ajv. Après ces installations, la commande produit un tarball local et un
 rapport. Le packer contrôle les chemins source suivis, les
-versions lockées Ajv/Saxes, les octets/modes réellement emballés, les notices
-retenues et les types/chemins du tarball avant extraction. Un inventaire canonique
+versions/SPDX lockés des dépendances, les octets/modes réellement emballés, la
+présence et l'intégrité des notices des sept packages et les types/chemins du
+tarball avant extraction. Un inventaire canonique
 embarqué couvre chemins, types, modes, tailles, SHA-256 et empreinte d'arbre.
 La fermeture de modules moteur provient aussi de scripts Reference Project
 suivis, est listée avec taille/mode/SHA-256 dans le rapport du pack, et est
