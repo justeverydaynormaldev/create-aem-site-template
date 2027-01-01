@@ -14,15 +14,15 @@ const localAssets={
   'download-fr.pdf':'9181b213959c70fdeeef9239568d9d1e16336334fdb5a2d1c33b2acb4ca2e686'
 };
 const expectedCensus={
-  'essential-en':{editorialPages:1,notFoundPages:1,experienceFragmentMasters:2,originalBinaries:2,contentFragments:0,contentFragmentModels:0,showcasePages:0},
-  'essential-fr':{editorialPages:1,notFoundPages:1,experienceFragmentMasters:2,originalBinaries:2,contentFragments:0,contentFragmentModels:0,showcasePages:0},
-  'essential-en-fr':{editorialPages:2,notFoundPages:2,experienceFragmentMasters:4,originalBinaries:2,contentFragments:0,contentFragmentModels:0,showcasePages:0},
-  'starter-en':{editorialPages:2,notFoundPages:1,experienceFragmentMasters:3,originalBinaries:5,contentFragments:2,contentFragmentModels:1,showcasePages:0},
-  'starter-fr':{editorialPages:2,notFoundPages:1,experienceFragmentMasters:3,originalBinaries:5,contentFragments:2,contentFragmentModels:1,showcasePages:0},
-  'starter-en-fr':{editorialPages:4,notFoundPages:2,experienceFragmentMasters:6,originalBinaries:6,contentFragments:4,contentFragmentModels:1,showcasePages:0},
-  'starter-en-showcase':{editorialPages:2,notFoundPages:1,experienceFragmentMasters:3,originalBinaries:5,contentFragments:2,contentFragmentModels:1,showcasePages:12},
-  'starter-fr-showcase':{editorialPages:2,notFoundPages:1,experienceFragmentMasters:3,originalBinaries:5,contentFragments:2,contentFragmentModels:1,showcasePages:12},
-  'starter-en-fr-showcase':{editorialPages:4,notFoundPages:2,experienceFragmentMasters:6,originalBinaries:6,contentFragments:4,contentFragmentModels:1,showcasePages:24}
+  'essential-en':{editorialPages:1,notFoundPages:1,experienceFragmentMasters:2,originalBinaries:1,contentFragments:0,contentFragmentModels:0,showcasePages:0},
+  'essential-fr':{editorialPages:1,notFoundPages:1,experienceFragmentMasters:2,originalBinaries:1,contentFragments:0,contentFragmentModels:0,showcasePages:0},
+  'essential-en-fr':{editorialPages:2,notFoundPages:2,experienceFragmentMasters:4,originalBinaries:1,contentFragments:0,contentFragmentModels:0,showcasePages:0},
+  'starter-en':{editorialPages:2,notFoundPages:1,experienceFragmentMasters:3,originalBinaries:4,contentFragments:2,contentFragmentModels:1,showcasePages:0},
+  'starter-fr':{editorialPages:2,notFoundPages:1,experienceFragmentMasters:3,originalBinaries:4,contentFragments:2,contentFragmentModels:1,showcasePages:0},
+  'starter-en-fr':{editorialPages:4,notFoundPages:2,experienceFragmentMasters:6,originalBinaries:5,contentFragments:4,contentFragmentModels:1,showcasePages:0},
+  'starter-en-showcase':{editorialPages:2,notFoundPages:1,experienceFragmentMasters:3,originalBinaries:4,contentFragments:2,contentFragmentModels:1,showcasePages:12},
+  'starter-fr-showcase':{editorialPages:2,notFoundPages:1,experienceFragmentMasters:3,originalBinaries:4,contentFragments:2,contentFragmentModels:1,showcasePages:12},
+  'starter-en-fr-showcase':{editorialPages:4,notFoundPages:2,experienceFragmentMasters:6,originalBinaries:5,contentFragments:4,contentFragmentModels:1,showcasePages:24}
 };
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const under=(path,root)=>path===root||path.startsWith(root+'/');

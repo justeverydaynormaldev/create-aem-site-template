@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import AdmZip from 'adm-zip';
-import {walkFiles} from './validation/repository-model.mjs';
+import {parseXml,walkFiles} from './validation/repository-model.mjs';
 import {loadReferenceSource} from './validation/reference-inventory.mjs';
 import {graphDigest} from './validation/provisioning-simulation.mjs';
 import {buildProfileFixture} from '../tests/fixtures/profile-graph.mjs';
@@ -20,6 +20,7 @@ import {themePaths} from './source-selection.mjs';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
 const sha = b => createHash('sha256').update(b).digest('hex');
+const escapeXmlText = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const commandVersion=(command,args)=>{const result=spawnSync(command,args,{encoding:'utf8',shell:false});return ((result.stdout||'')+(result.stderr||'')).trim().split('\n').slice(0,2).join(' ');};
 const npmVersion=process.env.npm_execpath
   ? commandVersion(process.execPath,[process.env.npm_execpath,'--version']).split(/\s+/)[0]
@@ -76,6 +77,11 @@ try{
   assert.match(pom,/<packageType>content<\/packageType>/);
   assert.match(pom,/<artifactId>filevault-package-maven-plugin<\/artifactId>\s*<version>1\.4\.0<\/version>/);
   assert.match(pom,/<artifactId>aem-nodetypes<\/artifactId>\s*<version>2026\.06\.0<\/version>/);
+  const licenseText=await readFile(join(root,'LICENSE'),'utf8');
+  const packageTypeTag='<packageType>content</packageType>';
+  assert.equal(pom.split(packageTypeTag).length-1,1,'FileVault package type config must be unique');
+  const packageDefinitionProperties=`<packageDefinitionProperties><licenseNotice>${escapeXmlText(licenseText)}</licenseNotice></packageDefinitionProperties>`;
+  await writeFile(join(stage,'site/pom.xml'),pom.replace(packageTypeTag,packageTypeTag+'\n          '+packageDefinitionProperties));
   const jcrRoot=join(stage,'site/src/main/content/jcr_root');
   let selected,stagedSource,l3;
   if(isDistribution){
@@ -124,9 +130,8 @@ try{
   assert.equal(pkg.siteTemplate.openItem,`{Path}/${selected.localization.defaultLanguage}/${defaultPackageLanguage.homeSlug}`);
   const content=readArchiveEntries(new AdmZip(outer.get('site.zip')));
   const payload=new Map([...content].filter(([k])=>k.startsWith('jcr_root/')));
-  const siteLicense='jcr_root/content/dam/reference-site/legal/LICENSE.txt/_jcr_content/renditions/original';
-  assert.deepEqual(payload.get(siteLicense),await readFile(join(root,'LICENSE')),
-    'FileVault package must carry the exact project license as a DAM asset');
+  assert.ok(![...payload.keys()].some(path=>path.includes('/legal/LICENSE.txt/')),
+    'Project license must not be added as customer DAM content');
   const expectedSiteEntries=[
     ...[...expectedPayload.keys()].map(path=>'jcr_root/'+path),
     'META-INF/MANIFEST.MF',
@@ -151,9 +156,12 @@ try{
   assert.equal(vaultEntry('packageType'),'content');
   assert.equal(vaultEntry('requiresRoot'),'false');
   assert.equal(vaultEntry('cloudManagerTarget'),'none');
-  const vaultDefinition=content.get('META-INF/vault/definition/.content.xml')?.toString('utf8')||'';
-  assert.match(vaultDefinition,/vlt:PackageDefinition/);
-  assert.match(vaultDefinition,/Package Maven Plugin 1\.4\.0/);
+  const vaultDefinition=parseXml(content.get('META-INF/vault/definition/.content.xml')?.toString('utf8')||'');
+  assert.equal(vaultDefinition.attributes['jcr:primaryType'],'vlt:PackageDefinition');
+  assert.match(content.get('META-INF/vault/definition/.content.xml')?.toString('utf8')||'',
+    /Package Maven Plugin 1\.4\.0/);
+  assert.deepEqual(Buffer.from(vaultDefinition.attributes.licenseNotice||''),Buffer.from(licenseText),
+    'FileVault package-definition metadata must carry the exact canonical license text');
   assert.doesNotMatch(await readFile(join(stage,'site/src/main/content/META-INF/vault/filter.xml'),'utf8'),/mode="/);
   const compiled=readArchiveEntries(new AdmZip(outer.get('theme.zip')));
   assert.ok(compiled.get('css/theme.css')?.length && compiled.get('js/theme.js')?.length);
@@ -217,13 +225,14 @@ try{
     scopes:selected.allowedScopes,
     sourceValidation:{L1:'passed',L2:'passed',L3:'passed-simulation',simulatedTenants:l3.tenants.size},
     nativeValidation:{adobeTemplateBuilder:'passed',fileVaultPackageValidators:'passed',fileVaultValidatorCount:12,fileVaultPackageMetadata:'passed',fileVaultPayloadAndFilterByteParity:'passed',themeBundleParity:'passed'},
-    licenseValidation:{siteDamAsset:'passed-byte-parity',compiledThemeResource:'passed-byte-parity',themeSourceAndPublicResource:'passed-byte-parity'},
+    licenseValidation:{sitePackageDefinition:'passed-exact-text',compiledThemeResource:'passed-byte-parity',themeSourceAndPublicResource:'passed-byte-parity'},
     outerArchiveEntries:[...outer.keys()].sort(),
     fileVaultMetadata:{
       group:vaultEntry('group'),
       name:vaultEntry('name'),
       version:vaultEntry('version'),
       packageType:vaultEntry('packageType'),
+      licenseNoticeSha256:sha(Buffer.from(vaultDefinition.attributes.licenseNotice)),
       requiresRoot:vaultEntry('requiresRoot'),
       cloudManagerTarget:vaultEntry('cloudManagerTarget'),
       filterRoots:selected.allowedScopes,

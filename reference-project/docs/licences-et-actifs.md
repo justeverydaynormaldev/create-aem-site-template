@@ -3,16 +3,27 @@
 Le Reference Project, le projet généré et son thème sont sous MIT pour les
 contributions et actifs originaux uniquement. Attribution : `Copyright (c) 2026
 Everyday Normal Dev`. Les licences et notices de tiers ne sont pas modifiées.
-Le fichier `LICENSE` est distribué à la racine du projet et du thème, dans le
-Site Template comme actif DAM natif `legal/LICENSE.txt`, dans les sources du
-thème et dans son ZIP compilé sous `resources/LICENSE`.
+Le fichier `LICENSE` est distribué à la racine du projet et du thème, dans les
+sources du thème et dans son ZIP compilé sous `resources/LICENSE`. Pour le
+package Site natif, le build transmet le texte exact à la propriété
+`licenseNotice` de `META-INF/vault/definition/.content.xml`, métadonnée de
+package FileVault hors du contenu JCR. Ce champ personnalisé est généré par
+FileVault Package Maven Plugin 1.4.0 via `packageDefinitionProperties`; le
+contrat FileVault permet des propriétés de définition supplémentaires. Le
+fichier canonique se termine sans saut de ligne final, afin que le plugin
+Maven préserve exactement ses octets dans la propriété de métadonnées. Le
+builder Adobe Site Template 2.3.2 conserve le `site.zip` dans l'archive native
+externe. Le ZIP Site détaché n'est pas déclaré distribuable indépendamment.
+Cette vérification est hors runtime AEM : l'import et l'affichage de cette
+métadonnée par le gestionnaire de packages ne sont pas validés sur AEM.
 
 ## Actifs originaux
 
 Les cinq médias du catalogue sont des originaux sans contenu tiers incorporé.
-Le propriétaire a confirmé les droits de distribution. Les checksums sont
-recalculés sur les originaux par la validation L1 et inscrits dans
-`manifests/asset-catalog.json`.
+Les droits de distribution du propriétaire sont acceptés; cela n'autorise pas
+l'exposition publique. Celle-ci reste NO-GO jusqu'à l'acceptation PR-B et une
+décision distincte. Les checksums sont recalculés sur les originaux par la
+validation L1 et inscrits dans `manifests/asset-catalog.json`.
 
 | Actif | Origine documentée | SHA-256 | Destination |
 | --- | --- | --- | --- |
@@ -25,8 +36,8 @@ recalculés sur les originaux par la validation L1 et inscrits dans
 Les trois fichiers de `lab/fixtures/assets/` sont des copies byte-for-byte du
 Hero et des deux PDF; leurs sources et checksums sont consignés dans
 `lab/fixtures/assets/README.md`. Le Lab les sert uniquement comme fixtures
-locales; ils ne sont pas inclus dans les ZIP Adobe. L'actif `legal/LICENSE.txt`
-est le texte de licence original, contrôlé byte-for-byte contre `LICENSE`.
+locales; ils ne sont pas inclus dans les ZIP Adobe. Les cinq checksums et les
+fichiers JCR restent ceux du baseline.
 
 ## Dépendances distribuées et outils de build
 

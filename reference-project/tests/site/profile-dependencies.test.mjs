@@ -28,17 +28,17 @@ const schemas=Object.fromEntries(await Promise.all(Object.keys(source.manifests)
 
 // Oracles finis du contrat SF4.1–6/SF6.3 : nombres attendus explicites,
 // indépendants des opérations de fixture. Pas de générateur de profil.
-// [langues, profil, Showcase, pages éditoriales, 404, XF master, binaires DAM, CF, modèles, pages Showcase]
+// [langues, profil, Showcase, pages éditoriales, 404, XF master, médias, CF, modèles, pages Showcase]
 const cases=[
- ['en','essential',false,1,1,2,2,0,0,0],
- ['fr','essential',false,1,1,2,2,0,0,0],
- ['en-fr','essential',false,2,2,4,2,0,0,0],
- ['en','starter',false,2,1,3,5,2,1,0],
- ['fr','starter',false,2,1,3,5,2,1,0],
- ['en-fr','starter',false,4,2,6,6,4,1,0],
- ['en','starter',true,2,1,3,5,2,1,12],
- ['fr','starter',true,2,1,3,5,2,1,12],
- ['en-fr','starter',true,4,2,6,6,4,1,24]
+ ['en','essential',false,1,1,2,1,0,0,0],
+ ['fr','essential',false,1,1,2,1,0,0,0],
+ ['en-fr','essential',false,2,2,4,1,0,0,0],
+ ['en','starter',false,2,1,3,4,2,1,0],
+ ['fr','starter',false,2,1,3,4,2,1,0],
+ ['en-fr','starter',false,4,2,6,5,4,1,0],
+ ['en','starter',true,2,1,3,4,2,1,12],
+ ['fr','starter',true,2,1,3,4,2,1,12],
+ ['en-fr','starter',true,4,2,6,5,4,1,24]
 ];
 
 const fixture=(language,profile,includeShowcase)=>buildProfileFixture(source,language,profile,includeShowcase);

@@ -27,21 +27,13 @@ Ne pas recréer un Project. Ces commandes sont documentées à titre de référe
 
 ## Rulesets et sécurité
 
-Le dépôt privé ne peut pas actuellement appliquer de Ruleset. La configuration
-`github/main-ruleset.json` est une cible versionnée pour une activation future
-autorisée et supportée; elle ne représente pas une protection technique
-effective.
+Le ruleset [Protect main](https://github.com/justeverydaynormaldev/create-aem-site-template/rules/30031599) est actif depuis le 20 décembre 2026 sur le repository privé, après souscription GitHub Pro explicitement approuvée. La configuration versionnée `github/main-ruleset.json` reflète les règles actives vérifiées via l'API GitHub.
 
-### Contraintes de branche volontaires
+### Protections effectives
 
-Respecter volontairement les contraintes prévues par `Protect main` : PR vers
-`main`, check `foundation` vert, branche à jour, conversations résolues,
-squash uniquement, aucun bypass, push direct ni force push. Le mainteneur
-conserve la décision de merge. Une approbation GitHub n'est pas requise pour le
-mainteneur solo; toute autorisation explicite du mainteneur et les décisions
-TSO restent distinctes. Maintenir l'approbation des workflows Copilot et des
-workflows sur les PR d'automation jusqu'à décision distincte. Aucun changement
-de visibilité implicite; le Public Readiness Gate reste obligatoire.
+PR obligatoire, suppression et force-push de main interdits, résolution des conversations obligatoire, squash uniquement, check `foundation` obligatoire provenant de GitHub Actions (integration ID 15368), branche à jour obligatoire. Zéro approbation obligatoire pour le mainteneur solo. Liste de bypass vide; l'API indique `main.protected: true` et `current_user_can_bypass: never` pour l'identité connectée.
+
+Le mainteneur conserve la décision de merge; zéro approbation obligatoire ne garantit pas une autorisation humaine techniquement enforced. Un administrateur peut modifier le ruleset. La source du check ne garantit pas l'intégrité du workflow lui-même. Maintenir l'approbation des workflows Copilot et des workflows sur les PR d'automation jusqu'à décision explicite distincte. Aucun changement de visibilité implicite; le Public Readiness Gate (#10) reste obligatoire.
 
 Vérifier le CI pré/post-merge, les conversations et l'autorisation du mainteneur pour chaque PR. Ne pas tester les protections par contournement. Réévaluer les permissions effectives et les protections lors de tout changement de configuration.
 

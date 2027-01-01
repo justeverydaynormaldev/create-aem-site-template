@@ -4,12 +4,11 @@ Lire README, docs/vision.md, ADR, checklist et Issue active. AEM Native First, C
 
 ## Gouvernance GitHub actuelle
 
-Le dépôt privé ne peut pas appliquer actuellement de Ruleset : `Protect main`
-est une convention volontaire, pas une protection technique. Respecter ses
-contraintes : PR vers `main`, check `foundation` vert, branche à jour,
-conversations résolues, squash uniquement, aucun bypass, push direct ni force
-push. Aucune approbation GitHub n'est requise pour le mainteneur solo;
-l'autorisation du mainteneur et les décisions TSO restent distinctes.
-L'approbation manuelle des workflows Copilot reste applicable. Conserver
-`github/main-ruleset.json` comme configuration versionnée pour une activation
-future autorisée et supportée.
+Le ruleset `Protect main` (#30031599) est actif sur le dépôt privé. Respecter
+ses contraintes : PR vers `main`, check `foundation` strict, branche à jour,
+conversations résolues, squash uniquement et aucun bypass, push direct ou
+force push. Aucune approbation de revue GitHub n'est requise pour le mainteneur
+solo; l'autorisation explicite du mainteneur et les décisions TSO restent des
+points de contrôle distincts. L'approbation manuelle des workflows Copilot
+reste applicable. Conserver `github/main-ruleset.json` comme configuration
+versionnée.

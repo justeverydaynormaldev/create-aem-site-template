@@ -84,9 +84,11 @@ npm run build:theme
 npm run lab
 ```
 
-Dans un second terminal, `npm run test:lab` exécute les tests browser après
-installation de Chromium (`npx playwright install chromium`). Après modification
-des tokens, `npm run build:theme` reconstruit le thème. Avec Java 17 et Maven
+Avant `npm run test:lab`, arrêtez le serveur lancé par `npm run lab` : Playwright
+démarre son propre serveur sur le port 4173 et échoue si ce port est déjà
+occupé. La commande exécute les tests browser après installation de Chromium
+(`npx playwright install chromium`). Après modification des tokens,
+`npm run build:theme` reconstruit le thème. Avec Java 17 et Maven
 3.9 installés, `npm run build` assemble et valide le package Adobe natif.
 Consulter le [guide de démarrage et de packaging](reference-project/docs/native-vertical-slice.md)
 pour les profils, options, sorties et limites de chaque validation.

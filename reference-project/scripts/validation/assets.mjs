@@ -56,10 +56,7 @@ export function validateAssets(site,catalog,nodes,binaries){
   const issues=[],scope='/content/dam/'+site.tenant.id,seen=new Set();let total=0;
   const add=(message,source='manifests/asset-catalog.json')=>issues.push({ruleId:'SF-L1-ASSET-001',source,message});
   const locales=new Map(site.localization.languages.map(l=>[l.id,l.locale]));
-  const expected=new Map([
-    ['brand/logo.png',{id:'brand.logo',mime:'image/png',category:'brand',loc:'shared',profiles:['essential','starter'],dimensions:{width:512,height:512}}],
-    ['legal/LICENSE.txt',{id:'document.license',mime:'text/plain',category:'document',loc:'shared',profiles:['essential','starter']}]
-  ]);
+  const expected=new Map([['brand/logo.png',{id:'brand.logo',mime:'image/png',category:'brand',loc:'shared',profiles:['essential','starter'],dimensions:{width:512,height:512}}]]);
   if(site.contentProfile==='starter'){
     expected.set('images/shared/hero.jpg',{id:'image.hero',mime:'image/jpeg',category:'image',loc:'shared',profiles:['starter'],dimensions:{width:2560,height:1440}});
     expected.set('images/shared/editorial.jpg',{id:'image.editorial',mime:'image/jpeg',category:'image',loc:'shared',profiles:['starter'],dimensions:{width:1600,height:1200}});
@@ -79,8 +76,6 @@ export function validateAssets(site,catalog,nodes,binaries){
         validateSamplePdf(bin.bytes,locales.get(item.localization));
         const language=meta?.properties['dc:language'];
         if(!language?.multi||language.type!=='String'||language.value.length!==1||language.value[0]!==locales.get(item.localization))throw new Error('PDF DAM language mismatch');
-      }else if(item.mime==='text/plain'){
-        if(item.dimensions!==undefined||!bin.bytes.toString('utf8').startsWith('MIT License\n\nCopyright (c) 2026 Everyday Normal Dev\n'))throw new Error('Invalid project license text');
       }else{
         const d=item.mime==='image/png'?pngDimensions(bin.bytes):jpegDimensions(bin.bytes);
         if(d.width!==item.dimensions?.width||d.height!==item.dimensions?.height||d.width!==spec.dimensions.width||d.height!==spec.dimensions.height||get(meta,'tiff:ImageWidth')!==d.width||get(meta,'tiff:ImageLength')!==d.height)throw new Error('Dimensions mismatch');

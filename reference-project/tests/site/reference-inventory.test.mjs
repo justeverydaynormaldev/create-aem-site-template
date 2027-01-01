@@ -31,9 +31,9 @@ const records=(key,path)=>actual.references.filter(r=>r.location.property===key&
 test('reference payload inventory counts, including native dependencies and relative policy mappings',async()=>{
  assert.deepEqual(actual.issues,[]);
  const counts=summarizeInventory(actual);
- assert.equal(counts.nodes,3856);assert.equal(counts.binaries,6);
- assert.equal(counts.references,3015);
- assert.deepEqual(counts.byAction,{preserve:2710,remap:305});
+ assert.equal(counts.nodes,3850);assert.equal(counts.binaries,5);
+ assert.equal(counts.references,3014);
+ assert.deepEqual(counts.byAction,{preserve:2709,remap:305});
  assert.equal(records('cq:policy').length,890);assert.equal(records('cq:template').length,65);
  assert.equal(records('cq:templateType').length,10);
  assert.equal(new Set(actual.references.map(r=>JSON.stringify(r.location))).size,counts.references);

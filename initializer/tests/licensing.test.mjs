@@ -12,8 +12,7 @@ const licensePaths=[
   'initializer/LICENSE',
   'reference-project/LICENSE',
   'reference-project/theme/LICENSE',
-  'reference-project/theme/public/resources/LICENSE',
-  'reference-project/site/src/main/content/jcr_root/content/dam/reference-site/legal/LICENSE.txt/_jcr_content/renditions/original'
+  'reference-project/theme/public/resources/LICENSE'
 ];
 
 test('project manifests and lock roots declare only the approved MIT license',async()=>{
@@ -71,6 +70,7 @@ test('source and theme selections include their license files',async()=>{
   assert.ok(selection.themePaths.includes('LICENSE'));
   assert.ok(selection.themePaths.includes('public/resources/LICENSE'));
   const projectDocs=await readFile(join(reference,'docs/licences-et-actifs.md'),'utf8');
-  assert.ok(projectDocs.includes('legal/LICENSE.txt'));
+  assert.ok(projectDocs.includes('licenseNotice'));
+  assert.doesNotMatch(projectDocs,/legal\/LICENSE\.txt/);
   assert.ok(projectDocs.includes('THIRD-PARTY-NOTICES.md'));
 });
