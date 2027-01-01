@@ -44,17 +44,17 @@ test('G7-B evidence aggregate rejects missing, duplicate and incoherent rows',()
      generation:{origin:'tarball',tarballSha256:sha,packagedCommit:'0'.repeat(40),generationProvenance:{snapshot:{digest:sha},result:{digest:sha},baseline:{acceptedCommit:'8413d22ae6ad81d2317df308ea5284baa66e5b14'}}},
      gates:{rootInstall:'passed',themeInstall:'passed',validateSite:'passed',tests:'passed',themeTypecheck:'passed',themeBuild:'passed',lab:'passed',adobeBuild:'passed',packageReport:'passed',mismatchPreflight:'passed'},
      locks:{rootBeforeIdentity:sha,rootAfterIdentity:sha,rootAfterBuild:sha,themeBeforeIdentity:sha,themeAfterIdentity:sha,themeAfterBuild:sha},
-     packageReport:{themeSourceFiles:21,standaloneTheme:'passed',tokenCustomization:'passed',fileVaultValidators:12}});
+     packageReport:{themeSourceFiles:23,standaloneTheme:'passed',tokenCustomization:'passed',fileVaultValidators:12}});
  }
  rows.push({kind:'complement',scenario:'historical',status:'passed',report:'a.json',artifact:'a.zip',artifactSha256:sha,
   configurationNormalized:null,generation:{origin:'historical-copy',tarballSha256:null,generationProvenance:null},
   gates:{rootInstall:'passed',themeInstall:'passed',validateSite:'passed',tests:'passed',themeTypecheck:'passed',themeBuild:'passed',lab:'passed',adobeBuild:'passed',packageReport:'passed',mismatchPreflight:'passed'},
-  locks:{},packageReport:{themeSourceFiles:21,standaloneTheme:'passed',tokenCustomization:'passed',fileVaultValidators:12}});
+  locks:{},packageReport:{themeSourceFiles:23,standaloneTheme:'passed',tokenCustomization:'passed',fileVaultValidators:12}});
  rows.push({kind:'complement',scenario:'bravo',status:'passed',report:'b.json',artifact:'b.zip',artifactSha256:sha,
   configurationNormalized:{template:{id:'bravo-starter-template'},tenant:{id:'bravo'},theme:{name:'bravo-starter-theme'},content:{defaultLanguage:'fr'}},
   generation:{origin:'tarball',tarballSha256:sha,packagedCommit:'0'.repeat(40),generationProvenance:{snapshot:{digest:sha},result:{digest:sha}}},
   gates:{rootInstall:'passed',themeInstall:'passed',validateSite:'passed',tests:'passed',themeTypecheck:'passed',themeBuild:'passed',lab:'passed',adobeBuild:'passed',packageReport:'passed',mismatchPreflight:'passed'},
-  locks:{},packageReport:{themeSourceFiles:21,standaloneTheme:'passed',tokenCustomization:'passed',fileVaultValidators:12}});
+  locks:{},packageReport:{themeSourceFiles:23,standaloneTheme:'passed',tokenCustomization:'passed',fileVaultValidators:12}});
  const valid={result:'PASS',matrix:{required:9,passed:9},
   g6dPackReport:{packagedCommit:'0'.repeat(40),snapshotAlgorithm:'sha256-tree-v1',snapshotDigest:sha,tarballSha256:sha},
   rejectedEssentialShowcase:{required:3,passed:3},
