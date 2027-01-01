@@ -62,11 +62,26 @@ test('native Data Layer duplicate clientlib flagged',async t=>{
 
 const dam='site/src/main/content/jcr_root/content/dam/reference-site/';
 const logo=dam+'brand/logo.png', pdfEn=dam+'documents/en/sample.pdf', pdfFr=dam+'documents/fr/sample.pdf';
+const license=dam+'legal/LICENSE.txt';
 const rendition=p=>p+'/_jcr_content/renditions/original';
 const fail=(issues,keyword)=>issues.some(i=>i.ruleId==='SF-L1-ASSET-001'&&i.message.includes(keyword));
 test('logo has PNG RGBA format and exact dimensions',async()=>assert.deepEqual(pngDimensions(await readFile(join(root,rendition(logo)))),{width:512,height:512}));
 test('both PDF fixtures have one page and localized tag/text markers',async()=>{
  for(const [asset,locale] of [[pdfEn,'en-CA'],[pdfFr,'fr-CA']])validateSamplePdf(await readFile(join(root,rendition(asset))),locale);
+});
+test('canonical MIT license is present byte-for-byte as a shared DAM asset',async()=>{
+ assert.deepEqual(await readFile(join(root,rendition(license))),await readFile(join(root,'LICENSE')));
+ const catalog=JSON.parse(await readFile(join(root,'manifests/asset-catalog.json'),'utf8'));
+ assert.deepEqual(catalog.items.find(item=>item.id==='document.license').profiles,['essential','starter']);
+ assert.deepEqual(await validate(root),[]);
+});
+test('license DAM checksum mutation fails',async t=>{
+ const issues=await fixture(t,async p=>{
+  const file=join(p,rendition(license)),bytes=await readFile(file);
+  bytes[bytes.length-4]^=1;
+  await writeFile(file,bytes);
+ });
+ assert.ok(fail(issues,'checksum'));
 });
 test('PNG rejects non-alpha color type',async()=>{
  const bytes=await readFile(join(root,rendition(logo)));bytes[25]=2;

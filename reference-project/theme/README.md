@@ -9,7 +9,11 @@ npm run build
 npm run watch
 ```
 
-Le build produit les entrées CSS et JS utilisées par le Site Template dans `dist/`; la tranche actuelle ne livre que ces deux entrées. Vite inline les assets de bibliothèque par défaut. Pour une ressource qui doit être écrite comme fichier, utiliser le suffixe `?no-inline` et ajouter explicitement sa source à la sélection de packaging. Le JS est un point d'entrée sans comportement custom.
+Le build produit les entrées CSS et JS utilisées par le Site Template et la
+licence du thème sous `dist/resources/LICENSE`. Vite inline les assets de
+bibliothèque par défaut. Pour une ressource qui doit être écrite comme fichier,
+utiliser le suffixe `?no-inline` et ajouter explicitement sa source à la
+sélection de packaging. Le JS est un point d'entrée sans comportement custom.
 
 Les tokens primitifs sont dans `src/tokens/_primitives.scss`, les rôles et modes clair/sombre dans `_semantic.scss`, et les contextes de page et de section dans `_context.scss`. Le markup et les classes de décoration Core sont les hooks de style. Ne pas modifier les Style IDs ni le contenu JCR pour changer le skin.
 

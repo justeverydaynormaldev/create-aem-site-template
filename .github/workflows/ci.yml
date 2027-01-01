@@ -91,6 +91,7 @@ jobs:
         with:
           name: reference-site-native-slice
           path: |
+            ${{ steps.g6d-pack.outputs.tarball }}
             ${{ steps.native-package.outputs.artifact_path }}
             reference-project/dist/package-report.json
             ${{ runner.temp }}/g6d-local-package/g6d-pack-report.json

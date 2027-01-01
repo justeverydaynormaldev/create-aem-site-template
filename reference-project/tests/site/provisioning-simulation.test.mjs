@@ -30,8 +30,8 @@ function corrupt(path,key,value){
 }
 test('real bilingual Starter payload, independent fixed oracle for combined resources and identities',()=>{
  assert.deepEqual(result.issues,[]);
- assert.deepEqual(summary.combined,{nodes:7700,binaries:10});
- assert.deepEqual(summary.tenants.map(x=>[x.id,x.nodes,x.binaries,x.references]),[['alpha',3850,5,3014],['bravo',3850,5,3014]]);
+ assert.deepEqual(summary.combined,{nodes:7712,binaries:12});
+ assert.deepEqual(summary.tenants.map(x=>[x.id,x.nodes,x.binaries,x.references]),[['alpha',3856,6,3015],['bravo',3856,6,3015]]);
  assert.deepEqual(a.manifests['site-foundation'].tenant,{
   id:'alpha',idStrategy:'explicit-tenant-id',configRoot:'/conf/alpha',contentRoot:'/content/alpha',damRoot:'/content/dam/alpha',xfRoot:'/content/experience-fragments/alpha'});
  assert.equal(a.manifests['site-foundation'].identity.templateId,'reference-site');
@@ -98,7 +98,7 @@ test('existing scope collisions fail, adjacent prefixes and shared organizationa
  findIssue(bin.issues,'INV-03');
  const existing={nodes:new Map(['/conf','/content','/content/dam','/content/experience-fragments','/content/alpha-legacy','/conf/bravo-legacy'].map(p=>[p,{path:p,properties:{}}])),binaries:new Map()};
  const r=simulateProvisioning(source,['alpha','bravo'],existing);assert.deepEqual(r.issues,[]);
- assert.equal(r.combined.nodes.size,7706);assert.deepEqual(r.combined.nodes.get('/content/alpha-legacy'),existing.nodes.get('/content/alpha-legacy'));
+ assert.equal(r.combined.nodes.size,7718);assert.deepEqual(r.combined.nodes.get('/content/alpha-legacy'),existing.nodes.get('/content/alpha-legacy'));
 });
 test('missing source asset original fails profile dependency gate',()=>{
  const binaries=new Map(source.binaries);binaries.delete('/content/dam/reference-site/brand/logo.png/jcr:content/renditions/original');

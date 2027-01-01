@@ -88,6 +88,22 @@
         "distributionStatus": "project-original; public release rights review pending"
       },
       "checksum": "9181b213959c70fdeeef9239568d9d1e16336334fdb5a2d1c33b2acb4ca2e686"
+    },
+    {
+      "id": "document.license",
+      "path": "legal/LICENSE.txt",
+      "category": "document",
+      "profiles": [
+        "essential",
+        "starter"
+      ],
+      "localization": "shared",
+      "mime": "text/plain",
+      "provenance": {
+        "origin": "MIT license text for original project contributions and assets",
+        "distributionStatus": "required with the project; third-party licenses and notices remain unchanged"
+      },
+      "checksum": "f41724e1da3e91e630ea3a9209f57cc8009288ff90189bd4a36bda06660c0f21"
     }
   ]
 }

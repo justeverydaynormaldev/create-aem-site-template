@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url';
 
 export default defineConfig({
   base: './',
-  publicDir: false,
+  publicDir: 'public',
   build: {
     lib: {
       entry: fileURLToPath(new URL('./src/theme.ts', import.meta.url)),

@@ -124,6 +124,9 @@ try{
   assert.equal(pkg.siteTemplate.openItem,`{Path}/${selected.localization.defaultLanguage}/${defaultPackageLanguage.homeSlug}`);
   const content=readArchiveEntries(new AdmZip(outer.get('site.zip')));
   const payload=new Map([...content].filter(([k])=>k.startsWith('jcr_root/')));
+  const siteLicense='jcr_root/content/dam/reference-site/legal/LICENSE.txt/_jcr_content/renditions/original';
+  assert.deepEqual(payload.get(siteLicense),await readFile(join(root,'LICENSE')),
+    'FileVault package must carry the exact project license as a DAM asset');
   const expectedSiteEntries=[
     ...[...expectedPayload.keys()].map(path=>'jcr_root/'+path),
     'META-INF/MANIFEST.MF',
@@ -154,10 +157,16 @@ try{
   assert.doesNotMatch(await readFile(join(stage,'site/src/main/content/META-INF/vault/filter.xml'),'utf8'),/mode="/);
   const compiled=readArchiveEntries(new AdmZip(outer.get('theme.zip')));
   assert.ok(compiled.get('css/theme.css')?.length && compiled.get('js/theme.js')?.length);
+  const themeLicense=await readFile(join(root,'theme/LICENSE'));
+  assert.deepEqual(compiled.get('resources/LICENSE'),themeLicense,
+    'Compiled theme ZIP must carry the exact project license');
   assert.ok([...compiled.keys()].every(k=>k==='css/theme.css'||k==='js/theme.js'||k.startsWith('resources/')));
   assertArchiveParity(fingerprint(compiled),await files(join(stage,'theme/dist')),'Theme dist parity');
   const sources=readArchiveEntries(new AdmZip(outer.get('theme-sources.zip')));
   assertArchiveParity(fingerprint(sources),allow,'Theme sources allowlist');
+  assert.deepEqual(sources.get('LICENSE'),themeLicense,'Theme source ZIP must carry the exact project license');
+  assert.deepEqual(sources.get('public/resources/LICENSE'),themeLicense,
+    'Theme public license resource must match the source license');
   for(const key of ['site.zip','theme.zip','theme-sources.zip']){
     const entries=readArchiveEntries(new AdmZip(outer.get(key)));
     assert.ok([...entries.keys()].every(path=>!path.includes('lab/fixtures/assets/')),
@@ -208,6 +217,7 @@ try{
     scopes:selected.allowedScopes,
     sourceValidation:{L1:'passed',L2:'passed',L3:'passed-simulation',simulatedTenants:l3.tenants.size},
     nativeValidation:{adobeTemplateBuilder:'passed',fileVaultPackageValidators:'passed',fileVaultValidatorCount:12,fileVaultPackageMetadata:'passed',fileVaultPayloadAndFilterByteParity:'passed',themeBundleParity:'passed'},
+    licenseValidation:{siteDamAsset:'passed-byte-parity',compiledThemeResource:'passed-byte-parity',themeSourceAndPublicResource:'passed-byte-parity'},
     outerArchiveEntries:[...outer.keys()].sort(),
     fileVaultMetadata:{
       group:vaultEntry('group'),

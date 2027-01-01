@@ -116,6 +116,15 @@ test('generates reproducible standalone trees from an external working directory
       assert.equal(site.identity.contractVersion, '0.1.0');
       const generatedPackage = JSON.parse(await readFile(join(output, 'package.json'), 'utf8'));
       const generatedTheme = JSON.parse(await readFile(join(output, 'theme/package.json'), 'utf8'));
+      const projectLicense = await readFile(join(referenceRoot, 'LICENSE'));
+      assert.equal(generatedPackage.license, 'MIT');
+      assert.equal(generatedTheme.license, 'MIT');
+      assert.deepEqual(await readFile(join(output, 'LICENSE')), projectLicense);
+      assert.deepEqual(await readFile(join(output, 'theme/LICENSE')), projectLicense);
+      assert.deepEqual(await readFile(join(output, 'theme/public/resources/LICENSE')), projectLicense);
+      assert.deepEqual(await readFile(join(output,
+        'site/src/main/content/jcr_root/content/dam/g6-c-proof-template/legal/LICENSE.txt/_jcr_content/renditions/original')),
+      projectLicense);
       assert.equal(generatedPackage.version, '1.2.3');
       assert.equal(generatedTheme.version, '2.3.4');
       for (const path of githubPaths) {

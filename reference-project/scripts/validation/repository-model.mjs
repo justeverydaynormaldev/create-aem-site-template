@@ -199,7 +199,7 @@ export async function readRepositoryModel(project, allowedScopes, filteredScopes
       if(filename!=='.content.xml'&&!isOriginal) throw new Error('Unsupported payload file at this stage');
       const nodePath='/'+parts.map(decodeSegment).join('/');
       if(isOriginal||isCompanion){
-        if(!damScope||!under(nodePath,damScope)||!filteredScopes.some(s=>under(nodePath,s))||!/\.(?:jpg|png|pdf)\/jcr:content\/renditions\/original$/.test(nodePath)) throw new Error('Unsupported original rendition path: '+nodePath);
+        if(!damScope||!under(nodePath,damScope)||!filteredScopes.some(s=>under(nodePath,s))||!/(?:\.(?:jpg|png|pdf)|\/legal\/LICENSE\.txt)\/jcr:content\/renditions\/original$/.test(nodePath)) throw new Error('Unsupported original rendition path: '+nodePath);
       }
       if(isOriginal){
         if(binaries.has(nodePath)) throw new Error('Duplicate binary resource: '+nodePath);

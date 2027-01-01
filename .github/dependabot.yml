@@ -7,3 +7,31 @@ updates:
     groups:
       actions-minor-patch:
         update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /initializer
+    schedule:
+      interval: weekly
+    groups:
+      initializer-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /reference-project
+    schedule:
+      interval: weekly
+    groups:
+      reference-project-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /reference-project/theme
+    schedule:
+      interval: weekly
+    groups:
+      theme-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: maven
+    directory: /reference-project/site
+    schedule:
+      interval: weekly
+    groups:
+      maven-minor-patch:
+        update-types: [minor, patch]
