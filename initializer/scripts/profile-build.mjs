@@ -211,7 +211,7 @@ try{
     assert.equal(generatedSite.localization.defaultLanguage,
       expectedDefaultLanguage);
     if(useTarball){
-      assert.equal(themePaths.length,21,'The generated standalone Theme must retain all 21 approved source files');
+      assert.equal(themePaths.length,23,'The generated standalone Theme must retain all 23 approved source files');
       for(const path of themePaths){
         const sourcePath=join(sourceRoot,'theme',...path.split('/'));
         const generatedPath=join(projectRoot,'theme',...path.split('/'));
