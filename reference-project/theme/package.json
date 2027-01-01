@@ -16,7 +16,7 @@
   "devDependencies": {
     "@adobe/aem-site-theme-builder": "6.0.1",
     "sass": "1.97.3",
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "vite": "7.3.8"
   },
   "packageManager": "npm@10.9.4"
