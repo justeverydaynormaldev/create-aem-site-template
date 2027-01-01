@@ -4,7 +4,7 @@ Trunk-based : branches courtes, Issues et PR liées (Closes #n), squash merge, s
 
 ## Repository existant
 
-Le repository privé existant a été renommé en `create-aem-site-template`. Ne pas relancer de création. Le bootstrap de la Repository Foundation et ses données déclaratives de labels, milestones et issues ont été retirés (#20) : ils ont rempli leur objectif initial. GitHub (Issues, Milestones, Labels et Project natifs) est désormais la source de vérité opérationnelle. Effectuer les ajustements ponctuels autorisés via les mécanismes natifs, sans reconstituer un backlog parallèle ni un outil de synchronisation.
+Le repository existant a été renommé en `create-aem-site-template`, puis rendu public avec autorisation distincte (PR-C). Ne pas relancer de création. Le bootstrap de la Repository Foundation et ses données déclaratives de labels, milestones et issues ont été retirés (#20) : ils ont rempli leur objectif initial. GitHub (Issues, Milestones, Labels et Project natifs) est désormais la source de vérité opérationnelle. Effectuer les ajustements ponctuels autorisés via les mécanismes natifs, sans reconstituer un backlog parallèle ni un outil de synchronisation.
 
 ## Project natif
 
@@ -27,13 +27,13 @@ Ne pas recréer un Project. Ces commandes sont documentées à titre de référe
 
 ## Rulesets et sécurité
 
-Le ruleset [Protect main](https://github.com/justeverydaynormaldev/create-aem-site-template/rules/30031599) est actif depuis le 20 décembre 2026 sur le repository privé, après souscription GitHub Pro explicitement approuvée. La configuration versionnée `github/main-ruleset.json` reflète les règles actives vérifiées via l'API GitHub.
+Le ruleset [Protect main](https://github.com/justeverydaynormaldev/create-aem-site-template/rules/30031599) est actif depuis le 20 décembre 2026, initialement sur le repository privé après souscription GitHub Pro explicitement approuvée. La configuration versionnée `github/main-ruleset.json` reflète les règles actives vérifiées via l'API GitHub.
 
 ### Protections effectives
 
 PR obligatoire, suppression et force-push de main interdits, résolution des conversations obligatoire, squash uniquement, check `foundation` obligatoire provenant de GitHub Actions (integration ID 15368), branche à jour obligatoire. Zéro approbation obligatoire pour le mainteneur solo. Liste de bypass vide; l'API indique `main.protected: true` et `current_user_can_bypass: never` pour l'identité connectée.
 
-Le mainteneur conserve la décision de merge; zéro approbation obligatoire ne garantit pas une autorisation humaine techniquement enforced. Un administrateur peut modifier le ruleset. La source du check ne garantit pas l'intégrité du workflow lui-même. Maintenir l'approbation des workflows Copilot et des workflows sur les PR d'automation jusqu'à décision explicite distincte. Aucun changement de visibilité implicite; le Public Readiness Gate (#10) reste obligatoire.
+Le mainteneur conserve la décision de merge; zéro approbation obligatoire ne garantit pas une autorisation humaine techniquement enforced. Un administrateur peut modifier le ruleset. La source du check ne garantit pas l'intégrité du workflow lui-même. Maintenir l'approbation des workflows Copilot et des workflows sur les PR d'automation jusqu'à décision explicite distincte.
 
 Vérifier le CI pré/post-merge, les conversations et l'autorisation du mainteneur pour chaque PR. Ne pas tester les protections par contournement. Réévaluer les permissions effectives et les protections lors de tout changement de configuration.
 
@@ -47,11 +47,11 @@ La PR #14 a été mergée avec succès; sa branche de travail n'existe plus et l
 
 Appliquer l'approche [Refactoring-first et convergence](vision.md) : PR ciblées, validations comportementales proportionnées, suppression des vestiges et revue de preuves. Évaluer #51 en priorité de manière bornée (AUTONOMOUS_PHASE, fallback manuel, revue, CI pré/post-merge, arrêts sur décision/risque/Exit Review), sans modifier la gouvernance actuelle ni activer un mode par cette baseline. Pas d'orchestrateur central.
 
-Le [Public Readiness Gate](roadmap.md#public-readiness-gate--10) précède l'exposition publique puis la validation runtime AEM. Auditer notamment historique, Issues, PR, logs Actions, artefacts, secrets, droits et références confidentielles. Le Project privé et les référentiels privés restent indépendants; ne pas les rendre publics implicitement. Visibilité du repository, release GitHub, publication npm et déploiement AEM requièrent des accords distincts.
+L'exposition publique de la source est acceptée à l'issue de PR-C; les preuves et limites restent dans [#10](https://github.com/justeverydaynormaldev/create-aem-site-template/issues/10#issuecomment-8290692596). Le Project privé et les référentiels privés restent indépendants; ne pas les rendre publics implicitement. La release GitHub, la publication npm et le déploiement AEM requièrent des accords distincts.
 
 ## Automatisation et releases
 
-CI de phase 0 sur PR/push main; Dependabot surveille GitHub Actions. Ajouter npm et Maven lorsque les manifestes existent. .github/release.yml configure les notes automatiques, mais ne crée aucune release. Build/release workflows au MVP; aucune publication implicite. Les projets générés possèdent leurs propres workflows.
+CI existante sur PR/push main; Dependabot surveille les écosystèmes configurés dans `.github/dependabot.yml`. `.github/release.yml` configure les notes automatiques, mais ne crée aucune release. Aucune publication implicite. Les projets générés possèdent leurs propres workflows.
 
 .github/ contient la configuration consommée automatiquement; `github/main-ruleset.json` conserve la configuration cible des protections, à appliquer uniquement lorsqu'elle est autorisée et effectivement supportée. [Checklist](provisioning.md).
 

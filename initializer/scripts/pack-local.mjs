@@ -8,9 +8,13 @@ import {fileURLToPath} from 'node:url';
 import {acceptedBaseline} from '../src/generate.mjs';
 import {digestEntries, selectProjectSource} from '../src/tree.mjs';
 import {loadReferenceRuntime} from '../src/reference-runtime.mjs';
+import {isSemVer} from '../../reference-project/scripts/identity-remapping.mjs';
 
 const initializerRoot = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const repositoryRoot = resolve(initializerRoot, '..');
+const approvedCandidateVersion = '0.1.0-beta.1';
+// Empreinte du lock approuvé, hors versions de l'initializer uniquement.
+const approvedLockDigest = 'a75d192000c1f4832a08c1e9590e2599b663620b30ebd8ff59e85e2b1f4e07bf';
 const lockPackages = new Map([
   ['ajv', '8.20.0'],
   ['fast-deep-equal', '3.1.3'],
@@ -50,14 +54,36 @@ function parseOutput(argv) {
   return resolve(argv[1]);
 }
 
-function assertLockedRuntime(packageJson, lock) {
+export function assertLockedRuntime(packageJson, lock) {
   if (packageJson.private !== true || packageJson.name !== 'create-aem-site-template' ||
+      !isSemVer(packageJson.version) ||
       packageJson.license !== 'MIT' ||
+      packageJson.type !== 'module' ||
+      packageJson.description !== 'Offline initializer for standalone native AEM Site Templates and Themes.' ||
+      JSON.stringify(packageJson.repository) !== JSON.stringify({
+        type: 'git', url: 'https://github.com/justeverydaynormaldev/create-aem-site-template.git'
+      }) ||
+      JSON.stringify(packageJson.bugs) !== JSON.stringify({
+        url: 'https://github.com/justeverydaynormaldev/create-aem-site-template/issues'
+      }) ||
+      packageJson.homepage !== 'https://github.com/justeverydaynormaldev/create-aem-site-template#readme' ||
+      JSON.stringify(packageJson.bin) !== JSON.stringify({'create-aem-site-template': './bin/create-aem-site-template.mjs'}) ||
+      JSON.stringify(packageJson.files) !== JSON.stringify([
+        'LICENSE', 'README.md', 'THIRD-PARTY-NOTICES.md', 'bin/**', 'src/**', 'payload/**', 'locks/**'
+      ]) ||
+      Object.keys(packageJson).some(key => ![
+        'name', 'version', 'private', 'description', 'repository', 'bugs', 'homepage', 'license',
+        'type', 'engines', 'packageManager', 'bin', 'files', 'scripts', 'dependencies', 'bundleDependencies'
+      ].includes(key)) ||
       packageJson.engines?.node !== '>=22.12.0' || packageJson.engines?.npm !== '10.x' ||
       packageJson.packageManager !== 'npm@10.9.4' ||
       JSON.stringify(packageJson.dependencies) !== JSON.stringify({ajv: '8.20.0', saxes: '6.0.0'}) ||
       JSON.stringify(packageJson.bundleDependencies) !== JSON.stringify(['ajv', 'saxes'])) {
     throw new Error('Initializer package identity, engines, or exact bundled dependencies changed');
+  }
+  if (lock.lockfileVersion !== 3 || lock.name !== packageJson.name || lock.version !== packageJson.version ||
+      lock.packages?.['']?.name !== packageJson.name || lock.packages?.['']?.version !== packageJson.version) {
+    throw new Error('Initializer lock identity or version does not match package.json');
   }
   const rootDependencies = lock.packages?.['']?.dependencies ?? {};
   if (JSON.stringify(rootDependencies) !== JSON.stringify(packageJson.dependencies)) {
@@ -66,6 +92,11 @@ function assertLockedRuntime(packageJson, lock) {
   if (lock.packages?.['']?.license !== packageJson.license) {
     throw new Error('Initializer lock root license does not match package.json');
   }
+  if (JSON.stringify(lock.packages[''].bundleDependencies) !== JSON.stringify(packageJson.bundleDependencies) ||
+      JSON.stringify(lock.packages[''].engines) !== JSON.stringify(packageJson.engines) ||
+      JSON.stringify(lock.packages[''].bin) !== JSON.stringify({'create-aem-site-template': 'bin/create-aem-site-template.mjs'})) {
+    throw new Error('Initializer lock root bundle, engines, or bin do not match the approved contract');
+  }
   const actual = new Map(Object.entries(lock.packages ?? {})
     .filter(([path]) => path.startsWith('node_modules/'))
     .map(([path, entry]) => [path.slice('node_modules/'.length), entry.version]));
@@ -73,6 +104,21 @@ function assertLockedRuntime(packageJson, lock) {
       [...lockPackages].some(([name, version]) => actual.get(name) !== version)) {
     throw new Error('Initializer lock dependency closure differs from the approved Ajv/Saxes set');
   }
+  const approvedShape = structuredClone(lock);
+  delete approvedShape.version;
+  delete approvedShape.packages[''].version;
+  if (sha256(Buffer.from(JSON.stringify(approvedShape))) !== approvedLockDigest) {
+    throw new Error('Initializer lock metadata, dependency graph, or integrity differs from the approved lock');
+  }
+}
+
+export function stagedManifest(packageJson, lock) {
+  assertLockedRuntime(packageJson, lock);
+  const staged = structuredClone(packageJson);
+  delete staged.scripts;
+  if (staged.version === approvedCandidateVersion) delete staged.private;
+  staged.g6dPayloadVersion = 1;
+  return staged;
 }
 
 function gitOutput(args) {
@@ -162,13 +208,15 @@ async function copyInitializerRuntime(stage, packageJson, packageLock) {
     'initializer/bin',
     'initializer/src',
     'initializer/LICENSE',
+    'initializer/README.md',
     'initializer/THIRD-PARTY-NOTICES.md',
     'initializer/package.json',
     'initializer/package-lock.json'
   ]);
   await copyTrackedInitializerRuntime(stage, 'initializer/bin');
   await copyTrackedInitializerRuntime(stage, 'initializer/src');
-  for (const path of ['initializer/LICENSE', 'initializer/THIRD-PARTY-NOTICES.md']) {
+  for (const path of ['initializer/LICENSE', 'initializer/THIRD-PARTY-NOTICES.md', 'initializer/README.md']) {
+    if (!gitOutput(['ls-files', '--', path]).trim()) throw new Error(`Initializer package file is not tracked: ${path}`);
     const source = join(repositoryRoot, path);
     const stat = await lstat(source);
     if (!stat.isFile() || stat.isSymbolicLink()) throw new Error(`Invalid initializer legal notice: ${path}`);
@@ -176,9 +224,7 @@ async function copyInitializerRuntime(stage, packageJson, packageLock) {
     await copyFile(source, destination);
     await chmod(destination, 0o644);
   }
-  const stagedPackage = structuredClone(packageJson);
-  delete stagedPackage.scripts;
-  stagedPackage.g6dPayloadVersion = 1;
+  const stagedPackage = stagedManifest(packageJson, packageLock);
   await writeFile(join(stage, 'package.json'), `${JSON.stringify(stagedPackage, null, 2)}\n`, {flag: 'wx', mode: 0o644});
   await mkdir(join(stage, 'locks'), {mode: 0o755});
   await writeFile(join(stage, 'locks/initializer-package-lock'), `${JSON.stringify(packageLock, null, 2)}\n`, {
@@ -345,7 +391,7 @@ function assertArchiveList(packFiles, stagedFiles) {
       if (!lockPackages.has(name) && name !== '.package-lock.json') {
         throw new Error(`Unexpected bundled runtime dependency: ${name}`);
       }
-    } else if (!['package.json', 'LICENSE', 'THIRD-PARTY-NOTICES.md', 'bin', 'src', 'payload', 'locks'].some(root =>
+    } else if (!['package.json', 'LICENSE', 'README.md', 'THIRD-PARTY-NOTICES.md', 'bin', 'src', 'payload', 'locks'].some(root =>
       path === root || path.startsWith(`${root}/`))) {
       throw new Error(`Unexpected npm tarball content: ${path}`);
     }
@@ -507,6 +553,10 @@ export async function packLocalInitializer(outputDirectory) {
       throw new Error('npm pack did not return its JSON file inventory');
     }
     const {files: npmFiles, filename} = result[0];
+    if (filename !== `${packageJson.name}-${packageJson.version}.tgz` ||
+        result[0].name !== packageJson.name || result[0].version !== packageJson.version) {
+      throw new Error('npm pack returned an unexpected package identity or filename');
+    }
     assertArchiveList(npmFiles, stageFiles);
     const tarball = join(output, filename);
     await inspectTarball(tarball, stage, npmFiles);

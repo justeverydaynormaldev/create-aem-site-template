@@ -1,6 +1,6 @@
 # create-aem-site-template
 
-> **Prototype en développement, validé hors runtime AEM dans le périmètre documenté.**
+> **Source publique, prototype bêta offline; distribution proposée, non publiée.**
 > Ce dépôt contient à la fois le Reference Project et l'initializer local; il
 > n'est pas le projet autonome que l'utilisateur fera évoluer.
 
@@ -9,7 +9,8 @@
 Le produit visé est un projet autonome de Site Template et de Site Theme natifs
 AEM : sources, outils, validations, documentation et configuration GitHub.
 L'initializer intervient uniquement pour créer ce projet; après génération,
-aucune dépendance à l'initializer ni à un orchestrateur central n'est requise.
+aucune dépendance au dépôt parent, à l'initializer, à l'IA ni à un orchestrateur
+central n'est requise.
 Le Standard Site Template Adobe reste une référence, jamais une dépendance, un
 fork ou une source téléchargée au build. Le produit vise les builders Adobe et
 les Core Components natifs.
@@ -29,7 +30,7 @@ pour exécuter l'initializer.
 ## Créer et utiliser un tarball local
 
 Dans un checkout, installer les dépendances verrouillées puis produire le
-tarball privé localement :
+tarball candidat localement :
 
 ```sh
 npm ci --prefix reference-project
@@ -38,7 +39,7 @@ PACKAGE_DIR="$(mktemp -d)"
 npm run pack:local --prefix initializer -- --output "$PACKAGE_DIR"
 ```
 
-Le fichier `create-aem-site-template-0.1.0.tgz` et son rapport sont écrits dans
+Le fichier `create-aem-site-template-0.1.0-beta.1.tgz` et son rapport sont écrits dans
 `PACKAGE_DIR`. Ce n'est ni une publication npm ni une commande `npm create`
 publique.
 
@@ -60,7 +61,7 @@ cat > "$PACKAGE_DIR/config.json" <<'EOF'
 EOF
 cd /tmp
 npm exec --offline --yes --ignore-scripts \
-  --package="$PACKAGE_DIR/create-aem-site-template-0.1.0.tgz" -- \
+  --package="$PACKAGE_DIR/create-aem-site-template-0.1.0-beta.1.tgz" -- \
   create-aem-site-template generate \
   --config "$PACKAGE_DIR/config.json" \
   --output /tmp/northstar
@@ -109,6 +110,7 @@ validé; le statut et les limites sont décrits dans le
 [roadmap](docs/roadmap.md). Le projet n'est pas présenté comme Production-ready
 et aucune promesse de support n'est faite.
 
-Ce dépôt reste privé jusqu'à une décision explicite distincte. La visibilité
-publique, une release GitHub, la distribution npm et toute opération AEM
-requièrent chacune une autorisation séparée.
+Le dépôt source est public. Une release GitHub, la distribution npm et toute
+opération AEM requièrent chacune une autorisation séparée; aucune n'est impliquée
+par le pack local. Le risque résiduel AdmZip est accepté pour cette bêta offline,
+sans correction revendiquée. #6/G4/L6, D3 et G7-C live restent différés.

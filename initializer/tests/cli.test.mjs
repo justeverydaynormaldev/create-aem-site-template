@@ -21,7 +21,7 @@ function run(args, cwd) {
 test('help and version are side-effect free', () => {
   const version = run(['--version'], initializerRoot);
   assert.equal(version.status, 0);
-  assert.match(version.stdout, /^\d+\.\d+\.\d+\n$/u);
+  assert.equal(version.stdout, '0.1.0-beta.1\n');
   const help = run(['--help'], initializerRoot);
   assert.equal(help.status, 0);
   assert.match(help.stdout, /validate --config/);

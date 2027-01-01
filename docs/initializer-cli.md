@@ -1,8 +1,9 @@
 # CLI de l'initializer
 
-L'initializer privé est un package Node ESM séparé dans `initializer/`. Node
-`>=22.12` et npm `10.x` sont requis. Son binaire utilise l'arbre source suivi
-`reference-project/`; il ne télécharge, n'installe, ne construit et n'exécute
+La source de l'initializer est un package Node ESM privé dans `initializer/`.
+Node `>=22.12` et npm `10.x` sont requis. Depuis le checkout, son binaire
+utilise l'arbre source suivi `reference-project/`; depuis le tarball, il utilise
+son payload embarqué. Il ne télécharge, n'installe, ne construit et n'exécute
 aucun outil externe pendant la génération.
 
 ```text
@@ -101,8 +102,15 @@ n'interprète pas ces fichiers.
 
 ## Tarball local (G6-D)
 
-Le packaging local utilise les allowlists `files` et `bin` natifs de npm;
-`private` reste `true`. Le tarball contient le `LICENSE` du package, son
+Le packaging local utilise les allowlists `files` et `bin` natifs de npm.
+La source reste `private: true`. Seul le manifest staging de la version
+explicitement approuvée `0.1.0-beta.1` omet `private`; les autres versions
+locales valides restent privées. Identité et versions des locks sont vérifiées
+avant staging. Un seul tarball candidat est produit, sans modifier la source.
+L'empreinte du lock approuvé fige ses métadonnées et son graphe complet, SRI
+inclus, hormis les deux versions racine de l'initializer; une modification
+autorisée future du lock exige donc une révision explicite de cette empreinte.
+Le tarball contient le `README.md` court, le `LICENSE` du package, son
 `THIRD-PARTY-NOTICES.md`, les répertoires runtime/payload autorisés et les sept
 packages bundlés; les six fichiers de licence amont disponibles sont conservés
 et le texte amont complet manquant de Saxes est inclus dans le notice. Depuis
@@ -114,6 +122,14 @@ npm ci --prefix reference-project
 npm ci --prefix initializer
 npm run pack:local --prefix initializer -- --output <dossier>
 ```
+
+Le dossier de sortie doit être vide; le candidat s'appelle exactement
+`create-aem-site-template-0.1.0-beta.1.tgz`. Voir le
+[parcours consommateur](../README.md#créer-et-utiliser-un-tarball-local) pour
+`npm exec --offline` depuis un dossier externe et la génération.
+Le tarball local n'est pas publié. Une éventuelle distribution par registre ou
+release GitHub relève de décisions ultérieures distinctes; aucune commande npm
+publique n'est annoncée comme disponible.
 
 Le packer charge les scripts de validation suivis dans `reference-project/`;
 installer seulement `initializer/` ne fournit donc pas leurs dépendances, comme
@@ -147,6 +163,10 @@ tarball pour les deux builds représentatifs existants et conserve les autres
 gates. Ces builds vérifient le projet généré et les builders Adobe déjà déclarés;
 ils ne constituent pas une preuve du runtime AEM, d'un déploiement, d'une
 publication ni de la reproductibilité binaire d'un ZIP.
+Le projet généré est autonome, sans dépendance au dépôt parent, à l'initializer,
+à l'IA ou à un orchestrateur. Le build natif requiert Java 17 et Maven 3.9;
+les tests du Lab requièrent Chromium. #6/G4/L6 et D3 restent différés, ainsi que
+G7-C live; le risque résiduel AdmZip est accepté pour la bêta offline seulement.
 
 Limite de confiance documentée : `npm ci` vérifie le SRI du lockfile, puis le
 packer contrôle les métadonnées de lock npm cachées, versions installées, octets
