@@ -349,7 +349,7 @@ try {
     assert.equal(validation.site.includeShowcase, selection.showcase);
     assert.equal(validation.l3.tenants.size, 2);
     if (index === 0) {
-      assert.equal(themePaths.length, 21, 'The approved standalone Theme source set contains 21 files');
+      assert.equal(themePaths.length, 23, 'The approved standalone Theme source set contains 23 files');
       for (const path of themePaths) {
         const sourcePath = join(oracleSourceRoot, 'theme', ...path.split('/'));
         const generatedPath = join(generated, 'theme', ...path.split('/'));
