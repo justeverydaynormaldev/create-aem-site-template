@@ -371,7 +371,7 @@ try{
         identity.themeName,identity.themeVersion,'Final Theme');
     }
     if(useTarball){
-      assert.equal(report.themeSourceFiles,21,'Verified native package report must preserve all Theme sources');
+      assert.equal(report.themeSourceFiles,23,'Verified native package report must preserve all 23 Theme sources');
       assert.equal(report.standaloneTheme,'passed','Verified native package report must pass standalone Theme rebuild');
       assert.equal(report.tokenCustomization,'passed','Verified native package report must pass token customization');
       console.log(`[${scenario.name}] verified package report confirms ${report.themeSourceFiles} Theme sources, standalone rebuild, and token customization`);
