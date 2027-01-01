@@ -31,6 +31,7 @@ const bundledLicenseEvidence = new Map([
 ]);
 const comparePath = (left, right) => Buffer.compare(Buffer.from(left), Buffer.from(right));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const npmPackMode = mode => mode & 0o111 ? 0o755 : 0o644;
 const invalidArchiveSegment = /[<>:"\\|?*\u0000-\u001f\u007f]/u;
 const reservedArchiveSegment = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$/iu;
 
@@ -330,7 +331,7 @@ function assertArchiveList(packFiles, stagedFiles) {
   }
   for (const entry of stagedFiles.filter(file => !file.path.startsWith('node_modules/'))) {
     const packed = packedByPath.get(entry.path);
-    if (!packed || packed.size !== entry.size || packed.mode !== entry.mode) {
+    if (!packed || packed.size !== entry.size || packed.mode !== npmPackMode(entry.mode)) {
       throw new Error(`npm pack changed core file size or mode: ${entry.path}`);
     }
   }
@@ -435,7 +436,7 @@ async function inspectTarball(tarball, stage, npmFiles) {
     for (const file of await listFiles(stage)) {
       const source = await readFile(join(stage, ...file.path.split('/')));
       const packedMetadata = packedByPath.get(file.path);
-      if (!packedMetadata || packedMetadata.size !== file.size || packedMetadata.mode !== file.mode) {
+      if (!packedMetadata || packedMetadata.size !== file.size || packedMetadata.mode !== npmPackMode(file.mode)) {
         throw new Error(`npm tarball changed staged size or mode: ${file.path}`);
       }
       const packed = await readFile(join(unpackedRoot, ...file.path.split('/')));
