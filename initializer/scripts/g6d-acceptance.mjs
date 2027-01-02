@@ -7,7 +7,7 @@ import {spawn, spawnSync} from 'node:child_process';
 import {collectTree, digestTree} from '../src/tree.mjs';
 import {verifyProvenance} from '../src/generate.mjs';
 import {parseConfiguration} from '../src/config.mjs';
-import {packLocalInitializer} from './pack-local.mjs';
+import {packLocalInitializer, stagedManifest} from './pack-local.mjs';
 import {parsePackageSelection} from '../../reference-project/scripts/package-selection.mjs';
 import {themePaths} from '../../reference-project/scripts/source-selection.mjs';
 import {validateMaterializedProfile} from '../../reference-project/scripts/profile-materialization.mjs';
@@ -121,7 +121,7 @@ async function verifySideEffectFreeCommands(tarball, directory) {
   const help = npmCommand([...common, '--help'], directory);
   assert.match(help, /generate --config/);
   const version = npmCommand([...common, '--version'], directory);
-  assert.equal(version.trim(), '0.1.0');
+  assert.equal(version.trim(), '0.1.0-beta.1');
   const validation = npmCommand([...common, 'validate', '--config', configuration], directory);
   assert.equal(validation.trim(), 'Configuration valide.');
   assert.deepEqual(await readdir(directory), initialEntries);
@@ -298,7 +298,31 @@ try {
   assert.deepEqual(await readdir(outputRoot), [], 'Tarball output directory must be fresh');
   await mkdir(cache);
   assert.deepEqual(await readdir(cache), [], 'npm exec cache must be fresh before local tarball consumption');
+  const sourceManifestBytes = await readFile(new URL('../package.json', import.meta.url));
+  const sourceManifest = JSON.parse(sourceManifestBytes);
+  const sourceLock = JSON.parse(await readFile(new URL('../package-lock.json', import.meta.url)));
   const {tarball, report} = await packLocalInitializer(outputRoot);
+  const extract = path => {
+    const result = spawnSync('tar', ['-xOzf', tarball, `package/${path}`], {encoding: 'utf8'});
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout;
+  };
+  assert.equal(sourceManifest.private, true);
+  assert.equal(report.package.version, '0.1.0-beta.1');
+  assert.equal(report.package.filename, 'create-aem-site-template-0.1.0-beta.1.tgz');
+  const packedManifest = JSON.parse(extract('package.json'));
+  assert.deepEqual(packedManifest, stagedManifest(sourceManifest, sourceLock));
+  assert.equal(packedManifest.name, 'create-aem-site-template');
+  assert.equal(packedManifest.version, '0.1.0-beta.1');
+  assert.equal(packedManifest.private, undefined);
+  assert.equal(packedManifest.scripts, undefined);
+  assert.equal(packedManifest.license, 'MIT');
+  assert.deepEqual(JSON.parse(extract('locks/initializer-package-lock')), sourceLock);
+  assert.equal(extract('README.md'), await readFile(new URL('../README.md', import.meta.url), 'utf8'));
+  assert.equal(extract('LICENSE'), await readFile(new URL('../LICENSE', import.meta.url), 'utf8'));
+  assert.equal(extract('THIRD-PARTY-NOTICES.md'),
+    await readFile(new URL('../THIRD-PARTY-NOTICES.md', import.meta.url), 'utf8'));
+  assert.deepEqual(await readFile(new URL('../package.json', import.meta.url)), sourceManifestBytes);
   assert.equal(report.source.acceptedBaseline, '8413d22ae6ad81d2317df308ea5284baa66e5b14');
   assert.equal(report.package.name, 'create-aem-site-template');
   const enginePaths = new Set(report.engine.inventory.map(entry => entry.path));
@@ -333,6 +357,9 @@ try {
     assert.equal(normalized.identity.templateId, 'reference-site');
     assert.equal(normalized.identity.tenantId, 'reference-site');
     const provenance = await verifyProvenance(generated);
+    assert.equal(provenance.initializer.name, 'create-aem-site-template');
+    assert.equal(provenance.initializer.version, '0.1.0-beta.1');
+    assert.equal(provenance.initialContracts.site, '0.1.0');
     assert.equal(provenance.snapshot.digest, report.source.snapshotDigest);
     assert.equal(provenance.result.digest, await digestTree(generated, {excludeProvenance: true}));
     assert.ok(!resultDigests.has(provenance.result.digest),

@@ -16,17 +16,21 @@ const licensePaths=[
 ];
 
 test('project manifests and lock roots declare only the approved MIT license',async()=>{
-  for(const [manifestPath,lockPath] of [
-    ['initializer/package.json','initializer/package-lock.json'],
-    ['reference-project/package.json','reference-project/package-lock.json'],
-    ['reference-project/theme/package.json','reference-project/theme/package-lock.json']
+  for(const [manifestPath,lockPath,version] of [
+    ['initializer/package.json','initializer/package-lock.json','0.1.0-beta.1'],
+    ['reference-project/package.json','reference-project/package-lock.json','0.1.0'],
+    ['reference-project/theme/package.json','reference-project/theme/package-lock.json','0.1.0']
   ]){
     const manifest=JSON.parse(await readFile(join(root,manifestPath),'utf8'));
     const lock=JSON.parse(await readFile(join(root,lockPath),'utf8'));
     assert.equal(manifest.license,'MIT',manifestPath);
     assert.equal(lock.packages[''].license,manifest.license,lockPath);
     assert.equal(manifest.private,true,manifestPath);
-    assert.equal(manifest.version,'0.1.0',manifestPath);
+    assert.equal(manifest.version,version,manifestPath);
+    assert.equal(lock.name,manifest.name,lockPath);
+    assert.equal(lock.version,version,lockPath);
+    assert.equal(lock.packages[''].name,manifest.name,lockPath);
+    assert.equal(lock.packages[''].version,version,lockPath);
   }
 });
 
