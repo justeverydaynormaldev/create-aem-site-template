@@ -37,7 +37,7 @@
     "test:profile-proof": "node ./scripts/profile-build.mjs"
   },
   "dependencies": {
-    "ajv": "8.20.0",
+    "ajv": "8.21.0",
     "saxes": "6.0.0"
   },
   "bundleDependencies": [
